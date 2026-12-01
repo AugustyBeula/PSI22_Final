@@ -1,0 +1,483 @@
+Imports System.Web
+Imports System.Web.Services
+Imports System.Web.Services.Protocols
+Imports System.Data
+<WebService(Namespace:="http://tempuri.org/")> _
+<WebServiceBinding(ConformsTo:=WsiProfiles.BasicProfile1_1)> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+    <System.Web.Script.Services.ScriptService()> _
+Public Class VoucherService
+    Inherits System.Web.Services.WebService
+    Implements ITDBCall
+    Dim dbac As New DBAccess.DBAccess
+    Dim inti As Int16
+    Dim dt As New DataTable
+    Dim strretval As String = ""
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnAdd(ByVal strparam As String) As String Implements ITDBCall.fnAdd
+        Dim dtFilter() As DataRow
+        Dim STRDATA As String, ardata As New ArrayList
+        Dim arsql As New ArrayList
+        Dim intDCount As Int16                  'intDCount is Details Count
+        Dim boltoBeRec As Boolean                'boltoBeRec id ToBeReconsiled
+        Dim intCRID, intDBID As Int16           ' intCRID is first Cr LedgerID. intDBID is first Dr LedgerID
+        Dim intCRCount, intDBCount As Int16     'CR/DB A/CType Count
+        Dim dblAmount As Double = 0
+        Try
+            Dim strDebit As Double = "0"
+            If (Not HttpContext.Current.Session("SessVOCType") Is Nothing) Then
+
+                dt = CType(HttpContext.Current.Session("SessVOCType"), System.Data.DataTable)
+                Dim arDrAmountCheck() As Data.DataRow
+                arDrAmountCheck = dbac.fn_UpdateDetail_Dt_DX(dt)
+
+                For inti = 0 To arDrAmountCheck.Length - 1
+                    strDebit += CDbl(arDrAmountCheck(inti)("Debit"))
+                Next
+
+
+                If strDebit <= "0.0" Then
+                    strretval = "Caution - It seems you have double clicked, here after kindly click once."
+                End If
+                If strretval <> "" Then
+                    Return strretval
+                End If
+
+                'LedgerID
+                For inti = 0 To dt.Rows.Count - 1
+                    If dt.Rows(inti)("BaseLedgerId") = 2 Then
+                        boltoBeRec = True
+                        Exit For
+                    Else
+                        boltoBeRec = False
+                    End If
+                Next
+
+                'tmFA_Voucher Amount
+                For inti = 0 To dt.Rows.Count - 1
+                    dblAmount = dblAmount + dt.Rows(inti)("Debit")
+                Next
+
+                'Filter Credit Row Count
+                dtFilter = dt.Select("ACType_ID=" & 1)
+                intCRID = dtFilter(0)("LedgerID")
+                intCRCount = dtFilter.Length
+                dt.AcceptChanges()
+
+                'Filter Debit Row Count
+
+                dtFilter = dt.Select("ACType_ID=" & 2)
+                intDBID = dtFilter(0)("LedgerID")
+                intDBCount = dtFilter.Length
+                dt.AcceptChanges()
+
+                intDCount = dt.Rows.Count
+                strparam = dbac.fn_StrReplace(strparam, "CompanyID", HttpContext.Current.Session("companyid"))
+                strparam = dbac.fn_StrReplace(strparam, "BranchID", HttpContext.Current.Session("BranchID"))
+                strparam = dbac.fn_StrReplace(strparam, "DetailsCount", intDCount)
+                strparam = dbac.fn_StrReplace(strparam, "ToBeReconsiled", boltoBeRec)
+                strparam &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dblAmount, 1)
+                strparam &= dbac.fn_concat("Created_ExecutiveID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("empid"), 0)
+
+                'strparam = strparam.Replace("CID", HttpContext.Current.Session("companyid"))
+                'strparam = strparam.Replace("BID", HttpContext.Current.Session("BranchID"))
+                'strparam = strparam.Replace("DCount", intDCount)
+                'strparam = strparam.Replace("TBRec", boltoBeRec)
+
+
+                ardata.Add(strparam)
+                arsql.Add("SP_FA_01074_I_Vouchers")
+
+
+                ' Check for Every Rows Credit & Debit  Values is 0
+                For inti = 0 To dt.Rows.Count - 1
+                    strDebit += CDbl(dt.Rows(inti)("Debit"))
+                Next
+
+                Dim ChkResult As String = ""
+                For inti = 0 To dt.Rows.Count - 1
+                    If dt.Rows(inti)("Credit") = "" And dt.Rows(inti)("Debit") = "" Then
+                        ChkResult &= dt.Rows(inti)("LedgerName") & " Ledger Credit & Debit Values is 0 " & Chr(13)
+                    End If
+                Next
+                If ChkResult <> "" Then
+                    Return ChkResult
+                End If
+
+
+                ' Check this Ledger is Valid for Current VoucherType Related Ledgers.
+
+                Dim strparamsplit() As String = strparam.Split("~")
+                Dim strVOChID() As String = strparamsplit(2).Split("$")
+                ChkResult = ValidLedger(strVOChID(2))
+                If ChkResult <> "" Then
+                    Return ChkResult
+                End If
+
+                For inti = 0 To dt.Rows.Count - 1
+                    STRDATA = dbac.fn_concat("FA_VoucherDetailsID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                    STRDATA &= dbac.fn_concat("FA_VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, "autonumid", 1)
+                    STRDATA &= dbac.fn_concat("FA_LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, dt.Rows(inti)("LedgerID"), 1)
+                    If dt.Rows(inti)("ACType_ID") = 1 Then
+                        STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, -dt.Rows(inti)("Credit"), 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dt.Rows(inti)("Debit"), 1)
+                    End If
+
+                    If dt.Rows(inti)("ACType_ID") = 1 Then
+                        STRDATA &= dbac.fn_concat("Sibling_FA_LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intDBID, 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("Sibling_FA_LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intCRID, 1)
+                    End If
+                    If dt.Rows(inti)("ACType_ID") = 1 Then
+                        STRDATA &= dbac.fn_concat("SiblingCount", DBAccess.DBAccess.EnumDbtype.DbTypeTinyInt, intDBCount, 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("SiblingCount", DBAccess.DBAccess.EnumDbtype.DbTypeTinyInt, intCRCount, 1)
+                    End If
+                    STRDATA &= dbac.fn_concat("Year", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("Finyear"), 0)
+                    ardata.Add(STRDATA)
+                    arsql.Add("SP_FA_01073_IU_VoucherDet")
+                Next
+            End If
+
+           
+
+            'FA Sibling
+            STRDATA = dbac.fn_concat("FA_VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, "autonumid", 0)
+            ardata.Add(STRDATA)
+            arsql.Add("SP_01400_UpdateFASiblings")
+
+
+
+
+            strretval = dbac.fn_InsMasDet_RetAutos(arsql, ardata)
+            Dim strretvalSplit() As String = strretval.Split(":")
+            If strretval.IndexOf(":") >= 1 Then
+                'If (CInt(strretvalSplit(0)) > "1") Then
+                Dim strTraIDNOSplit() As String = strretval.Split(":")
+                dbac.fn_Tranaction_Log(ModuleRights.ModuleEnumtype.VOUCHER, strTraIDNOSplit(0), strTraIDNOSplit(1), 1)
+                sb_SessClear()
+            End If
+
+            Return strretval
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnClear(ByVal strparam As String) As String Implements ITDBCall.fnClear
+        Return ""
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnDelete(ByVal strparam As String) As String Implements ITDBCall.fnDelete
+        Dim strReturn As String
+        Dim strTraNo() As String = strparam.Split("^")
+        strparam = strTraNo(0)
+        Try
+            strReturn = (dbac.fn_sp_Execute("SP_FA_01078_D_Voucher", strparam))
+            If strReturn <> "-1" And strReturn = "1" Then
+                Dim strTraID As String = dbac.fn_StrRetVal(strparam, "FA_VoucherID")
+                dbac.fn_Tranaction_Log(ModuleRights.ModuleEnumtype.VOUCHER, strTraID, strTraNo(1), 3)
+            End If
+            Return strReturn
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnUpdate(ByVal strparam As String) As String Implements ITDBCall.fnUpdate
+        Dim strTraNo() As String = strparam.Split("^")
+        strparam = strTraNo(0)
+        Dim dtFilter() As DataRow
+        Dim STRDATA As String, ardata As New ArrayList
+        Dim arsql As New ArrayList
+        Dim intDCount As Int16                  'intDCount is Details Count
+        Dim boltoBeRec As Boolean                'boltoBeRec id ToBeReconsiled
+        Dim intCRID, intDBID As Int16           ' intCRID is first Cr LedgerID. intDBID is first Dr LedgerID
+        Dim intCRCount, intDBCount As Int16     'CR/DB A/CType Count
+        Dim dblAmount As Double = 0
+
+        If (Not HttpContext.Current.Session("SessVOCTypeID") Is Nothing) Then
+            Dim strVOTdel As String
+            Dim strDelsplit() As String
+            strVOTdel = CType(HttpContext.Current.Session("SessVOCTypeID"), String)
+            If strVOTdel.Trim <> "" Then
+                strDelsplit = strVOTdel.Split(",")
+                For inti = 0 To UBound(strDelsplit)
+                    strVOTdel = dbac.fn_concat("FA_VoucherDetailsID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, strDelsplit(inti), 0)
+                    ardata.Add(strVOTdel)
+                    arsql.Add("SP_FA_01081_D_Vouchers")
+                Next
+            End If
+        End If
+
+        Try
+            If (Not HttpContext.Current.Session("SessVOCType") Is Nothing) Then
+
+                dt = CType(HttpContext.Current.Session("SessVOCType"), System.Data.DataTable)
+                'LedgerID
+                For inti = 0 To dt.Rows.Count - 1
+                    If dt.Rows(inti)("BaseLedgerId") = 2 Then
+                        boltoBeRec = True
+                        Exit For
+                    Else
+                        boltoBeRec = False
+                    End If
+                Next
+
+                For inti = 0 To dt.Rows.Count - 1
+                    dblAmount = dblAmount + dt.Rows(inti)("Debit")
+                Next
+
+
+
+                dtFilter = dt.Select("ACType_ID=" & 1)
+                intCRID = dtFilter(0)("LedgerID")
+                intCRCount = dtFilter.Length
+                dt.AcceptChanges()
+                dtFilter = dt.Select("ACType_ID=" & 2)
+                intDBID = dtFilter(0)("LedgerID")
+                intDBCount = dtFilter.Length
+                dt.AcceptChanges()
+
+                intDCount = dt.Rows.Count
+
+                strparam = dbac.fn_StrReplace(strparam, "CompanyID", HttpContext.Current.Session("companyid"))
+                strparam = dbac.fn_StrReplace(strparam, "BranchID", HttpContext.Current.Session("BranchID"))
+                strparam = dbac.fn_StrReplace(strparam, "DetailsCount", intDCount)
+                strparam = dbac.fn_StrReplace(strparam, "ToBeReconsiled", boltoBeRec)
+                strparam &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dblAmount, 1)
+                strparam &= dbac.fn_concat("UpdatedOn", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, dbac.fn_LocalDtTime(Session("offset")), 1)
+                strparam &= dbac.fn_concat("Updated_ExecutiveID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("empid"), 0)
+
+                'strparam = strparam.Replace("CID", HttpContext.Current.Session("companyid"))
+                'strparam = strparam.Replace("BID", HttpContext.Current.Session("BranchID"))
+                'strparam = strparam.Replace("DCount", intDCount)
+                'strparam = strparam.Replace("TBRec", boltoBeRec)
+
+                ardata.Add(strparam)
+                arsql.Add("SP_FA_01080_U_Vouchers")
+
+                Dim strFA_VoucherID() As String ' Split FA_VoucherID VoucherID
+                strFA_VoucherID = strparam.Split("~")
+
+
+                ' Check for Every Rows Credit & Debit  Values is 0
+
+                Dim ChkResult As String = ""
+                For inti = 0 To dt.Rows.Count - 1
+                    If dt.Rows(inti)("Credit") = "" And dt.Rows(inti)("Debit") = "" Then
+                        ChkResult &= dt.Rows(inti)("LedgerName") & " Ledger Credit & Debit Values is 0 " & Chr(13)
+                    End If
+                Next
+                If ChkResult <> "" Then
+                    Return ChkResult
+                End If
+
+                ' Check this Ledger is Valid for Current VoucherType Related Ledgers.
+
+                Dim strparamsplit() As String = strparam.Split("~")
+                Dim strVOChID() As String = strparamsplit(3).Split("$")
+                ChkResult = ValidLedger(strVOChID(2))
+                If ChkResult <> "" Then
+                    Return ChkResult
+                End If
+
+
+                For inti = 0 To dt.Rows.Count - 1
+                    STRDATA = dbac.fn_concat("FA_VoucherDetailsID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, dt.Rows(inti)("FA_VoucherDetailsID"), 1)
+                    STRDATA &= strFA_VoucherID(0) & "~"
+                    STRDATA &= dbac.fn_concat("FA_LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, dt.Rows(inti)("LedgerID"), 1)
+                    If dt.Rows(inti)("ACType_ID") = 1 Then
+                        STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, -dt.Rows(inti)("Credit"), 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dt.Rows(inti)("Debit"), 1)
+                    End If
+
+                    If dt.Rows(inti)("ACType_ID") = 1 Then
+                        STRDATA &= dbac.fn_concat("Sibling_FA_LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intDBID, 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("Sibling_FA_LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intCRID, 1)
+                    End If
+                    If dt.Rows(inti)("ACType_ID") = 1 Then
+                        STRDATA &= dbac.fn_concat("SiblingCount", DBAccess.DBAccess.EnumDbtype.DbTypeTinyInt, intDBCount, 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("SiblingCount", DBAccess.DBAccess.EnumDbtype.DbTypeTinyInt, intCRCount, 1)
+                    End If
+                    STRDATA &= dbac.fn_concat("Year", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("Finyear"), 0)
+                    ardata.Add(STRDATA)
+                    arsql.Add("SP_FA_01073_IU_VoucherDet")
+                Next
+            End If
+
+            Dim strVoucherID As String = dbac.fn_StrRetVal(strparam, "FA_VoucherID")
+            'FA Sibling
+            If dt.Rows.Count > 0 Then
+                STRDATA = dbac.fn_concat("FA_VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, strVoucherID, 0)
+                ardata.Add(STRDATA)
+                arsql.Add("SP_01400_UpdateFASiblings")
+            End If
+
+            strretval = dbac.fn_sp_Execute(arsql, ardata)
+            If (strretval.Trim = "1") And (strretval.Trim <> "-1" Or strretval.Trim <> "-100") Then
+                Dim strTraID As String = dbac.fn_StrRetVal(strparam, "FA_VoucherID")
+                dbac.fn_Tranaction_Log(ModuleRights.ModuleEnumtype.VOUCHER, strTraID, strTraNo(1), 2)
+                sb_SessClear()
+            End If
+            Return strretval
+
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnView(ByVal strparam As String) As String Implements ITDBCall.fnView
+        Return ""
+    End Function
+    Sub sb_SessClear()
+        HttpContext.Current.Session("SessVOCTypeID") = Nothing
+        If Not (Session("SessVOCType") Is Nothing) Then
+            Dim dt As DataTable
+            dt = CType(Session("SessVOCType"), DataTable)
+            dt.Rows.Clear()
+            dt.AcceptChanges()
+            Session("SessVOCType") = dt
+        End If
+    End Sub
+    Private Function ValidLedger(ByVal VtypeID As Int16) As String
+        Try
+            Dim ds As New System.Data.DataSet
+            Dim ArParam As New ArrayList
+            Dim ArSql As New ArrayList
+            Dim ArTabN As New ArrayList
+            Dim strdata As String = ""
+            Dim intj As Int16
+            Dim RetError As String = ""
+            Dim RetErrorT As String = ""
+            strdata = dbac.fn_concat("ACtype", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 1, 1)
+            strdata &= dbac.fn_concat("FA_VoucherTypeID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, VtypeID, 0)
+            ArSql.Add("SP_FA_01079_S_Voucherdet")
+            ArParam.Add(strdata)
+            ArTabN.Add("CreditL")
+            strdata = dbac.fn_concat("ACtype", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 2, 1)
+            strdata &= dbac.fn_concat("FA_VoucherTypeID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, VtypeID, 0)
+            ArSql.Add("SP_FA_01079_S_Voucherdet")
+            ArParam.Add(strdata)
+            ArTabN.Add("DebitL")
+            ds = dbac.fn_sp_DataSetTblNm(ArSql, ArParam, ArTabN)
+
+            ' Credit Row Cheking
+           
+            For inti = 0 To dt.Rows.Count - 1
+                If dt.Rows(inti)("ACType_id") = 1 Then
+                    For intj = 0 To ds.Tables("CreditL").Rows.Count - 1
+                        If dt.Rows(inti)("LedgerID") <> ds.Tables("CreditL").Rows(intj)("FA_LedgerID") Then
+                            RetError = dt.Rows(inti)("LedgerName") & "  Ledger didnot Match this VoucherType"
+                        Else
+                            RetError = ""
+                            Exit For
+                        End If
+                    Next
+                    If RetError = "" Then
+                        RetErrorT = RetError
+                    Else
+                        RetErrorT &= RetError & Chr(13)
+                    End If
+                End If
+            Next
+
+            
+            'Debit Row Cheking
+
+            For inti = 0 To dt.Rows.Count - 1
+                If dt.Rows(inti)("ACType_id") = 2 Then
+                    For intj = 0 To ds.Tables("DebitL").Rows.Count - 1
+                        If dt.Rows(inti)("LedgerID") <> ds.Tables("DebitL").Rows(intj)("FA_LedgerID") Then
+                            RetError = dt.Rows(inti)("LedgerName") & "  Ledger didnot Match this VoucherType" & Chr(13)
+                        Else
+                            RetError = ""
+                            Exit For
+                        End If
+                    Next
+                    If RetError = "" Then
+                        RetErrorT = RetError
+                    Else
+                        RetErrorT &= RetError & Chr(13)
+                    End If
+                End If
+            Next
+
+            If ds.Tables("CreditL").Rows.Count > 0 And ds.Tables("DebitL").Rows.Count > 0 Then
+            Else
+                RetErrorT = "Ledgers didnot Match this VoucherType"
+            End If
+            'If RetError = "" Then
+            '    RetErrorT = RetError
+            'Else
+            '    RetErrorT &= RetError & Chr(13)
+            'End If
+
+            Return RetErrorT
+        Catch ex As Exception
+            Return ex.Message
+        End Try
+    End Function
+
+    <WebMethod(EnableSession:=True)> _
+   Public Function GetItemData(ByVal strParam As String) As String
+        Try
+            Dim ds As New DataSet
+            Dim dbac As New DBAccess.DBAccess
+            Dim strData As String = ""
+            Dim retstring As String = ""
+            Dim strhid_LedgerID As String = ""
+            Dim strddACType As String = ""
+            Dim strClosing As String = "0"
+            Dim strCredit As String = ""
+            Dim strDebit As String = ""
+
+            strhid_LedgerID = dbac.fn_StrRetVal(strParam, "LedgerID")
+            strddACType = dbac.fn_StrRetVal(strParam, "VCType")
+            strCredit = dbac.fn_StrRetVal(strParam, "Credit")
+            strDebit = dbac.fn_StrRetVal(strParam, "Debit")
+            Dim LedgerIDSplit() As String = strhid_LedgerID.Split(":")
+            If strCredit = "" Then
+                strCredit = "0"
+            End If
+            If strDebit = "" Then
+                strDebit = "0"
+            End If
+
+            strData = dbac.fn_concat("CompanyID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("companyid"), 1)
+            strData &= dbac.fn_concat("Year", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("FinYear"), 1)
+            strData &= dbac.fn_concat("LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, LedgerIDSplit(0), 1)
+            strData &= dbac.fn_concat("FA_BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, HttpContext.Current.Session("Branchid"), 0)
+            ds = dbac.fn_sp_DataSetTblNm("SP_FA_01086_Closing", strData, "ClosingBal")
+
+            'strClosing = Math.Abs(ds.Tables("ClosingBal").Rows(0)("Amount"))
+            If Not ds Is Nothing Then
+                If ds.Tables("ClosingBal").Rows.Count > 0 Then
+                    If strddACType = "1" Then
+                        If ds.Tables("ClosingBal").Rows(0)("Amount") < 0 Then
+                            strClosing = (ds.Tables("ClosingBal").Rows(0)("Amount") * -1) ' - CInt(strCredit)
+                        Else
+                            strClosing = ds.Tables("ClosingBal").Rows(0)("Amount") '- CInt(strCredit)
+                        End If
+                    Else
+                        If ds.Tables("ClosingBal").Rows(0)("Amount") < 0 Then
+                            strClosing = (ds.Tables("ClosingBal").Rows(0)("Amount") * -1) '- CInt(strDebit)
+                        Else
+                            strClosing = ds.Tables("ClosingBal").Rows(0)("Amount") '- CInt(strDebit)
+                        End If
+                    End If
+                End If
+            End If
+
+            retstring = strClosing
+            Return retstring
+
+        Catch ex As Exception
+            Return ex.Message
+        End Try
+    End Function
+End Class

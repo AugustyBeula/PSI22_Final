@@ -1,0 +1,144 @@
+/* =====================================================================
+   Modern restyle for DevExpress ASPxGridView on report pages.
+   DESIGN ONLY - no markup or behaviour change.
+
+   - Substring selectors [class*="dxgv.."] match the theme-suffixed class
+     names (PlasticBlue -> dxgvHeader_PlasticBlue, ...), so this keeps
+     working regardless of the configured DevExpress theme.
+   - !important overrides the inline <Styles> set in each grid's markup
+     (white header text, #B1D6FA alternating rows, blue footer, etc.).
+   - Headers are left-aligned to match the left-aligned data cells; cell
+     alignment itself is left to the per-column markup (so right-aligned
+     amount columns stay right).
+   Loaded from General/MasterPage.master (all report pages).
+   ===================================================================== */
+
+/* ---- centre the grid on the page + breathing room above ------------- */
+.rpt-gridwrap{
+  display:flex !important;
+  justify-content:center !important;
+  margin:28px 0 12px !important;
+  padding:0 16px !important;
+}
+
+/* ---- grid container : clean card ------------------------------------ */
+[class*="dxgvControl"]{
+  margin-left:auto !important; margin-right:auto !important; float:none !important;
+  border:1px solid #e6e9f0 !important;
+  border-radius:12px !important;
+  overflow:hidden !important;
+  background:#ffffff !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.05) !important;
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif !important;
+}
+[class*="dxgvControl"] img.dxgvLoadingPanelImageCell,
+[class*="dxgvControl"]{ color:#2b2f38; }
+
+/* ---- header row : brand blue, white text ---------------------------- */
+td[class*="dxgvHeader"]{
+  background:linear-gradient(180deg,#4f8ef7 0%,#3f7be8 100%) !important;
+  background-image:linear-gradient(180deg,#4f8ef7 0%,#3f7be8 100%) !important;
+  color:#ffffff !important;
+  font-weight:700 !important;
+  font-size:11.5px !important;
+  text-transform:uppercase !important;
+  letter-spacing:.4px !important;
+  text-align:left !important;
+  padding:12px 14px !important;
+  border:none !important;
+  border-right:1px solid rgba(255,255,255,.14) !important;
+  white-space:nowrap !important;
+}
+td[class*="dxgvHeader"] a,
+td[class*="dxgvHeader"] td,
+td[class*="dxgvHeader"] b,
+td[class*="dxgvHeader"] span{
+  color:#ffffff !important;
+  text-align:left !important;
+  font-weight:700 !important;
+}
+
+/* ---- data rows ------------------------------------------------------ */
+tr[class*="dxgvDataRow"] > td{
+  background:#ffffff !important;
+  color:#2b2f38 !important;
+  font-size:13px !important;
+  line-height:1.35 !important;
+  padding:9px 12px !important;
+  border:none !important;
+  border-bottom:1px solid #eef0f5 !important;
+}
+tr[class*="dxgvDataRow"]:hover > td{ background:#eaf1ff !important; }
+/* alternating rows: soft blue tint (overrides the markup's #B1D6FA) */
+tr[class*="dxgvDataRowAlt"] > td{ background:#f4f8ff !important; }
+tr[class*="dxgvDataRowAlt"]:hover > td{ background:#eaf1ff !important; }
+tr[class*="dxgvDataRow"] a{ color:#2f6fed !important; font-weight:600 !important; text-decoration:none !important; }
+tr[class*="dxgvDataRow"] a:hover{ text-decoration:underline !important; }
+
+/* keep the id/selection edge subtle on hover */
+tr[class*="dxgvSelectedRow"] > td{ background:#eaf1ff !important; color:#1f2a44 !important; }
+
+/* ---- filter row ----------------------------------------------------- */
+tr[class*="dxgvFilterRow"] > td{
+  background:#fbfcfe !important;
+  border-bottom:1px solid #eef0f5 !important;
+  padding:6px 10px !important;
+}
+tr[class*="dxgvFilterRow"] input[type="text"]{
+  border:1px solid #dfe3ec !important;
+  border-radius:7px !important;
+  padding:5px 8px !important;
+  font-size:12px !important;
+  background:#ffffff !important;
+  color:#2b2f38 !important;
+}
+
+/* ---- empty "No data to display" ------------------------------------- */
+[class*="dxgvEmptyDataRow"]{
+  color:#98a1b3 !important;
+  font-style:normal !important;
+  font-size:13px !important;
+  padding:28px 12px !important;
+  text-align:center !important;
+  background:#ffffff !important;
+}
+
+/* ---- footer / filter bar ------------------------------------------- */
+td[class*="dxgvFooter"]{
+  background:#f4f6fb !important;
+  color:#2b2f38 !important;
+  border-top:1px solid #e6e9f0 !important;
+  font-weight:700 !important;
+}
+[class*="dxgvFilterBar"]{
+  background:#fbfcfe !important;
+  color:#5b6472 !important;
+  border-top:1px solid #eef0f5 !important;
+  padding:7px 12px !important;
+  font-size:12px !important;
+}
+[class*="dxgvFilterBar"] a{ color:#2f6fed !important; }
+
+/* ---- pager ---------------------------------------------------------- */
+[class*="dxgvPagerBottomPanel"],
+td[class*="dxgvPager"]{
+  background:#fbfcfe !important;
+  border-top:1px solid #eef0f5 !important;
+  padding:7px 10px !important;
+}
+[class*="dxgvPagerBottomPanel"] [class*="dxpButton"],
+[class*="dxgvPagerBottomPanel"] [class*="dxpNumber"],
+[class*="dxgvPagerBottomPanel"] [class*="dxpCurrentPageNumber"]{
+  border-radius:7px !important;
+  margin:0 2px !important;
+  min-width:26px !important;
+  text-align:center !important;
+  color:#5b6472 !important;
+  background:#ffffff !important;
+  border:1px solid #e6e9f0 !important;
+}
+[class*="dxgvPagerBottomPanel"] [class*="dxpCurrentPageNumber"]{
+  background:#2f6fed !important;
+  color:#ffffff !important;
+  border-color:#2f6fed !important;
+}

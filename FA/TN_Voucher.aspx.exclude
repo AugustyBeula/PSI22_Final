@@ -1,0 +1,81 @@
+<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="TN_Voucher.aspx.vb" Inherits="FA_TN_Voucher" title="Voucher" %>
+<%@ Register TagPrefix="usrctrl" TagName="GRID" Src="~/Usr_Ctrl/IdeaGrid_FA.ascx"%>
+<%@ Register TagPrefix="usrctrl" TagName="AMDVC"	Src="~/Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx"  %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<script language='javascript' src="../js/calendar.js" type="text/javascript"></script>
+<script language='javascript' src="../js/calendar-en.js" type="text/javascript"></script>
+<script language='javascript' src="../js/calendar-setup.js" type="text/javascript" ></script>
+<script language='javascript' src="../js/UsrCtrl.js" type="text/javascript"></script>
+<script language='javascript' src="../js/Voucher.js" type="text/javascript"></script>
+<br />
+<div>
+<asp:ScriptManager ID="ScriptManager1"  EnablePartialRendering="true" runat=server>
+<Services>
+<asp:ServiceReference Path="~/webservice/VoucherService.asmx"></asp:ServiceReference>
+<asp:ServiceReference Path="~/webservice/SearchList.asmx"></asp:ServiceReference>
+</Services> 
+</asp:ScriptManager>
+<asp:UpdatePanel ID="UpdatePanelSecond" runat=server UpdateMode="Conditional" ChildrenAsTriggers="false" >
+<ContentTemplate>
+<TABLE class="bor_table" cellSpacing=0 cellPadding=0 width=853 align=center border=0><TBODY><TR><TD class="head">Voucher</TD></TR><TR><TD height=20><asp:UpdatePanel id="UpdatePanelHidden" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:HiddenField id="hidSessGridClr" runat="server"></asp:HiddenField>
+<INPUT id="hidid" type=hidden runat="server" /> <INPUT id="hidDebit" type=hidden runat="server" /> <INPUT id="hidCredit" type=hidden runat="server" /> <INPUT id="hidYear" type=hidden runat="server" /> <INPUT id="hidDate" type=hidden runat="server" /> <INPUT id="hiddiv" type=hidden runat="server" /> <asp:HiddenField id="hidGridFill" runat="server"></asp:HiddenField> <asp:HiddenField id="hidSessclr" runat="server"></asp:HiddenField> <INPUT id="FillGridRet" type=hidden runat="server" /> <asp:HiddenField id="hid_GridFormat" runat="server"></asp:HiddenField> <%--<asp:HiddenField id="hidStartFin" runat="server"></asp:HiddenField>
+<asp:HiddenField id="hidEndFin" runat="server"></asp:HiddenField>--%>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><!--top--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><!--left--><TD vAlign=top width=427><TABLE cellSpacing=0 cellPadding=0 width=427 border=0><!--<tr>
+<td class="lbl">Branch</td>
+<td colspan="3"><asp:DropDownList id="cboBranch" tabIndex=1 runat="server" CssClass="txtbox" Width="261"></asp:DropDownList></td>
+</tr>
+<tr>
+<td height="5" colspan="4"></td>
+</tr>--><TBODY><TR><TD class="lbl" width=100>V.No</TD><TD width=100><asp:textbox id="txtVoucherNo" tabIndex=1 runat="server" Width="100" CssClass="txtbox"></asp:textbox></TD><TD class="lbl" width=50>Date</TD><TD width=177><asp:UpdatePanel id="UpdatePaneldate" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:textbox id="txtDate" tabIndex=2 runat="server" MaxLength="50" cssclass="txtbox_disable" enabled="false" BorderWidth="1px"></asp:textbox>&nbsp;<DIV style="POSITION: absolute" id="divdt" runat="server"><BUTTON id="btnDate" class="btn" tabIndex=3 type=reset causesvalidation="false">...</BUTTON></DIV>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD class="lbl">Voucher Type</TD><TD colSpan=3><asp:DropDownList id="cboVoucherType" tabIndex=5 runat="server" Width="261" CssClass="txtbox"></asp:DropDownList></TD>
+
+<td></td></TR></TBODY></TABLE></TD>
+<!--end left-->
+<!--right-->
+<TD vAlign=top width=426>
+<TABLE cellSpacing=0 cellPadding=0 width=426 border=0>
+<TBODY>
+<tr>
+<td align="right" colspan="2">
+<asp:Label id="lblReconsileDate" runat="server" Text="ReconsileDate : " cssclass="error_msg"></asp:Label>
+</td>
+</tr>
+<TR>
+<TD class="lbl" width=100>Ref</TD>
+<TD width=326>
+<asp:TextBox id="txtRef" tabIndex=4 runat="server" Width="258" CssClass="txtbox"></asp:TextBox>
+</TD>
+</TR>
+</TBODY></TABLE></TD><!--end right--></TR></TBODY></TABLE></TD></TR><!--end top--><!--middle--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><TD height=20></TD></TR><TR><TD align=center><usrctrl:GRID id="THIRDLEVEL" runat="server"></usrctrl:GRID></TD></TR><TR><TD height=15></TD></TR></TBODY></TABLE></TD></TR><!--end middle--><!--bottom--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><!--left--><TD vAlign=top width=427><TABLE cellSpacing=0 cellPadding=0 width=427 border=0><TBODY><TR><TD class="lbl" width=96>Narration</TD><TD width=331 colSpan=2><asp:TextBox id="txtNarration" tabIndex=23 runat="server" Width="258" CssClass="txtbox" MaxLength="1000" Height="40" TextMode="MultiLine"></asp:TextBox></TD></TR><TR><TD colSpan=3 height=5></TD></TR><TR><TD style="HEIGHT: 20px"></TD>
+
+<TD style="HEIGHT: 20px" width=142>
+<%--<asp:CheckBox id="chkAffectsBalance" tabIndex=24 runat="server" Width="100%" CssClass="lbl_chk" Text="Affects Balance"></asp:CheckBox>
+--%></TD>
+<TD style="HEIGHT: 20px"><asp:Button id="btnOtherInfo" tabIndex=25 runat="server" Width="90" cssclass="btn" text="Other Info"></asp:Button></TD></TR></TBODY></TABLE></TD><!--end left--><!--right--><TD vAlign=top width=426><TABLE cellSpacing=0 cellPadding=0 width=426 border=0><TBODY><TR><TD class="subhead_voucher1" colSpan=4><asp:Label id="lblhead" runat="server" Text=""></asp:Label></TD></TR><TR><TD colSpan=2 height=10></TD></TR><!--cash--><TR><TD><asp:Panel id="divPaid" runat="server">
+
+<table border="0" cellpadding="0" cellspacing="0" width="427">
+<tr>
+<td class="lbl" width="100"><asp:Label id="lblPaidToCash" runat="server" Text=""></asp:Label></td>
+<td width="326"><asp:TextBox id="txtPaidToCash" tabIndex=30 runat="server" cssclass="txtbox" Width="257"></asp:TextBox></td>
+</tr>
+</table>
+</asp:Panel> </TD></TR><TR><TD><asp:panel id="divPayInfo" runat="server"><TABLE cellSpacing=0 cellPadding=0 width=427 border=0><TBODY><TR><TD class="lbl" width=104>Cheq Type</TD><TD width=323 colSpan=3><asp:DropDownList id="cboChequeType" tabIndex=26 runat="server" Width="261" CssClass="txtbox"></asp:DropDownList></TD></TR><TR><TD colSpan=4 height=5></TD></TR><TR><TD class="lbl" width=104><asp:Label id="lblPaidTo" runat="server" Text=""></asp:Label></TD><TD width=323 colSpan=3><asp:Textbox id="txtPaidTo" tabIndex=27 runat="server" Width="257" CssClass="txtbox"></asp:Textbox></TD></TR><TR><TD colSpan=4 height=5></TD></TR><TR><TD class="lbl" width=104>Cheq.No</TD><TD width=100><asp:TextBox id="txtCheqNo" tabIndex=28 runat="server" Width="100" CssClass="txtbox"></asp:TextBox></TD><TD class="lbl" width=50>Dated</TD><TD width=173><asp:UpdatePanel id="UpdatePanelDated" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:textbox id="txtDated" runat="server" MaxLength="50" cssclass="txtbox_disable" enabled="false" BorderWidth="1px"></asp:textbox>&nbsp;<DIV style="POSITION: absolute" id="divdate" runat="server"><BUTTON id="btnDated" class="btn" tabIndex=29 type=reset causesvalidation="false">...</BUTTON></DIV>
+</ContentTemplate>
+</asp:UpdatePanel></TD></TR></TBODY></TABLE></asp:panel> </TD></TR><!--end cash--></TBODY></TABLE></TD><!--end right--></TR></TBODY></TABLE></TD></TR><!--end bottom--><!--Otherinfo--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><!--left--><TD vAlign=top width=427></TD><!--end left--><!--right--><TD vAlign=top width=426></TD><!--end right--></TR></TBODY></TABLE></TD></TR><!--end otherinfo--><TR><TD height=20></TD></TR><TR><TD align=center><asp:UpdatePanel id="UpdatePanelCtrl" runat="server">
+<ContentTemplate>
+<usrctrl:AMDVC id="AMDVC" runat="server"></usrctrl:AMDVC>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><TR><TD height=5></TD></TR></TBODY></TABLE>
+</ContentTemplate>
+</asp:UpdatePanel>
+</div>
+<br />
+<usrctrl:Color id="GridColor" runat="server"></usrctrl:Color>
+</asp:Content>
+

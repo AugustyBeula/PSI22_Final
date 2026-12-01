@@ -1,0 +1,236 @@
+/* ============================================================
+   Modern login design for Base.aspx + login.ascx
+   Self-contained (does not depend on the quotation design system).
+   ============================================================ */
+
+:root {
+  --lg-accent: #2563eb;
+  --lg-accent-2: #4f46e5;
+  --lg-accent-hover: #1d4ed8;
+  --lg-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  --lg-text: #1e293b;
+  --lg-muted: #64748b;
+  --lg-border: #e2e8f0;
+  --lg-danger: #dc2626;
+  --lg-font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* full-screen backdrop */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body.lg-body {
+  font-family: var(--lg-font);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #0f172a;
+  background-image:
+    radial-gradient(900px circle at 12% 18%, rgba(79,70,229,.45), transparent 45%),
+    radial-gradient(800px circle at 88% 82%, rgba(37,99,235,.40), transparent 45%),
+    linear-gradient(160deg, #0b1220 0%, #131c33 60%, #0f172a 100%);
+}
+/* the WebForms <form> shouldn't affect layout */
+body.lg-body form { width: 100%; display: flex; justify-content: center; }
+
+/* ── card ─────────────────────────────────────────────────── */
+.lg-card {
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(2, 6, 23, .55);
+}
+
+/* ── brand panel (left) ───────────────────────────────────── */
+.lg-brand {
+  position: relative;
+  padding: 48px 40px;
+  color: #fff;
+  background: var(--lg-grad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.lg-brand::before,
+.lg-brand::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+}
+.lg-brand::before { width: 220px; height: 220px; top: -70px; right: -60px; }
+.lg-brand::after  { width: 160px; height: 160px; bottom: -50px; left: -40px; background: rgba(255,255,255,.08); }
+
+.lg-logo {
+  width: 76px; height: 76px;
+  border-radius: 18px;
+  padding: 10px;
+  object-fit: contain;
+  position: relative; z-index: 1;
+}
+.lg-brand h1 {
+  position: relative; z-index: 1;
+  margin: 24px 0 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  line-height: 1.2;
+}
+.lg-brand .lg-sub {
+  position: relative; z-index: 1;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: .9;
+  letter-spacing: 1px;
+}
+.lg-brand .lg-tag {
+  position: relative; z-index: 1;
+  margin-top: 22px;
+  font-size: 13px;
+  opacity: .85;
+  line-height: 1.7;
+}
+.lg-brand .lg-tag i { margin-right: 8px; }
+
+/* ── form panel (right) ───────────────────────────────────── */
+.lg-form {
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lg-form h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--lg-text);
+}
+.lg-form .lg-welcome {
+  margin: 0 0 28px;
+  font-size: 14px;
+  color: var(--lg-muted);
+}
+
+.lg-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lg-text);
+  margin: 0 0 7px;
+  letter-spacing: .2px;
+}
+.lg-field { margin-bottom: 18px; }
+
+/* input with leading icon */
+.lg-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--lg-border);
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #f8fafc;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.lg-input:focus-within {
+  border-color: var(--lg-accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
+}
+.lg-input > i { color: var(--lg-muted); font-size: 18px; flex: 0 0 auto; }
+.lg-input input,
+.lg-input input.txtbox {
+  flex: 1 1 auto;
+  border: none !important;
+  outline: none;
+  background: transparent !important;
+  height: 46px;
+  font-size: 15px;
+  font-family: var(--lg-font);
+  color: var(--lg-text);
+  box-shadow: none !important;
+  width: 100%;
+  min-width: 0;
+}
+.lg-eye {
+  border: none; background: transparent; cursor: pointer;
+  color: var(--lg-muted); font-size: 18px; padding: 4px;
+  display: flex; align-items: center;
+}
+.lg-eye:hover { color: var(--lg-accent); }
+
+/* ── buttons ──────────────────────────────────────────────── */
+.lg-actions { margin-top: 6px; display: flex; align-items: center; gap: 12px; }
+.lg-btn {
+  flex: 1 1 auto;
+  border: none;
+  border-radius: 12px;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--lg-font);
+  color: #fff;
+  background: var(--lg-grad);
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, .35);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+.lg-btn:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(37,99,235,.45); }
+.lg-btn:active { transform: translateY(0); }
+
+.lg-btn--ghost {
+  flex: 0 0 auto;
+  background: #fff;
+  color: var(--lg-accent);
+  border: 1.5px solid var(--lg-border);
+  box-shadow: none;
+  padding: 0 18px;
+}
+.lg-btn--ghost:hover { background: #f1f5f9; border-color: var(--lg-accent); filter: none; box-shadow: none; }
+
+/* ── messages ─────────────────────────────────────────────── */
+.lg-err {
+  display: block;
+  min-height: 0;
+  color: var(--lg-danger);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.lg-err:not(:empty) {
+  background: rgba(220, 38, 38, .08);
+  border: 1px solid rgba(220, 38, 38, .25);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+.lg-footnote {
+  margin-top: 26px;
+  font-size: 12px;
+  color: var(--lg-muted);
+  text-align: center;
+}
+
+/* ── responsive: stack on small screens ───────────────────── */
+@media (max-width: 720px) {
+  .lg-card { grid-template-columns: 1fr; max-width: 440px; }
+  .lg-brand {
+    padding: 30px 32px;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+  .lg-brand .lg-tag { display: none; }
+  .lg-logo { width: 56px; height: 56px; margin: 0; }
+  .lg-brand h1 { font-size: 19px; margin: 0; }
+  .lg-form { padding: 34px 30px; }
+}

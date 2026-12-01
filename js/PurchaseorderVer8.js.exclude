@@ -1,0 +1,465 @@
+﻿    var strService="PurchaseOrderService";
+    var masterctrl="IdeatecTransaction";
+    var contentholder="ContentPlaceHolder1";
+    var pageCtrlStr=masterctrl +"_" + contentholder+"_" + "THIRDLEVEL"+ "_"+"SECONDLEVEL" +"_";
+    var pageCtrlBaseStr=masterctrl +"_" + contentholder+"_"  ;
+    var ctrlBasestrDollar=masterctrl +"$" + contentholder+"$" ;
+    var ctrlBasestr=masterctrl +"_" + contentholder+"_"  ;
+    var GridCtrlsStr=masterctrl +"_" + contentholder+"_" + "THIRDLEVEL"+ "_";
+    var Gridctrlstr=masterctrl +"_" + contentholder+"_" + "THIRDLEVEL"+ "_"+"SECONDLEVEL_"+ "GV_IdeaGrid_ctl01_";
+        var txt_PONumber;
+        var txt_Date;
+        var hid_pyear;
+        var hid_po;
+        var txt_Reference;
+        var txt_Supplier;
+        var txt_SupplierID;
+        var txt_DueDate;
+        var txt_PaymentTerms;
+        var txt_Others;
+        var txt_DeliveryTerms;
+        var txt_TermsConditions;
+        var txt_Remarks;
+        var chk_Completed;
+        var chk_Cancel;
+        var txtuom;
+        var txtuomid;
+        var lblMsg;
+        var hid_po;
+        var gv_ID;
+        var hid_Date;
+        var btnNew;
+        var btnSearch;
+        var hidMultiUomController;
+        var chkExcTax;
+        
+            arCtrlNm=new Array(pageCtrlBaseStr+"txtPONO",pageCtrlBaseStr+"txtDate",pageCtrlBaseStr+"txtReference",pageCtrlBaseStr+"txtSupplier",pageCtrlBaseStr+"txtDueDate",pageCtrlBaseStr+"txtPaymentTerms",pageCtrlBaseStr+"txtOthers",pageCtrlBaseStr+"txtDeliveryTerms",pageCtrlBaseStr+"txtTermsConiditions",pageCtrlBaseStr+"txtRemarks",Gridctrlstr+"txt_Partnumber",Gridctrlstr+"txt_Item",Gridctrlstr+"txt_Rate",Gridctrlstr+"txt_Qty",Gridctrlstr+"txt_uom",Gridctrlstr+"txt_Amount");
+            
+        function fnservice()
+        {    
+            return strService;
+        }
+        
+        function fnElements()
+        {    
+            txt_PONumber=document.getElementById(pageCtrlBaseStr+"txtPONO");      
+            txt_Date=document.getElementById(pageCtrlBaseStr+"txtDate");
+            hid_Date=document.getElementById(pageCtrlBaseStr+"hidDate");
+            hid_pyear=document.getElementById(pageCtrlBaseStr+"hidpyear");
+            hid_po=document.getElementById(pageCtrlBaseStr+"hidpo");
+            txt_Reference=document.getElementById(pageCtrlBaseStr+"txtReference");
+            txt_Supplier=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch");
+            txt_SupplierID=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_id");
+            txt_DueDate=document.getElementById(pageCtrlBaseStr+"txtDueDate");
+            txt_PaymentTerms=document.getElementById(pageCtrlBaseStr+"txtPaymentTerms");
+            txt_DeliveryTerms=document.getElementById(pageCtrlBaseStr+"txtDeliveryTerms");
+            txt_Others=document.getElementById(pageCtrlBaseStr+"txtOthers");
+            txt_TermsConditions=document.getElementById(pageCtrlBaseStr+"txtTermsConiditions");
+            txt_Remarks=document.getElementById(pageCtrlBaseStr+"txtRemarks");
+            gv_ID=document.getElementById(pageCtrlStr+"GV_IdeaGrid");
+            hid_po=document.getElementById(pageCtrlBaseStr+"hidpo");
+            chk_Completed=document.getElementById(pageCtrlBaseStr+"chkcompleted");
+            chk_Cancel=document.getElementById(pageCtrlBaseStr+"Chkcancel");
+            btnNew=document.getElementById(pageCtrlBaseStr+"btnnew");
+            btnSearch=document.getElementById(pageCtrlBaseStr+"btnSearch");
+            hidMultiUomController=document.getElementById(pageCtrlBaseStr+"hidMultiUomController");
+            chkExcTax=document.getElementById(pageCtrlBaseStr+"chkExcTax");
+        }
+        
+        function fnvalidate()
+        { 
+            var strerrmsg="";
+            if(fnRestrictSplChars()==false)
+                return false;
+                
+            fnElements();
+            
+            if(trimAll(txt_SupplierID.value)=="") 
+                strerrmsg+="Supplier Name\n"; 
+                
+            if(trimAll(txt_DueDate.value)=="") 
+                strerrmsg+="Due Date\n";
+                
+            if(gv_ID.rows.length<=1 || gv_ID==null )
+                strerrmsg+="Item Details \n";
+                
+            var tc= txt_TermsConditions.value.length
+            if(tc>1000) 
+                strerrmsg+="Enter Terms & Conditions length with in 1000 Characters\n";
+                
+            var tr= txt_Remarks.value.length
+            if(tr>1000) 
+                strerrmsg+="Remarks length with in 1000 Characters\n";
+                
+            if(trimAll(hid_Date.value)!="" && trimAll(txt_Date.value)!="" ) 
+                if(fnCompareDt(txt_Date.value,hid_Date.value)==1)
+                    strerrmsg+="Purchase Order Date should be Less than or Equal to Current Date\n";
+                else
+                {
+                    var strErrdt=fnChkFinDate(txt_Date.value,"Purchase Order");
+                    if(strErrdt!="1")
+                        strerrmsg +=strErrdt;
+                }    
+                    
+            if(trimAll(txt_DueDate.value)!="" && trimAll(txt_Date.value)!="" ) 
+                if(fnCompareDt(txt_DueDate.value,txt_Date.value)==2)
+                    strerrmsg+="Due Date should be Greater than or Equal to Purchase Order Date\n";
+                    
+            if(chk_Completed.checked == true && chk_Cancel.checked == true)
+                strerrmsg+="Choose Either Completed or Cancel";
+                
+            if(strerrmsg!="")
+            {
+                alert("Enter Valid Data for.\n" +strerrmsg);
+                return false;
+            }
+            else
+                return true;
+        }
+        
+        function CallWebMethod(methodType)
+        {
+            lblMsg=document.getElementById("lblmsg");
+            lblMsg.innerText ="";
+            var stractive=true;
+            var strinactive=false;
+            fnElements();
+            fnGetGridElements();
+            var strparam="";
+            
+            switch(methodType)
+            {
+                case "insert":
+                 if(updateChecking()==true)
+                  {
+                    ModeFlag=true;
+                    strparam = fnconcat("PurchaseOrderID" , OleDbTypeBigInt  ,0,1);
+                    strparam += fnconcat("BranchID" , OleDbTypeInteger  ,"BID",1);
+                    strparam += fnconcat("PYear" , OleDbTypeInteger  , hid_pyear.value,1);
+                    strparam += fnconcat("PDate" , OleDbTypeDBDate  , txt_Date.value,1);
+                    strparam += fnconcat("Reference" , OleDbTypeVarChar  , txt_Reference.value,1);      
+                    strparam += fnconcat("SupplierID" , OleDbTypeInteger , txt_SupplierID.value,1);
+                    strparam += fnconcat("TotalQuantity" , OleDbTypeNumeric ,"totqty",1);
+                    strparam += fnconcat("TotalAmount" , OleDbTypeCurrency ,"totamt",1);
+                    strparam += fnconcat("DueDate" , OleDbTypeDBDate  , txt_DueDate.value,1);
+                    strparam += fnconcat("PaymentTerms" , OleDbTypeVarChar  , txt_PaymentTerms.value,1);
+                    strparam += fnconcat("DeliveryTerms" , OleDbTypeVarChar  , txt_DeliveryTerms.value,1);
+                    strparam += fnconcat("OtherInformation" , OleDbTypeVarChar  , txt_Others.value,1);
+                    strparam += fnconcat("Terms" , OleDbTypeVarChar  , fnNewLineChar(txt_TermsConditions.value),1);
+                    strparam += fnconcat("Remarks" , OleDbTypeVarChar  ,fnNewLineChar(txt_Remarks.value),1);
+                    strparam += fnconcat("Completed" , OleDbTypeBoolean  ,chk_Completed.checked,1);
+                    strparam += fnconcat("Cancel" , OleDbTypeBoolean  ,chk_Cancel.checked,1);
+                    strparam += fnconcat("TaxExtra",OleDbTypeBoolean,chkExcTax.checked,1);
+                    strparam += fnconcat("CreatedOn",OleDbTypeDBDate,hid_Date.value,1);
+                    strparam += fnconcat("Created_ExecutiveID" , OleDbTypeInteger,"EID",0);
+                    return strparam;
+                  break;
+                }
+               else
+                 {
+                   alert("Update the Grid Details");
+                   return "";
+                 } 
+                
+                case "update":
+                 if(updateChecking()==true)
+                  {
+                    ModeFlag=true;
+                    strparam = fnconcat("PurchaseOrderID" , OleDbTypeBigInt  ,hid_po.value,1);
+                    strparam += fnconcat("BranchID" , OleDbTypeInteger  ,"BID",1);
+                    strparam += fnconcat("PYear" , OleDbTypeInteger  , hid_pyear.value,1);
+                    strparam += fnconcat("PDate" , OleDbTypeDBDate  , txt_Date.value,1);
+                    strparam += fnconcat("Reference" , OleDbTypeVarChar  , txt_Reference.value,1);      
+                    strparam += fnconcat("SupplierID" , OleDbTypeInteger , txt_SupplierID.value,1);
+                    strparam += fnconcat("TotalQuantity" , OleDbTypeNumeric ,"totqty",1);
+                    strparam += fnconcat("TotalAmount" , OleDbTypeCurrency ,"totamt",1);
+                    strparam += fnconcat("DueDate" , OleDbTypeDBDate  , txt_DueDate.value,1);
+                    strparam += fnconcat("PaymentTerms" , OleDbTypeVarChar  , txt_PaymentTerms.value,1);
+                    strparam += fnconcat("DeliveryTerms" , OleDbTypeVarChar  , txt_DeliveryTerms.value,1);
+                    strparam += fnconcat("OtherInformation" , OleDbTypeVarChar  , txt_Others.value,1);
+                    strparam += fnconcat("Terms" , OleDbTypeVarChar  , fnNewLineChar(txt_TermsConditions.value),1);
+                    strparam += fnconcat("Remarks" , OleDbTypeVarChar  ,fnNewLineChar(txt_Remarks.value),1);
+                    strparam += fnconcat("Completed" , OleDbTypeBoolean  ,chk_Completed.checked,1);
+                    strparam += fnconcat("Cancel" , OleDbTypeBoolean  ,chk_Cancel.checked,1);
+                    strparam += fnconcat("TaxExtra",OleDbTypeBoolean,chkExcTax.checked,1);
+                    strparam += fnconcat("CreatedOn",OleDbTypeDBDate,hid_Date.value,1);
+                    strparam += fnconcat("Updated_ExecutiveID" , OleDbTypeInteger,"EID",0);
+                    return strparam+"^"+txt_PONumber.value;
+                break;
+                 }
+               else
+                 {
+                   alert("Update the Grid Details");
+                   return "";
+                 }   
+                case "delete":
+                    ModeFlag=true;
+                    strparam = fnconcat("PurchaseOrderID" , OleDbTypeBigInt  ,hid_po.value,0);
+                    return strparam+"^"+txt_PONumber.value;
+                break;
+                
+                case "Search":
+                    return "../Search/Search2005.aspx?tgnm=sr_PurchaseOrder";
+                break;
+                
+                case "Report":
+                    window.open("../Reports/RP_PurchaseOrderReg.aspx");
+                break;
+                
+                case "print":
+                    hid_po=document.getElementById(pageCtrlBaseStr+"hidpo");
+                    window.open("../Reports/RP_PurchaseOrder.aspx?PurOrderID="+hid_po.value);
+                break;
+            }
+        }
+            
+        function fnGeneral()
+        {
+
+        }
+        
+        function fnInsert(result)
+        { 
+            var lblMsg=document.getElementById("lblmsg");
+            var divaadd=document.getElementById("divadd");
+            var lblAlertMsg=document.getElementById("lblAlertMsg");
+                  if(lblAlertMsg!=null)
+                  lblAlertMsg.innerHTML="";
+            if(result== -1  ||  result==-100)
+            {
+                divadd.style.display ="table-cell";
+                if(result!="-1")
+                fnDisErr("Purchase Order:"+result, 1, "Insertion", "Inserted" ,lblMsg );
+                else
+                fnDisErr("Purchase Order",result, "Insertion", "Inserted" ,lblMsg );
+                fnAddReset();
+            }
+            else
+            {
+                if(result.indexOf(":")!="-1")
+                {
+                    var ponoid= result.split(":");
+                    if(fnIsValidNumber(ponoid[1])==true)
+                    {
+                        txt_PONumber=document.getElementById(pageCtrlBaseStr+"txtPONO");   
+                        txt_PONumber.value = ponoid[1];
+                        hid_po=document.getElementById(pageCtrlBaseStr+"hidpo");
+                        hid_po.value =  ponoid[0];
+                        lblMsg.innerHTML ="<b>New  Purchase Order :"+ ponoid[1]+ " </b>  Successfully Saved."
+                        fnclear();
+                        fnAddctrlSetting();
+                    }
+                    else
+                    {
+                        divadd.style.display ="table-cell";
+                        lblMsg.innerText=result;
+                    }
+                }
+                else
+                {
+                    fnAddReset();
+                    divadd.style.display ="table-cell";
+                    lblMsg.innerText=result;
+                }
+            }
+        }
+              
+        function fnUpdate(result)
+        {
+            lblMsg=document.getElementById("lblmsg");
+            var divamod=document.getElementById("divmod");
+            var lblAlertMsg=document.getElementById("lblAlertMsg");
+                  if(lblAlertMsg!=null)
+                  lblAlertMsg.innerHTML="";
+            if(result== -1  ||  result==-100)
+            {
+                divamod.style.display="table-cell";
+                fnDisErr("Purchase Order", result, "Updation", "Updated",lblMsg  );
+                fnusrctrl_moddelBlock();
+            }
+            else
+            {
+                if(result=="1")
+                {
+                    fnDisErr("Purchase Order", result, "Updation", "Updated",lblMsg  );
+                    fnctrlSetting();
+                }
+                else
+                {
+                    fnusrctrl_moddelBlock();
+                    divamod.style.display="table-cell";
+                    lblMsg.innerText=result;
+                }
+            }
+        }
+
+        function fnDelete(result)
+        {
+            lblMsg=document.getElementById("lblmsg");
+            fnDelDisErr("Purchase Order", result, "Deletion", "Deleted",lblMsg  );
+        }
+
+        function fnclear()
+        {    
+            fnElements();
+            if(ModeFlag==false) 
+            {
+                txt_PONumber.value="";
+                txt_Date.value=hid_Date.value;
+                txt_Reference.value="";
+                txt_Supplier=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch");
+                txt_Supplier.value="";
+                txt_Supplier.disabled=false;
+                txt_SupplierID=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_lstitems");
+                txt_SupplierID.value="";
+                txt_SupplierID.disabled=false;
+                txt_SupplierID=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_id");
+                txt_SupplierID.value="";
+                txt_SupplierID.disabled=false;
+                txt_DueDate.value="";
+                txt_PaymentTerms.value="";
+                txt_Others.value="";
+                txt_DeliveryTerms.value="";
+                txt_TermsConditions.value="";
+                txt_Remarks.value="";
+                chkExcTax.checked=false;
+                btnNew.style.display="table-cell";
+                btnSearch.style.display="table-cell";
+                fnclearCtrl();
+                
+                postBackHiddenField(pageCtrlBaseStr+"hid_SessClear");
+                 
+            }
+            
+            GridBtnAdd =document.getElementById( pageCtrlStr + "GridView_btnAdd");
+            if(GridBtnAdd!=null)
+                GridBtnAdd.style.display="none";
+                
+            GridBtnUpdate =document.getElementById( pageCtrlStr + "GridView_btnUpdate");
+            if(GridBtnUpdate!=null)
+                GridBtnUpdate.style.display="none";
+                
+            GridBtnClear=document.getElementById( pageCtrlStr + "btnClear");
+            if(GridBtnClear!=null)
+                GridBtnClear.style.display="none";
+                
+            if (gv_ID!=null) 
+            {         
+                for(i=0;i<gv_ID.rows.length;i++)
+                {
+                    gv_ID.rows(i).cells(gv_ID.rows(i).cells.length-1).style.display="none";
+                    gv_ID.rows(i).cells(gv_ID.rows(i).cells.length-2).style.display="none";
+                }
+                gv_ID.disabled=true;
+            }
+            if  (ModeFlag==true)
+            {
+                btnNew.style.display="none";
+                btnSearch.style.display="none";
+                btn_Item=document.getElementById(Gridctrlstr + "btn_Item");
+                btn_Item.style.display="none";
+                document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch").disabled=true;
+            }
+            fnusctrl_Clear();
+        }
+
+//        function fnFormatGrid()
+//        {
+//            var  hid_MaxUomScale=document.getElementById(masterctrl + "_" + contentholder + "_" + "THIRDLEVEL_hidMaxUomScale");
+//            var  hid_GridFormat=document.getElementById(masterctrl + "_" + contentholder + "_" + "hidGridFormat");
+//            
+//            if(trimAll(hid_GridFormat.value)!="")
+//            {
+//                var strData =hid_GridFormat.value //"4$C$0~5$U$1~8$C$1";
+//                fnFormatIdeaGrid(pageCtrlStr+"GV_IdeaGrid",strData,hid_MaxUomScale.value);
+//            }
+//        }
+
+        function fnFormatGrid()
+        {
+            var  hid_MaxUomScale=document.getElementById(masterctrl + "_" + contentholder + "_" + "THIRDLEVEL_hidMaxUomScale");
+            var  hid_GridFormat=document.getElementById(masterctrl + "_" + contentholder + "_" + "hidGridFormat");
+            
+            if(trimAll(hid_GridFormat.value)!="")
+            {
+                var strData =hid_GridFormat.value //"4$C$0~5$U$1~8$C$1";
+                fnFormatIdeaGrid(pageCtrlStr+"GV_IdeaGrid",strData,hid_MaxUomScale.value);
+            }
+             var hidActiveCtrlColorReQ =document.getElementById(masterctrl + "_" + contentholder + "_" + "GridColor_hid_ActiveCtrlColorReQ");
+               if(hidActiveCtrlColorReQ.value=="1")
+                    fn_SetCtrlColors();
+            
+            fncolorgrid();
+            ctrlColor();
+             fnload(1);         
+        }
+                
+        function fnFocus(flag)
+        {
+            var hfocus=document.getElementById(pageCtrlStr+"hidfocus");
+            
+            if(hfocus.value=="0")
+            {
+                txt_Reference=document.getElementById(pageCtrlBaseStr+"txtReference");
+                txt_Reference.focus();
+            }
+        } 
+           
+        function startTimeoutTimer()
+        {
+            thisTimer = setTimeout("fnFocus(1)",5);
+        }
+        
+        //Nathan - 9-Aug-2008
+
+        function fnSupplierSearch(flag)
+        {
+            if(flag==1)
+                window.open("../General/GN_SupplierPopup.aspx?pathflag=11"); 
+            if(flag==2)
+                window.open("../Masters/Supplier.aspx?popup=1&Suppliername="+document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch").value); 
+            if(flag==3)
+                window.open("../Masters/Item.aspx?popup=1"); 
+        }
+  
+        function fnsupplierAssign(result)
+        {
+            var strsupplierid= result.split(":");
+            txt_SupplierID=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_id");
+            txt_Supplier=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch");
+            txt_SupplierID.value=strsupplierid[0];
+            txt_Supplier.value=strsupplierid[1];
+            fnSupplierselected();
+        }
+
+        function fnSupplierselected()
+        {
+            fnElements();
+            if (gv_ID!=null)
+            {  
+                if (gv_ID.rows.length > 1)
+                {
+                    //postBackHiddenField(pageCtrlBaseStr+'hid_SessClear');
+                    postBackHiddenField(pageCtrlBaseStr+'hidSupplierSessClear');
+                    txt_SupplierID.value = document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_id").value;
+                }   
+                else
+                {
+                    txt_SupplierID.value = document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_id").value;
+                }
+            }
+            txt_SupplierID.value = document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_id").value; 
+            //postBackHiddenField(pageCtrlBaseStr+"hid_SessClear");
+            postBackHiddenField(pageCtrlBaseStr+"hidSupplierSessClear");
+          //  fnclearCtrl();
+        }
+        
+        
+         function updateChecking()
+            {
+              fnGetGridElements();
+              if(trimAll(txtItemId.value)=="")
+              return true;
+              else
+              return false;
+            }

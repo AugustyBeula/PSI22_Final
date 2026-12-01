@@ -1,0 +1,52 @@
+C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = D:\CLAUDEAI\PSI22\OCRTemp\230a493f-ae3b-4793-bf06-a5c3f2097ff3<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\upload.pdf<br/>Output Folder : D:\CLAUDEAI\PSI22\OCRTemp\230a493f-ae3b-4793-bf06-a5c3f2097ff3<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\upload.pdf" "D:\CLAUDEAI\PSI22\OCRTemp\230a493f-ae3b-4793-bf06-a5c3f2097ff3\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>D:\CLAUDEAI\PSI22\OCRTemp\230a493f-ae3b-4793-bf06-a5c3f2097ff3\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = D:\CLAUDEAI\PSI22\OCRTemp\230a493f-ae3b-4793-bf06-a5c3f2097ff3\page-1.png<br/>Tesseract Arguments = "D:\CLAUDEAI\PSI22\OCRTemp\230a493f-ae3b-4793-bf06-a5c3f2097ff3\page-1.png" "D:\CLAUDEAI\PSI22\OCRTemp\6d1992c0-b58e-414c-8d7d-52d4f064fcd2" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>Perfect Systems Integrator - Sep Month Petro Card Statement
+
+September |10-Sep-2026 PSI TN39DA3120 | FC0363889394 |SHRI KANNAN DEPARTMENTAL STORE BHARAT PETROLEUM DEALERS ERODE Petrol 108.27] 4 433.08
+September |17-Sep-2026 PSI ‘TN39DA3120 |FC0363889394 |BP AGRAHARAM BHARAT PETROLEUM DEALERS ERODE Petrol 108.27 3] 324.81
+September |22-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 2| 216.80
+September |26-Sep-2026 PSI TN39DA3120 | FC0363889394 |SHRI KANNAN DEPARTMENTAL STORE BHARAT PETROLEUM DEALERS ERODE Petrol 108.27] 4 433.08
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+
+Total 2307.77|
+
+‘TN39DA3120 1190.97)
+‘TN47AT4015 1116.80)
+Total 2307.77
+
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\upload.pdf<br/>Output Folder : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\upload.pdf" "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\pages\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\21361268-4e3b-41f8-b45a-3a942ce96a91\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = D:\CLAUDEAI\PSI22\OCRTemp\db5a002b-9e86-455c-9370-a3b4ccbc1f12<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\upload.pdf<br/>Output Folder : D:\CLAUDEAI\PSI22\OCRTemp\db5a002b-9e86-455c-9370-a3b4ccbc1f12<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\upload.pdf" "D:\CLAUDEAI\PSI22\OCRTemp\db5a002b-9e86-455c-9370-a3b4ccbc1f12\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>D:\CLAUDEAI\PSI22\OCRTemp\db5a002b-9e86-455c-9370-a3b4ccbc1f12\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = D:\CLAUDEAI\PSI22\OCRTemp\db5a002b-9e86-455c-9370-a3b4ccbc1f12\page-1.png<br/>Tesseract Arguments = "D:\CLAUDEAI\PSI22\OCRTemp\db5a002b-9e86-455c-9370-a3b4ccbc1f12\page-1.png" "D:\CLAUDEAI\PSI22\OCRTemp\7bdf6fc5-bc16-44ca-8566-5446cedabfaa" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>Perfect Systems Integrator - Sep Month Petro Card Statement
+
+September |10-Sep-2026 PSI TN39DA3120 | FC0363889394 |SHRI KANNAN DEPARTMENTAL STORE BHARAT PETROLEUM DEALERS ERODE Petrol 108.27] 4 433.08
+September |17-Sep-2026 PSI ‘TN39DA3120 |FC0363889394 |BP AGRAHARAM BHARAT PETROLEUM DEALERS ERODE Petrol 108.27 3] 324.81
+September |22-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 2| 216.80
+September |26-Sep-2026 PSI TN39DA3120 | FC0363889394 |SHRI KANNAN DEPARTMENTAL STORE BHARAT PETROLEUM DEALERS ERODE Petrol 108.27] 4 433.08
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+
+Total 2307.77|
+
+‘TN39DA3120 1190.97)
+‘TN47AT4015 1116.80)
+Total 2307.77
+
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\upload.pdf<br/>Output Folder : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\upload.pdf" "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\pages\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\c63fc6e9-90d2-4401-9140-65700b9f947f\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = D:\CLAUDEAI\PSI22\OCRTemp\170b2f3f-2824-461f-a46c-97e8bb308a35<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf<br/>Output Folder : D:\CLAUDEAI\PSI22\OCRTemp\170b2f3f-2824-461f-a46c-97e8bb308a35<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf" "D:\CLAUDEAI\PSI22\OCRTemp\170b2f3f-2824-461f-a46c-97e8bb308a35\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>D:\CLAUDEAI\PSI22\OCRTemp\170b2f3f-2824-461f-a46c-97e8bb308a35\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = D:\CLAUDEAI\PSI22\OCRTemp\170b2f3f-2824-461f-a46c-97e8bb308a35\page-1.png<br/>Tesseract Arguments = "D:\CLAUDEAI\PSI22\OCRTemp\170b2f3f-2824-461f-a46c-97e8bb308a35\page-1.png" "D:\CLAUDEAI\PSI22\OCRTemp\32d0e3b7-a443-4cb1-b942-95f12b6fd364" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>Perfect Systems Integrator - Sep Month Petro Card Statement
+
+September |10-Sep-2026 PSI TN39DA3120 | FC0363889394 |SHRI KANNAN DEPARTMENTAL STORE BHARAT PETROLEUM DEALERS ERODE Petrol 108.27] 4 433.08
+September |17-Sep-2026 PSI ‘TN39DA3120 |FC0363889394 |BP AGRAHARAM BHARAT PETROLEUM DEALERS ERODE Petrol 108.27 3] 324.81
+September |22-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 2| 216.80
+September |26-Sep-2026 PSI TN39DA3120 | FC0363889394 |SHRI KANNAN DEPARTMENTAL STORE BHARAT PETROLEUM DEALERS ERODE Petrol 108.27] 4 433.08
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+September |29-Sep-2026 PSI ‘TN47AT4015 |FCO308417848 |SRI GOWRI & CO. BHARAT PETROLEUM DEALERS, ‘TIRUPPUR | Petrol, 108.40 297 300.00]
+
+Total 2307.77|
+
+‘TN39DA3120 1190.97)
+‘TN47AT4015 1116.80)
+Total 2307.77
+
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf<br/>Output Folder : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf" "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>

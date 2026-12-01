@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSDDLReg" targetNamespace="http://tempuri.org/DSDDLReg.xsd" xmlns:mstns="http://tempuri.org/DSDDLReg.xsd" xmlns="http://tempuri.org/DSDDLReg.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSDDLReg" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSDDLReg" msprop:Generator_DataSetName="DSDDLReg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DDLReg" msprop:Generator_UserTableName="DDLReg" msprop:Generator_RowDeletedName="DDLRegRowDeleted" msprop:Generator_RowChangedName="DDLRegRowChanged" msprop:Generator_RowClassName="DDLRegRow" msprop:Generator_RowChangingName="DDLRegRowChanging" msprop:Generator_RowEvArgName="DDLRegRowChangeEvent" msprop:Generator_RowEvHandlerName="DDLRegRowChangeEventHandler" msprop:Generator_TableClassName="DDLRegDataTable" msprop:Generator_TableVarName="tableDDLReg" msprop:Generator_RowDeletingName="DDLRegRowDeleting" msprop:Generator_TablePropName="DDLReg">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="VALUE" msprop:Generator_UserColumnName="VALUE" msprop:Generator_ColumnVarNameInTable="columnVALUE" msprop:Generator_ColumnPropNameInRow="VALUE" msprop:Generator_ColumnPropNameInTable="VALUEColumn" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

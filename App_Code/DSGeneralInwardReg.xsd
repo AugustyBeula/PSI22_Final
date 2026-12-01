@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSGeneralInwardReg" targetNamespace="http://tempuri.org/DSGeneralInwardReg.xsd" xmlns:mstns="http://tempuri.org/DSGeneralInwardReg.xsd" xmlns="http://tempuri.org/DSGeneralInwardReg.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSGeneralInwardReg" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSGeneralInwardReg" msprop:Generator_DataSetName="DSGeneralInwardReg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="GenInsDet" msprop:Generator_UserTableName="GenInsDet" msprop:Generator_RowDeletedName="GenInsDetRowDeleted" msprop:Generator_RowChangedName="GenInsDetRowChanged" msprop:Generator_RowClassName="GenInsDetRow" msprop:Generator_RowChangingName="GenInsDetRowChanging" msprop:Generator_RowEvArgName="GenInsDetRowChangeEvent" msprop:Generator_RowEvHandlerName="GenInsDetRowChangeEventHandler" msprop:Generator_TableClassName="GenInsDetDataTable" msprop:Generator_TableVarName="tableGenInsDet" msprop:Generator_RowDeletingName="GenInsDetRowDeleting" msprop:Generator_TablePropName="GenInsDet">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="No" msdata:ReadOnly="true" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="GeneralInID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="GeneralInID" msprop:Generator_ColumnVarNameInTable="columnGeneralInID" msprop:Generator_ColumnPropNameInRow="GeneralInID" msprop:Generator_ColumnPropNameInTable="GeneralInIDColumn" type="xs:long" />
+              <xs:element name="InwDate" msprop:Generator_UserColumnName="InwDate" msprop:Generator_ColumnVarNameInTable="columnInwDate" msprop:Generator_ColumnPropNameInRow="InwDate" msprop:Generator_ColumnPropNameInTable="InwDateColumn" type="xs:dateTime" />
+              <xs:element name="BranchID" msprop:Generator_UserColumnName="BranchID" msprop:Generator_ColumnVarNameInTable="columnBranchID" msprop:Generator_ColumnPropNameInRow="BranchID" msprop:Generator_ColumnPropNameInTable="BranchIDColumn" type="xs:int" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceivedName" msdata:ReadOnly="true" msprop:Generator_UserColumnName="ReceivedName" msprop:Generator_ColumnVarNameInTable="columnReceivedName" msprop:Generator_ColumnPropNameInRow="ReceivedName" msprop:Generator_ColumnPropNameInTable="ReceivedNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PartyReference" msprop:Generator_UserColumnName="PartyReference" msprop:Generator_ColumnVarNameInTable="columnPartyReference" msprop:Generator_ColumnPropNameInRow="PartyReference" msprop:Generator_ColumnPropNameInTable="PartyReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="GeneralInTypeTxt" msdata:ReadOnly="true" msprop:Generator_UserColumnName="GeneralInTypeTxt" msprop:Generator_ColumnVarNameInTable="columnGeneralInTypeTxt" msprop:Generator_ColumnPropNameInRow="GeneralInTypeTxt" msprop:Generator_ColumnPropNameInTable="GeneralInTypeTxtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalQty" msprop:Generator_UserColumnName="TotalQty" msprop:Generator_ColumnVarNameInTable="columnTotalQty" msprop:Generator_ColumnPropNameInRow="TotalQty" msprop:Generator_ColumnPropNameInTable="TotalQtyColumn" type="xs:decimal" />
+              <xs:element name="Incharge" msprop:Generator_UserColumnName="Incharge" msprop:Generator_ColumnVarNameInTable="columnIncharge" msprop:Generator_ColumnPropNameInRow="Incharge" msprop:Generator_ColumnPropNameInTable="InchargeColumn" type="xs:string" />
+              <xs:element name="GenDCNo" msprop:Generator_UserColumnName="GenDCNo" msprop:Generator_ColumnVarNameInTable="columnGenDCNo" msprop:Generator_ColumnPropNameInRow="GenDCNo" msprop:Generator_ColumnPropNameInTable="GenDCNoColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="Item" msprop:Generator_UserColumnName="Item" msprop:Generator_ColumnVarNameInTable="columnItem" msprop:Generator_ColumnPropNameInRow="Item" msprop:Generator_ColumnPropNameInTable="ItemColumn" type="xs:string" />
+              <xs:element name="Quantity" msprop:Generator_UserColumnName="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" type="xs:decimal" />
+              <xs:element name="UOM" msprop:Generator_UserColumnName="UOM" msprop:Generator_ColumnVarNameInTable="columnUOM" msprop:Generator_ColumnPropNameInRow="UOM" msprop:Generator_ColumnPropNameInTable="UOMColumn">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="DueDate" msprop:Generator_UserColumnName="DueDate" msprop:Generator_ColumnVarNameInTable="columnDueDate" msprop:Generator_ColumnPropNameInRow="DueDate" msprop:Generator_ColumnPropNameInTable="DueDateColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ExecutiveName" msprop:Generator_UserColumnName="ExecutiveName" msprop:Generator_ColumnVarNameInTable="columnExecutiveName" msprop:Generator_ColumnPropNameInRow="ExecutiveName" msprop:Generator_ColumnPropNameInTable="ExecutiveNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceivedFrom" msprop:Generator_UserColumnName="ReceivedFrom" msprop:Generator_ColumnVarNameInTable="columnReceivedFrom" msprop:Generator_ColumnPropNameInRow="ReceivedFrom" msprop:Generator_ColumnPropNameInTable="ReceivedFromColumn" type="xs:unsignedByte" />
+              <xs:element name="GenInType" msprop:Generator_UserColumnName="GenInType" msprop:Generator_ColumnVarNameInTable="columnGenInType" msprop:Generator_ColumnPropNameInRow="GenInType" msprop:Generator_ColumnPropNameInTable="GenInTypeColumn" type="xs:unsignedByte" />
+              <xs:element name="OtherName" msprop:Generator_UserColumnName="OtherName" msprop:Generator_ColumnVarNameInTable="columnOtherName" msprop:Generator_ColumnPropNameInRow="OtherName" msprop:Generator_ColumnPropNameInTable="OtherNameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="GenIns" msprop:Generator_UserTableName="GenIns" msprop:Generator_RowDeletedName="GenInsRowDeleted" msprop:Generator_RowChangedName="GenInsRowChanged" msprop:Generator_RowClassName="GenInsRow" msprop:Generator_RowChangingName="GenInsRowChanging" msprop:Generator_RowEvArgName="GenInsRowChangeEvent" msprop:Generator_RowEvHandlerName="GenInsRowChangeEventHandler" msprop:Generator_TableClassName="GenInsDataTable" msprop:Generator_TableVarName="tableGenIns" msprop:Generator_RowDeletingName="GenInsRowDeleting" msprop:Generator_TablePropName="GenIns">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="No" msdata:ReadOnly="true" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="GeneralInID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="GeneralInID" msprop:Generator_ColumnVarNameInTable="columnGeneralInID" msprop:Generator_ColumnPropNameInRow="GeneralInID" msprop:Generator_ColumnPropNameInTable="GeneralInIDColumn" type="xs:long" />
+              <xs:element name="InwDate" msprop:Generator_UserColumnName="InwDate" msprop:Generator_ColumnVarNameInTable="columnInwDate" msprop:Generator_ColumnPropNameInRow="InwDate" msprop:Generator_ColumnPropNameInTable="InwDateColumn" type="xs:dateTime" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceivedName" msdata:ReadOnly="true" msprop:Generator_UserColumnName="ReceivedName" msprop:Generator_ColumnVarNameInTable="columnReceivedName" msprop:Generator_ColumnPropNameInRow="ReceivedName" msprop:Generator_ColumnPropNameInTable="ReceivedNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PartyReference" msprop:Generator_UserColumnName="PartyReference" msprop:Generator_ColumnVarNameInTable="columnPartyReference" msprop:Generator_ColumnPropNameInRow="PartyReference" msprop:Generator_ColumnPropNameInTable="PartyReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="GeneralInTypeTxt" msdata:ReadOnly="true" msprop:Generator_UserColumnName="GeneralInTypeTxt" msprop:Generator_ColumnVarNameInTable="columnGeneralInTypeTxt" msprop:Generator_ColumnPropNameInRow="GeneralInTypeTxt" msprop:Generator_ColumnPropNameInTable="GeneralInTypeTxtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalQty" msprop:Generator_UserColumnName="TotalQty" msprop:Generator_ColumnVarNameInTable="columnTotalQty" msprop:Generator_ColumnPropNameInRow="TotalQty" msprop:Generator_ColumnPropNameInTable="TotalQtyColumn" type="xs:decimal" />
+              <xs:element name="Incharge" msprop:Generator_UserColumnName="Incharge" msprop:Generator_ColumnVarNameInTable="columnIncharge" msprop:Generator_ColumnPropNameInRow="Incharge" msprop:Generator_ColumnPropNameInTable="InchargeColumn" type="xs:string" />
+              <xs:element name="GenDCNo" msprop:Generator_UserColumnName="GenDCNo" msprop:Generator_ColumnVarNameInTable="columnGenDCNo" msprop:Generator_ColumnPropNameInRow="GenDCNo" msprop:Generator_ColumnPropNameInTable="GenDCNoColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ExecutiveName" msprop:Generator_UserColumnName="ExecutiveName" msprop:Generator_ColumnVarNameInTable="columnExecutiveName" msprop:Generator_ColumnPropNameInRow="ExecutiveName" msprop:Generator_ColumnPropNameInTable="ExecutiveNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceivedFrom" msprop:Generator_UserColumnName="ReceivedFrom" msprop:Generator_ColumnVarNameInTable="columnReceivedFrom" msprop:Generator_ColumnPropNameInRow="ReceivedFrom" msprop:Generator_ColumnPropNameInTable="ReceivedFromColumn" type="xs:unsignedByte" />
+              <xs:element name="GenInType" msprop:Generator_UserColumnName="GenInType" msprop:Generator_ColumnVarNameInTable="columnGenInType" msprop:Generator_ColumnPropNameInRow="GenInType" msprop:Generator_ColumnPropNameInTable="GenInTypeColumn" type="xs:unsignedByte" />
+              <xs:element name="OtherName" msprop:Generator_UserColumnName="OtherName" msprop:Generator_ColumnVarNameInTable="columnOtherName" msprop:Generator_ColumnPropNameInRow="OtherName" msprop:Generator_ColumnPropNameInTable="OtherNameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

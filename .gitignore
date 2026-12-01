@@ -1,0 +1,21 @@
+# Build output / binaries
+Bin/
+bin/
+obj/
+.vs/
+*.suo
+*.user
+# Temp + generated
+Temp/
+Temp1/
+TempCertFiles/
+TempGSTFiling/
+MailPDF/
+QRCodeFiles/
+# DB
+App_Data/*.mdf
+App_Data/*.ldf
+# our own backups
+*.bak_predesign
+*.bak_presurgery
+*.bak_before*

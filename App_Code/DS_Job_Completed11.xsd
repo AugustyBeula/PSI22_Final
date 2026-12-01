@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DS_Job_Completed11" targetNamespace="http://tempuri.org/DS_Job_Completed1.xsd" xmlns:mstns="http://tempuri.org/DS_Job_Completed1.xsd" xmlns="http://tempuri.org/DS_Job_Completed1.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DS_Job_Completed11" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DS_Job_Completed11" msprop:Generator_DataSetName="DS_Job_Completed11">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DT_Complaints" msprop:Generator_UserTableName="DT_Complaints" msprop:Generator_RowDeletedName="DT_ComplaintsRowDeleted" msprop:Generator_RowChangedName="DT_ComplaintsRowChanged" msprop:Generator_RowClassName="DT_ComplaintsRow" msprop:Generator_RowChangingName="DT_ComplaintsRowChanging" msprop:Generator_RowEvArgName="DT_ComplaintsRowChangeEvent" msprop:Generator_RowEvHandlerName="DT_ComplaintsRowChangeEventHandler" msprop:Generator_TableClassName="DT_ComplaintsDataTable" msprop:Generator_TableVarName="tableDT_Complaints" msprop:Generator_RowDeletingName="DT_ComplaintsRowDeleting" msprop:Generator_TablePropName="DT_Complaints">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="NatureOfComplaints" msprop:Generator_UserColumnName="NatureOfComplaints" msprop:Generator_ColumnPropNameInRow="NatureOfComplaints" msprop:Generator_ColumnVarNameInTable="columnNatureOfComplaints" msprop:Generator_ColumnPropNameInTable="NatureOfComplaintsColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="JobNo" msprop:Generator_UserColumnName="JobNo" msprop:Generator_ColumnPropNameInRow="JobNo" msprop:Generator_ColumnVarNameInTable="columnJobNo" msprop:Generator_ColumnPropNameInTable="JobNoColumn" type="xs:long" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DT_JobCompleted11" msprop:Generator_UserTableName="DT_JobCompleted11" msprop:Generator_RowDeletedName="DT_JobCompleted11RowDeleted" msprop:Generator_RowChangedName="DT_JobCompleted11RowChanged" msprop:Generator_RowClassName="DT_JobCompleted11Row" msprop:Generator_RowChangingName="DT_JobCompleted11RowChanging" msprop:Generator_RowEvArgName="DT_JobCompleted11RowChangeEvent" msprop:Generator_RowEvHandlerName="DT_JobCompleted11RowChangeEventHandler" msprop:Generator_TableClassName="DT_JobCompleted11DataTable" msprop:Generator_TableVarName="tableDT_JobCompleted11" msprop:Generator_RowDeletingName="DT_JobCompleted11RowDeleting" msprop:Generator_TablePropName="DT_JobCompleted11">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MRN_No" msprop:Generator_UserColumnName="MRN_No" msprop:Generator_ColumnPropNameInRow="MRN_No" msprop:Generator_ColumnVarNameInTable="columnMRN_No" msprop:Generator_ColumnPropNameInTable="MRN_NoColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="Date" msdata:Caption="Column2" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="JobNo" msdata:Caption="Column2" msprop:Generator_UserColumnName="JobNo" msprop:Generator_ColumnPropNameInRow="JobNo" msprop:Generator_ColumnVarNameInTable="columnJobNo" msprop:Generator_ColumnPropNameInTable="JobNoColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="Model" msdata:Caption="Column2" msprop:Generator_UserColumnName="Model" msprop:Generator_ColumnPropNameInRow="Model" msprop:Generator_ColumnVarNameInTable="columnModel" msprop:Generator_ColumnPropNameInTable="ModelColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SerialNo" msdata:Caption="Column2" msprop:Generator_UserColumnName="SerialNo" msprop:Generator_ColumnPropNameInRow="SerialNo" msprop:Generator_ColumnVarNameInTable="columnSerialNo" msprop:Generator_ColumnPropNameInTable="SerialNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="StartedOn" msdata:Caption="Column2" msprop:Generator_UserColumnName="StartedOn" msprop:Generator_ColumnPropNameInRow="StartedOn" msprop:Generator_ColumnVarNameInTable="columnStartedOn" msprop:Generator_ColumnPropNameInTable="StartedOnColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="CompletedOn" msdata:Caption="Column2" msprop:Generator_UserColumnName="CompletedOn" msprop:Generator_ColumnPropNameInRow="CompletedOn" msprop:Generator_ColumnVarNameInTable="columnCompletedOn" msprop:Generator_ColumnPropNameInTable="CompletedOnColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Total_Hrs" msdata:Caption="Column2" msprop:Generator_UserColumnName="Total_Hrs" msprop:Generator_ColumnPropNameInRow="Total_Hrs" msprop:Generator_ColumnVarNameInTable="columnTotal_Hrs" msprop:Generator_ColumnPropNameInTable="Total_HrsColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="InchargeName" msdata:Caption="Column2" msprop:Generator_UserColumnName="InchargeName" msprop:Generator_ColumnPropNameInRow="InchargeName" msprop:Generator_ColumnVarNameInTable="columnInchargeName" msprop:Generator_ColumnPropNameInTable="InchargeNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="FinalInspection1" msdata:Caption="Column2" msprop:Generator_UserColumnName="FinalInspection1" msprop:Generator_ColumnPropNameInRow="FinalInspection1" msprop:Generator_ColumnVarNameInTable="columnFinalInspection1" msprop:Generator_ColumnPropNameInTable="FinalInspection1Column" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

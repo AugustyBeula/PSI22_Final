@@ -1,0 +1,149 @@
+/* ============================================================================
+   quotation-page.css  —  PAGE-SCOPED app-shell / responsive layer
+   Loaded ONLY by Sales/TN_Quotation.aspx. Everything here is scoped under the
+   single root class `.qtn-app`, so it can never leak to other pages.
+
+   Design tokens (--qs-* / --qsx-*) come from the GLOBAL stylz.css (loaded first
+   by the master) — we reuse them, we do NOT redefine a new prefix. The global
+   redesign block in stylz.css is intentionally left in place (Sales Order and
+   every other form depend on it); this file only adds the NEW app-shell,
+   section-grid, responsive and overlay rules for the Quotation page.
+
+   Mobile-first: base rules target the smallest viewport; wider layouts are
+   layered on via `min-width` media queries (600 / 960 / 1280).
+   ============================================================================ */
+
+/* ── Dark-theme firebreak ────────────────────────────────────────────────────
+   The legacy app-wide dark mode (Session TGCheck/TGCheckF → js/DarkTheme.js)
+   applies a sepia CSS filter to the page. Opt THIS page out of that collateral
+   damage only (does NOT touch the app-wide theme mechanism). */
+.qtn-app { filter: none !important; }
+
+/* ── App shell (mobile-first base) ──────────────────────────────────────────
+   .qtn-app          → the page root wrapper (replaces #qsxFitRoot/.qsx-page)
+   .qtn-appbar       → sticky top bar (was .qsx-header): brand + AMDVC + Last
+   .qtn-sectionnav   → section navigation (mobile: scrollable chip strip;
+                        desktop: sticky left rail) — restyled TabContainer chrome
+   .qtn-sections     → the stacked content sections column
+   .qtn-overlays     → dialog-style overlays (New Part No, attachment preview)
+   .qtn-actionbar--mobile → mobile-only sticky bottom action bar
+   NOTE: the concrete rules for each of these are added section-by-section as the
+   markup is converted, so CSS and markup land together and stay in sync. */
+.qtn-app {
+    --qtn-gap: var(--qs-gap, 14px);
+    --qtn-maxw: 1400px;              /* desktop content cap (formalizes the old clamp inset) */
+    box-sizing: border-box;
+    width: 100%;
+}
+.qtn-app *,
+.qtn-app *::before,
+.qtn-app *::after { box-sizing: border-box; }
+
+/* ── Responsive breakpoint skeleton (filled per section) ─────────────────────
+   < 600px   : single column everywhere; actions in bottom bar; nav = chip strip
+   600–959px : Header/Terms 2-col; totals 2-up + 1
+   >= 960px  : full desktop; left section rail; hide mobile bottom bar
+   >= 1280px : content capped at --qtn-maxw, centred */
+/* ── Section A — app-shell layout (mobile-first base) ───────────────────────── */
+.qtn-app .qtn-tab1-body { width: 100%; }
+
+/* Hidden-field holder carries only <asp:HiddenField> (invisible) — collapse it
+   so it never adds vertical space between the app bar and the first section. */
+.qtn-app .qtn-hidden-holder { display: contents; }
+
+/* The stacked content sections column. On mobile each section is a full-width
+   block separated by the standard gap. */
+.qtn-app .qtn-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qtn-gap);
+    width: 100%;
+}
+.qtn-app .qtn-sections > section { display: block; min-width: 0; }
+
+/* Overlays wrapper — holds the New-Part-No dialog + attachment previews.
+   It is a passive container; the child panel controls its own show/hide. */
+.qtn-app .qtn-overlays { position: static; }
+
+/* Mobile-only sticky bottom action bar (placeholder hook). The real AMDVC
+   region stays in the blue app bar (never duplicated); this reserves a styled
+   surface at the bottom of the shell on small screens only. */
+.qtn-app .qtn-actionbar--mobile { display: none; }
+@media (max-width: 599.98px) {
+    .qtn-app .qtn-actionbar--mobile {
+        display: block;
+        position: sticky;
+        bottom: 0;
+        z-index: 40;
+        min-height: 6px;
+        margin-top: var(--qtn-gap);
+        background: var(--qs-surface-1);
+        border-top: 1px solid var(--qs-border);
+        box-shadow: 0 -2px 8px rgba(37,99,235,.09);
+    }
+}
+
+/* ── Section B — Terms & Conditions (real 2-col grid of .qs-form-row) ────────
+   Mobile: single column. The two columns each stack their own .qs-form-row set
+   (already globally styled as label/ctrl grids). */
+.qtn-app .qsx-terms-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 var(--qs-gap-lg, 20px);
+    width: 100%;
+}
+.qtn-app .qsx-terms-col { min-width: 0; }
+
+/* ── Section C — Totals (real 3-col grid; subcards are direct grid children) ──
+   Mobile: stacked. The subcards keep their global .qsx-subcard styling but the
+   old horizontal margin is dropped in favour of the grid gap. */
+.qtn-app .qsx-totals-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--qtn-gap);
+    width: 100%;
+    align-items: start;
+}
+.qtn-app .qsx-totals-grid > .qsx-subcard { margin: 0; }
+
+@media (min-width: 600px) {
+    /* Section B: two side-by-side columns from tablet up */
+    .qtn-app .qsx-terms-grid { grid-template-columns: 1fr 1fr; }
+    /* Section C: 2-up + 1 on tablet */
+    .qtn-app .qsx-totals-grid { grid-template-columns: 1fr 1fr; }
+}
+/* ── Section D — Header Details (1fr 1fr auto grid; table wrapper removed) ────
+   Mobile: everything stacked. Left/right form columns keep their .qs-form-row
+   markup untouched; only the surrounding <table>/<td> scaffold is gone. */
+.qtn-app .qsx-head-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--qtn-gap);
+    width: 100%;
+    align-items: start;
+}
+.qtn-app .qsx-head-media {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--qs-gap-sm, 8px);
+}
+
+@media (min-width: 960px) {
+    /* Section C: full 3-up on desktop */
+    .qtn-app .qsx-totals-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 600px) {
+    /* Section D: two form columns; media strip spans full width below them */
+    .qtn-app .qsx-head-grid { grid-template-columns: 1fr 1fr; }
+    .qtn-app .qsx-head-media { grid-column: 1 / -1; }
+}
+@media (min-width: 960px) {
+    /* Section D: media returns to its own auto-width third column */
+    .qtn-app .qsx-head-grid { grid-template-columns: 1fr 1fr auto; }
+    .qtn-app .qsx-head-media { grid-column: auto; align-items: flex-start; }
+}
+@media (min-width: 1280px) {
+    .qtn-sections { max-width: var(--qtn-maxw); margin-left: auto; margin-right: auto; }
+}

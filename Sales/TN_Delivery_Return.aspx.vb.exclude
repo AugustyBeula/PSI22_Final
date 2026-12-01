@@ -1,0 +1,231 @@
+Imports System.Data
+Partial Class Sales_TN_Delivery_Return
+    Inherits System.Web.UI.Page
+    Dim dbac As New DBAccess.DBAccess
+    Dim ds As New DataSet
+    Dim modRights As New ModuleRights
+    Dim strSearchList As New SearchList
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Try
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+            sb_ModuleDet()
+
+            lblLastDCRNO.Text = strSearchList.fnLastVNO("tmdcsaleReturns")
+            pnlLastDCRNO.Update()
+
+            Session("sessionquery") = " tmdcsalereturns.branchid=" & Session("branchid") & " and year=" & Session("FinYear")
+            Session("SalesIndex") = "3"
+            Session("PurchaseIndex") = Nothing
+
+            hidYear.Value = Session("Finyear")
+            txtDate.Text = dbac.fn_LocalDt(Session("timeoffset"))
+            hiddate.Value = dbac.fn_LocalDt(Session("timeoffset"))
+            txtDCNO.Enabled = False
+            If (Not Request.QueryString("Customerid") Is Nothing) Then
+                hidcid.Value = Request.QueryString("Customerid")
+            Else
+                hidcid.Value = ""
+            End If
+            'If (Not Request.QueryString("Customername") Is Nothing) Then
+            '    txtCustomer.Text = Request.QueryString("Customername")
+            'Else
+            '    txtCustomer.Text = ""
+            'End If
+
+            If (Not Request.QueryString("id") Is Nothing) Then
+                hidid.Value = Request.QueryString("id").ToString()
+            Else
+                hidid.Value = 0
+            End If
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            If (hidid.Value <> 0) Then
+                hidmode.Value = Session("deliveryreturnflage")
+            Else
+                hidmode.Value = "0"
+            End If
+            Me.RegisterStartupScript("Load", "<script language='javascript'>fnload(1);</script>")
+            If Not IsPostBack Then
+                hidGridFormat.Value = dbac.fnFormatGridVer1("GD_DCSalesReturn", Server.MapPath(ConfigurationManager.AppSettings("GRIDXMLFILENM").ToString()))
+                Me.RegisterStartupScript("Date", "<SCRIPT type=text/javascript>Calendar.setup({inputField:'IdeatecTransaction_ContentPlaceHolder1_txtDate',ifFormat:'dd-M-y',button:'btnreqdt',singleClick:false});</SCRIPT>")
+                'Me.RegisterStartupScript("test", "<script language='javascript'>RequestHandlerload();</script>")
+                Session("SessDCSalesRetID") = Nothing
+            End If
+
+
+
+            Dim ArSQL As ArrayList = New ArrayList()
+            Dim ArParam As ArrayList = New ArrayList()
+            Dim ArTblNm As ArrayList = New ArrayList()
+            Dim strparam As String = ""
+
+            modRights.sb_RightsProc(ArSQL, ArTblNm, ArParam, dbac.ModuleId, Session("empid"))
+
+            strparam = dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Session("BranchID"), 0)
+            ArSQL.Add("sp_00503_S_MasDeliveryRetStock")
+            ArTblNm.Add("mStockPoints")
+            ArParam.Add(strparam)
+
+            If (hidid.Value <> "0") Then
+                strparam = dbac.fn_concat("DCSaleID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, hidid.Value, 1)
+                strparam &= dbac.fn_concat("Year", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Session("FinYear"), 0)
+                ArSQL.Add("SP_00504_S_tmDeliveryreturn")
+                ArTblNm.Add("TMDelRet")
+                ArParam.Add(strparam)
+            End If
+
+            ds = dbac.fn_sp_DataSetTblNm(ArSQL, ArParam, ArTblNm)
+
+            If Not ds Is Nothing Then
+                ' If (ds.Tables("mStockPoints").Rows.Count > 0) Then
+                dbac.sb_SelectInAssign_SI(cboStockPoint, "Name", "StockPointID", ds.Tables("mStockPoints"))
+                'End If
+            End If
+            sb_FocusDDL("usrctrlCustomer")
+
+            If Not ds Is Nothing Then
+                sb_Rights()
+                If (hidid.Value <> "0") Then
+                    If ds.Tables("TMDelRet").Rows.Count > 0 Then
+                        Me.RegisterStartupScript("Print", "<script language='javascript'>fnPrint();</script>")
+
+                        usrctrlCustomer.UsrCtrlEnabled = False
+                        usrctrlCustomer.UsrCtrl_AcceptChanges()
+                        btnSearch.Style.Add("display", "none")
+                        If hidYear.Value = ds.Tables("TMDelRet").Rows(0)("Year") Then
+                            If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("No")) Then
+                                txtDCNO.Text = ds.Tables("TMDelRet").Rows(0)("No")
+                            End If
+                        Else
+                            If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("No")) Then
+                                txtDCNO.Text = ds.Tables("TMDelRet").Rows(0)("No") & "/" & ds.Tables("TMDelRet").Rows(0)("Year")
+                            End If
+                        End If
+                        'If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("No")) Then
+                        '    txtDCNO.Text = ds.Tables("TMDelRet").Rows(0)("No")
+                        'End If
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("Date")) Then
+                            txtDate.Text = Format(ds.Tables("TMDelRet").Rows(0)("Date"), "dd-MMM-yyyy")
+                        End If
+
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("Reference")) Then
+                            txtReference.Text = ds.Tables("TMDelRet").Rows(0)("Reference")
+                        End If
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("CustomerID")) Then
+                            hidcid.Value = ds.Tables("TMDelRet").Rows(0)("CustomerID")
+                        End If
+
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("CustomerName")) Then
+                            usrctrlCustomer.UsrCtrlText = ds.Tables("TMDelRet").Rows(0)("CustomerName")
+                            usrctrlCustomer.UsrCtrl_AcceptChanges()
+                        End If
+
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("CustomerID")) Then
+                            usrctrlCustomer.UsrCtrlValue = ds.Tables("TMDelRet").Rows(0)("CustomerID")
+                            usrctrlCustomer.UsrCtrl_AcceptChanges()
+                        End If
+
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("StockPointID")) Then
+                            'cboStockPoint.SelectedValue = ds.Tables("TMDelRet").Rows(0)("StockPointID")
+                            dbac.sb_SelectIn_AddList(cboStockPoint, ds.Tables("TMDelRet").Rows(0)("SName"), ds.Tables("TMDelRet").Rows(0)("StockPointID"))
+                            hidStockPoint.Value = ds.Tables("TMDelRet").Rows(0)("StockPointID")
+                            cboStockPoint.Enabled = False
+                        End If
+                        If Not IsDBNull(ds.Tables("TMDelRet").Rows(0)("Remarks")) Then
+                            txtRemarks.Text = ds.Tables("TMDelRet").Rows(0)("Remarks")
+                        End If
+
+                    End If
+                End If
+            End If
+            Session("sessionPopUpQuery") = "tm.customerid =" & hidcid.Value & "and tm.branchid=" & Session("branchid")
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Sub sb_Rights()
+        Try
+            If (ds.Tables("ModulesUserRights").Rows.Count > 0) Then
+                DBAC.ModuleName = ds.Tables("ModulesUserRights").Rows(0)("Name")
+                Me.Title = ds.Tables("ModulesUserRights").Rows(0)("PageTitle")
+            End If
+            If (Session("isSupervisor") = False) Then
+                If (ds.Tables("ModulesUserRights1").Rows.Count = 0 And ds.Tables("ModulesUserRights2").Rows.Count = 0) Then
+                    Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+                End If
+            End If
+
+            Dim HidRights As HiddenField = CType(AMDVC.FindControl("hid_Rights"), HiddenField)
+            HidRights.Value = dbac.fn_Get2DTString(ds.Tables("ModulesUserRights"), ds.Tables("ModulesUserRights1"), ds.Tables("ModulesUserRights2"), Session("isSupervisor"))
+            Dim strRights As String = HidRights.Value
+            Dim arRights = strRights.Split("_")
+            Dim strDateRights As String = arRights(ConfigurationManager.AppSettings("dtRightsIndex"))
+            If (strDateRights.ToLower = "y") Then
+                divdt.Style.Add("Display", "table-cell")
+            Else
+                divdt.Style.Add("Display", "none")
+            End If
+            If (arRights(6).ToLower = "y") Then
+                hidreateoverride.Value = "1"
+            Else
+                hidreateoverride.Value = "0"
+            End If
+            If (arRights(5).ToLower = "y") Then
+                hidqtyoverridable.Value = "1"
+            Else
+                hidqtyoverridable.Value = "0"
+            End If
+            'If (HidRights.Value.Trim = "") Then
+            If (HidRights.Value.Trim = "" Or HidRights.Value.ToUpper = ConfigurationManager.AppSettings("ErrorString")) Then
+                Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+            End If
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Sub sb_ModuleDet()
+        dbac.ModuleId = ModuleRights.ModuleEnumtype.DELIVERYRETURN
+        Dim strpath As String = Request.CurrentExecutionFilePath.ToString
+        DBAC.ModuleURL = strpath.Substring(strpath.LastIndexOf("/") + 1)
+    End Sub
+    Sub sb_loadGrid(ByVal sender As Object, ByVal e As EventArgs) Handles hidGridFill.ValueChanged
+        Me.THIRDLEVEL.gridFill()
+    End Sub
+    Sub sb_FocusDDL(ByVal StrctrlNm As String)
+        Try
+            Dim usrSL As Usr_Ctrl_SearchListVer2 = CType(Me.usrctrlCustomer, Usr_Ctrl_SearchListVer2)
+            Dim pn As TextBox = CType(usrSL.FindControl("txtsearch"), TextBox)
+            Dim scr As ScriptManager = CType(Me.ScriptManager1, ScriptManager)
+            scr.SetFocus(pn)
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+    Sub sb_Clear(ByVal sender As Object, ByVal e As EventArgs) Handles hid_SessClear.ValueChanged
+
+        Try
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            hidmode.Value = "0"
+            Session("deliveryreturnflage") = Nothing
+            Session("SessDCSalesRetID") = Nothing
+            If Not (Session("SessDCSalesRet") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("SessDCSalesRet"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("SessDCSalesRet") = dt
+            End If
+            Me.THIRDLEVEL.gridFill()
+            Me.THIRDLEVEL.sb_ctrlEnable()
+            UpdatePanelCtrl.Update()
+            sb_FocusDDL("usrctrlCustomer")
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+
+    End Sub
+End Class
+

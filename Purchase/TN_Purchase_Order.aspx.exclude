@@ -1,0 +1,76 @@
+<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="TN_Purchase_Order.aspx.vb" Inherits="Purchase_System_Purchase_Order" title="Purchase Order" %>
+<%@ Register TagPrefix="usrctrl" TagName="GRID" Src="~/Usr_Ctrl/IdeaGrid_Purchase.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="AMDVC"	Src="~/Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx"  %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<br />
+<script language='javascript' src="../js/ideavalidation.js"></script>
+<script language='javascript' src="../js/calendar.js"></script>
+<script language='javascript' src="../js/calendar-en.js"></script>
+<script language='javascript' src="../js/calendar-setup.js"></script>
+<script language='javascript' src="../js/PurchaseorderVer8.js"></script>
+<script language='javascript' src="../js/UsrCtrl.js"></script>
+
+<div>
+<asp:ScriptManager ID="ScriptManager1"  EnablePartialRendering="true" runat=server>
+	<Services>
+	   <asp:ServiceReference Path="~/webservice/PurchaseOrderService.asmx" />
+	   <asp:ServiceReference Path="~/webservice/SearchList.asmx" />
+	</Services> 
+</asp:ScriptManager>
+<asp:UpdatePanel ID="UpdatePanelSecond" runat=server UpdateMode="Conditional"  ChildrenAsTriggers="false" >
+<ContentTemplate>
+<TABLE class="bor_table" cellSpacing=0 cellPadding=0 width=900 align=center border=0><TBODY><TR><TD class="head">Purchase Order</TD></TR><TR><TD height=15>
+<asp:HiddenField id="hidDate" runat="server"></asp:HiddenField> 
+<asp:HiddenField id="hidGridFormat" runat="server"></asp:HiddenField>
+<asp:HiddenField id="hidSupplierSessClear" runat="server"></asp:HiddenField>
+ <asp:HiddenField id="hiduomscale" runat="server"></asp:HiddenField>
+  <asp:HiddenField id="hidpyear" runat="server"></asp:HiddenField>
+   <asp:HiddenField id="hidpo" runat="server"></asp:HiddenField> 
+   <asp:HiddenField id="HidPopUp" runat="server" Value="0"></asp:HiddenField>
+    <asp:HiddenField id="hidGridFill" runat="server"></asp:HiddenField> 
+    <asp:HiddenField id="hid_SessClear" runat="server"></asp:HiddenField> 
+    <asp:HiddenField id="hidreateoverride" runat="server"></asp:HiddenField>
+     <asp:HiddenField id="hidMultiUomController" runat="server"></asp:HiddenField></TD></TR><!--top--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=900 border=0><TBODY><TR><!--left--><TD vAlign=top width=450><TABLE cellSpacing=0 cellPadding=0 width=450 border=0><TBODY><TR><TD></TD><TD colSpan=3><asp:UpdatePanel id="pnlLastPONO" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<table border="0" cellpadding="0" cellspacing="0" width="300">
+<tr>
+<td width="108"><img src="../images/Last_VNO.gif" /></td>
+<td width="28"><img src="../images/arrow.gif" /></td>
+<td><asp:Label id="lblLastPONO" runat="server" Text="12" cssclass="lbl_invoice"></asp:Label></td>
+</tr>
+</table>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><TR><TD colSpan=4 height=5></TD></TR><TR><TD class="lbl" width=105>P.O.NO</TD><TD><asp:TextBox id="txtPONO" tabIndex=1 runat="server" Enabled="False" CssClass="txtbox_no"></asp:TextBox></TD><TD class="lbl">Date</TD><TD align=left><asp:textbox id="txtDate" tabIndex=2 runat="server" CssClass="txtbox_disable" enabled="false" MaxLength="50" BorderWidth="1px"></asp:textbox>&nbsp;<DIV style="POSITION: absolute" id="divdt" runat="server"><BUTTON id="btnreqdt" class="btn" tabIndex=3 type=button causesvalidation="false">...</BUTTON> </DIV></TD></TR><TR><TD colSpan=4 height=5></TD></TR>
+<TR>
+<TD class="lbl" width=105>Supplier</TD>
+<TD colSpan=3><TABLE cellSpacing=0 cellPadding=0 width=345 border=0><TBODY>
+<TR>
+<TD width=283><usrctrl:SearchList id="usrctrlSupplier" tabIndex=5 runat="server" MaxLength="50" UsrCtrlListWidth="275" WebFunctionName="GetSuppData" WebServiceName="SearchList" ItemSelectedJsFn="fnSupplierselected();" DelayTime="250" ListHeight="170" UsrCtrlWidth="275"></usrctrl:SearchList></TD>
+<TD><INPUT id="btnSearch" class="btn" tabIndex=0 onclick="fnSupplierSearch(1);" type=button value="..." runat="server" /></TD>
+<TD><INPUT id="btnnew" class="btn" tabIndex=0 onclick="fnSupplierSearch(2);" type=button value="New" runat="server" /></TD>
+</TR></TBODY></TABLE></TD>
+<td colSpan=3 width="100">
+<asp:CheckBox id="chkExcTax" onclick="" runat="server" CssClass="lbl_chk" text="TaxExtra" TabIndex="8"></asp:CheckBox></td>
+</TR></TBODY></TABLE></TD><!--end left--><!--right--><TD vAlign=top width=450><TABLE cellSpacing=0 cellPadding=0 width=450 border=0><TBODY><TR><TD colSpan=2 height=35></TD></TR><TR><TD class="lbl" width=109>Reference</TD><TD><asp:TextBox id="txtReference" tabIndex=4 runat="server" CssClass="txtbox_big" MaxLength="50" Width="275"></asp:TextBox></TD></TR></TBODY></TABLE></TD><!--end right--></TR></TBODY></TABLE></TD></TR><!--end top--><!--middle--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=900 border=0><TBODY><TR><TD height=20></TD></TR><TR><TD align=center><usrctrl:GRID id="THIRDLEVEL" runat="server"></usrctrl:GRID></TD></TR><TR><TD height=20></TD></TR></TBODY></TABLE></TD></TR><!--endmiddle--><!--bottom--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=900 border=0><TBODY><TR><!--left--><TD vAlign=top width=450><TABLE cellSpacing=0 cellPadding=0 width=450 border=0><TBODY><TR><TD class="lbl">Due Date</TD><TD><asp:TextBox id="txtDueDate" tabIndex=32 runat="server" Enabled="False" CssClass="txtbox_disable"></asp:TextBox>&nbsp; <DIV style="POSITION: absolute" id="divDueDate"><BUTTON id="btnduedate" class="btn" tabIndex=33 type=button causesvalidation="false">...</BUTTON> </DIV></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD class="lbl">Others</TD><TD><asp:UpdatePanel id="pnlOthers" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:TextBox id="txtOthers" tabIndex=34 runat="server" CssClass="txtbox_big" MaxLength="50" Width="275"></asp:TextBox> 
+</ContentTemplate>
+</asp:UpdatePanel></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD class="lbl" width=100>Terms &amp; Conditions</TD><TD><asp:UpdatePanel id="pnlTermsAndConiditions" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:TextBox id="txtTermsConiditions" tabIndex=35 runat="server" CssClass="txtbox"  MaxLength="1000" Height="40" TextMode="MultiLine" Width="275"></asp:TextBox> 
+</ContentTemplate>
+</asp:UpdatePanel></TD></TR></TBODY></TABLE></TD><!--end left--><!--right--><TD vAlign=top width=450><asp:UpdatePanel id="pnlDefaultValues" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<TABLE cellSpacing=0 cellPadding=0 width=450 border=0><TBODY><TR><TD class="lbl">Payment Terms</TD><TD><asp:TextBox id="txtPaymentTerms" tabIndex=36 runat="server" CssClass="txtbox_big" MaxLength="50" Width="275"></asp:TextBox></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD class="lbl">Delivery Terms</TD><TD><asp:TextBox id="txtDeliveryTerms" tabIndex=37 runat="server" CssClass="txtbox_big" MaxLength="50" Width="275"></asp:TextBox></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD class="lbl">Remarks</TD><TD><asp:TextBox id="txtRemarks" tabIndex=38 runat="server" CssClass="txtbox" MaxLength="1000" Width="275" TextMode="MultiLine" Height="40"></asp:TextBox></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD></TD><TD><DIV id="divcomcan" class="hiddencol" runat="server"><asp:CheckBox id="chkcompleted" tabIndex=39 runat="server" Width="132px" Text="Completed"></asp:CheckBox> &nbsp; <asp:CheckBox id="Chkcancel" tabIndex=40 runat="server" Width="84px" Text="Cancel"></asp:CheckBox> </DIV></TD></TR></TBODY></TABLE>
+</ContentTemplate>
+</asp:UpdatePanel> </TD><!--End right--></TR></TBODY></TABLE></TD></TR><TR><TD height=20></TD></TR><TR><TD align=center><asp:UpdatePanel id="UpdatePanelCtrl" runat="server" updatemode="conditional">
+<ContentTemplate>
+ <usrctrl:AMDVC id="AMDVC" runat="server"></usrctrl:AMDVC>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><TR><TD height=20></TD></TR><!--end bottom--></TBODY></TABLE>
+</ContentTemplate>
+</asp:UpdatePanel>
+</div>
+<usrctrl:Color id="GridColor" runat="server"></usrctrl:Color>
+<br />
+</asp:Content>
+

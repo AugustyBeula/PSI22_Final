@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ReportFooterAddress>
+  <Address>
+    <RegisteredOffice>
+      <Address1>Karmayog Building,Parsi Panchayat Road,</Address1>
+      <Address2>Andheri (East)</Address2>
+      <Address3>Mumbai - 400 069, India</Address3>
+      <Phone>Phone : + 91(22) 26827661/62/63/64</Phone>
+      <Fax>Fax : + 91(22) 26827665/26827666</Fax>
+      <Email>E-Mail : info@gmail.com</Email>
+    </RegisteredOffice>
+    <FirstBranch>
+      <Address1>45/678,MayFlower First Cross</Address1>
+      <Address2>Railway cross Road</Address2>
+      <Address3>Tenkasi</Address3>
+      <Address4>- 641012.</Address4>
+      <Phone></Phone>
+      <Fax></Fax>
+      <Email></Email>
+    </FirstBranch>
+    <SecondBranch>
+      <Address1>34,Tower First Floor</Address1>
+      <Address2>North Car Street</Address2>
+      <Address3>Tirunelveli </Address3>
+      <Address4>- 627415.</Address4>
+      <Phone></Phone>
+      <Fax></Fax>
+      <Email></Email>
+    </SecondBranch>
+  </Address>
+</ReportFooterAddress>
+

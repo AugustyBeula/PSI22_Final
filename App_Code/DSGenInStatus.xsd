@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSGenInStatus" targetNamespace="http://tempuri.org/DSGenInStatus.xsd" xmlns:mstns="http://tempuri.org/DSGenInStatus.xsd" xmlns="http://tempuri.org/DSGenInStatus.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSGenInStatus" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSGenInStatus" msprop:Generator_DataSetName="DSGenInStatus">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="GenInStatus" msprop:Generator_UserTableName="GenInStatus" msprop:Generator_RowDeletedName="GenInStatusRowDeleted" msprop:Generator_RowChangedName="GenInStatusRowChanged" msprop:Generator_RowClassName="GenInStatusRow" msprop:Generator_RowChangingName="GenInStatusRowChanging" msprop:Generator_RowEvArgName="GenInStatusRowChangeEvent" msprop:Generator_RowEvHandlerName="GenInStatusRowChangeEventHandler" msprop:Generator_TableClassName="GenInStatusDataTable" msprop:Generator_TableVarName="tableGenInStatus" msprop:Generator_RowDeletingName="GenInStatusRowDeleting" msprop:Generator_TablePropName="GenInStatus">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="GeneralInID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="GeneralInID" msprop:Generator_ColumnPropNameInRow="GeneralInID" msprop:Generator_ColumnVarNameInTable="columnGeneralInID" msprop:Generator_ColumnPropNameInTable="GeneralInIDColumn" type="xs:long" />
+              <xs:element name="No" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="GenNo" msdata:ReadOnly="true" msprop:Generator_UserColumnName="GenNo" msprop:Generator_ColumnPropNameInRow="GenNo" msprop:Generator_ColumnVarNameInTable="columnGenNo" msprop:Generator_ColumnPropNameInTable="GenNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Year" msprop:Generator_UserColumnName="Year" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInTable="YearColumn" type="xs:short" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="ReceivedFrom" msprop:Generator_UserColumnName="ReceivedFrom" msprop:Generator_ColumnPropNameInRow="ReceivedFrom" msprop:Generator_ColumnVarNameInTable="columnReceivedFrom" msprop:Generator_ColumnPropNameInTable="ReceivedFromColumn" type="xs:unsignedByte" />
+              <xs:element name="NamePrefix" msdata:ReadOnly="true" msprop:Generator_UserColumnName="NamePrefix" msprop:Generator_ColumnPropNameInRow="NamePrefix" msprop:Generator_ColumnVarNameInTable="columnNamePrefix" msprop:Generator_ColumnPropNameInTable="NamePrefixColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceivedName" msdata:ReadOnly="true" msprop:Generator_UserColumnName="ReceivedName" msprop:Generator_ColumnPropNameInRow="ReceivedName" msprop:Generator_ColumnVarNameInTable="columnReceivedName" msprop:Generator_ColumnPropNameInTable="ReceivedNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="OtherName" msprop:Generator_UserColumnName="OtherName" msprop:Generator_ColumnPropNameInRow="OtherName" msprop:Generator_ColumnVarNameInTable="columnOtherName" msprop:Generator_ColumnPropNameInTable="OtherNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Item" msprop:Generator_UserColumnName="Item" msprop:Generator_ColumnPropNameInRow="Item" msprop:Generator_ColumnVarNameInTable="columnItem" msprop:Generator_ColumnPropNameInTable="ItemColumn" type="xs:string" />
+              <xs:element name="DueDate" msprop:Generator_UserColumnName="DueDate" msprop:Generator_ColumnPropNameInRow="DueDate" msprop:Generator_ColumnVarNameInTable="columnDueDate" msprop:Generator_ColumnPropNameInTable="DueDateColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Qty" msprop:Generator_UserColumnName="Qty" msprop:Generator_ColumnPropNameInRow="Qty" msprop:Generator_ColumnVarNameInTable="columnQty" msprop:Generator_ColumnPropNameInTable="QtyColumn" type="xs:decimal" />
+              <xs:element name="RtnQty" msprop:Generator_UserColumnName="RtnQty" msprop:Generator_ColumnPropNameInRow="RtnQty" msprop:Generator_ColumnVarNameInTable="columnRtnQty" msprop:Generator_ColumnPropNameInTable="RtnQtyColumn" type="xs:decimal" />
+              <xs:element name="BalQty" msdata:ReadOnly="true" msprop:Generator_UserColumnName="BalQty" msprop:Generator_ColumnPropNameInRow="BalQty" msprop:Generator_ColumnVarNameInTable="columnBalQty" msprop:Generator_ColumnPropNameInTable="BalQtyColumn" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

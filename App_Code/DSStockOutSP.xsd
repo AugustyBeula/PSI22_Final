@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSStockOutSP" targetNamespace="http://tempuri.org/DSStockOutSP.xsd" xmlns:mstns="http://tempuri.org/DSStockOutSP.xsd" xmlns="http://tempuri.org/DSStockOutSP.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSStockOutSP" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSStockOutSP" msprop:Generator_DataSetName="DSStockOutSP">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="StockOutStockPoint" msprop:Generator_UserTableName="StockOutStockPoint" msprop:Generator_RowDeletedName="StockOutStockPointRowDeleted" msprop:Generator_RowChangedName="StockOutStockPointRowChanged" msprop:Generator_RowClassName="StockOutStockPointRow" msprop:Generator_RowChangingName="StockOutStockPointRowChanging" msprop:Generator_RowEvArgName="StockOutStockPointRowChangeEvent" msprop:Generator_RowEvHandlerName="StockOutStockPointRowChangeEventHandler" msprop:Generator_TableClassName="StockOutStockPointDataTable" msprop:Generator_TableVarName="tableStockOutStockPoint" msprop:Generator_RowDeletingName="StockOutStockPointRowDeleting" msprop:Generator_TablePropName="StockOutStockPoint">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="StockOutSPID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="StockOutSPID" msprop:Generator_ColumnPropNameInRow="StockOutSPID" msprop:Generator_ColumnVarNameInTable="columnStockOutSPID" msprop:Generator_ColumnPropNameInTable="StockOutSPIDColumn" type="xs:long" />
+              <xs:element name="BranchID" msprop:Generator_UserColumnName="BranchID" msprop:Generator_ColumnPropNameInRow="BranchID" msprop:Generator_ColumnVarNameInTable="columnBranchID" msprop:Generator_ColumnPropNameInTable="BranchIDColumn" type="xs:int" />
+              <xs:element name="No" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:int" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="InchargeExecutive" msprop:Generator_UserColumnName="InchargeExecutive" msprop:Generator_ColumnPropNameInRow="InchargeExecutive" msprop:Generator_ColumnVarNameInTable="columnInchargeExecutive" msprop:Generator_ColumnPropNameInTable="InchargeExecutiveColumn" type="xs:string" />
+              <xs:element name="PartNo" msprop:Generator_UserColumnName="PartNo" msprop:Generator_ColumnPropNameInRow="PartNo" msprop:Generator_ColumnVarNameInTable="columnPartNo" msprop:Generator_ColumnPropNameInTable="PartNoColumn" type="xs:string" />
+              <xs:element name="ItemName" msprop:Generator_UserColumnName="ItemName" msprop:Generator_ColumnPropNameInRow="ItemName" msprop:Generator_ColumnVarNameInTable="columnItemName" msprop:Generator_ColumnPropNameInTable="ItemNameColumn" type="xs:string" />
+              <xs:element name="Quantity" msprop:Generator_UserColumnName="Quantity" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" type="xs:decimal" />
+              <xs:element name="Uom" msprop:Generator_UserColumnName="Uom" msprop:Generator_ColumnPropNameInRow="Uom" msprop:Generator_ColumnVarNameInTable="columnUom" msprop:Generator_ColumnPropNameInTable="UomColumn" type="xs:string" />
+              <xs:element name="Quantity_Received" msprop:Generator_UserColumnName="Quantity_Received" msprop:Generator_ColumnPropNameInRow="Quantity_Received" msprop:Generator_ColumnVarNameInTable="columnQuantity_Received" msprop:Generator_ColumnPropNameInTable="Quantity_ReceivedColumn" type="xs:decimal" />
+              <xs:element name="TotalQuantity" msprop:Generator_UserColumnName="TotalQuantity" msprop:Generator_ColumnPropNameInRow="TotalQuantity" msprop:Generator_ColumnVarNameInTable="columnTotalQuantity" msprop:Generator_ColumnPropNameInTable="TotalQuantityColumn" type="xs:decimal" />
+              <xs:element name="Branch" msprop:Generator_UserColumnName="Branch" msprop:Generator_ColumnPropNameInRow="Branch" msprop:Generator_ColumnVarNameInTable="columnBranch" msprop:Generator_ColumnPropNameInTable="BranchColumn" type="xs:string" />
+              <xs:element name="CAddress1" msprop:Generator_UserColumnName="CAddress1" msprop:Generator_ColumnPropNameInRow="CAddress1" msprop:Generator_ColumnVarNameInTable="columnCAddress1" msprop:Generator_ColumnPropNameInTable="CAddress1Column" type="xs:string" minOccurs="0" />
+              <xs:element name="CAddress2" msprop:Generator_UserColumnName="CAddress2" msprop:Generator_ColumnPropNameInRow="CAddress2" msprop:Generator_ColumnVarNameInTable="columnCAddress2" msprop:Generator_ColumnPropNameInTable="CAddress2Column" type="xs:string" minOccurs="0" />
+              <xs:element name="CCity" msprop:Generator_UserColumnName="CCity" msprop:Generator_ColumnPropNameInRow="CCity" msprop:Generator_ColumnVarNameInTable="columnCCity" msprop:Generator_ColumnPropNameInTable="CCityColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CPincode" msprop:Generator_UserColumnName="CPincode" msprop:Generator_ColumnPropNameInRow="CPincode" msprop:Generator_ColumnVarNameInTable="columnCPincode" msprop:Generator_ColumnPropNameInTable="CPincodeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CPhone1" msprop:Generator_UserColumnName="CPhone1" msprop:Generator_ColumnPropNameInRow="CPhone1" msprop:Generator_ColumnVarNameInTable="columnCPhone1" msprop:Generator_ColumnPropNameInTable="CPhone1Column" type="xs:string" />
+              <xs:element name="CPhone2" msprop:Generator_UserColumnName="CPhone2" msprop:Generator_ColumnPropNameInRow="CPhone2" msprop:Generator_ColumnVarNameInTable="columnCPhone2" msprop:Generator_ColumnPropNameInTable="CPhone2Column" type="xs:string" minOccurs="0" />
+              <xs:element name="CFax" msprop:Generator_UserColumnName="CFax" msprop:Generator_ColumnPropNameInRow="CFax" msprop:Generator_ColumnVarNameInTable="columnCFax" msprop:Generator_ColumnPropNameInTable="CFaxColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CMobile" msprop:Generator_UserColumnName="CMobile" msprop:Generator_ColumnPropNameInRow="CMobile" msprop:Generator_ColumnVarNameInTable="columnCMobile" msprop:Generator_ColumnPropNameInTable="CMobileColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CTIN" msprop:Generator_UserColumnName="CTIN" msprop:Generator_ColumnPropNameInRow="CTIN" msprop:Generator_ColumnVarNameInTable="columnCTIN" msprop:Generator_ColumnPropNameInTable="CTINColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CCST" msprop:Generator_UserColumnName="CCST" msprop:Generator_ColumnPropNameInRow="CCST" msprop:Generator_ColumnVarNameInTable="columnCCST" msprop:Generator_ColumnPropNameInTable="CCSTColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="StockPoint" msprop:Generator_UserColumnName="StockPoint" msprop:Generator_ColumnPropNameInRow="StockPoint" msprop:Generator_ColumnVarNameInTable="columnStockPoint" msprop:Generator_ColumnPropNameInTable="StockPointColumn" type="xs:string" />
+              <xs:element name="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="StockPointTo" msprop:Generator_UserColumnName="StockPointTo" msprop:Generator_ColumnPropNameInRow="StockPointTo" msprop:Generator_ColumnVarNameInTable="columnStockPointTo" msprop:Generator_ColumnPropNameInTable="StockPointToColumn" type="xs:string" />
+              <xs:element name="Scale" msprop:Generator_UserColumnName="Scale" msprop:Generator_ColumnVarNameInTable="columnScale" msprop:Generator_ColumnPropNameInRow="Scale" msprop:Generator_ColumnPropNameInTable="ScaleColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="QtyLt" msprop:Generator_UserColumnName="QtyLt" msprop:Generator_ColumnPropNameInRow="QtyLt" msprop:Generator_ColumnVarNameInTable="columnQtyLt" msprop:Generator_ColumnPropNameInTable="QtyLtColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="QtyRt" msprop:Generator_UserColumnName="QtyRt" msprop:Generator_ColumnPropNameInRow="QtyRt" msprop:Generator_ColumnVarNameInTable="columnQtyRt" msprop:Generator_ColumnPropNameInTable="QtyRtColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:StockOutStockPoint" />
+      <xs:field xpath="mstns:StockOutSPID" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

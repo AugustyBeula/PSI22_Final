@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DS_FA_Registers" targetNamespace="http://tempuri.org/DS_FA_Registers.xsd" xmlns:mstns="http://tempuri.org/DS_FA_Registers.xsd" xmlns="http://tempuri.org/DS_FA_Registers.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="True" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient">
+          </Connection>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DS_FA_Registers" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DS_FA_Registers" msprop:Generator_DataSetName="DS_FA_Registers">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtRegisters" msprop:Generator_UserTableName="dtRegisters" msprop:Generator_RowDeletedName="dtRegistersRowDeleted" msprop:Generator_RowChangedName="dtRegistersRowChanged" msprop:Generator_RowClassName="dtRegistersRow" msprop:Generator_RowChangingName="dtRegistersRowChanging" msprop:Generator_RowEvArgName="dtRegistersRowChangeEvent" msprop:Generator_RowEvHandlerName="dtRegistersRowChangeEventHandler" msprop:Generator_TableClassName="dtRegistersDataTable" msprop:Generator_TableVarName="tabledtRegisters" msprop:Generator_RowDeletingName="dtRegistersRowDeleting" msprop:Generator_TablePropName="dtRegisters">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="FA_VoucherID" msprop:Generator_UserColumnName="FA_VoucherID" msprop:Generator_ColumnVarNameInTable="columnFA_VoucherID" msprop:Generator_ColumnPropNameInRow="FA_VoucherID" msprop:Generator_ColumnPropNameInTable="FA_VoucherIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="VoucherDate" msprop:Generator_UserColumnName="VoucherDate" msprop:Generator_ColumnVarNameInTable="columnVoucherDate" msprop:Generator_ColumnPropNameInRow="VoucherDate" msprop:Generator_ColumnPropNameInTable="VoucherDateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Narration" msprop:Generator_UserColumnName="Narration" msprop:Generator_ColumnPropNameInRow="Narration" msprop:Generator_ColumnVarNameInTable="columnNarration" msprop:Generator_ColumnPropNameInTable="NarrationColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TypeSorter" msprop:Generator_UserColumnName="TypeSorter" msprop:Generator_ColumnVarNameInTable="columnTypeSorter" msprop:Generator_ColumnPropNameInRow="TypeSorter" msprop:Generator_ColumnPropNameInTable="TypeSorterColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="Type" msprop:Generator_UserColumnName="Type" msprop:Generator_ColumnVarNameInTable="columnType" msprop:Generator_ColumnPropNameInRow="Type" msprop:Generator_ColumnPropNameInTable="TypeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Particulars" msprop:Generator_UserColumnName="Particulars" msprop:Generator_ColumnVarNameInTable="columnParticulars" msprop:Generator_ColumnPropNameInRow="Particulars" msprop:Generator_ColumnPropNameInTable="ParticularsColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Debit" msprop:Generator_UserColumnName="Debit" msprop:Generator_ColumnVarNameInTable="columnDebit" msprop:Generator_ColumnPropNameInRow="Debit" msprop:Generator_ColumnPropNameInTable="DebitColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Credit" msprop:Generator_UserColumnName="Credit" msprop:Generator_ColumnVarNameInTable="columnCredit" msprop:Generator_ColumnPropNameInRow="Credit" msprop:Generator_ColumnPropNameInTable="CreditColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="CashDb" msprop:Generator_UserColumnName="CashDb" msprop:Generator_ColumnVarNameInTable="columnCashDb" msprop:Generator_ColumnPropNameInRow="CashDb" msprop:Generator_ColumnPropNameInTable="CashDbColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="CashCr" msprop:Generator_UserColumnName="CashCr" msprop:Generator_ColumnVarNameInTable="columnCashCr" msprop:Generator_ColumnPropNameInRow="CashCr" msprop:Generator_ColumnPropNameInTable="CashCrColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="TransactionID" msprop:Generator_UserColumnName="TransactionID" msprop:Generator_ColumnPropNameInRow="TransactionID" msprop:Generator_ColumnVarNameInTable="columnTransactionID" msprop:Generator_ColumnPropNameInTable="TransactionIDColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="PageUrl" msprop:Generator_UserColumnName="PageUrl" msprop:Generator_ColumnPropNameInRow="PageUrl" msprop:Generator_ColumnVarNameInTable="columnPageUrl" msprop:Generator_ColumnPropNameInTable="PageUrlColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtCashClosingBalance" msprop:Generator_UserTableName="dtCashClosingBalance" msprop:Generator_RowDeletedName="dtCashClosingBalanceRowDeleted" msprop:Generator_RowChangedName="dtCashClosingBalanceRowChanged" msprop:Generator_RowClassName="dtCashClosingBalanceRow" msprop:Generator_RowChangingName="dtCashClosingBalanceRowChanging" msprop:Generator_RowEvArgName="dtCashClosingBalanceRowChangeEvent" msprop:Generator_RowEvHandlerName="dtCashClosingBalanceRowChangeEventHandler" msprop:Generator_TableClassName="dtCashClosingBalanceDataTable" msprop:Generator_TableVarName="tabledtCashClosingBalance" msprop:Generator_RowDeletingName="dtCashClosingBalanceRowDeleting" msprop:Generator_TablePropName="dtCashClosingBalance">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="BalanceCaption" msprop:Generator_UserColumnName="BalanceCaption" msprop:Generator_ColumnPropNameInRow="BalanceCaption" msprop:Generator_ColumnVarNameInTable="columnBalanceCaption" msprop:Generator_ColumnPropNameInTable="BalanceCaptionColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Particulars" msprop:Generator_UserColumnName="Particulars" msprop:Generator_ColumnPropNameInRow="Particulars" msprop:Generator_ColumnVarNameInTable="columnParticulars" msprop:Generator_ColumnPropNameInTable="ParticularsColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CashDb" msprop:Generator_UserColumnName="CashDb" msprop:Generator_ColumnPropNameInRow="CashDb" msprop:Generator_ColumnVarNameInTable="columnCashDb" msprop:Generator_ColumnPropNameInTable="CashDbColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="CashCr" msprop:Generator_UserColumnName="CashCr" msprop:Generator_ColumnPropNameInRow="CashCr" msprop:Generator_ColumnVarNameInTable="columnCashCr" msprop:Generator_ColumnPropNameInTable="CashCrColumn" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

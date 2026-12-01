@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DsProformaInvoiceOC_new" targetNamespace="http://tempuri.org/DsProformaInvoiceOC_new.xsd" xmlns:mstns="http://tempuri.org/DsProformaInvoiceOC_new.xsd" xmlns="http://tempuri.org/DsProformaInvoiceOC_new.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DsProformaInvoiceOC_new" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DsProformaInvoiceOC_new" msprop:Generator_DataSetName="DsProformaInvoiceOC_new">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ProformaInvoiceRegOC" msprop:Generator_UserTableName="ProformaInvoiceRegOC" msprop:Generator_RowDeletedName="ProformaInvoiceRegOCRowDeleted" msprop:Generator_RowChangedName="ProformaInvoiceRegOCRowChanged" msprop:Generator_RowClassName="ProformaInvoiceRegOCRow" msprop:Generator_RowChangingName="ProformaInvoiceRegOCRowChanging" msprop:Generator_RowEvArgName="ProformaInvoiceRegOCRowChangeEvent" msprop:Generator_RowEvHandlerName="ProformaInvoiceRegOCRowChangeEventHandler" msprop:Generator_TableClassName="ProformaInvoiceRegOCDataTable" msprop:Generator_TableVarName="tableProformaInvoiceRegOC" msprop:Generator_RowDeletingName="ProformaInvoiceRegOCRowDeleting" msprop:Generator_TablePropName="ProformaInvoiceRegOC">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ProformaInvoiceID" msdata:Caption="SaleID" msprop:Generator_UserColumnName="ProformaInvoiceID" msprop:Generator_ColumnVarNameInTable="columnProformaInvoiceID" msprop:Generator_ColumnPropNameInRow="ProformaInvoiceID" msprop:Generator_ColumnPropNameInTable="ProformaInvoiceIDColumn" type="xs:long" />
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

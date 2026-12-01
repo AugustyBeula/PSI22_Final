@@ -1,0 +1,685 @@
+<meta charset="utf-8" />
+<title>TN_Quotation — Revamped Layout Mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --qs-accent: #2563eb;
+  --qs-accent-ink: #1d4ed8;
+  --qs-accent-soft: #e8f0fe;
+
+  --qs-bg: #f4f6fb;
+  --qs-surface: #ffffff;
+  --qs-surface-2: #eef1f8;
+  --qs-border: #dde3ee;
+  --qs-text: #101828;
+  --qs-text-2: #57607a;
+  --qs-text-3: #8a91a8;
+
+  --qs-ok: #15803d;
+  --qs-ok-bg: #ecfdf3;
+  --qs-warn: #b45309;
+  --qs-warn-bg: #fffaeb;
+  --qs-danger: #b91c1c;
+  --qs-danger-bg: #fef2f2;
+
+  --qs-radius: 12px;
+  --qs-radius-sm: 8px;
+  --qs-shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --qs-shadow-lg: 0 12px 32px rgba(16,24,40,.16);
+  --qs-font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  --qs-appbar-h: 56px;
+  --qs-rail-w: 76px;
+  --qs-ease: cubic-bezier(.2,0,0,1);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --qs-bg: #0a0f1c;
+    --qs-surface: #121a2c;
+    --qs-surface-2: #16213a;
+    --qs-border: #232f4d;
+    --qs-text: #e8ecf7;
+    --qs-text-2: #a3aec8;
+    --qs-text-3: #6b7695;
+    --qs-accent-soft: #16244a;
+    --qs-ok: #4ade80; --qs-ok-bg: #0f2a1c;
+    --qs-warn: #fbbf24; --qs-warn-bg: #2c2107;
+    --qs-danger: #f87171; --qs-danger-bg: #2c1414;
+    --qs-shadow: 0 1px 2px rgba(0,0,0,.4);
+    --qs-shadow-lg: 0 20px 48px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --qs-bg: #0a0f1c; --qs-surface: #121a2c; --qs-surface-2: #16213a;
+  --qs-border: #232f4d; --qs-text: #e8ecf7; --qs-text-2: #a3aec8; --qs-text-3: #6b7695;
+  --qs-accent-soft: #16244a;
+  --qs-ok: #4ade80; --qs-ok-bg: #0f2a1c;
+  --qs-warn: #fbbf24; --qs-warn-bg: #2c2107;
+  --qs-danger: #f87171; --qs-danger-bg: #2c1414;
+  --qs-shadow: 0 1px 2px rgba(0,0,0,.4); --qs-shadow-lg: 0 20px 48px rgba(0,0,0,.55);
+}
+:root[data-theme="light"]{
+  --qs-bg: #f4f6fb; --qs-surface: #ffffff; --qs-surface-2: #eef1f8;
+  --qs-border: #dde3ee; --qs-text: #101828; --qs-text-2: #57607a; --qs-text-3: #8a91a8;
+  --qs-accent-soft: #e8f0fe;
+  --qs-ok: #15803d; --qs-ok-bg: #ecfdf3;
+  --qs-warn: #b45309; --qs-warn-bg: #fffaeb;
+  --qs-danger: #b91c1c; --qs-danger-bg: #fef2f2;
+  --qs-shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --qs-shadow-lg: 0 12px 32px rgba(16,24,40,.16);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0; padding:0;}
+body{
+  background:var(--qs-bg); color:var(--qs-text); font-family:var(--qs-font);
+  font-size:13px; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;           /* page itself must never scroll sideways */
+}
+:focus-visible{ outline:2px solid var(--qs-accent); outline-offset:2px; border-radius:4px; }
+button{ font-family:inherit; }
+::selection{ background:var(--qs-accent); color:#fff; }
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+.qtn-app{ min-height:100vh; display:flex; flex-direction:column; max-width:100%; }
+
+/* ---- App bar ---- */
+.qtn-appbar{
+  position:sticky; top:0; z-index:80;
+  height:var(--qs-appbar-h);
+  display:flex; align-items:center; gap:12px;
+  padding:0 16px;
+  background:var(--qs-surface);
+  border-bottom:1px solid var(--qs-border);
+  box-shadow:var(--qs-shadow);
+}
+.qtn-navtoggle{
+  display:none; width:36px; height:36px; border-radius:var(--qs-radius-sm);
+  border:1px solid var(--qs-border); background:var(--qs-surface-2); color:var(--qs-text);
+  align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto;
+  font-size:16px;
+}
+.qtn-appbar__brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+.qtn-appbar__icon{
+  width:34px; height:34px; border-radius:9px; flex:0 0 auto;
+  background:linear-gradient(135deg, var(--qs-accent), #4f46e5);
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:700;
+}
+.qtn-appbar__title{ font-size:14.5px; font-weight:700; letter-spacing:-.1px; white-space:nowrap; }
+.qtn-appbar__subtitle{ font-size:11px; color:var(--qs-text-2); white-space:nowrap; }
+.qtn-appbar__spacer{ flex:1 1 auto; min-width:8px; }
+.qtn-appbar__actions{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.qtn-appbar__lastno{
+  font-size:11px; color:var(--qs-text-2); white-space:nowrap; display:flex; align-items:center; gap:5px;
+  padding:6px 10px; border-radius:99px; background:var(--qs-surface-2); border:1px solid var(--qs-border);
+}
+.qtn-appbar__lastno b{ color:var(--qs-text); font-variant-numeric:tabular-nums; }
+
+.qtn-btn{
+  appearance:none; border:1px solid var(--qs-border); background:var(--qs-surface);
+  color:var(--qs-text); font-size:12px; font-weight:600; padding:7px 12px;
+  border-radius:var(--qs-radius-sm); cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+  white-space:nowrap; transition:background .12s var(--qs-ease), border-color .12s var(--qs-ease), transform .08s;
+}
+.qtn-btn:hover{ background:var(--qs-surface-2); }
+.qtn-btn:active{ transform:translateY(1px); }
+.qtn-btn--primary{ background:var(--qs-accent); border-color:var(--qs-accent); color:#fff; }
+.qtn-btn--primary:hover{ background:var(--qs-accent-ink); border-color:var(--qs-accent-ink); }
+.qtn-btn--icon{ padding:7px 9px; }
+.qtn-btn--sm{ padding:5px 9px; font-size:11.5px; }
+
+/* ---- Body: rail + content ---- */
+.qtn-body{ flex:1 1 auto; display:flex; min-width:0; }
+
+.qtn-sectionnav{
+  flex:0 0 var(--qs-rail-w);
+  position:sticky; top:var(--qs-appbar-h);
+  align-self:flex-start;
+  height:calc(100vh - var(--qs-appbar-h));
+  overflow-y:auto;
+  border-right:1px solid var(--qs-border);
+  background:var(--qs-surface);
+  padding:14px 8px;
+  display:flex; flex-direction:column; gap:4px;
+}
+.qtn-navtab{
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  padding:10px 4px; border-radius:var(--qs-radius-sm); cursor:pointer;
+  color:var(--qs-text-2); border:1px solid transparent; background:none;
+  font-size:9.5px; font-weight:700; text-align:center; letter-spacing:.2px;
+  transition:background .12s, color .12s;
+}
+.qtn-navtab__ic{ font-size:17px; line-height:1; }
+.qtn-navtab:hover{ background:var(--qs-surface-2); color:var(--qs-text); }
+.qtn-navtab.is-active{ background:var(--qs-accent-soft); color:var(--qs-accent); }
+.qtn-navtab.is-active .qtn-navtab__ic{ color:var(--qs-accent); }
+.qtn-navtab__badge{
+  min-width:15px; height:15px; border-radius:99px; background:var(--qs-ok-bg); color:var(--qs-ok);
+  font-size:8.5px; display:inline-flex; align-items:center; justify-content:center; padding:0 3px;
+}
+
+.qtn-main{ flex:1 1 auto; min-width:0; padding:20px clamp(14px,2.6vw,40px) 100px; }
+.qtn-tabgroup{ max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+
+/* ============================================================
+   SECTIONS / CARDS
+   ============================================================ */
+.qtn-section{ scroll-margin-top: calc(var(--qs-appbar-h) + 10px); }
+.qtn-card{
+  background:var(--qs-surface); border:1px solid var(--qs-border); border-radius:var(--qs-radius);
+  box-shadow:var(--qs-shadow); overflow:hidden;
+}
+.qtn-card__hd{
+  display:flex; align-items:center; gap:9px; padding:12px 16px;
+  border-bottom:1px solid var(--qs-border); font-weight:700; font-size:12.5px;
+  letter-spacing:.2px;
+}
+.qtn-card__hd .dot{ width:7px; height:7px; border-radius:99px; background:var(--qs-accent); flex:0 0 auto; }
+.qtn-card__hd .count{
+  margin-left:auto; font-size:10.5px; font-weight:700; color:var(--qs-accent);
+  background:var(--qs-accent-soft); padding:2px 8px; border-radius:99px;
+  font-variant-numeric:tabular-nums;
+}
+.qtn-card__body{ padding:16px; }
+
+/* ---- form grid (Header Details / Terms) ---- */
+.qtn-formgrid{ display:grid; grid-template-columns:1fr 1fr; gap:0 28px; align-items:start; }
+.qtn-formgrid--attach{ grid-template-columns:1fr 1fr auto; }
+.qtn-col{ display:flex; flex-direction:column; }
+.qtn-row{
+  display:grid; grid-template-columns:150px 1fr; align-items:center; gap:10px;
+  padding:7px 0; border-top:1px solid var(--qs-border);
+}
+.qtn-row:first-child{ border-top:none; }
+.qtn-row--top{ align-items:flex-start; }
+.qtn-row--split{ grid-template-columns:150px 1fr 1fr; }
+.qtn-label{ font-size:11.5px; font-weight:600; color:var(--qs-text-2); }
+.qtn-label--req::after{ content:" *"; color:var(--qs-danger); }
+.qtn-field{
+  width:100%; min-width:0; padding:7px 10px; border-radius:var(--qs-radius-sm);
+  border:1px solid var(--qs-border); background:var(--qs-surface); color:var(--qs-text);
+  font-size:12.5px; font-family:inherit;
+}
+.qtn-field:disabled{ background:var(--qs-surface-2); color:var(--qs-text-2); }
+.qtn-field:focus-visible{ outline-offset:0; border-color:var(--qs-accent); }
+textarea.qtn-field{ resize:vertical; min-height:52px; font-family:inherit; }
+.qtn-igrp{ display:flex; gap:6px; min-width:0; }
+.qtn-igrp .qtn-field{ flex:1 1 auto; min-width:0; }
+.qtn-chk{ display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:var(--qs-text); }
+
+/* ---- attachment tray ---- */
+.qtn-attach{ display:flex; flex-direction:column; gap:8px; align-items:center; padding-top:2px; }
+.qtn-attach__grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.qtn-attach-tile{
+  width:56px; height:56px; border-radius:var(--qs-radius-sm); border:1px solid var(--qs-border);
+  background:var(--qs-surface-2); display:flex; align-items:center; justify-content:center;
+  font-size:20px; position:relative; cursor:pointer;
+}
+.qtn-attach-tile__actions{
+  position:absolute; inset:0; border-radius:var(--qs-radius-sm); background:rgba(16,24,40,.72);
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  opacity:0; transition:opacity .14s;
+}
+.qtn-attach-tile:hover .qtn-attach-tile__actions,
+.qtn-attach-tile:focus-within .qtn-attach-tile__actions{ opacity:1; }
+.qtn-attach-tile__actions button{
+  width:20px; height:20px; border-radius:5px; border:none; background:#fff; font-size:10px; cursor:pointer;
+}
+
+/* ---- totals row ---- */
+.qtn-totals{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; align-items:start; }
+.qtn-simple-table{ width:100%; border-collapse:collapse; font-size:12px; }
+.qtn-simple-table td{ padding:6px 4px; border-bottom:1px solid var(--qs-border); }
+.qtn-simple-table td:last-child{ text-align:right; font-variant-numeric:tabular-nums; }
+.qtn-simple-table tr:last-child td{ border-bottom:none; }
+.qtn-order-summary td:first-child{ color:var(--qs-text-2); }
+.qtn-order-summary tr.total td{ font-weight:800; font-size:13.5px; border-top:2px solid var(--qs-text); padding-top:10px; }
+.qtn-order-summary tr.discount td{ color:var(--qs-danger); }
+
+/* ---- line items (contained scroll — the ONE place a scrollbar is intentional) ---- */
+.qtn-gridwrap{ position:relative; }
+.qtn-gridscroll{
+  overflow-x:auto; overflow-y:hidden; border-radius:var(--qs-radius-sm);
+  scrollbar-width:thin;
+}
+.qtn-gridwrap::after{
+  content:""; position:absolute; top:0; right:0; bottom:0; width:22px; pointer-events:none;
+  background:linear-gradient(to right, transparent, var(--qs-surface));
+  opacity:var(--fade-op, 0); transition:opacity .15s;
+}
+table.qtn-grid{ border-collapse:collapse; width:100%; min-width:920px; font-size:12px; }
+table.qtn-grid th{
+  background:var(--qs-surface-2); color:var(--qs-text-2); font-weight:700; font-size:10.5px;
+  text-transform:uppercase; letter-spacing:.4px; text-align:left; padding:9px 10px;
+  border-bottom:1px solid var(--qs-border); white-space:nowrap; position:sticky; top:0;
+}
+table.qtn-grid td{ padding:8px 10px; border-bottom:1px solid var(--qs-border); white-space:nowrap; }
+table.qtn-grid td.num, table.qtn-grid th.num{ text-align:right; font-variant-numeric:tabular-nums; }
+table.qtn-grid tbody tr:hover td{ background:var(--qs-accent-soft); }
+table.qtn-grid tfoot td{ font-weight:800; background:var(--qs-surface-2); border-top:2px solid var(--qs-border); }
+.qtn-grid__addrow{ padding:9px 10px; font-size:11.5px; color:var(--qs-accent); font-weight:700; cursor:pointer; border-bottom:1px solid var(--qs-border); }
+
+/* ---- property details (Tab 2) ---- */
+.qtn-prop-summary{
+  display:flex; flex-wrap:wrap; gap:8px 20px; padding:12px 16px; background:var(--qs-surface-2);
+  border-bottom:1px solid var(--qs-border); font-size:11.5px;
+}
+.qtn-prop-summary b{ color:var(--qs-text-2); font-weight:700; margin-right:5px; }
+.qtn-propgrid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; padding:14px; }
+.qtn-proptile{
+  border:1px solid var(--qs-border); border-radius:var(--qs-radius-sm); padding:10px 12px;
+  display:flex; flex-direction:column; gap:6px; background:var(--qs-surface);
+}
+.qtn-proptile__lbl{ font-size:10.5px; font-weight:700; color:var(--qs-text-2); text-transform:uppercase; letter-spacing:.3px; }
+.qtn-proptile__detail{ font-size:10.5px; color:var(--qs-text-3); }
+
+/* ---- new part number overlay ---- */
+.qtn-overlay-backdrop{
+  position:fixed; inset:0; background:rgba(10,15,28,.5); backdrop-filter:blur(2px);
+  display:none; align-items:center; justify-content:center; z-index:200; padding:16px;
+}
+.qtn-overlay-backdrop.is-open{ display:flex; }
+.qtn-dialog{
+  width:min(360px, 100%); background:var(--qs-surface); border-radius:var(--qs-radius);
+  box-shadow:var(--qs-shadow-lg); border:1px solid var(--qs-border); overflow:hidden;
+}
+.qtn-dialog__hd{ padding:14px 16px; font-weight:700; font-size:13px; border-bottom:1px solid var(--qs-border); }
+.qtn-dialog__body{ padding:16px; display:flex; flex-direction:column; gap:10px; align-items:center; text-align:center; }
+.qtn-dialog__actions{ display:flex; gap:8px; padding:0 16px 16px; }
+.qtn-dialog__actions .qtn-btn{ flex:1 1 0; justify-content:center; }
+
+/* ---- mobile bottom action bar ---- */
+.qtn-actionbar-mobile{
+  display:none; position:fixed; left:0; right:0; bottom:0; z-index:90;
+  background:var(--qs-surface); border-top:1px solid var(--qs-border);
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  gap:8px; box-shadow:0 -8px 24px rgba(16,24,40,.12);
+}
+.qtn-actionbar-mobile .qtn-btn{ flex:1 1 0; justify-content:center; }
+
+/* ---- chip strip (mobile section nav) ---- */
+.qtn-chipstrip{
+  display:none; gap:6px; padding:8px 12px; overflow-x:auto; background:var(--qs-surface);
+  border-bottom:1px solid var(--qs-border); position:sticky; top:var(--qs-appbar-h); z-index:70;
+  scrollbar-width:none;
+}
+.qtn-chipstrip::-webkit-scrollbar{ display:none; }
+.qtn-chip{
+  flex:0 0 auto; padding:6px 13px; border-radius:99px; font-size:11.5px; font-weight:700;
+  border:1px solid var(--qs-border); background:var(--qs-surface-2); color:var(--qs-text-2); cursor:pointer;
+  white-space:nowrap;
+}
+.qtn-chip.is-active{ background:var(--qs-accent); color:#fff; border-color:var(--qs-accent); }
+
+/* ============================================================
+   RESPONSIVE — mobile-first breakpoints
+   ============================================================ */
+/* This tier fixes width-squeeze bugs measured empirically (real clipped-
+   input scans at each width, not just eyeballing screenshots) in the
+   3-column Header Details layout (2 form columns + attachment tray).
+   Threshold is wider than the nav-chrome breakpoint below because the
+   squeeze in the Q.No/Date split-row and the Type/Prev-Q.No pair starts
+   before the rail-vs-chip-strip switch is needed. */
+@media (max-width: 1099px){
+  .qtn-formgrid--attach{ grid-template-columns:1fr 1fr; }
+  .qtn-formgrid--attach .qtn-attach{ grid-column:1 / -1; padding-top:8px; border-top:1px solid var(--qs-border); margin-top:4px; }
+  .qtn-attach__grid{ grid-template-columns:repeat(4, 64px); justify-content:start; }
+
+  .qtn-row--split{ grid-template-columns:1fr 1fr; row-gap:4px; }
+  .qtn-row--split > .qtn-label{ grid-column:1 / -1; }
+
+  .qtn-igrp{ flex-wrap:wrap; row-gap:6px; }
+  .qtn-igrp > .qtn-field{ min-width:110px; }
+  .qtn-igrp > select.qtn-field{ flex:1 1 110px !important; }
+}
+@media (max-width: 959px){
+  .qtn-sectionnav{ display:none; }
+  .qtn-chipstrip{ display:flex; }
+  .qtn-navtoggle{ display:flex; }
+  .qtn-appbar__subtitle{ display:none; }
+  .qtn-totals{ grid-template-columns:1fr 1fr; }
+  .qtn-totals > :nth-child(3){ grid-column:1 / -1; }
+}
+@media (max-width: 599px){
+  .qtn-main{ padding:14px 12px 92px; }
+  .qtn-formgrid{ grid-template-columns:1fr; gap:14px; }
+  .qtn-formgrid--attach{ grid-template-columns:1fr; }
+  .qtn-row, .qtn-row--split{ grid-template-columns:1fr; gap:4px; padding:9px 0; }
+  .qtn-label{ font-size:11px; }
+  .qtn-totals{ grid-template-columns:1fr; }
+  .qtn-totals > :nth-child(3){ grid-column:auto; }
+  .qtn-attach__grid{ grid-template-columns:repeat(4, 1fr); }
+  .qtn-propgrid{ grid-template-columns:1fr; }
+  .qtn-actionbar-mobile{ display:flex; }
+  .qtn-appbar__actions .qtn-btn span.lbl{ display:none; }
+  .qtn-appbar__lastno{ display:none; }
+}
+@media (min-width: 1280px){
+  .qtn-main{ padding-left:clamp(24px,3vw,56px); padding-right:clamp(24px,3vw,56px); }
+}
+
+/* helper: visually-hidden label for icon-only mobile buttons */
+.qtn-vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+</style>
+
+<div class="qtn-app">
+
+  <!-- ============ APP BAR ============ -->
+  <header class="qtn-appbar">
+    <button class="qtn-navtoggle" id="navToggle" aria-label="Toggle section menu">☰</button>
+    <div class="qtn-appbar__brand">
+      <div class="qtn-appbar__icon">Q</div>
+      <div>
+        <div class="qtn-appbar__title">Quotation</div>
+        <div class="qtn-appbar__subtitle">Sales · Transaction Entry</div>
+      </div>
+    </div>
+    <div class="qtn-appbar__spacer"></div>
+    <div class="qtn-appbar__lastno">Last <b>QTN-2026-0142</b></div>
+    <div class="qtn-appbar__actions">
+      <button class="qtn-btn qtn-btn--primary"><span>➕</span><span class="lbl">Add</span></button>
+      <button class="qtn-btn"><span>📋</span><span class="lbl">List</span></button>
+      <button class="qtn-btn"><span>↺</span><span class="lbl">Reset</span></button>
+      <button class="qtn-btn"><span>🖨</span><span class="lbl">Report</span></button>
+      <button class="qtn-btn qtn-btn--icon" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ============ MOBILE CHIP STRIP ============ -->
+  <nav class="qtn-chipstrip" id="chipStrip" aria-label="Sections">
+    <button class="qtn-chip is-active" data-target="sec-header">Header</button>
+    <button class="qtn-chip" data-target="sec-lineitems">Line Items</button>
+    <button class="qtn-chip" data-target="sec-totals">Totals</button>
+    <button class="qtn-chip" data-target="sec-terms">Terms</button>
+    <button class="qtn-chip" data-target="sec-props">Properties</button>
+  </nav>
+
+  <div class="qtn-body">
+    <!-- ============ SECTION RAIL (desktop) ============ -->
+    <nav class="qtn-sectionnav" id="sectionRail" aria-label="Quotation sections">
+      <button class="qtn-navtab is-active" data-target="sec-header"><span class="qtn-navtab__ic">🧾</span>Header</button>
+      <button class="qtn-navtab" data-target="sec-lineitems"><span class="qtn-navtab__ic">📦</span>Items<span class="qtn-navtab__badge">4</span></button>
+      <button class="qtn-navtab" data-target="sec-totals"><span class="qtn-navtab__ic">Σ</span>Totals</button>
+      <button class="qtn-navtab" data-target="sec-terms"><span class="qtn-navtab__ic">📄</span>Terms</button>
+      <button class="qtn-navtab" data-target="sec-props"><span class="qtn-navtab__ic">🏷️</span>Props</button>
+    </nav>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="qtn-main">
+      <div class="qtn-tabgroup">
+
+        <!-- HEADER DETAILS -->
+        <section class="qtn-section" id="sec-header">
+          <div class="qtn-card">
+            <div class="qtn-card__hd"><span class="dot"></span>Header Details</div>
+            <div class="qtn-card__body">
+              <div class="qtn-formgrid qtn-formgrid--attach">
+                <div class="qtn-col">
+                  <div class="qtn-row qtn-row--split">
+                    <span class="qtn-label">Q.No / Date</span>
+                    <input class="qtn-field" value="QTN-2026-0143" disabled />
+                    <input class="qtn-field" value="11-Aug-2026" disabled />
+                  </div>
+                  <div class="qtn-row">
+                    <span class="qtn-label qtn-label--req">Customer</span>
+                    <div class="qtn-igrp">
+                      <input class="qtn-field" value="Vasantham Textiles Pvt Ltd" />
+                      <button class="qtn-btn qtn-btn--sm">…</button>
+                      <button class="qtn-btn qtn-btn--sm">New</button>
+                    </div>
+                  </div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 1</span><input class="qtn-field" value="R. Kannan" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 1 Mobile</span><input class="qtn-field" value="+91 98421 55620" disabled /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 1 Email</span><input class="qtn-field" value="kannan@vasantham.in" disabled /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 1 Designation</span><input class="qtn-field" value="Purchase Manager" disabled /></div>
+                  <div class="qtn-row qtn-row--top"><span class="qtn-label">Address</span><textarea class="qtn-field" disabled>44, Mettupalayam Road, Coimbatore, TN 641043</textarea></div>
+                  <div class="qtn-row">
+                    <span class="qtn-label">Type</span>
+                    <div class="qtn-igrp">
+                      <select class="qtn-field" style="flex:0 0 130px"><option>Fresh</option><option>Continuation</option></select>
+                      <input class="qtn-field" placeholder="Prev Q.No" disabled />
+                    </div>
+                  </div>
+                </div>
+                <div class="qtn-col">
+                  <div class="qtn-row" style="border-top:none"><span class="qtn-label">Reference</span><input class="qtn-field" value="Enquiry dt. 08-Aug-2026" /></div>
+                  <div class="qtn-row">
+                    <span class="qtn-label">Sales Executive</span>
+                    <div class="qtn-igrp">
+                      <input class="qtn-field" value="S. Priya" />
+                      <button class="qtn-btn qtn-btn--sm">…</button>
+                      <button class="qtn-btn qtn-btn--sm">New</button>
+                    </div>
+                  </div>
+                  <div class="qtn-row"><span class="qtn-label">Followup Executive</span><input class="qtn-field" value="S. Priya" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 2</span><input class="qtn-field" value="—" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 2 Mobile</span><input class="qtn-field" disabled /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 2 Email</span><input class="qtn-field" disabled /></div>
+                  <div class="qtn-row"><span class="qtn-label">Incharge 2 Designation</span><input class="qtn-field" disabled /></div>
+                  <div class="qtn-row"><span></span><label class="qtn-chk"><input type="checkbox" checked /> Is GST?</label></div>
+                  <div class="qtn-row"><span class="qtn-label">GST Bill Type</span><select class="qtn-field"><option>Regular</option><option>SEZ WO Payment</option><option>With Tax</option></select></div>
+                </div>
+                <div class="qtn-attach">
+                  <div class="qtn-attach__grid">
+                    <div class="qtn-attach-tile" tabindex="0">🖼️<div class="qtn-attach-tile__actions"><button title="View">👁</button><button title="Download">⬇</button></div></div>
+                    <div class="qtn-attach-tile" tabindex="0">📕<div class="qtn-attach-tile__actions"><button title="View">👁</button><button title="Download">⬇</button></div></div>
+                    <div class="qtn-attach-tile" tabindex="0">📊<div class="qtn-attach-tile__actions"><button title="View">👁</button><button title="Download">⬇</button></div></div>
+                    <div class="qtn-attach-tile" tabindex="0">📘<div class="qtn-attach-tile__actions"><button title="View">👁</button><button title="Download">⬇</button></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LINE ITEMS -->
+        <section class="qtn-section" id="sec-lineitems">
+          <div class="qtn-card">
+            <div class="qtn-card__hd"><span class="dot"></span>Line Items<span class="count">4 items</span></div>
+            <div class="qtn-card__body" style="padding:0">
+              <div class="qtn-gridwrap" id="gridWrap">
+                <div class="qtn-gridscroll" id="gridScroll">
+                  <table class="qtn-grid">
+                    <thead><tr>
+                      <th>SNo</th><th>Item Code</th><th>Description</th><th>HSN</th>
+                      <th class="num">Qty</th><th>UOM</th><th class="num">Rate</th>
+                      <th class="num">Disc %</th><th class="num">Taxable</th><th class="num">GST %</th><th class="num">Amount</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td>YRN-24CT-001</td><td>Cotton Yarn 24s Combed</td><td>5205</td><td class="num">500</td><td>KG</td><td class="num">312.50</td><td class="num">2.0</td><td class="num">153,125.00</td><td class="num">5</td><td class="num">160,781.25</td></tr>
+                      <tr><td>2</td><td>YRN-30CT-004</td><td>Cotton Yarn 30s Compact</td><td>5205</td><td class="num">300</td><td>KG</td><td class="num">338.00</td><td class="num">0.0</td><td class="num">101,400.00</td><td class="num">5</td><td class="num">106,470.00</td></tr>
+                      <tr><td>3</td><td>DYE-BLU-012</td><td>Reactive Dye — Blue R</td><td>3204</td><td class="num">40</td><td>KG</td><td class="num">890.00</td><td class="num">1.5</td><td class="num">35,054.00</td><td class="num">18</td><td class="num">41,363.72</td></tr>
+                      <tr><td>4</td><td>PKG-BAG-050</td><td>HDPE Packing Bag 50kg</td><td>3923</td><td class="num">120</td><td>NOS</td><td class="num">24.00</td><td class="num">0.0</td><td class="num">2,880.00</td><td class="num">18</td><td class="num">3,398.40</td></tr>
+                    </tbody>
+                    <tfoot><tr><td colspan="10">Total</td><td class="num">3,12,013.37</td></tr></tfoot>
+                  </table>
+                </div>
+              </div>
+              <div class="qtn-grid__addrow">＋ Add line item</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOTALS ROW -->
+        <section class="qtn-section" id="sec-totals">
+          <div class="qtn-totals">
+            <div class="qtn-card">
+              <div class="qtn-card__hd"><span class="dot"></span>Tax Summary</div>
+              <div class="qtn-card__body">
+                <table class="qtn-simple-table">
+                  <tr><td>CGST</td><td>2.5%</td><td>3,894.71</td></tr>
+                  <tr><td>SGST</td><td>2.5%</td><td>3,894.71</td></tr>
+                  <tr><td>IGST</td><td>18%</td><td>7,942.87</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="qtn-card">
+              <div class="qtn-card__hd"><span class="dot"></span>Other Charges</div>
+              <div class="qtn-card__body">
+                <table class="qtn-simple-table">
+                  <tr><td>Freight</td><td>2,500.00</td></tr>
+                  <tr><td>Packing &amp; Forwarding</td><td>750.00</td></tr>
+                  <tr><td>Insurance</td><td>—</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="qtn-card">
+              <div class="qtn-card__hd"><span class="dot"></span>Order Summary</div>
+              <div class="qtn-card__body">
+                <table class="qtn-simple-table qtn-order-summary">
+                  <tr><td>Taxable Value</td><td>2,92,459.00</td></tr>
+                  <tr class="discount"><td>Discount</td><td>−1,865.75</td></tr>
+                  <tr><td>Total Tax</td><td>19,732.29</td></tr>
+                  <tr><td>Freight &amp; Charges</td><td>3,250.00</td></tr>
+                  <tr class="total"><td>Grand Total</td><td>3,15,439.29</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TERMS -->
+        <section class="qtn-section" id="sec-terms">
+          <div class="qtn-card">
+            <div class="qtn-card__hd"><span class="dot"></span>Terms &amp; Conditions</div>
+            <div class="qtn-card__body">
+              <div class="qtn-formgrid">
+                <div class="qtn-col">
+                  <div class="qtn-row" style="border-top:none"><span class="qtn-label">Cust Ref</span><input class="qtn-field" value="PO Ref/2026/318" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Payment Terms</span><input class="qtn-field" value="50% advance, balance on delivery" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Validity</span><input class="qtn-field" value="30 days" /></div>
+                  <div class="qtn-row qtn-row--top"><span class="qtn-label">Remarks</span><textarea class="qtn-field">Rates subject to raw material price revision.</textarea></div>
+                  <div class="qtn-row"><span class="qtn-label">Prepared By</span><input class="qtn-field" value="S. Priya" /></div>
+                </div>
+                <div class="qtn-col">
+                  <div class="qtn-row" style="border-top:none"><span class="qtn-label">Delivery Period</span><input class="qtn-field" value="2–3 weeks" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Delivery Terms</span><input class="qtn-field" value="Ex-works, Coimbatore" /></div>
+                  <div class="qtn-row"><span class="qtn-label">Expiry Date</span><input class="qtn-field" value="10-Sep-2026" disabled /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROPERTY DETAILS -->
+        <section class="qtn-section" id="sec-props">
+          <div class="qtn-card">
+            <div class="qtn-card__hd"><span class="dot"></span>Item Property Details</div>
+            <div class="qtn-prop-summary">
+              <span><b>Q.No</b>QTN-2026-0143</span>
+              <span><b>Date</b>11-Aug-2026</span>
+              <span><b>Customer</b>Vasantham Textiles Pvt Ltd</span>
+              <span><b>Executive</b>S. Priya</span>
+              <span><b>Incharge 1</b>R. Kannan</span>
+              <span><b>Reference</b>Enquiry dt. 08-Aug-2026</span>
+            </div>
+            <div class="qtn-propgrid">
+              <div class="qtn-proptile"><span class="qtn-proptile__lbl">Count / Blend</span><input class="qtn-field" value="24s Combed / 100% Cotton" /><span class="qtn-proptile__detail">Applies to line item #1</span></div>
+              <div class="qtn-proptile"><span class="qtn-proptile__lbl">Twist Factor</span><input class="qtn-field" value="3.8 TPI" /><span class="qtn-proptile__detail">Applies to line item #1, #2</span></div>
+              <div class="qtn-proptile"><span class="qtn-proptile__lbl">Packing Type</span><select class="qtn-field"><option>Cone — 1.5kg net</option></select><span class="qtn-proptile__detail">Applies to line item #1, #2</span></div>
+              <div class="qtn-proptile"><span class="qtn-proptile__lbl">Shade Reference</span><input class="qtn-field" value="Blue R — Pantone 19-4052" /><span class="qtn-proptile__detail">Applies to line item #3</span></div>
+              <div class="qtn-proptile" style="opacity:.45"><span class="qtn-proptile__lbl">Property 5</span><input class="qtn-field" disabled placeholder="Not used for this item type" /><span class="qtn-proptile__detail">Hidden when unused (up to 10 total)</span></div>
+              <div class="qtn-proptile" style="opacity:.45"><span class="qtn-proptile__lbl">Property 6</span><input class="qtn-field" disabled placeholder="Not used for this item type" /><span class="qtn-proptile__detail">Hidden when unused</span></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM ACTION BAR -->
+  <div class="qtn-actionbar-mobile" id="mobileBar">
+    <button class="qtn-btn qtn-btn--primary">➕ Add</button>
+    <button class="qtn-btn">📋 List</button>
+    <button class="qtn-btn">↺ Reset</button>
+    <button class="qtn-btn">🖨 Report</button>
+  </div>
+
+  <!-- OVERLAY: New Part Number dialog -->
+  <div class="qtn-overlay-backdrop" id="dialogBackdrop">
+    <div class="qtn-dialog">
+      <div class="qtn-dialog__hd">Available New Part Number</div>
+      <div class="qtn-dialog__body">
+        <div>Item <b>YRN-24CT-001</b> has a newer replacement part number.</div>
+        <div style="color:var(--qs-text-2); font-size:11.5px;">YRN-24CT-002 — Cotton Yarn 24s Combed (Rev.2)</div>
+      </div>
+      <div class="qtn-dialog__actions">
+        <button class="qtn-btn" id="dlgCancel">Cancel</button>
+        <button class="qtn-btn qtn-btn--primary" id="dlgOk">Use New Number</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Theme toggle (demo only — real page persists via localStorage).
+  // NOTE: the token overrides in CSS are declared on :root (<html>), so the
+  // attribute must be set there too — setting it on an inner wrapper div
+  // silently does nothing (caught by testing: toggle looked clickable but
+  // produced zero visual change).
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+
+  // Section nav (rail + chip strip) — smooth scroll + active-state sync
+  var navButtons = document.querySelectorAll('.qtn-navtab, .qtn-chip');
+  navButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-target');
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.qtn-section'));
+  function syncActive(){
+    var y = window.scrollY + 90;
+    var activeId = sections[0].id;
+    sections.forEach(function(s){ if (s.offsetTop <= y) activeId = s.id; });
+    document.querySelectorAll('.qtn-navtab').forEach(function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-target') === activeId);
+    });
+    document.querySelectorAll('.qtn-chip').forEach(function(b){
+      b.classList.toggle('is-active', b.getAttribute('data-target') === activeId);
+    });
+  }
+  window.addEventListener('scroll', syncActive, {passive:true});
+
+  // Mobile nav toggle → jump to chip strip focus (demo)
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('chipStrip').scrollIntoView({behavior:'smooth'});
+  });
+
+  // Contained-scroll fade cue on the line-items grid
+  var scroller = document.getElementById('gridScroll');
+  var wrap = document.getElementById('gridWrap');
+  function updateFade(){
+    var overflow = scroller.scrollWidth - scroller.clientWidth;
+    var remaining = overflow - scroller.scrollLeft;
+    wrap.style.setProperty('--fade-op', (overflow > 4 && remaining > 4) ? 1 : 0);
+  }
+  scroller.addEventListener('scroll', updateFade);
+  window.addEventListener('resize', updateFade);
+  updateFade();
+
+  // Overlay demo trigger: click the first attachment tile-ish action is skipped;
+  // wire a manual trigger via double-click on the appbar title for demo purposes.
+  var backdrop = document.getElementById('dialogBackdrop');
+  document.getElementById('dlgCancel').addEventListener('click', function(){ backdrop.classList.remove('is-open'); });
+  document.getElementById('dlgOk').addEventListener('click', function(){ backdrop.classList.remove('is-open'); });
+  document.querySelector('.qtn-appbar__title').addEventListener('dblclick', function(){ backdrop.classList.add('is-open'); });
+})();
+</script>

@@ -1,0 +1,165 @@
+<%@ page language="VB" masterpagefile="~/General/MasterPage.master" autoeventwireup="false" inherits="Service_Service_Index, Mehala_Final_Nathan_deploy" title="Service" enableEventValidation="false" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<br />
+<table border="0" cellpadding="0" cellspacing="0" width="85%" align="center" class="bor_table" bgcolor="#ebf3fb">
+<tr>
+<td  bgcolor="#3c7eae" class="head" colspan="2">Service</td>
+</tr>
+<tr>
+<td height="50" colspan="2"></td>
+</tr>
+<tr>
+<td>
+<table border="0" cellpadding="0" cellspacing="0" width="85%" align="center"> 
+<tr>
+<!--left-->
+<td width="50%" valign="top">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td><img src="../images/top_transaction.gif" /></td>
+</tr>
+<tr>
+<td valign="top">
+<table border="0" cellspacing="0" cellpadding="0" width="232">
+<tr>
+<td width="1" bgcolor="#437DAE"></td>
+<td  bgcolor="#FFFFFF">
+<table border="0" cellpadding="0" cellspacing="0" width="230">
+<tr>
+<td><a href="../service/TN_MachineRec_Notes.aspx" class="lbl_index">Machine Received Note</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../Search/Search2005.aspx?tgnm=sr_JobD" class="lbl_index">Job Search</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../service/TN_Spares_Issues.aspx" class="lbl_index">Spare Issues</a></td>
+</tr><tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../service/TN_Spares_Return.aspx" class="lbl_index">Spare Returns</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../service/TN_Machine_Delivery.aspx" class="lbl_index">Machine Delivery</a></td>
+</tr>
+</table>
+</td>
+<td width="1" bgcolor="#437DAE"></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td><img src="../images/bottom1.png" /></td>
+</tr>
+</table>
+</td>
+<!--end left-->
+<!--right-->
+<td width="50%" valign="top">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td><img src="../images/top_reports.gif" /></td>
+</tr>
+<tr>
+<td valign="top">
+<table border="0" cellspacing="0" cellpadding="0" width="232">
+<tr>
+<td width="1" bgcolor="#437DAE"></td>
+<td  bgcolor="#FFFFFF">
+<table border="0" cellpadding="0" cellspacing="0" width="230">
+<tr>
+<td><a href="../Reports/RP_Machine_Receipt_Reg.aspx" class="lbl_index">Machine Received Note Register</a></td>
+</tr>
+	<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../Reports/RP_JobsDetailsReg.aspx" class="lbl_index">Job Search Register</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../Reports/RP_JobCompletionReg.aspx" class="lbl_index">Job Completion Register</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../Reports/RP_SparesIssuesReg.aspx" class="lbl_index">Spare Issues Register</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../Reports/RP_SparesReturnsReg.aspx" class="lbl_index">Spare Returns Register</a></td>
+</tr>
+<tr>
+<td height="10"></td>
+</tr>
+<tr>
+<td><a href="../Reports/RP_MachineDeliveryReg.aspx" class="lbl_index">Machine Delivery Register</a></td>
+</tr>
+</table>
+</td>
+<td width="1" bgcolor="#437DAE"></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td><img src="../images/bottom1.png" /></td>
+</tr>
+</table>
+</td>
+<!--end right-->
+<!--right-->
+<td width="50%" valign="top">
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td><img src="../images/top_status.gif" /></td>
+</tr>
+<tr>
+<td valign="top">
+<table border="0" cellspacing="0" cellpadding="0" width="232">
+<tr>
+<td width="1" bgcolor="#437DAE"></td>
+<td  bgcolor="#FFFFFF">
+<table border="0" cellpadding="0" cellspacing="0" width="230">
+<tr>
+<td><a href="../Reports/RP_PendingJobsReg.aspx" class="lbl_index">Penging Jobs</a></td>
+</tr>
+</table>
+</td>
+<td width="1" bgcolor="#437DAE"></td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td><img src="../images/bottom1.png" /></td>
+</tr>
+</table>
+</td>
+<!--end right-->
+</tr>
+<tr>
+<td height="50"></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<br />
+</asp:Content>
+

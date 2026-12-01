@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSCheqPrePrint" targetNamespace="http://tempuri.org/DSCheqPrePrint.xsd" xmlns:mstns="http://tempuri.org/DSCheqPrePrint.xsd" xmlns="http://tempuri.org/DSCheqPrePrint.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSCheqPrePrint" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSCheqPrePrint" msprop:Generator_DataSetName="DSCheqPrePrint">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Dt_ChequePrint" msprop:Generator_UserTableName="Dt_ChequePrint" msprop:Generator_RowDeletedName="Dt_ChequePrintRowDeleted" msprop:Generator_RowChangedName="Dt_ChequePrintRowChanged" msprop:Generator_RowClassName="Dt_ChequePrintRow" msprop:Generator_RowChangingName="Dt_ChequePrintRowChanging" msprop:Generator_RowEvArgName="Dt_ChequePrintRowChangeEvent" msprop:Generator_RowEvHandlerName="Dt_ChequePrintRowChangeEventHandler" msprop:Generator_TableClassName="Dt_ChequePrintDataTable" msprop:Generator_TableVarName="tableDt_ChequePrint" msprop:Generator_RowDeletingName="Dt_ChequePrintRowDeleting" msprop:Generator_TablePropName="Dt_ChequePrint">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CheqDate" msprop:Generator_UserColumnName="CheqDate" msprop:Generator_ColumnVarNameInTable="columnCheqDate" msprop:Generator_ColumnPropNameInRow="CheqDate" msprop:Generator_ColumnPropNameInTable="CheqDateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PayName" msprop:Generator_UserColumnName="PayName" msprop:Generator_ColumnVarNameInTable="columnpayName" msprop:Generator_ColumnPropNameInRow="payName" msprop:Generator_ColumnPropNameInTable="payNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ChequeType" msprop:Generator_UserColumnName="ChequeType" msprop:Generator_ColumnPropNameInRow="ChequeType" msprop:Generator_ColumnVarNameInTable="columnChequeType" msprop:Generator_ColumnPropNameInTable="ChequeTypeColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

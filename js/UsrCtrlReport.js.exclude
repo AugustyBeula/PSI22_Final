@@ -1,0 +1,164 @@
+﻿// JScript File
+var masterctrl="IdeatecTransaction";
+var contentholder="ContentPlaceHolder1";
+var pageCtrlStr=masterctrl +"_" + contentholder+"_";
+var pageCtrlRPUsrCtrl=masterctrl +"_" + contentholder+"_GRID_";
+var pageCtrlStrDataList =pageCtrlRPUsrCtrl+"GVProperties_ctl01_";
+var pageCtrlStrDataListControl =pageCtrlRPUsrCtrl+"GVProperties_ctl0";
+
+var txt_PartNumber;
+var txt_PartNumberID;
+var txt_ItemName;
+var txt_ItemNameID;
+var hid_usrctrlPartNumber;
+var hid_usrctrlItemName;
+var hidItemID;
+var cboPropertyGroup;
+var GVProperties
+    function fnUsrCtrlElements()
+    {
+        txt_PartNumber=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlPartNumber_txtsearch"); 
+        txt_PartNumberID=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlPartNumber_id"); 
+        txt_ItemName=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlItemName_txtsearch"); 
+        txt_ItemNameID=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlItemName_id"); 
+        hid_usrctrlPartNumber=document.getElementById(pageCtrlRPUsrCtrl+"hid_usrctrlPartNumber"); 
+        hid_usrctrlItemName=document.getElementById(pageCtrlRPUsrCtrl+"hid_usrctrlItemName"); 
+        hidItemID=document.getElementById(pageCtrlRPUsrCtrl+"hidItemID"); 
+        cboPropertyGroup=document.getElementById(pageCtrlRPUsrCtrl+"cboPropertyGroup"); 
+        GVProperties=document.getElementById(pageCtrlRPUsrCtrl+"GVProperties"); 
+    }
+    
+    function fnPartNumber()
+    {
+        fnUsrCtrlElements();
+        txt_PartNumberID.value = document.getElementById(pageCtrlRPUsrCtrl+"usrctrlPartNumber_id").value; 
+//        if(trimAll(txt_ItemName.value)=="")
+//        {
+            txt_ItemName.disabled=false;
+            var strpartName=txt_PartNumber.value;
+            var strSplit = new Array();
+            strSplit = strpartName.split(",");
+            txt_PartNumber.value=strSplit[0];
+            txt_ItemName.value=strSplit[1];
+            txt_ItemNameID.value=txt_PartNumberID.value;
+            hid_usrctrlPartNumber.value=txt_PartNumber.value
+            hid_usrctrlItemName.value=txt_ItemName.value
+            hidItemID.value=txt_PartNumberID.value;
+            txt_ItemName.disabled=true;
+//        }
+        
+    }
+    function fnItemName()
+    {
+        fnUsrCtrlElements();
+        //txt_ItemNameID.value = document.getElementById(pageCtrlRPUsrCtrl+"usrctrlItemName_id").value; 
+        hid_usrctrlItemName.value=txt_ItemName.value
+        hidItemID.value=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlItemName_id").value; 
+    }
+    
+    function fnitemValidate()
+    {
+        fnUsrCtrlElements();
+        txt_Param=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlItemName_webfnparam");
+        hid_usrctrlItemName.value =txt_ItemName.value;
+        hid_usrctrlPartNumber.value="";
+        //document.getElementById(pageCtrlRPUsrCtrl+"hid_usrctrlItemName").value=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlItemName_webfnparam").value; 
+    }
+
+    function fnProperty()
+    {
+        //fnElements();
+        postBackHiddenField(pageCtrlStr+"hid_usrctrlProperty");
+//      txt_PartNumber.value=hid_usrctrlPartNumber.value;
+//      txt_ItemName.value=hid_usrctrlItemName.value;
+//      txt_ItemNameID.value=hidItemID.value;
+//      txt_PartNumberID.value=hidItemID.value;
+//      if(trimAll(txt_PartNumber.value)!="")
+//      txt_ItemName.disabled=true;
+    }
+    function fnPartNumberValidate()
+    {
+        fnUsrCtrlElements();
+        txt_ParamPart=document.getElementById(pageCtrlRPUsrCtrl+"usrctrlPartNumber_webfnparam");
+        if(trimAll(txt_ParamPart.value)=="")
+        if(trimAll(txt_PartNumber.value)=="")
+        {
+            hid_usrctrlPartNumber.value="";
+            txt_PartNumberID.value="";
+            txt_ItemName.value="";
+            txt_ItemNameID.value="";
+            txt_ItemName.disabled=false;
+        }   
+            
+    }
+    
+//    function fnpropertyvalueValidate()
+//    {
+//        fnElements();
+//        if(cboPropertyGroup.value!="-1")
+//        {
+//            var lbl_property=new Array();
+//            var lbl_propertyValue=new Array();
+//            var lbl_propertyvalue="";
+//            for(inti=1;inti<=GVProperties.rows.length-1;inti++)
+//            {
+//                //lblname
+//                //lbl_property[inti]=document.getElementById(pageCtrlStrDataList+"lblpropertyid").innerText);
+//            }
+//            for(inti=1;inti<=GVProperties.rows.length-1;inti++)
+//            {
+//                lbl_propertyValue[inti]=GVProperties.rows[inti](document.getElementById(pageCtrlStrDataList+"propertyvalue_webfnparam").value);
+//            }
+//            
+//            for(inti=1;inti<=GVProperties.rows.length-1;inti++)
+//            {
+//                if(lbl_propertyValue[inti].document.Script.even.keyCode!="")
+//                {
+//                    
+//                }
+//            }
+//            
+//        }
+//    }
+
+
+        function fnpropertyValidate()
+        {
+            fnUsrCtrlElements();
+
+            if(cboPropertyGroup.value!="-1")
+            {
+                var lbl_property=new Array();
+                var lbl_propertyvalue="";
+            }
+            for(inti=0;inti<=GVProperties.innerText.split(String.fromCharCode(13)).length-1;inti++)
+            {
+                lbl_propertyvalue=document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_propertyvalue_webfnparam");
+                lbl_propertyvalue.value =",'" + document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_lblpropertyid").innerText +"'";
+            }
+        }
+        
+        function fnTextChange()
+        {
+            fnUsrCtrlElements();
+            for(inti=0;inti<=GVProperties.innerText.split(String.fromCharCode(13)).length-1;inti++)
+            {
+                lbl_propertyvalue=document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_propertyvalue_txtsearch");
+                propertyvaluetxt=document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_propertyvaluetxt");
+                propertyvaluetxt.innerText=lbl_propertyvalue.value;
+            }
+        }
+        
+        function fnpropertyName()
+        {
+            fnUsrCtrlElements();
+            for(inti=0;inti<=GVProperties.innerText.split(String.fromCharCode(13)).length-1;inti++)
+            {
+                lbl_propertyvalue=document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_propertyvalue_txtsearch");
+                lbl_propertyvalueid=document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_propertyvalue_id");            
+                propertyvaluetxt=document.getElementById(pageCtrlStrDataListControl+(inti+1)+"_propertyvaluetxt");
+                propertyvaluetxt.innerText=lbl_propertyvalue.value;
+            }
+        }
+     
+

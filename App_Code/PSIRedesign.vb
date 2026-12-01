@@ -1,0 +1,60 @@
+Imports System.Collections.Generic
+Imports System.Web
+
+' Forms that use the PSI Enterprise Redesign (css/psi-redesign.css + the modern
+' app bar in Usr_Ctrl/Header.ascx). Every other page keeps the classic PSI2013 look.
+Public NotInheritable Class PSIRedesign
+
+    Private Shared ReadOnly RedesignPages As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase) From {
+        "~/Sales/TN_Sales_Order.aspx",
+        "~/Sales/TN_Quotation.aspx",
+        "~/Sales/TN_InvoiceV1.aspx",
+        "~/Sales/TN_Proforma_Invoice.aspx",
+        "~/Sales/TN_Proforma_Invoice_Old.aspx",
+        "~/Sales/TN_Sales_Return.aspx",
+        "~/Sales/TN_Sales_Delivery.aspx",
+        "~/Sales/TN_Delivery_Return.aspx",
+        "~/Sales/TN_Receipts.aspx",
+        "~/FA/TN_Voucher.aspx",
+        "~/FA/TN_BankReconciliation.aspx",
+        "~/FA/TN_Opening_Ledger.aspx",
+        "~/FA/TN_TransactionReconciliation.aspx",
+        "~/FA/BankStatementUpload.aspx",
+        "~/Manufacture/TN_Production_Issues.aspx",
+        "~/Manufacture/TN_GoodsReceivedNote.aspx",
+        "~/Manufacture/TN_JobCard.aspx",
+        "~/Manufacture/TN_ProductionDetails.aspx",
+        "~/Manufacture/TN_MfgJob_Completion.aspx",
+        "~/Purchase/TN_Purchase_Receipt.aspx",
+        "~/Purchase/TN_Purchase_Order.aspx",
+        "~/Purchase/TN_DC_Purchase.aspx",
+        "~/Purchase/TN_DC_PurReturn.aspx",
+        "~/Purchase/TN_Purchase_bill.aspx",
+        "~/Purchase/TN_Purchase_Return.aspx",
+        "~/Purchase/TN_Payment_Voucher.aspx",
+        "~/Stock/TN_AdhocStock_IN.aspx",
+        "~/Stock/TN_AdhocStock_Out.aspx",
+        "~/Maintenance/TN_Change_Finyear.aspx",
+        "~/Search/Search2005.aspx",
+        "~/Search/Search2005INSTR.aspx",
+        "~/Search/Search2005_NoSort.aspx",
+        "~/FA/TN_DigitalBillVouching.aspx",
+        "~/General/DB_CollectionCommandCenter.aspx",
+         "~/Masters/ChatKeywords.aspx",
+        "~/Reports/RP_ChatKeywords.aspx"
+    }
+
+    Private Sub New()
+    End Sub
+
+    Public Shared Function IsRedesignPage() As Boolean
+        Dim ctx As HttpContext = HttpContext.Current
+        If ctx Is Nothing Then Return False
+        Dim path As String = ctx.Request.AppRelativeCurrentExecutionFilePath
+        ' Module landing pages (General/*_Index.aspx) use the redesign as well
+        If path.StartsWith("~/General/", StringComparison.OrdinalIgnoreCase) AndAlso
+           path.EndsWith("_Index.aspx", StringComparison.OrdinalIgnoreCase) Then Return True
+        Return RedesignPages.Contains(path)
+    End Function
+
+End Class

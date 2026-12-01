@@ -1,0 +1,137 @@
+ <%@ Master Language="VB" CodeFile="Transaction.master.vb" Inherits="General_Transaction" %>
+
+<%@ Register TagPrefix="usrctrl" TagName="Header"	Src="~/Usr_Ctrl/Header.ascx"%>
+<%@ Register TagPrefix="usrctrl" TagName="Footer"	Src="~/Usr_Ctrl/footer.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="communicationdetails" Src="~/Usr_Ctrl/communicationdetails.ascx" %>
+
+<!DOCTYPE html >
+<script lang="JavaScript" src="../js/ideavalidation.js" type="text/javascript" ></script>
+<script  lang="JavaScript" src="../js/SearchListVer2.js" type="text/javascript" ></script>
+<script  lang="JavaScript" src="../js/pagetracker.js" type="text/javascript" ></script>
+<script  lang="JavaScript" src="../js/DarkTheme.js?v=1" type="text/javascript?v=1" ></script>
+<link href="../css/normalize.css" rel="stylesheet" type="text/css"  />
+<script lang="javascript" type="text/javascript">
+//function fnSearchList_HideLstBox()
+//{
+//  elm=document.all;
+//   var OldClassNm;
+//   for(i=0;i<elm.length;i++)
+//   {
+//        var lstNm =elm[i].id;
+//        if(lstNm.indexOf("_lstitems")!=-1)
+//        document.getElementById(elm[i].id).style.display="none";
+//  }
+//}
+var secs;
+var timerID = null;
+var timerRunning = false;
+var delay;
+var txt;
+var lst;
+var id;
+var isel;
+var service;
+var webfn;
+var deval;
+var itmsel;
+var itmscr;
+var webfnparam;
+var validate;
+var txtchange;
+
+function setobj(tobj) {
+    var strid = tobj.id;
+    var strcid = strid.substring(0, strid.lastIndexOf('_'));
+    txt = strcid + "_txtsearch";
+    lst = strcid + "_lstitems";
+    id = strcid + "_id";
+    isel = strcid + "_isel";
+    service = strcid + "_service";
+    webfn = strcid + "_webfn";
+    deval = strcid + "_deval";
+    itmscr = strcid + "_iscr";
+    webfnparam = strcid + "_webfnparam";
+    validate = strcid + "_validate";
+    txtchange = strcid + "_txtchange";
+    document.onmousedown = resetCounter;
+}
+function fnSearchList_HideLstBox() {
+    elm = document.all;
+    var OldClassNm;
+    for (i = 0; i < elm.length; i++) {
+        var lstNm = elm[i].id;
+        if (lstNm.indexOf("_lstitems") != -1)
+            document.getElementById(elm[i].id).style.display = "none";
+    }
+}
+function ItemSelectedMouse(tobj) {
+    setobj(tobj);
+    var ctxt = document.getElementById(txt);
+    var clst = document.getElementById(lst);
+    var cid = document.getElementById(id);
+
+    try {
+        ctxt.value = clst.options[clst.selectedIndex].text;
+        cid.value = clst.value;
+    }
+    catch (err) { }
+    if (clst != null) {
+        clst.style.display = 'none';
+        ctxt.focus();
+    }
+    else {
+        fnSearchList_HideLstBox();
+        return false;
+    }
+    try {
+        itmsel = true;
+        eval(document.getElementById(isel).value);
+        self.setTimeout('itmsel = false;', 20);
+    }
+    catch (err) { }
+
+}
+function resetCounter() {
+    return true;
+}
+
+</script>
+<html     >
+<head id="Head1" runat="server">
+    <title></title>
+   <link href="../css/stylz.css?v=5" rel="stylesheet" type="text/css" />
+   <asp:Literal ID="litRedesignCss" runat="server" EnableViewState="false" />
+ <link href="../css/calendar-win2k-cold-1.css" rel="stylesheet" type="text/css" />
+ <link href="../css/stylz_rept.css" rel="stylesheet"/>
+ <link href="../css/GridStyle.css" rel="stylesheet" type="text/css" />
+</head>
+<body onbeforeunload="javascript:window.history.forward();" onload="RequestHandlerload();fnGeneral();javascript:window.history.forward();" onmouseup="return ItemSelectedMouse(this);">
+    
+    <form id="Form1" onmouseup="return ItemSelectedMouse(this);" runat="server" autocomplete="off">
+
+    <!--header (rendered directly in the form so the modern app bar's sticky containing
+        block is the full-height page, not a short table → app bar can freeze) -->
+    <asp:HiddenField ID="HiddenField1" runat="server" />
+    <asp:HiddenField ID="hidListDark" runat="server" />
+    <usrctrl:Header id="usrctrlHeader" runat="server"></usrctrl:Header>
+       <!--Body-->
+        <div id="qsxContent">
+            <asp:contentplaceholder id="ContentPlaceHolder1" runat="server">
+            </asp:contentplaceholder>
+        </div>
+         <!--End-Body-->
+        <!--Footer-->
+        <div>
+         <table cellpadding=0 cellspacing=0 border=0 width=100%>
+          
+         <tr>
+              <td valign=bottom> 
+                 <usrctrl:Footer id="footer1" runat="server"></usrctrl:Footer>
+              </td>
+        </tr>
+     </table>
+     
+     </div>  
+    </form>
+</body>
+</html>

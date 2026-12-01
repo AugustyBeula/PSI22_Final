@@ -1,0 +1,4111 @@
+.lbl_usrctrl
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:right;
+text-decoration:none;
+font-weight:normal;
+padding-right:10px;
+vertical-align:middle;
+}
+.lbl_login1
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#FFFFFF;
+text-align:right;
+text-decoration:none;
+font-weight:normal;
+}
+.lbl_grid
+{
+ font-family:Verdana;
+ color:#000000;
+ text-align:left;
+ font-size:11px;
+ padding-left:5px;
+ font-weight:bold;
+}
+.lbl_gridHeading
+{
+ font-family:Verdana;
+ color:#000000;
+ text-align:left;
+ font-size:12px;
+ padding-left:5px;
+ font-weight:bold;
+}
+.pad_grid
+{
+padding-right:95px;
+}
+
+.head_login
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#EBF3FB;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+height:20px;
+padding-left:2px;
+}
+
+.bor_table1
+{
+border-left: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+}
+body
+{
+background-color:#FFFFFF;
+margin-top:0;
+margin-left:0;
+margin-right:0;
+}
+.lbl_page
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:18px;
+color:#3C7FAF;
+text-align:center;
+text-decoration:none;
+font-weight:normal;
+padding-right:5px;
+font-weight:bold;
+}
+.error_msg{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight:bold;
+	color:#FF0000;
+	text-decoration: none;
+	text-align:right;
+	padding-top: 1px;
+	padding-right:0px;
+	padding-left:2px;
+	padding-bottom:1px;
+	text-align:left; 
+}
+.copyrht
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+color:#005085;
+font-size:11px;
+font-weight:bold;
+text-decoration:none;
+}
+
+.copyrht1
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+color:#000000;
+font-size:11px;
+font-weight:normal;
+text-decoration:none;
+padding-right:5px;
+}
+
+.lbl
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:right;
+text-decoration:none;
+font-weight:normal;
+padding-right:5px;
+}
+
+.label
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:right;
+text-decoration:none;
+font-weight:normal;
+padding-right:5px;
+}
+
+.label_rht
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-left:0px;
+}
+
+.lbl_dis
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-left:0px;
+}
+
+.lblchkbox
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-right:0px;
+}
+
+.txtbox
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:150px;
+height:17px;
+z-index :1;
+}
+
+.txtbox_area
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+}
+
+.subhead
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#3C7FAF;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+padding-left:110px;
+}
+
+.subhead_item
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+background-color:#3c7eae;
+height:20px;
+padding-left:2px;
+}
+
+.bor_table
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+background-color:#ebf3fb;
+}
+
+.txtbox_name
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:300px;
+height:17px;
+}
+
+.txtbox_date
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+font-weight:bold;
+color:#000000;
+width:100px;
+height:17px;
+}
+
+.txtbox_bold
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+font-weight:bold;
+color:#000000;
+width:100px;
+height:17px;
+}
+.head
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:13px;
+color:#FFFFFF;
+text-align:center;
+text-decoration:none;
+font-weight:bold;
+height:20px;
+background-color:#3c7eae;
+}
+
+.txtbox_no
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:75px;
+height:17px;
+}
+
+.subhead_item1
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#3C7FAF;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+padding-left:5px;
+}
+ 
+.btn 
+{
+border-bottom: 1px solid #000000;
+border-left: 1px solid #000000;
+border-right:1px solid #000000;
+border-top: 1px solid #000000;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+background-color:#3C7EAE;
+color:#FFFFFF;
+font-weight:normal;
+}
+
+.btnusrctrl
+{
+border-bottom: 1px solid #000000;
+border-left: 1px solid #000000;
+border-right:1px solid #000000;
+border-top: 1px solid #000000;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+background-color:#3C7EAE;
+color:#FFFFFF;
+font-weight:normal;
+width:50px;
+}
+
+
+a.newusr
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#000000;
+padding-left:5px;
+font-weight:normal;
+text-decoration:none;
+text-align:left;
+}
+
+a.newusr:hover
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#000000;
+padding-left:5px;
+font-weight:normal;
+text-decoration:underline;
+text-align:left;
+}
+
+
+.mnu
+{
+top:-650px;
+position:relative;
+left:20px;	
+}	
+
+#dropmenudiv{
+position:absolute;
+border:1px solid #3C7FAF;
+border-bottom-width: 0;
+font:normal 11px Verdana;
+line-height:18px;
+z-index:100;
+}
+
+#dropmenudiv a{
+width: 100%;
+display: block;
+text-indent: 3px;
+border-bottom: 1px solid #3C7FAF;
+padding: 1px 0;
+text-decoration: none;
+font-weight: normal;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+color:#3C7FAF;
+background-color:#EBF3FB;
+}
+
+#dropmenudiv a:hover{ /*hover background color*/
+background-color: #3C7FAF;
+color:#FFFFFF;
+}
+
+.menu_text
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+font-weight:bold;
+text-decoration:none;
+color:#3C7FAF;
+padding-left:15px;
+}
+
+.bodermnu
+{
+border-left:1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+height:10px;
+}
+
+.bodermnu1
+{
+border-right:1px solid #3C7FAF;
+height:20px;
+}
+.lbl_property
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-left:10px;
+font-weight:bold;
+}
+
+.lbl_property1
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-left:10px;
+padding-Right:10px;
+font-weight:normal;
+}
+
+.chk_pad
+{
+padding-left:10px;
+}
+
+.boder1
+{
+border-top:1px solid #3C7FAF;
+border-bottom:1px solid #3C7FAF;
+}
+
+.login_link
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:15px;
+color:#5B5B5C;
+text-decoration:none;
+text-align:center;
+font-weight:bold;
+}
+
+a.login_link
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#3C7EAE;
+text-decoration:underline;
+text-align:center;
+font-weight:bold;
+}
+a.login_link:hover
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#3C7EAE;
+text-decoration:none;
+text-align:center;
+font-weight:bold;
+}
+.txtbox_big
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:223px;
+height:17px;
+}
+
+
+.lbl_chk
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-right:5px;
+
+}
+
+.hiddencol
+    {
+        display:none;
+
+    }
+    .viscol
+    {
+        display:table-cell;
+    }
+    
+    .padding_grid_POrder
+{
+padding-left:120px;
+}
+
+.head_supsearch
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:13px;
+color:#FFFFFF;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+height:20px;
+padding-left:20px;
+}
+
+
+a.lbl_index
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+color:#0C79D4;
+font-size:11px;
+text-align:left;
+font-weight:bold;
+text-decoration:none;
+padding-left:10px;
+}
+
+a.lbl_index:hover
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+color:#0C79D4;
+font-size:11px;
+text-align:left;
+padding-left:10px;
+font-weight:bold;
+text-decoration:underline;
+}
+
+	
+.padding_grid_PReceipt
+{
+padding-left:6%;
+}
+
+.padding_grid_DCPurret
+{
+padding-left:9%;
+}
+
+.pad_grid_dcpur
+{
+padding-left:9%;
+}
+
+.pad_grid_purRet
+{
+padding-left:5%;
+}
+
+.pad_grid_purbill
+{
+padding-left:5%;
+}
+
+.pad_grid_sorder
+{
+padding-left:10%;
+}
+
+.pad_grid_sdeli
+{
+padding-left:2%;
+}
+
+.pad_grid_proin
+{
+padding-left:3%;
+}
+.pad_grid_delret
+{
+padding-left:1%;
+}
+
+.pad_grid_invoice
+{
+padding-left:1%;
+}
+
+
+
+.lblmsg1
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-right:5px;
+}
+
+
+
+.user
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:10px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+}
+
+.listbox_pad
+{
+padding-left:20px;
+padding-right:20px;
+}
+
+.lbl_list
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-left:12px;
+}
+.client
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+text-align:left;
+text-decoration:none;
+font-weight:normal;
+padding-left:10px;
+text-decoration:underline;
+}
+
+.dbgridhead
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+padding-left:10px;
+}
+
+
+.lbl_red{
+ font-family: Verdana, Arial, Helvetica, sans-serif;
+ font-size: 11px;
+ font-weight:bold;
+ color:#FF0000;
+ text-decoration: none;
+ text-align:left;
+}
+
+.lbl_invoice
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+color:#FF0000;
+vertical-align:middle;
+font-size:14px;
+font-weight:bold;
+}
+
+.border_invoice
+{
+    border-bottom: 1px solid #000000;
+    border-left: 1px solid #000000;
+    border-right: 1px solid #000000;
+    border-top: 1px solid #000000;
+}
+.subhead_voucher1
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#3C7FAF;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+padding-left:95px;
+}
+
+.subhead_voucher
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#3C7FAF;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+padding-left:100px;
+}
+.txtbox_focus
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:CaptionText ;
+width:150px;
+height:17px;
+z-index :1;
+background-color:#99FFFF;
+font-weight: bold ;
+}
+
+.btn_focus 
+{
+border-bottom: 1px solid #000000;
+border-left: 1px solid #000000;
+border-right:1px solid #000000;
+border-top: 1px solid #000000;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+background-color:Highlight;
+color:CaptionText  ;
+font-weight: bold ;
+}
+
+.btnusrctrl_focus
+{
+border-bottom: 1px solid #000000;
+border-left: 1px solid #000000;
+border-right:1px solid #000000;
+border-top: 1px solid #000000;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+background-color:Highlight;
+color:CaptionText  ;
+font-weight:bold;
+width:50px;
+}
+.list_box
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:13px;
+color:#000000;
+}
+.tree_level
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+padding-left:40%;
+}
+.subhead_communication
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#3C7FAF;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+height:20px;
+padding-left:2px;
+}
+.txtbox_disable
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+font-weight:bold;
+color:#000000;
+width:100px;
+height:17px;
+background-color:#B9F0CD;
+}
+.usrchange_rate
+{
+border-color :#FFFFFF;
+background-color:#00CCFF;
+}
+
+.customer_rate
+{
+border-color :#FFFFFF;
+background-color:#F8D97A; 
+}
+
+.withoutbranch_rate
+{
+border-color:#FFFFFF;
+background-color:#85E281;
+}
+
+.txtbox_color
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:150px;
+height:17px;
+z-index :1;
+}
+.usrchange_ratectrl
+{
+border-bottom: 1px solid #FFFFFF;
+border-left: 1px solid #FFFFFF;
+border-top: 1px solid #FFFFFF;
+border-right:1px solid #FFFFFF;
+background-color:#00CCFF;
+}
+.customer_ratectrl
+{
+border-bottom: 1px solid #FFFFFF;
+border-left: 1px solid #FFFFFF;
+border-top: 1px solid #FFFFFF;
+border-right:1px solid #FFFFFF;
+background-color:#F8D97A; 
+}
+.withoutbranch_ratectrl
+{
+border-bottom: 1px solid #FFFFFF;
+border-left: 1px solid #FFFFFF;
+border-top: 1px solid #FFFFFF;
+border-right:1px solid #FFFFFF;
+background-color:#85E281;
+}
+
+.usrchange_ratectrl_bold
+{
+border-bottom: 1px solid #FFFFFF;
+border-left: 1px solid #FFFFFF;
+border-top: 1px solid #FFFFFF;
+border-right:1px solid #FFFFFF;
+background-color:#00CCFF;
+font-weight:bold;
+}
+
+.customer_ratectrl_bold
+{
+border-bottom: 1px solid #FFFFFF;
+border-left: 1px solid #FFFFFF;
+border-top: 1px solid #FFFFFF;
+border-right:1px solid #FFFFFF;
+background-color:#F8D97A; 
+font-weight:bold;
+}
+.withoutbranch_ratectrl_bold
+{
+border-bottom: 1px solid #FFFFFF;
+border-left: 1px solid #FFFFFF;
+border-top: 1px solid #FFFFFF;
+border-right:1px solid #FFFFFF;
+background-color:#85E281;
+font-weight:bold;
+}
+
+.complaint
+{
+position:absolute;
+z-index:202;
+left:300px;
+top:350px;
+}
+
+a.user
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:10px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+text-decoration:underline;
+cursor:pointer;
+}
+a.user:hover
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:10px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+text-decoration:none;
+cursor:pointer;
+}
+
+.branch
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+}
+
+a.branch
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+text-decoration:underline;
+cursor:pointer;
+}
+a.branch:hover
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#ebf3fb;
+text-align:left;
+text-decoration:none;
+font-weight:bold;
+text-decoration:none;
+cursor:pointer;
+}
+.pad_grid_tax
+{
+padding-left:3px;
+}
+.receipt_popup
+{
+position:absolute;
+z-index:202;
+left:250px;
+top:303px;
+}
+.usrchange_ratezerored
+{
+border-color:#FFFFFF;
+background-color:#FF0000;
+font-weight:bold;
+}
+
+.lbl_pro_group
+{
+ font-family :Verdana, Arial, Helvetica, sans-serif;
+ font-size:12px;
+ color:#003399;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.listbox
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:200px;
+height:378px;
+}
+
+.txtbox_master
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#000000;
+width:301px;
+height:17px;
+}
+
+.bor_table_purrec
+{
+border-bottom: 1px solid #3C7FAF;
+border-left: 1px solid #3C7FAF;
+border-top: 1px solid #3C7FAF;
+border-right:1px solid #3C7FAF;
+background-color:#E7E4FB;
+}
+ .alert_msg{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight:bold;
+	color:Blue;
+	text-decoration: none;
+	text-align:left; 
+}
+
+.btndxe 
+{
+border-bottom: 1px solid #000000;
+border-left: 1px solid #000000;
+border-right:1px solid #000000;
+border-top: 1px solid #000000;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+background-color:#3C7EAE;
+color:#FFFFFF;
+font-weight:normal;
+cursor:default;   
+}
+
+.status_lbl
+ {
+font-family: Verdana, Arial, Helvetica, sans-serif;
+font-size: 13px;
+font-weight:bold;
+color:#FF0000;
+text-decoration: none;
+padding-top: 1px;
+padding-right:0px;
+padding-left:2px;
+padding-bottom:1px;
+ }
+ 
+ 
+ .serialno
+{
+position:absolute;
+z-index:202;
+left:600px;
+top:400px;
+}
+
+.serialnoBackWhite
+{
+background-color:#FFFFFF;
+color:Black;
+}
+
+.msg_Green{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight:bold;
+	color:#23A02D;
+	text-decoration: none;
+	text-align:right;
+	padding-top: 1px;
+	padding-right:0px;
+	padding-left:2px;
+	padding-bottom:1px;
+	text-align:left; 
+}
+
+.ANewPartNo
+{
+position:absolute;
+z-index:202;
+left:400px;
+top:270px;
+}
+.devEbtn
+{
+border-bottom: 1px solid #000000;
+border-left: 1px solid #000000;
+border-right:1px solid #000000;
+border-top: 1px solid #000000;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+background-color:#3C7EAE;
+color:#FFFFFF;
+font-weight:normal;
+}
+
+.CollectionPlan
+{
+position:absolute;
+z-index:1000;
+left:400px;
+top:750px; 
+}
+
+
+.ConsolidateItem
+{
+position:absolute;
+z-index:1000;
+left: 50px;
+top: 50px;
+  /*transform: translateX(-50%) translateY(-50%);*/
+
+/*height: 300px;
+  width: 420px;
+  background-color: #97ceaa;
+  position: fixed;
+  top: 50px;
+  left: 50px;*/
+}
+
+.fullscreenfade {
+  /*display: none;
+  position:fixed;
+  background: rgba(90, 90, 90, 0.5);
+  z-index:9999;
+    top: 0%;
+    padding:300px;*/ 
+  /*top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;*/
+  
+
+    background:rgba(90, 90, 90, 0.5);
+    /*width:1000px;*/ 
+    position:fixed; 
+    z-index:9999;
+    top: 0%;
+    right : 0%;
+    left : 0%;
+    bottom : 0%;
+    padding : 50px;
+    padding-left : 280px;
+}
+
+.fullscreenfadeConsItem {
+  /*display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(90, 90, 90, 0.5);
+  z-index: 9999;*/
+
+
+  background:rgba(90, 90, 90, 0.5);
+    /*width:1000px;*/ 
+    position:fixed; 
+    z-index:9999;
+    top: 0%;
+    right : 0%;
+    left : 0%;
+    bottom : 0%;
+    padding : 30px;
+    padding-left : 350px;
+}
+
+.SaveAsNew
+{
+padding: 10px;
+min-height: 20px;
+border: 1px solid #dcdcdc;
+margin-left:auto;
+margin-right:auto;
+}
+
+.fullscreenfadeSaveAsNew {
+  background:rgba(90, 90, 90, 0.5);
+    position:fixed; 
+    z-index:9999;
+    top: 0%;
+    right : 0%;
+    left : 0%;
+    bottom : 0%;
+    padding : 30px;
+    padding-left : 500px;
+    padding-top: 250px;
+}
+
+.fullscreenfadeReqOTP {
+  background:rgba(90, 90, 90, 0.5);
+    position:fixed; 
+    z-index:9999;
+    top: 0%;
+    right : 0%;
+    left : 0%;
+    bottom : 0%;
+    padding : 30px;
+    padding-left : 500px;
+    padding-top: 250px;
+}
+
+/* ======================================================================
+   PSI ENTERPRISE REDESIGN — merged design system (global)
+   Source: quotation-ds.css (tokens + .qs-* components) +
+           quotation-aspnet.css (legacy-class mapping + app-bar/cards)
+   Merged into stylz.css so EVERY form/report page inherits it from one file.
+   Backup of pre-redesign stylz.css: stylz.css.bak_predesign
+   ====================================================================== */
+
+/* ================================================================
+   quotation-ds.css  —  PSI Enterprise Design System v1.0
+   Scope : Quotation page (scalable to all transaction pages)
+   Author: UI/UX Redesign 2025
+   ================================================================
+
+   TABLE OF CONTENTS
+   ─────────────────────────────────────────────────────────────────
+   1.  Design tokens  (light + dark)
+   2.  Global reset / base
+   3.  Typography helpers
+   4.  Layout shell  (.qs-page, .qs-main)
+   5.  Page header  (.qs-page-header)
+   6.  Card  (.qs-card)
+   7.  Section header  (.qs-section-hd)
+   8.  Form components  (.qs-form-*)
+   9.  Input group  (.qs-igrp)
+   10. Attachment thumbnails  (.qs-attach)
+   11. Tabs  (.qs-tabs)
+   12. Data grid  (.qs-grid)
+   13. Totals panel  (.qs-totals)
+   14. Action bar  (.qs-bar)
+   15. Badges / chips
+   16. Theme toggle button  (.qs-theme-btn)
+   17. Progress overlay
+   18. Utility helpers
+   19. Responsive (≤ 1100 px)
+   20. Print overrides
+   ================================================================ */
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.  DESIGN TOKENS
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  /* ── Brand ── */
+  --qs-accent:          #2563eb;
+  --qs-accent-2:        #3b82f6;
+  --qs-accent-3:        #60a5fa;
+  --qs-accent-hover:    #1d4ed8;
+  --qs-accent-glow:     rgba(37,99,235,.14);
+  --qs-accent-ghost:    rgba(37,99,235,.07);
+  --qs-success:         #16a34a;
+  --qs-warn:            #d97706;
+  --qs-danger:          #dc2626;
+  --qs-info:            #0284c7;
+
+  /* ── Surfaces (light) ── */
+  --qs-bg:              #eef2f9;
+  --qs-bg-body:         #f4f7fb;
+  --qs-surface-1:       rgba(255,255,255,0.90);
+  --qs-surface-2:       rgba(255,255,255,0.70);
+  --qs-surface-raised:  rgba(255,255,255,0.98);
+
+  /* ── Text (light) ── */
+  --qs-text:            #1e293b;
+  --qs-text-2:          #475569;
+  --qs-text-3:          #64748b;
+  --qs-text-inv:        #ffffff;
+  --qs-text-label:      #334155;
+
+  /* ── Borders (light) ── */
+  --qs-border:          rgba(37,99,235,.16);
+  --qs-border-soft:     rgba(37,99,235,.09);
+  --qs-border-table:    rgba(37,99,235,.12);
+
+  /* ── Gradients ── */
+  --qs-grad-primary:    linear-gradient(135deg,#1d4ed8 0%,#3b82f6 100%);
+  --qs-grad-section:    linear-gradient(90deg,#2563eb 0%,#3b82f6 60%,#60a5fa 100%);
+  --qs-grad-row-alt:    rgba(241,247,255,0.88);
+
+  /* ── Shadows ── */
+  --qs-shadow-xs:       0 1px 3px rgba(37,99,235,.07),0 1px 2px rgba(0,0,0,.04);
+  --qs-shadow-sm:       0 2px 8px rgba(37,99,235,.09),0 1px 3px rgba(0,0,0,.05);
+  --qs-shadow-md:       0 4px 20px rgba(37,99,235,.11),0 2px 6px rgba(0,0,0,.06);
+  --qs-shadow-lg:       0 8px 32px rgba(37,99,235,.13),0 4px 12px rgba(0,0,0,.07);
+  --qs-shadow-inset:    inset 0 2px 4px rgba(37,99,235,.07);
+  --qs-focus-ring:      0 0 0 3px rgba(37,99,235,.22);
+
+  /* ── Shape ── */
+  --qs-r:               10px;
+  --qs-r-sm:            6px;
+  --qs-r-lg:            14px;
+  --qs-r-xl:            20px;
+
+  /* ── Motion ── */
+  --qs-ease:            cubic-bezier(.4,0,.2,1);
+  --qs-dur-fast:        .14s;
+  --qs-dur:             .20s;
+  --qs-dur-slow:        .32s;
+  --qs-transition:      all .18s cubic-bezier(.4,0,.2,1);
+
+  /* ── Blur ── */
+  --qs-blur:            blur(16px);
+
+  /* ── Typography ── */
+  --qs-font:            'Segoe UI',system-ui,Arial,Helvetica,sans-serif;
+  --qs-mono:            'Consolas','Courier New',monospace;
+  --qs-fs-xs:           10px;
+  --qs-fs-sm:           11px;
+  --qs-fs-base:         12px;
+  --qs-fs-md:           13px;
+  --qs-fs-lg:           15px;
+  --qs-fs-xl:           18px;
+  --qs-fs-2xl:          22px;
+
+  /* ── Spacing ── */
+  --qs-gap:             12px;
+  --qs-gap-sm:          8px;
+  --qs-gap-lg:          20px;
+  --qs-col-label:       130px;
+
+  /* ── Header ── */
+  --qs-header-h:        38px;
+}
+
+/* ── DARK MODE tokens ── */
+[data-theme="dark"] {
+  --qs-bg:              #0d1117;
+  --qs-bg-body:         #111827;
+  --qs-surface-1:       rgba(30,41,59,0.92);
+  --qs-surface-2:       rgba(30,41,59,0.72);
+  --qs-surface-raised:  rgba(30,41,59,0.98);
+
+  --qs-text:            #e2e8f0;
+  --qs-text-2:          #94a3b8;
+  --qs-text-3:          #64748b;
+  --qs-text-inv:        #ffffff;
+  --qs-text-label:      #cbd5e1;
+
+  --qs-border:          rgba(99,150,235,.22);
+  --qs-border-soft:     rgba(99,150,235,.12);
+  --qs-border-table:    rgba(99,150,235,.16);
+
+  --qs-grad-section:    linear-gradient(90deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);
+  --qs-grad-row-alt:    rgba(30,41,59,0.80);
+
+  --qs-shadow-xs:       0 1px 3px rgba(0,0,0,.35);
+  --qs-shadow-sm:       0 2px 8px rgba(0,0,0,.40);
+  --qs-shadow-md:       0 4px 20px rgba(0,0,0,.45);
+  --qs-shadow-lg:       0 8px 32px rgba(0,0,0,.50);
+  --qs-shadow-inset:    inset 0 2px 4px rgba(0,0,0,.30);
+  --qs-focus-ring:      0 0 0 3px rgba(59,130,246,.30);
+
+  --qs-accent-glow:     rgba(59,130,246,.20);
+  --qs-accent-ghost:    rgba(59,130,246,.10);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.  GLOBAL RESET / BASE
+   ───────────────────────────────────────────────────────────────── */
+.qs-scope *, .qs-scope *::before, .qs-scope *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.qs-scope {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-base);
+  color: var(--qs-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   3.  TYPOGRAPHY HELPERS
+   ───────────────────────────────────────────────────────────────── */
+.qs-title {
+  font-size: var(--qs-fs-xl);
+  font-weight: 800;
+  color: var(--qs-text-inv);
+  letter-spacing: -.02em;
+  text-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+.qs-subtitle {
+  font-size: var(--qs-fs-sm);
+  color: rgba(255,255,255,.75);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.qs-label {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-text-label);
+  white-space: nowrap;
+  padding-right: var(--qs-gap-sm);
+  user-select: none;
+}
+.qs-label--req::after {
+  content: ' *';
+  color: var(--qs-danger);
+}
+.qs-caption {
+  font-size: var(--qs-fs-xs);
+  color: var(--qs-text-3);
+}
+.qs-error-text {
+  font-size: var(--qs-fs-xs);
+  color: var(--qs-danger);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  animation: qs-slide-in var(--qs-dur) var(--qs-ease);
+}
+.qs-error-text::before { content: '⚠'; font-size: 10px; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   4.  LAYOUT SHELL
+   ───────────────────────────────────────────────────────────────── */
+.qs-page {
+  min-height: 100vh;
+  background: var(--qs-bg-body);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%,rgba(37,99,235,.06) 0%,transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 100%,rgba(59,130,246,.05) 0%,transparent 60%);
+  padding: 0 0 40px;
+  transition: background var(--qs-dur-slow) var(--qs-ease);
+}
+
+.qs-main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* full-width variant for wide screens */
+.qs-main--wide { max-width: 1340px; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   5.  PAGE HEADER
+   ───────────────────────────────────────────────────────────────── */
+.qs-page-header {
+  background: var(--qs-grad-primary);
+  padding: 14px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 0 0 var(--qs-r-lg) var(--qs-r-lg);
+  box-shadow: var(--qs-shadow-md);
+  margin-bottom: var(--qs-gap-lg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.qs-page-header__left { display: flex; align-items: center; gap: 10px; }
+.qs-page-header__icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.18);
+  border-radius: var(--qs-r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  backdrop-filter: blur(6px);
+}
+.qs-page-header__right { display: flex; align-items: center; gap: 8px; }
+
+/* Last Q.No badge */
+.qs-last-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 3px 12px 3px 8px;
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text-inv);
+  backdrop-filter: blur(4px);
+}
+.qs-last-no__icon {
+  width: 18px; height: 18px;
+  background: rgba(255,255,255,.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   6.  CARD
+   ───────────────────────────────────────────────────────────────── */
+.qs-card {
+  background: var(--qs-surface-1);
+  backdrop-filter: var(--qs-blur);
+  -webkit-backdrop-filter: var(--qs-blur);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  box-shadow: var(--qs-shadow-sm);
+  overflow: visible;
+  transition: box-shadow var(--qs-dur) var(--qs-ease),
+              border-color var(--qs-dur) var(--qs-ease);
+  margin-bottom: var(--qs-gap);
+}
+.qs-card:focus-within {
+  box-shadow: var(--qs-shadow-md);
+  border-color: var(--qs-border);
+}
+.qs-card__body { padding: var(--qs-gap); }
+.qs-card__body--lg { padding: var(--qs-gap-lg); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   7.  SECTION HEADER
+   ───────────────────────────────────────────────────────────────── */
+.qs-section-hd {
+  background: var(--qs-grad-section);
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  color: var(--qs-text-inv);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0,0,0,.20);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  user-select: none;
+}
+.qs-section-hd__dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.7);
+  flex-shrink: 0;
+}
+.qs-section-hd__count {
+  margin-left: auto;
+  background: rgba(255,255,255,.20);
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: var(--qs-fs-xs);
+  font-weight: 500;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   8.  FORM COMPONENTS
+   ───────────────────────────────────────────────────────────────── */
+
+/* Two-column form grid */
+.qs-form-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--qs-gap);
+}
+.qs-form-cols--3 { grid-template-columns: 1fr 1fr 1fr; }
+.qs-form-cols--wide { grid-template-columns: 3fr 2fr; }
+
+/* Individual form row */
+.qs-form-row {
+  display: grid;
+  grid-template-columns: var(--qs-col-label) 1fr;
+  align-items: start;
+  padding: 5px 0;
+  gap: 0 8px;
+}
+.qs-form-row--full { grid-column: 1 / -1; }
+.qs-form-row--top  { align-items: start; }
+.qs-form-row + .qs-form-row { border-top: 1px solid var(--qs-border-soft); }
+
+/* Label cell */
+.qs-form-row__label {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 28px;
+  padding: 2px 8px 2px 0;
+}
+.qs-form-row--top .qs-form-row__label { align-items: flex-start; padding-top: 6px; }
+
+/* Control cell */
+.qs-form-row__ctrl {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+/* Standard text input / dropdown — AUGMENTS existing .txtbox */
+.qs-input,
+input.qs-input,
+select.qs-input,
+textarea.qs-input {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text);
+  background: var(--qs-surface-raised);
+  border: 1.5px solid var(--qs-border);
+  border-radius: var(--qs-r-sm);
+  padding: 4px 10px;
+  height: 28px;
+  outline: none;
+  transition: var(--qs-transition);
+  box-shadow: var(--qs-shadow-inset);
+  width: 100%;
+}
+.qs-input:focus {
+  border-color: var(--qs-accent);
+  box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset);
+  background: #fff;
+}
+[data-theme="dark"] .qs-input:focus { background: rgba(30,41,59,1); }
+.qs-input::placeholder { color: var(--qs-text-3); }
+.qs-input--disabled,
+.qs-input:disabled {
+  background: rgba(148,163,184,.10);
+  color: var(--qs-text-3);
+  cursor: not-allowed;
+  border-color: var(--qs-border-soft);
+}
+.qs-input--date {
+  background: rgba(22,163,74,.08);
+  cursor: default;
+  color: var(--qs-text-2);
+}
+
+/* Multiline */
+textarea.qs-input {
+  height: auto;
+  min-height: 68px;
+  resize: vertical;
+  padding: 6px 10px;
+}
+
+/* Dropdown */
+select.qs-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   9.  INPUT GROUP
+   ───────────────────────────────────────────────────────────────── */
+.qs-igrp {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+.qs-igrp .qs-input { flex: 1; min-width: 0; }
+
+/* Small task button (... / New) */
+.qs-igrp-btn {
+  flex-shrink: 0;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-xs);
+  font-weight: 700;
+  color: var(--qs-text-inv);
+  background: var(--qs-grad-primary);
+  border: none;
+  border-radius: var(--qs-r-sm);
+  height: 28px;
+  min-width: 26px;
+  padding: 0 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--qs-accent-glow);
+  transition: var(--qs-transition);
+  letter-spacing: .02em;
+}
+.qs-igrp-btn:hover {
+  background: linear-gradient(135deg,var(--qs-accent-hover) 0%,var(--qs-accent) 100%);
+  box-shadow: 0 3px 10px var(--qs-accent-glow);
+  transform: translateY(-1px);
+}
+.qs-igrp-btn:active { transform: none; }
+
+/* Date trigger button */
+.qs-date-btn {
+  flex-shrink: 0;
+  font-size: 13px;
+  width: 28px;
+  min-width: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   10. ATTACHMENT THUMBNAILS
+   ───────────────────────────────────────────────────────────────── */
+.qs-attach-row {
+  display: flex;
+  gap: var(--qs-gap-sm);
+  flex-wrap: wrap;
+  padding: var(--qs-gap-sm);
+}
+
+.qs-attach-item {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--qs-r-sm);
+  overflow: hidden;
+  border: 1.5px solid var(--qs-border);
+  background: var(--qs-surface-2);
+  cursor: pointer;
+  transition: var(--qs-transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qs-attach-item:hover {
+  border-color: var(--qs-accent);
+  box-shadow: 0 4px 14px var(--qs-accent-glow);
+  transform: translateY(-2px);
+}
+.qs-attach-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--qs-dur) var(--qs-ease);
+}
+.qs-attach-item:hover img { opacity: .55; }
+
+.qs-attach-item__icon {
+  font-size: 26px;
+  opacity: .65;
+  transition: opacity var(--qs-dur) var(--qs-ease);
+}
+.qs-attach-item:hover .qs-attach-item__icon { opacity: .35; }
+
+.qs-attach-item__actions {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  opacity: 0;
+  display: flex;
+  gap: 4px;
+  transition: all var(--qs-dur) var(--qs-ease);
+}
+.qs-attach-item:hover .qs-attach-item__actions {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.qs-attach-item__type {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.qs-attach-item__type--pdf  { background: #dc2626; color: #fff; }
+.qs-attach-item__type--xls  { background: #16a34a; color: #fff; }
+.qs-attach-item__type--word { background: #2563eb; color: #fff; }
+.qs-attach-item__type--img  { background: #7c3aed; color: #fff; }
+
+.qs-attach-btn {
+  width: 26px; height: 26px;
+  border: none; border-radius: 4px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  transition: var(--qs-transition);
+}
+.qs-attach-btn--dl  { background: rgba(37,99,235,.90); color: #fff; }
+.qs-attach-btn--view{ background: rgba(16,163,74,.90); color: #fff; }
+.qs-attach-btn:hover { filter: brightness(1.15); transform: scale(1.08); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   11. TABS
+   ───────────────────────────────────────────────────────────────── */
+.qs-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--qs-surface-2);
+  backdrop-filter: var(--qs-blur);
+  -webkit-backdrop-filter: var(--qs-blur);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r) var(--qs-r) 0 0;
+  padding: 6px 10px 0;
+  overflow-x: auto;
+}
+.qs-tab-btn {
+  position: relative;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-text-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--qs-r-sm) var(--qs-r-sm) 0 0;
+  padding: 8px 18px 10px;
+  cursor: pointer;
+  transition: var(--qs-transition);
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+.qs-tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 16px; right: 16px;
+  height: 2px;
+  background: transparent;
+  border-radius: 2px 2px 0 0;
+  transition: var(--qs-transition);
+}
+.qs-tab-btn:hover {
+  color: var(--qs-accent);
+  background: var(--qs-accent-ghost);
+}
+.qs-tab-btn.active {
+  color: var(--qs-accent);
+  background: var(--qs-surface-1);
+  box-shadow: var(--qs-shadow-xs);
+}
+.qs-tab-btn.active::after { background: var(--qs-accent); }
+
+.qs-tab-panel {
+  background: var(--qs-surface-1);
+  backdrop-filter: var(--qs-blur);
+  -webkit-backdrop-filter: var(--qs-blur);
+  border: 1px solid var(--qs-border);
+  border-top: none;
+  border-radius: 0 0 var(--qs-r) var(--qs-r);
+  padding: var(--qs-gap);
+  box-shadow: var(--qs-shadow-sm);
+}
+.qs-tab-panel[hidden] { display: none; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   12. DATA GRID
+   ───────────────────────────────────────────────────────────────── */
+.qs-grid-wrap {
+  overflow-x: auto;
+  border-radius: var(--qs-r-sm);
+  border: 1px solid var(--qs-border-table);
+  box-shadow: var(--qs-shadow-xs);
+}
+
+.qs-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+}
+
+.qs-grid thead tr th {
+  background: var(--qs-grad-primary);
+  color: var(--qs-text-inv);
+  font-weight: 700;
+  font-size: var(--qs-fs-sm);
+  padding: 8px 10px;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: .03em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
+  border-bottom: 2px solid rgba(255,255,255,.12);
+  border-right: 1px solid rgba(255,255,255,.10);
+  user-select: none;
+}
+.qs-grid thead tr th:last-child { border-right: none; }
+
+/* Sortable column indicator */
+.qs-grid thead tr th[data-sort] { cursor: pointer; }
+.qs-grid thead tr th[data-sort]:hover { background: linear-gradient(135deg,#1d4ed8 0%,#60a5fa 100%); }
+.qs-grid thead tr th[data-sort]::after { content: ' ↕'; opacity: .45; font-size: 9px; }
+.qs-grid thead tr th[data-sort="asc"]::after  { content: ' ↑'; opacity: 1; }
+.qs-grid thead tr th[data-sort="desc"]::after { content: ' ↓'; opacity: 1; }
+
+.qs-grid tbody tr:nth-child(odd)  td { background: rgba(255,255,255,.78); }
+.qs-grid tbody tr:nth-child(even) td { background: var(--qs-grad-row-alt); }
+[data-theme="dark"] .qs-grid tbody tr:nth-child(odd)  td { background: rgba(30,41,59,.75); }
+[data-theme="dark"] .qs-grid tbody tr:nth-child(even) td { background: rgba(15,23,42,.65); }
+
+.qs-grid tbody tr td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--qs-border-table);
+  border-right: 1px solid var(--qs-border-table);
+  color: var(--qs-text);
+  vertical-align: middle;
+  transition: background var(--qs-dur-fast) var(--qs-ease);
+}
+.qs-grid tbody tr td:last-child { border-right: none; }
+.qs-grid tbody tr:last-child td { border-bottom: none; }
+.qs-grid tbody tr:hover td { background: rgba(219,234,254,.95) !important; }
+[data-theme="dark"] .qs-grid tbody tr:hover td { background: rgba(37,99,235,.18) !important; }
+
+/* Editable grid cell input */
+.qs-grid-input {
+  border: none;
+  background: transparent;
+  color: var(--qs-text);
+  font: inherit;
+  width: 100%;
+  text-align: right;
+  outline: none;
+  padding: 1px 4px;
+  border-radius: 3px;
+  transition: var(--qs-transition);
+}
+.qs-grid-input:focus {
+  background: var(--qs-surface-raised);
+  box-shadow: var(--qs-focus-ring);
+  text-align: left;
+}
+
+/* Footer / totals row */
+.qs-grid tfoot tr td {
+  background: linear-gradient(90deg,rgba(219,234,254,.95),rgba(241,247,255,.95));
+  font-weight: 700;
+  color: var(--qs-text);
+  border-top: 2px solid rgba(37,99,235,.20);
+  padding: 7px 10px;
+  text-align: right;
+}
+[data-theme="dark"] .qs-grid tfoot tr td { background: rgba(37,99,235,.18); }
+
+/* Row action icons */
+.qs-grid-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: var(--qs-transition);
+  background: transparent;
+}
+.qs-grid-action--del { color: var(--qs-danger); }
+.qs-grid-action--del:hover { background: rgba(220,38,38,.12); }
+.qs-grid-action--edit { color: var(--qs-accent); }
+.qs-grid-action--edit:hover { background: var(--qs-accent-ghost); }
+
+/* Add row button */
+.qs-grid-addrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-accent);
+  background: var(--qs-accent-ghost);
+  border: 1.5px dashed var(--qs-border);
+  border-radius: var(--qs-r-sm);
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: var(--qs-transition);
+  width: 100%;
+  margin-top: 4px;
+}
+.qs-grid-addrow:hover {
+  background: rgba(37,99,235,.12);
+  border-color: var(--qs-accent);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   13. TOTALS PANEL
+   ───────────────────────────────────────────────────────────────── */
+.qs-totals {
+  background: var(--qs-surface-raised);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  padding: var(--qs-gap);
+  box-shadow: var(--qs-shadow-sm);
+  min-width: 260px;
+}
+.qs-totals__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--qs-border-soft);
+  font-size: var(--qs-fs-sm);
+  gap: 12px;
+}
+.qs-totals__row:last-child { border-bottom: none; }
+.qs-totals__row--grand {
+  border-top: 2px solid var(--qs-accent);
+  border-bottom: none;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+.qs-totals__label { color: var(--qs-text-2); font-weight: 500; }
+.qs-totals__value {
+  font-weight: 700;
+  color: var(--qs-text);
+  font-family: var(--qs-mono);
+  font-size: var(--qs-fs-base);
+  text-align: right;
+}
+.qs-totals__row--grand .qs-totals__label { color: var(--qs-text); font-weight: 700; font-size: var(--qs-fs-md); }
+.qs-totals__row--grand .qs-totals__value {
+  color: var(--qs-accent);
+  font-size: var(--qs-fs-lg);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   14. ACTION BAR  (AMDVC buttons)
+   ───────────────────────────────────────────────────────────────── */
+.qs-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--qs-surface-2);
+  backdrop-filter: var(--qs-blur);
+  -webkit-backdrop-filter: var(--qs-blur);
+  border-top: 1px solid var(--qs-border-soft);
+  border-radius: 0 0 var(--qs-r) var(--qs-r);
+}
+
+/* Primary action button */
+.qs-btn {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  color: var(--qs-text-inv);
+  background: var(--qs-grad-primary);
+  border: none;
+  border-radius: var(--qs-r-sm);
+  padding: 7px 18px;
+  height: 32px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--qs-accent-glow), 0 1px 2px rgba(0,0,0,.10);
+  transition: var(--qs-transition);
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.qs-btn:hover {
+  background: linear-gradient(135deg,var(--qs-accent-hover) 0%,var(--qs-accent) 100%);
+  box-shadow: 0 4px 16px var(--qs-accent-glow), 0 2px 4px rgba(0,0,0,.12);
+  transform: translateY(-1px);
+}
+.qs-btn:active { transform: none; box-shadow: var(--qs-shadow-xs); }
+
+.qs-btn--success {
+  background: linear-gradient(135deg,#16a34a 0%,#22c55e 100%);
+  box-shadow: 0 2px 8px rgba(22,163,74,.22);
+}
+.qs-btn--success:hover {
+  background: linear-gradient(135deg,#15803d 0%,#16a34a 100%);
+  box-shadow: 0 4px 16px rgba(22,163,74,.30);
+}
+
+.qs-btn--danger {
+  background: linear-gradient(135deg,#dc2626 0%,#ef4444 100%);
+  box-shadow: 0 2px 8px rgba(220,38,38,.22);
+}
+.qs-btn--danger:hover {
+  background: linear-gradient(135deg,#b91c1c 0%,#dc2626 100%);
+  box-shadow: 0 4px 16px rgba(220,38,38,.30);
+}
+
+.qs-btn--ghost {
+  background: transparent;
+  color: var(--qs-accent);
+  border: 1.5px solid var(--qs-border);
+  box-shadow: none;
+}
+.qs-btn--ghost:hover {
+  background: var(--qs-accent-ghost);
+  border-color: var(--qs-accent);
+  box-shadow: none;
+  transform: none;
+}
+
+.qs-btn--warn {
+  background: linear-gradient(135deg,#d97706 0%,#f59e0b 100%);
+  box-shadow: 0 2px 8px rgba(217,119,6,.22);
+}
+
+.qs-btn--sm {
+  height: 26px;
+  padding: 4px 12px;
+  font-size: var(--qs-fs-xs);
+}
+.qs-btn[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Error/alert message inside action bar */
+.qs-bar__msg {
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-danger);
+  animation: qs-slide-in var(--qs-dur) var(--qs-ease);
+}
+.qs-bar__msg--info { color: var(--qs-accent); }
+.qs-bar__msg--success { color: var(--qs-success); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   15. BADGES / CHIPS
+   ───────────────────────────────────────────────────────────────── */
+.qs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--qs-fs-xs);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 10px;
+  line-height: 1;
+}
+.qs-badge--blue  { background: rgba(37,99,235,.12);  color: #1d4ed8; border: 1px solid rgba(37,99,235,.22);  }
+.qs-badge--green { background: rgba(22,163,74,.12);  color: #15803d; border: 1px solid rgba(22,163,74,.22);  }
+.qs-badge--red   { background: rgba(220,38,38,.12);  color: #b91c1c; border: 1px solid rgba(220,38,38,.22);  }
+.qs-badge--amber { background: rgba(217,119,6,.12);  color: #b45309; border: 1px solid rgba(217,119,6,.22);  }
+.qs-badge--gray  { background: rgba(100,116,139,.12);color: #475569; border: 1px solid rgba(100,116,139,.22);}
+[data-theme="dark"] .qs-badge--blue  { color: #93c5fd; background: rgba(37,99,235,.20);  }
+[data-theme="dark"] .qs-badge--green { color: #86efac; background: rgba(22,163,74,.20);  }
+[data-theme="dark"] .qs-badge--red   { color: #fca5a5; background: rgba(220,38,38,.20);  }
+[data-theme="dark"] .qs-badge--amber { color: #fcd34d; background: rgba(217,119,6,.20);  }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   16. THEME TOGGLE BUTTON
+   ───────────────────────────────────────────────────────────────── */
+.qs-theme-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9000;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--qs-grad-primary);
+  border: 2px solid rgba(255,255,255,.25);
+  color: #fff;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--qs-shadow-lg);
+  transition: var(--qs-transition);
+}
+.qs-theme-btn:hover {
+  transform: rotate(22deg) scale(1.08);
+  box-shadow: 0 8px 28px var(--qs-accent-glow);
+}
+
+/* Header-level compact toggle */
+.qs-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 4px 12px 4px 6px;
+  cursor: pointer;
+  color: rgba(255,255,255,.90);
+  font-size: var(--qs-fs-xs);
+  font-weight: 600;
+  transition: var(--qs-transition);
+  backdrop-filter: blur(4px);
+}
+.qs-theme-toggle:hover { background: rgba(255,255,255,.25); }
+.qs-theme-toggle__track {
+  width: 32px; height: 16px;
+  background: rgba(255,255,255,.25);
+  border-radius: 8px;
+  position: relative;
+  transition: var(--qs-transition);
+}
+.qs-theme-toggle__thumb {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform var(--qs-dur) var(--qs-ease);
+}
+[data-theme="dark"] .qs-theme-toggle__track { background: rgba(99,150,235,.50); }
+[data-theme="dark"] .qs-theme-toggle__thumb { transform: translateX(16px); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   17. PROGRESS OVERLAY
+   ───────────────────────────────────────────────────────────────── */
+.qs-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+}
+.qs-overlay__box {
+  background: var(--qs-surface-raised);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r-lg);
+  padding: 24px 36px;
+  text-align: center;
+  box-shadow: var(--qs-shadow-lg);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  min-width: 200px;
+}
+.qs-spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--qs-border);
+  border-top-color: var(--qs-accent);
+  border-radius: 50%;
+  animation: qs-spin .8s linear infinite;
+}
+.qs-overlay__text { font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-accent); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   18. UTILITY HELPERS
+   ───────────────────────────────────────────────────────────────── */
+.qs-divider {
+  border: none;
+  border-top: 1px solid var(--qs-border-soft);
+  margin: var(--qs-gap) 0;
+}
+.qs-gap-sm { margin-bottom: var(--qs-gap-sm); }
+.qs-gap    { margin-bottom: var(--qs-gap); }
+.qs-gap-lg { margin-bottom: var(--qs-gap-lg); }
+
+.qs-flex { display: flex; align-items: center; gap: var(--qs-gap-sm); }
+.qs-flex--between { justify-content: space-between; }
+.qs-flex--end     { justify-content: flex-end; }
+
+.qs-text-right { text-align: right; }
+.qs-text-center { text-align: center; }
+.qs-font-mono   { font-family: var(--qs-mono); }
+
+/* Checkbox + label pairing */
+.qs-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-text-label);
+}
+.qs-check-row input[type="checkbox"] {
+  width: 15px; height: 15px;
+  accent-color: var(--qs-accent);
+  cursor: pointer;
+}
+
+/* Notice / info bar */
+.qs-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--qs-r-sm);
+  font-size: var(--qs-fs-sm);
+  border-left: 3px solid;
+  margin: var(--qs-gap-sm) 0;
+}
+.qs-notice--info  { background: rgba(2,132,199,.08);  border-color: var(--qs-info);    color: var(--qs-text-2); }
+.qs-notice--warn  { background: rgba(217,119,6,.08);  border-color: var(--qs-warn);    color: var(--qs-text-2); }
+.qs-notice--error { background: rgba(220,38,38,.08);  border-color: var(--qs-danger);  color: var(--qs-text-2); }
+.qs-notice--ok    { background: rgba(22,163,74,.08);  border-color: var(--qs-success); color: var(--qs-text-2); }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   19. RESPONSIVE  (≤ 1100 px)
+   ───────────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .qs-form-cols       { grid-template-columns: 1fr; }
+  .qs-form-cols--wide { grid-template-columns: 1fr; }
+  .qs-main { padding: 0 8px; }
+}
+@media (max-width: 760px) {
+  .qs-page-header { border-radius: 0; flex-wrap: wrap; }
+  .qs-form-row    { grid-template-columns: 110px 1fr; }
+  .qs-totals      { min-width: unset; width: 100%; }
+  .qs-bar         { flex-wrap: wrap; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   20. PRINT OVERRIDES
+   ───────────────────────────────────────────────────────────────── */
+@media print {
+  .qs-page-header,
+  .qs-bar,
+  .qs-theme-btn,
+  .qs-theme-toggle,
+  .qs-grid-addrow,
+  .qs-grid-action { display: none !important; }
+
+  .qs-card,
+  .qs-tab-panel { box-shadow: none; border: 1px solid #ccc; background: #fff; }
+
+  body { background: #fff !important; }
+
+  .qs-grid thead tr th { background: #2563eb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   KEYFRAMES
+   ───────────────────────────────────────────────────────────────── */
+@keyframes qs-spin { to { transform: rotate(360deg); } }
+@keyframes qs-slide-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes qs-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes qs-pop-in {
+  from { opacity: 0; transform: scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---- integration layer (quotation-aspnet.css) ---- */
+
+/* ================================================================
+   quotation-aspnet.css — TN_Quotation.aspx integration layer
+   ─────────────────────────────────────────────────────────────────
+   Applies the quotation-mockup.html design to the real WebForms
+   page. Loads AFTER quotation-ds.css and maps the legacy classes
+   rendered by server controls (txtbox, lbl, grd_*, ajax__tab…)
+   onto the qs-* design system tokens.
+
+   Linked ONLY from Sales/TN_Quotation.aspx.
+   Dark mode: html[data-theme="dark"] — handled by qs tokens.
+   ================================================================ */
+
+/* ── 1 · PAGE SHELL ────────────────────────────────────────────── */
+body {
+  background: var(--qs-bg-body);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(37,99,235,.06) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(59,130,246,.05) 0%, transparent 60%);
+  background-attachment: fixed;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* Outer page table becomes a transparent fluid wrapper —
+   the visual "cards" are the new qs-card divs inside it.       */
+table.bor_table[width="907"] {
+  width: 100% !important;
+  max-width: none;   /* full width — matches the full-width header bar */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* Inner fixed-width layout tables flow inside the cards */
+.qs-card table { max-width: 100%; }
+
+/* ── 2 · PAGE HEADER (new markup) ──────────────────────────────── */
+.qsx-header {
+  background: var(--qs-grad-primary);
+  padding: 14px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: var(--qs-r-lg);
+  box-shadow: var(--qs-shadow-md);
+  /* ── FREEZE on vertical scroll — pins BELOW the frozen app bar ─────
+     Three-level frozen stack: app bar (top:0) → this blue header
+     (top: app-bar height) → tab strip (below both). --qsx-appbar-h is
+     set by JS to the app bar's live height.                          */
+  position: sticky;
+  top: var(--qsx-appbar-h, 60px);
+  z-index: 50;
+  /* Fill the wrapper so the header is exactly as wide as the content
+     section below it (no 1180 cap — that made the header narrower than
+     the form). Width/centering are handled by .qsx-page.              */
+  width: 100%;
+  margin: 0 0 var(--qs-gap);
+  box-sizing: border-box;
+}
+
+/* Wrapper holding the (sticky) header + the content table. Full width with
+   a side inset so the sections (header / tabs / content) float as separate
+   cards away from the screen edges — like the intended design — and stay
+   the SAME width on every tab (not content-driven, so the narrower Property
+   tab no longer shrinks the page).                                      */
+.qsx-page {
+  width: 100%;
+  margin: 0;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+
+/* ── FREEZE the tab strip directly under the header ─────────────────
+   --qsx-tabtop is set by JS to the header's live height so the tabs pin
+   flush beneath it. SOLID, fully-opaque bar (the design tokens are
+   translucent and would let content bleed through) so content scrolls
+   cleanly underneath. display:block makes it a full-width bar within the
+   1180 content column so nothing shows beside the pills.            */
+.qsx-page .ajax__tab_xp .ajax__tab_header {
+  position: sticky;
+  /* Pins below BOTH frozen bars: app bar height + blue header height
+     (both set live by JS).                                           */
+  top: calc(var(--qsx-appbar-h, 60px) + var(--qsx-header-h, 116px));
+  z-index: 40;
+  display: block;
+  /* SOLID opaque (the tokens are translucent and would bleed) so content
+     tucks cleanly under the bar. NO bottom margin: a transparent gap below
+     a frozen bar lets the content (the HEADER DETAILS card + its title)
+     show THROUGH it while scrolling — which read as the tabs overlapping /
+     hiding that section. Flush + shadow = content disappears cleanly.    */
+  background: #ffffff;
+  margin-bottom: 0;
+  box-shadow: var(--qs-shadow-md);
+}
+html[data-theme="dark"] .qsx-page .ajax__tab_xp .ajax__tab_header {
+  background: #0f172a;
+}
+
+.qsx-header__left { display: flex; align-items: center; gap: 10px; }
+.qsx-header__icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.18);
+  border-radius: var(--qs-r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.qsx-header__right { display: flex; align-items: center; gap: 10px; }
+
+/* Last Q.No badge — wraps the existing pnlLastQuotNO UpdatePanel.
+   Centred in the header panel: absolutely positioned at the horizontal/
+   vertical centre of .qsx-header (which is position:sticky → a containing
+   block), so it sits in the middle regardless of the left title / right
+   action buttons. */
+.qsx-lastno {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text-inv);
+  white-space: nowrap;
+}
+.qsx-lastno .lbl_invoice {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 800;
+  color: var(--qs-text-inv);
+}
+.qsx-lastno table { width: auto !important; }
+.qsx-lastno img { display: none; }   /* hide legacy gif arrows */
+
+/* ── Action buttons relocated INTO the blue header ───────────────────
+   The AMDVC bar (Add / List / Reset / Report) now lives in .qsx-header.
+   Strip the shared control's table chrome and recolour the ghost buttons
+   so they read on the blue gradient. (The .qsx-actionbar ghost rule is
+   scoped to the OLD bottom bar and no longer applies.) */
+.qsx-header__actions { display: flex; align-items: center; }
+.qsx-header__actions table {
+  width: auto !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important;
+}
+.qsx-header__actions td { padding: 0 !important; background: transparent !important; }
+.qsx-header__actions .btnusrctrl,
+.qsx-header__actions .btnusrctrl_focus { margin: 0 4px !important; }
+/* collapse the control's empty status-message rows so they add no height */
+.qsx-header__actions .error_msg:empty,
+.qsx-header__actions .alert_msg:empty { display: none; }
+
+/* Add keeps its solid-green styling (inherits the input[id$="btnAdd"] rule).
+   List / Reset / Report → white outline so they're legible on the blue bar. */
+.qsx-header__actions input[id$="btnSearch"].btnusrctrl,
+.qsx-header__actions input[id$="btnClear"].btnusrctrl,
+.qsx-header__actions input[id$="btnReport"].btnusrctrl,
+.qsx-header__actions input[id$="btnSearch"].btnusrctrl_focus,
+.qsx-header__actions input[id$="btnClear"].btnusrctrl_focus,
+.qsx-header__actions input[id$="btnReport"].btnusrctrl_focus {
+  background: rgba(255,255,255,.15);
+  color: var(--qs-text-inv);
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow: none;
+}
+.qsx-header__actions input[id$="btnSearch"].btnusrctrl:hover,
+.qsx-header__actions input[id$="btnClear"].btnusrctrl:hover,
+.qsx-header__actions input[id$="btnReport"].btnusrctrl:hover {
+  background: rgba(255,255,255,.28);
+  border-color: rgba(255,255,255,.6);
+  transform: none;
+}
+
+/* Page-action buttons relocated into the header (Item Det Print / Collection Plan /
+   Manage Image) use the global blue .btn — restyle to the same translucent-white
+   outline as the AMDVC List/Reset/Report so they're legible on the blue bar.
+   Scoped to .qsx-header__actions, so the global .btn (calendar / … / New buttons in
+   the form body) is untouched. */
+.qsx-header__actions [id$="PnlCP"] { display: inline-flex; align-items: center; }
+
+/* Two-row layout (Sales Order): AMDVC on the first row, the relocated page buttons
+   on a second row. Scoped via --stack so the Quotation header (single row) is
+   unchanged. Rows right-align under the header's right edge. */
+.qsx-header__actions--stack {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;                 /* slim gap between the two button rows */
+  flex-wrap: nowrap;
+}
+.qsx-header__actions--stack .qsx-header__actions-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Uniform size — every button in the header action bar (AMDVC .btnusrctrl AND the
+   relocated .btn) shares one height / padding / font, so they read as one set.
+   Width still varies with the label text. */
+.qsx-header__actions .btnusrctrl,
+.qsx-header__actions .btnusrctrl_focus,
+.qsx-header__actions .btn {
+  height: 26px !important;
+  min-width: 60px;
+  padding: 0 12px !important;
+  font-size: var(--qs-fs-sm) !important;
+  line-height: 24px !important;
+  border-radius: var(--qs-r-sm) !important;
+  margin: 0 3px !important;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+.qsx-header__actions .btn {
+  background: rgba(255,255,255,.15) !important;
+  color: var(--qs-text-inv) !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+  box-shadow: none !important;
+}
+.qsx-header__actions .btn:hover {
+  background: rgba(255,255,255,.28) !important;
+  border-color: rgba(255,255,255,.6) !important;
+  transform: none;
+}
+
+/* ── Status message in the header (e.g. "Quotation Updated Successfully") ──
+   The AMDVC span is hardcoded to .error_msg (red), so success used to look
+   like an error on the blue bar. quotation.js re-tags it .msg_Green on
+   success. Render either as a SOLID WHITE pill so the text is clearly legible
+   on the blue header — green for success, red for errors. */
+.qsx-header__actions span.error_msg:not(:empty),
+.qsx-header__actions span.msg_Green:not(:empty),
+.qsx-header__actions span.alert_msg:not(:empty) {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 999px;
+  padding: 4px 14px !important;
+  margin-top: 8px;            /* clear the button row above — no overlap */
+  font-size: var(--qs-fs-sm) !important;  /* re-assert size: parent td is font-size:0 when collapsed */
+  line-height: 1.3 !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  white-space: nowrap;
+  display: inline-block;
+}
+/* Collapse the AMDVC trailing message rows (lblmsg / lblctrlerrmsg / lblAlertMsg)
+   to ZERO height when empty — otherwise their line-height + padding stack up under
+   the button row and look like a big gap before the second button row. Empty spans
+   are already display:none; zeroing the td font-size/line-height/padding removes the
+   residual row height. When a message DOES appear, the pill span below carries its
+   own explicit font-size + margin-top, so it still renders clearly. */
+.qsx-header__actions tr + tr td {
+  padding: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+}
+.qsx-header__actions span.error_msg:not(:empty) { color: var(--qs-danger) !important; }
+.qsx-header__actions span.alert_msg:not(:empty) { color: var(--qs-accent) !important; }
+.qsx-header__actions span.msg_Green:not(:empty) { color: var(--qs-success) !important; }
+
+/* Theme toggle */
+.qsx-theme-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  color: var(--qs-text-inv);
+  cursor: pointer;
+  transition: var(--qs-transition);
+}
+.qsx-theme-btn:hover { background: rgba(255,255,255,.28); }
+
+/* ── 3 · AJAX TOOLKIT TABS → pill tabs ─────────────────────────── */
+.ajax__tab_xp .ajax__tab_header {
+  font-family: var(--qs-font) !important;
+  background: var(--qs-surface-2);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  padding: 4px;
+  margin-bottom: var(--qs-gap-sm);
+  box-shadow: var(--qs-shadow-xs);
+  display: inline-block;
+}
+.ajax__tab_xp .ajax__tab_outer,
+.ajax__tab_xp .ajax__tab_inner,
+.ajax__tab_xp .ajax__tab_tab {
+  background-image: none !important;
+  background-color: transparent;
+  border: none;
+  height: auto !important;
+}
+.ajax__tab_xp .ajax__tab_tab {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-text-2);
+  padding: 7px 16px;
+  border-radius: var(--qs-r-sm);
+  cursor: pointer;
+  transition: var(--qs-transition);
+}
+.ajax__tab_xp .ajax__tab_hover .ajax__tab_tab {
+  color: var(--qs-accent);
+  background-color: var(--qs-accent-ghost);
+}
+.ajax__tab_xp .ajax__tab_active .ajax__tab_tab {
+  color: var(--qs-text-inv);
+  /* !important needed: the sprite-strip rule above sets
+     background-image: none !important on every tab */
+  background: var(--qs-grad-primary) !important;
+  box-shadow: 0 2px 8px var(--qs-accent-glow);
+}
+.ajax__tab_xp .ajax__tab_body {
+  font-family: var(--qs-font);
+  border: none;
+  background: transparent;
+}
+/* The TabPanels carry CssClass="bor_table"; neutralize that frame */
+.ajax__tab_body .bor_table { background: transparent; box-shadow: none; }
+
+/* ── 4 · LABELS ────────────────────────────────────────────────── */
+.lbl, .lbl_chk, .lbl_property1 {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-text-label);
+}
+.lbl_property, .lbl_property2 {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  color: var(--qs-text);
+}
+.lbl_gridHeading {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--qs-accent);
+}
+
+/* ── 5 · INPUTS (mockup style: bordered, focus ring) ───────────── */
+input.txtbox, select.txtbox, textarea.txtbox,
+input.txtbox_bold, textarea.txtbox_bold, .txtbox_bold {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text);
+  background: var(--qs-surface-raised);
+  border: 1.5px solid var(--qs-border);
+  border-radius: var(--qs-r-sm);
+  box-shadow: var(--qs-shadow-inset);
+  outline: none;
+  padding: 0 8px;
+  height: 26px;
+  transition: var(--qs-transition);
+}
+textarea.txtbox, textarea.txtbox_bold { height: auto; padding: 4px 8px; }
+input.txtbox:focus, select.txtbox:focus, textarea.txtbox:focus,
+input.txtbox_bold:focus {
+  border-color: var(--qs-accent);
+  box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset);
+}
+/* FocusColoring.ascx swaps txtbox → txtbox_focus on focus */
+.txtbox_focus {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text);
+  background: var(--qs-surface-raised);
+  border: 1.5px solid var(--qs-accent);
+  border-radius: var(--qs-r-sm);
+  box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset);
+  outline: none;
+  padding: 0 8px;
+  height: 26px;
+  transition: var(--qs-transition);
+}
+.txtbox_disable,
+input.txtbox[disabled], input.txtbox[readonly],
+textarea.txtbox_bold[disabled] {
+  background: rgba(22,163,74,.08);
+  color: var(--qs-text-2);
+  border: 1.5px solid var(--qs-border-soft);
+  border-radius: var(--qs-r-sm);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--qs-accent); }
+
+/* ── 6 · BUTTONS ───────────────────────────────────────────────── */
+.btn, .btnusrctrl, .btnusrctrl_focus, .btn_focus {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 600;
+  color: var(--qs-text-inv);
+  background: var(--qs-grad-primary);
+  border: none;
+  border-radius: var(--qs-r-sm);
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--qs-accent-glow);
+  transition: var(--qs-transition);
+}
+.btn:hover, .btnusrctrl:hover, .btnusrctrl_focus:hover, .btn_focus:hover {
+  background: linear-gradient(135deg, var(--qs-accent-hover) 0%, var(--qs-accent) 100%);
+  transform: translateY(-1px);
+}
+.btn:active, .btnusrctrl:active { transform: translateY(0); }
+
+/* AMDVC variants — suffix-matched IDs, both focus-swap classes */
+input[id$="btnAdd"].btnusrctrl, input[id$="btnAdd"].btnusrctrl_focus {
+  background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+}
+input[id$="btnAdd"].btnusrctrl:hover { background: linear-gradient(135deg, #166534 0%, #15803d 100%); }
+input[id$="btnDel"].btnusrctrl, input[id$="btnDel"].btnusrctrl_focus {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+}
+input[id$="btnDel"].btnusrctrl:hover { background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%); }
+input[id$="btnPrint"].btnusrctrl, input[id$="btnPrint"].btnusrctrl_focus {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+}
+/* Ghost: List / Reset / Report (AMDVC bar only) */
+.qsx-actionbar input[id$="btnSearch"].btnusrctrl,
+.qsx-actionbar input[id$="btnClear"].btnusrctrl,
+.qsx-actionbar input[id$="btnReport"].btnusrctrl {
+  background: transparent;
+  color: var(--qs-accent);
+  border: 1.5px solid var(--qs-border);
+  box-shadow: none;
+}
+.qsx-actionbar input[id$="btnSearch"].btnusrctrl:hover,
+.qsx-actionbar input[id$="btnClear"].btnusrctrl:hover,
+.qsx-actionbar input[id$="btnReport"].btnusrctrl:hover {
+  background: var(--qs-accent-ghost);
+  border-color: var(--qs-accent);
+  transform: none;
+}
+
+/* ── 7 · DATA GRIDS (item grid, tax, totals, other charges) ────── */
+.grd_head, td.grd_head, th.grd_head {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);   /* 11px — matches the mockup grid header */
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--qs-text-inv);
+  background: var(--qs-grad-section);
+  border: none;
+  box-shadow: none;
+  text-shadow: none;
+  /* keep every header cell on ONE line at a uniform height so the
+     header row is even (no wrapped/taller cells = no "unaligned" look) */
+  white-space: nowrap;
+  vertical-align: middle;
+  height: 30px;
+  padding: 0 10px;
+  line-height: 1.2;
+}
+.grd_content, .grd_altcolrs {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text);
+  border: none;
+  transition: background .14s ease;
+}
+/* Clean, light row colours (override GridStyle.css, which loads later and
+   tints rows translucent-blue). !important needed to win that cascade. */
+.grd_content,  tr.grd_content  > td { background: #ffffff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.grd_altcolrs, tr.grd_altcolrs > td { background: #f4f7fe !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+tr.grd_content:hover  > td, .grd_content:hover,
+tr.grd_altcolrs:hover > td, .grd_altcolrs:hover { background: #e9f1ff !important; }
+
+/* ── 8 · STATUS MESSAGES ───────────────────────────────────────── */
+/* Base = colored text only. The decorative pill (bg + border) is applied
+   ONLY to non-empty <span> messages, never to the empty container <td>s
+   the AMDVC control emits (those <td class="error_msg"> hold hidden fields
+   so they're not :empty — without this they'd draw stray pink/green bars).
+   !important is REQUIRED: stylz.css (linked by the SearchList control) loads
+   AFTER this file and re-tints .error_msg/.alert_msg/.msg_Green, which is
+   what brought the pink bar + blue pill back on the deployed action bar. */
+.error_msg, .msg_Green, .alert_msg {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.error_msg { color: var(--qs-danger); }
+.msg_Green { color: var(--qs-success); }
+/* Re-add the soft pill only on actual span messages that carry text */
+span.error_msg:not(:empty) {
+  background: rgba(220,38,38,.08) !important;
+  border: 1px solid rgba(220,38,38,.18) !important;
+  border-radius: var(--qs-r-sm);
+  padding: 3px 8px !important;
+}
+span.msg_Green:not(:empty) {
+  background: rgba(22,163,74,.08) !important;
+  border: 1px solid rgba(22,163,74,.18) !important;
+  border-radius: var(--qs-r-sm);
+  padding: 3px 8px !important;
+}
+.error_msg:empty, .msg_Green:empty, .alert_msg:empty { display: none !important; }
+
+/* ── 9 · ATTACHMENT TILES ──────────────────────────────────────── */
+div.show-image {
+  background: var(--qs-surface-raised);
+  border: 1.5px solid var(--qs-border);
+  border-radius: var(--qs-r-sm);
+  padding: 4px;
+  box-shadow: var(--qs-shadow-xs);
+  transition: var(--qs-transition);
+  overflow: hidden;
+}
+div.show-image:hover {
+  border-color: var(--qs-accent);
+  box-shadow: var(--qs-shadow-md);
+  transform: translateY(-2px);
+}
+div.show-image img { border-radius: 4px; }
+body div.show-image input.download,
+body div.show-image input.preview,
+body div.show-image input.update,
+body div.show-image input.delete {
+  border: none;
+  border-radius: 4px;
+  background-color: var(--qs-accent);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+body div.show-image input.delete { background-color: var(--qs-danger); }
+
+/* ── 10 · SECTION HEADER COUNT SLOT / sub-cards ────────────────── */
+.qsx-card-sub {
+  background: var(--qs-surface-1);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  box-shadow: var(--qs-shadow-xs);
+  overflow: hidden;
+  padding: 8px;
+}
+
+/* Subhead strips inside tab 2 */
+.subhead_item {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--qs-text-inv);
+  background: var(--qs-grad-section);
+  border-radius: var(--qs-r-sm);
+  padding-left: 12px;
+}
+
+/* ── 11 · POPUP PANELS (Part No, SaveAsNew…) ───────────────────── */
+.ANewPartNo .bor_table {
+  background: var(--qs-surface-raised) !important;
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  box-shadow: var(--qs-shadow-lg);
+}
+.ANewPartNo .head,
+td.head {
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-md);
+  font-weight: 700;
+  color: var(--qs-text-inv);
+  background: var(--qs-grad-primary) !important;
+  border-radius: var(--qs-r-sm) var(--qs-r-sm) 0 0;
+  text-align: left;
+  padding-left: 14px;
+  height: 34px;
+  line-height: 34px;
+}
+
+/* ── 12 · SCROLLBARS ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(37,99,235,.25);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(37,99,235,.45); }
+
+/* ── 13 · DARK-THEME PATCHES ───────────────────────────────────── */
+[data-theme="dark"] body { color: var(--qs-text); }
+[data-theme="dark"] .lbl,
+[data-theme="dark"] .lbl_chk,
+[data-theme="dark"] .lbl_property,
+[data-theme="dark"] .lbl_property1,
+[data-theme="dark"] .lbl_property2,
+[data-theme="dark"] .lblchkbox { color: var(--qs-text-label); }
+[data-theme="dark"] select.txtbox option { background: #1e293b; color: var(--qs-text); }
+[data-theme="dark"] .txtbox_disable,
+[data-theme="dark"] input.txtbox[disabled],
+[data-theme="dark"] input.txtbox[readonly] {
+  background: rgba(22,163,74,.12);
+  color: var(--qs-text-2);
+}
+
+/* ── 14 · HEADER DETAILS — mockup form grid (rebuilt markup) ───── */
+/* The header body is built from .qs-form-row grids stacked inside two
+   50% columns. These rules size the ASP.NET server controls (txtbox,
+   SearchList, dropdowns) to the grid so every label and input lines up
+   like quotation-mockup.html. Scoped to .qsx-headcard, so the
+   Line-Items / Terms cards keep their own layout.                   */
+.qsx-headcard .qs-card__body { --qs-col-label: 150px; }
+.qsx-headcard .qsx-col { width: 100%; }
+
+/* Any direct control wrapper in a row stretches to fill the column */
+.qsx-headcard .qs-form-row__ctrl > div { flex: 1 1 auto; min-width: 0; }
+
+/* Plain text inputs / textarea fill the control cell → right edges align */
+.qsx-headcard .qs-form-row__ctrl > input.txtbox,
+.qsx-headcard .qs-form-row__ctrl > input.txtbox_bold,
+.qsx-headcard .qs-form-row__ctrl > textarea.txtbox,
+.qsx-headcard .qs-form-row__ctrl > textarea.txtbox_bold {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+.qsx-headcard .qs-form-row__ctrl > textarea.txtbox_bold { min-height: 62px; resize: vertical; }
+
+/* SearchList control (renders <div><table>…<input.txtbox>) fills width */
+.qsx-headcard .qsx-sl { flex: 1 1 auto; min-width: 0; width: 100%; }
+.qsx-headcard .qsx-sl > div { width: 100%; }
+.qsx-headcard .qsx-sl table { width: 100% !important; }
+.qsx-headcard .qsx-sl input.txtbox { width: 100% !important; box-sizing: border-box; }
+
+/* Input group: the search/input flexes, the … / New buttons stay compact */
+.qsx-headcard .qsx-igrp { display: flex; align-items: center; gap: 6px; width: 100%; }
+.qsx-headcard .qsx-igrp .btn {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+/* Date input flexes next to the calendar button */
+.qsx-headcard .qsx-igrp > input.txtbox_disable {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto !important;
+}
+
+/* Dropdowns keep a sensible width (not full-bleed) */
+.qsx-headcard .qs-form-row__ctrl select.txtbox { height: 28px; min-width: 130px; }
+
+/* Type + Prev Q.No inline group */
+.qsx-headcard .qsx-prevqno { display: inline-flex; align-items: center; gap: 6px; }
+.qsx-headcard .qsx-prevqno .lbl_invoice,
+.qsx-headcard .qsx-prevqno span { white-space: nowrap; }
+
+/* Top Q.No/Date sub-grid (left) + spacer (right) keep both columns aligned */
+.qsx-headcard .qsx-topgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--qs-gap);
+  border-bottom: 1px solid var(--qs-border-soft);
+  margin-bottom: 2px;
+  padding-bottom: 4px;
+}
+.qsx-headcard .qsx-topgrid .qs-form-row { border-top: none; padding-top: 0; }
+.qsx-headcard .qsx-topspacer {
+  display: flex;
+  align-items: center;
+  min-height: 39px;
+  border-bottom: 1px solid var(--qs-border-soft);
+  margin-bottom: 2px;
+  padding-bottom: 4px;
+}
+.qsx-headcard .qsx-topspacer span { font-size: 10px; color: var(--qs-text-3); padding-left: 4px; }
+
+/* ── 15 · OUTER PANEL — tab body becomes the page's container box ─ */
+/* The mockup's .qs-tab-panel is a bordered, padded, rounded container
+   that wraps ALL the cards (Header / Line Items / Tax-Charges-Totals /
+   Terms). The real page renders tab content via the AJAX TabContainer,
+   so we style its body to BE that outer box: full width (aligns with the
+   page header), surface bg + border + radius + shadow, gap padding so the
+   inner qs-cards sit inset inside it — exactly like quotation-mockup.html. */
+/* Only the container and the body span full width. NOTE: .ajax__tab_outer
+   and .ajax__tab_inner are PER-TAB wrappers (each tab = outer>inner>tab) —
+   they must NOT be forced to 100% or every tab stretches full width and the
+   header spacing breaks. */
+.ajax__tab_xp,
+.ajax__tab_xp .ajax__tab_body {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+.ajax__tab_xp .ajax__tab_body {
+  background: var(--qs-surface-1);
+  backdrop-filter: var(--qs-blur);
+  -webkit-backdrop-filter: var(--qs-blur);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  box-shadow: var(--qs-shadow-sm);
+  padding: var(--qs-gap) !important;
+  /* backdrop-filter creates its own stacking context, so the "Prepared By"
+     dropdown's high z-index (§21) only wins against siblings INSIDE this
+     panel — it still loses to the page footer, which sits outside this
+     context entirely, later in the DOM, at the default stacking level.
+     Position + a modest z-index lifts this whole context above it. */
+  position: relative;
+  z-index: 5;
+  /* The AjaxControlToolkit's own embedded CSS clips this panel's overflow,
+     which crops the "Prepared By" search dropdown (§21 already set the
+     Terms card itself to overflow:visible, but that only escapes ITS OWN
+     box — the dropdown still hits this grandparent's clip). !important
+     needed to beat the toolkit's built-in rule. */
+  overflow: visible !important;
+}
+/* Inner WebForms tables stay transparent inside the panel */
+.ajax__tab_body .bor_table,
+.ajax__tab_body > table { width: 100% !important; background: transparent; }
+/* Last card inside the panel shouldn't add a trailing gap below itself */
+.ajax__tab_body .qs-card:last-child { margin-bottom: 0; }
+
+/* ── 16 · LOWER SECTIONS — Tax / Other Charges / Order Summary cards ── */
+/* These three were plain .qsx-card-sub boxes; they are now full qs-cards
+   with the blue gradient "●" header (matching HEADER DETAILS / LINE ITEMS).
+   qsx-subcard just adds a small gap between the three side-by-side cards. */
+.qsx-subcard { margin: 0 6px var(--qs-gap); }
+.qsx-subcard .qs-card__body { padding: 8px; }
+/* Grids inside the sub-cards fill the card width */
+.qsx-subcard .qs-card__body table[id*="gvtax"],
+.qsx-subcard .qs-card__body table[id*="gvtotal"] { width: 100%; }
+
+/* ── 17 · ORDER SUMMARY (gvtotal) — key/value list like the mockup ─ */
+/* ShowHeader="False" removes the column header; rows render as
+   label (left, muted) + amount (right, bold), separated by hairlines.
+   The last row (Grand Total) gets a blue top border + accent amount;
+   any "Discount" row is tagged by JS (.qsx-row-discount) → red.       */
+/* display:block on table+tbody as well as the tr — a <tr> alone forced to
+   display:flex while its <table>/<tbody> stay display:table/table-row-group
+   is a fragile half-conversion: measured live at 242px (shrink-to-content)
+   instead of filling the card. Converting every level to block/flex makes
+   the row a normal flex child of a normal block, so it reliably stretches
+   to the table's 100% width like any other block layout. */
+table.qsx-ordersummary { display: block; width: 100%; border-collapse: collapse; background: transparent; }
+table.qsx-ordersummary > tbody { display: block; }
+/* Kill the alternating row bands — the colour sits on the <tr>
+   (grd_content / grd_altcolrs), so the row, not just the cell, must be
+   cleared. Reference rows are plain with only hairline separators. */
+table.qsx-ordersummary tr,
+table.qsx-ordersummary tr.grd_content,
+table.qsx-ordersummary tr.grd_altcolrs,
+table.qsx-ordersummary tr:hover,
+table.qsx-ordersummary tr:hover td { background: transparent !important; }
+/* Rows are flex (label:auto-shrink, amount:never-shrink) instead of relying
+   on the browser's table auto-layout column measurement — that measurement
+   was unreliable under the page's CSS-zoom scale-to-fit (qsxFitWidth), which
+   sometimes left the amount column measured too narrow and clipped by the
+   card's overflow:hidden (rounded corners). Same flex-row technique as the
+   Tax/Other/Order totals wrapper in §20. */
+table.qsx-ordersummary > tbody > tr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--qs-border-soft);
+}
+table.qsx-ordersummary td {
+  border: none;
+  padding: 8px 4px;
+  font-size: var(--qs-fs-sm);
+  background: transparent !important;
+}
+table.qsx-ordersummary td:first-child { color: var(--qs-text-2); text-align: left; flex: 1 1 auto; min-width: 0; }
+table.qsx-ordersummary td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--qs-text);
+  white-space: nowrap;
+  flex: 0 0 auto;   /* the amount keeps its natural width — never the column that gets squeezed */
+}
+/* Grand Total = last row */
+table.qsx-ordersummary tr:last-child {
+  border-bottom: none;
+  border-top: 2px solid var(--qs-accent);
+  padding-top: 3px;
+}
+table.qsx-ordersummary tr:last-child td { font-weight: 800; }
+table.qsx-ordersummary tr:last-child td:last-child {
+  color: var(--qs-accent);
+  font-size: var(--qs-fs-md);
+}
+/* Discount row (tagged client-side) shown in red */
+table.qsx-ordersummary tr.qsx-row-discount td:last-child { color: var(--qs-danger); }
+
+/* Order Summary card header is plain blue text on white (NOT the blue
+   gradient bar the Tax/Other-Charges cards use) — matches the mockup. */
+.qsx-ordercard .qs-section-hd {
+  background: transparent;
+  color: var(--qs-accent);
+  text-shadow: none;
+  border-bottom: 1px solid var(--qs-border-soft);
+  padding: 11px 12px 9px;
+}
+.qsx-ordercard .qs-section-hd__dot { display: none; }
+/* Slightly darker labels. Wrapping is allowed (not nowrap) — this card only
+   gets ~2/7 of the totals row's width (see §20), so a long label like
+   "Total Non Taxable Other Amount" forced onto one line pushed the table
+   wider than the card; the card clips for its rounded corners, so the
+   amount on the right was cropped clean off. Letting the label wrap keeps
+   the table's true width inside the card so the amount stays visible. */
+.qsx-ordercard table.qsx-ordersummary td:first-child {
+  color: var(--qs-text);
+  white-space: normal;
+  padding-right: 14px;
+}
+
+/* ── 18 · LINE GRID — let the item-search dropdown show its full list ─ */
+/* The in-grid item picker is a list positioned inside the grid table.
+   GridStyle.css sets `table{overflow:hidden}` (for rounded corners) and the
+   card/body also clip, so the list was cropped to ~3 rows ("length not
+   enough"). The grid is width:100% (fits without h-scroll), so we let the
+   Line Items card + body + grid tables overflow visible — the list shows
+   in full. Scoped to the Line Items card only.                         */
+.qs-card:has(#qsxLineBody) {
+  overflow: visible;
+  /* lift the Line Items card (and its overflowing dropdown) above the
+     Tax Summary / Other Charges / Order Summary cards below it — those
+     use backdrop-filter, which creates stacking contexts that would
+     otherwise paint over the dropdown */
+  position: relative;
+  z-index: 30;
+}
+/* The whole page content is shrunk to fit the screen (see #qsxFitRoot zoom in
+   TN_Quotation.aspx), so the Line-Items grid stays overflow:visible — its true
+   width feeds the page-fit measurement, and the in-grid item-search dropdown
+   still shows in full. No internal scrollbar. */
+#qsxLineBody { overflow: visible !important; }
+#qsxLineBody table { overflow: visible; }
+/* Tighter cell padding → narrower grid → less shrink needed */
+#qsxLineBody td, #qsxLineBody th { padding-left: 5px !important; padding-right: 5px !important; }
+/* the dropdown list itself sits above everything inside that card */
+#qsxLineBody .list_box,
+#qsxLineBody select[size],
+#qsxLineBody [id*="lstitems"] { position: relative; z-index: 1000; }
+
+/* ITEM DETAILS column headers: uniform height + heading text centered
+   (both axes). !important beats the per-column HeaderStyle align the
+   grid emits inline. */
+#qsxLineBody .grd_head,
+#qsxLineBody th.grd_head,
+#qsxLineBody td.grd_head {
+  text-align: center !important;
+  vertical-align: middle !important;
+  height: 30px;
+  white-space: nowrap;
+}
+/* Footer = the LAST grd_head row ("Total"). Reduce its height/padding so
+   it's a compact total strip, not a tall bar. */
+#qsxLineBody tr:last-child > td.grd_head,
+#qsxLineBody tr:last-child > .grd_head {
+  height: 26px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 26px !important;
+}
+/* ITEM DETAILS data rows: text is middle-aligned (item 5 — consistent with
+   the Other Charges grid). The ENTRY-ROW control cells are pinned to the top
+   separately by §30, so input boxes still start at the top. */
+#qsxLineBody td:not(.grd_head) { vertical-align: middle !important; }
+#qsxLineBody td:not(.grd_head) input:not([type="image"]),
+#qsxLineBody td:not(.grd_head) select,
+#qsxLineBody td:not(.grd_head) textarea { vertical-align: top; }
+/* Make EVERY entry box the same single-line height so the row is compact
+   and even. The Description1/2 textareas were multi-line (extra height);
+   shrink them to match — still draggable taller via the resize grip. */
+#qsxLineBody td:not(.grd_head) input[type="text"],
+#qsxLineBody td:not(.grd_head) select {
+  height: 28px;
+  box-sizing: border-box;
+}
+#qsxLineBody td:not(.grd_head) textarea {
+  height: 28px !important;
+  min-height: 28px;
+  resize: vertical;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+/* ── 19 · UNIFY TYPEFACE — one font across the whole Quotation form ─ */
+/* The mockup uses 'Segoe UI' (the --qs-font token) everywhere. Some
+   server controls (grid, search lists) pull in legacy stylesheets that
+   load AFTER the head links and fall back to a serif/Verdana face, so the
+   grid headers etc. render in the wrong font. Force --qs-font on every
+   text element inside the form table. (Icons here are images, not glyph
+   fonts, so this is safe.) */
+table.bor_table[width="907"],
+table.bor_table[width="907"] table,
+table.bor_table[width="907"] td,
+table.bor_table[width="907"] th,
+table.bor_table[width="907"] span,
+table.bor_table[width="907"] div,
+table.bor_table[width="907"] a,
+table.bor_table[width="907"] p,
+table.bor_table[width="907"] label,
+table.bor_table[width="907"] button,
+table.bor_table[width="907"] input,
+table.bor_table[width="907"] select,
+table.bor_table[width="907"] textarea {
+  font-family: var(--qs-font) !important;
+}
+
+/* ── 20 · LOWER CARDS ROW — spread Tax / Other / Order full width ── */
+/* The three cards sat in a fixed 950px table (left-aligned in the wide
+   panel, leaving a gap on the right). Lay the row out as flex so they
+   fill the width: Tax (left) · Other Charges (middle, widest) · Order
+   Summary (right). td order is: [spacer][Tax][Other][Order][spacer]. */
+table.qsx-totals-wrap { width: 100% !important; }
+table.qsx-totals-wrap > tbody > tr {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+/* hide the two 50px edge spacer cells */
+table.qsx-totals-wrap > tbody > tr > td:first-child,
+table.qsx-totals-wrap > tbody > tr > td:last-child { display: none; }
+/* proportional widths (≈ Tax 2 : Other 3 : Order 2) */
+table.qsx-totals-wrap > tbody > tr > td:nth-child(2) { flex: 2 1 0; min-width: 0; }
+table.qsx-totals-wrap > tbody > tr > td:nth-child(3) { flex: 3 1 0; min-width: 0; }
+table.qsx-totals-wrap > tbody > tr > td:nth-child(4) { flex: 2 1 0; min-width: 0; }
+/* the flex gap handles spacing — drop the card side-margins here */
+table.qsx-totals-wrap .qsx-subcard { margin-left: 0; margin-right: 0; }
+
+/* ── 21 · TERMS CARD — let "Prepared By" search dropdown escape clip ─ */
+/* The card's overflow:hidden (for rounded corners) was cropping the
+   Prepared By search list, which opens near the card's bottom edge.
+   Let this card overflow and sit above the action bar/cards below it. */
+.qsx-termscard { overflow: visible; position: relative; z-index: 20; }
+.qsx-termscard .qs-card__body { overflow: visible; }
+.qsx-termscard .list_box,
+.qsx-termscard [id*="lstitems"] { z-index: 1000; }
+
+/* ── 22 · ACTION BAR — keep AMDVC buttons grouped, not spread ─────── */
+/* GridStyle.css sets a global `table { width: 100% }`, which stretched the
+   AMDVC button table so Add / List / Reset / Report spaced out across the
+   whole bar (obvious in Add-mode with fewer buttons). Constrain the table
+   to its content width and centre it; give the buttons a small gap. */
+.qsx-actionbar table { width: auto !important; margin: 0 auto; }
+.qsx-actionbar .btnusrctrl,
+.qsx-actionbar .btnusrctrl_focus { margin: 0 5px !important; }
+
+/* ── 23 · ROUNDED CORNERS — section header bars + grid header ─────── */
+/* The Line Items / Terms cards use overflow:visible (so their dropdowns
+   aren't clipped), which means the card can no longer clip the section
+   header's square top corners. Round the header bar itself so it follows
+   the card's curve. Applies to every qs-section-hd (harmless on
+   overflow:hidden cards — same result). */
+.qs-section-hd { border-radius: var(--qs-r) var(--qs-r) 0 0; }
+/* ITEM DETAILS grid: the table is overflow:visible (for the item dropdown),
+   so round via the corner cells of the header (top) and footer/Total (bottom)
+   rows — both use the grd_head class. Rounds all four grid corners. */
+#qsxLineBody .grd_head:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+#qsxLineBody .grd_head:last-child  { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+
+/* ── 24 · GRID ROW ACTION ICONS — replace GridSelect ✓ / GridDelete ✗ ── */
+/* Both grids' row buttons are <input type="image"> using shared images
+   images/GridSelect.gif (✓) and images/GridDelete.gif (✗), drawn by the
+   precompiled grid assembly. `content:` doesn't work on input[type=image]
+   in Chrome, so we collapse the element's own image to 0×0 and paint a
+   clean icon as a background in its padding box (works on all browsers).
+   Green check for select/edit, red ✗ for delete; cyan box removed. */
+img[src*="GridSelect"], input[src*="GridSelect"],
+img[src*="GridDelete"], input[src*="GridDelete"] {
+  width: 0 !important;
+  height: 0 !important;
+  padding: 22px 0 0 22px !important;   /* renders a 22×22 clickable box */
+  box-sizing: content-box !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 18px 18px !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  display: inline-block;
+  vertical-align: middle;
+  cursor: pointer;
+}
+img[src*="GridSelect"], input[src*="GridSelect"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") !important;
+}
+img[src*="GridDelete"], input[src*="GridDelete"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6 18 18M18 6 6 18'/%3E%3C/svg%3E") !important;
+}
+
+/* ── 25 · GRID LINES — soften cell borders to match the mockup ────── */
+/* The GridViews render with GridLines=Both (heavy 1px cell borders).
+   Soften to a faint blue hairline like quotation-mockup.html. */
+#qsxLineBody table, #qsxLineBody td, #qsxLineBody th,
+.qsx-subcard table, .qsx-subcard td, .qsx-subcard th {
+  border-color: rgba(37,99,235,.12) !important;
+}
+
+/* ── 26 · GRID CELL TEXT WRAP — long Item Description shouldn't stretch ─ */
+/* A long no-space string (e.g. "ItemDescriptionItemDescription…") couldn't
+   break, so it forced the column — and the whole grid — wider. Allow it to
+   break and wrap line-by-line inside the cell instead. overflow-wrap:anywhere
+   also lowers the cell's min-content width so the column stops expanding.
+   Data cells only — headers keep their single-line (nowrap) styling. */
+#qsxLineBody td:not(.grd_head) {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* ── 27 · GRID CORNERS — round Tax Summary & Other Charges grid tables ─ */
+/* These grids have no overflow-clipped dropdowns (Tax has no inputs; Other
+   Charges uses native <select>s that pop out at OS level), so the whole
+   table can be clipped to a rounded rectangle. (Line Items keeps overflow
+   visible for its in-grid item dropdown, so it's rounded via §23 cells.) */
+.qsx-subcard [id*="gvtax"],
+.qsx-subcard [id*="GV_IdeaGrid"] {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* ── 28 · LINE ITEMS GRID CORNERS — round the grid table ──────────── */
+/* Cell-radius (§23) wouldn't render here (collapsed borders / cell
+   structure), so round the table itself via overflow:hidden like the
+   Tax/Other-Charges grids. TRADE-OFF: this clips the in-grid item-search
+   dropdown when it overflows the table bottom. If that list gets cut off,
+   revert this block to overflow:visible (corners go square again). */
+#qsxLineBody [id*="GV_IdeaGrid"] {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+/* ── 29 · HEADER CELL ALIGNMENT — center every header cell incl. SNo ── */
+/* The SNo column doesn't carry the grd_head class, so the §18 header rules
+   skipped it and it sat top-left. Target the header row cells by position
+   (covers tbody- or thead-rendered headers) so all are centered. */
+#qsxLineBody [id*="GV_IdeaGrid"] > tbody > tr:first-child > th,
+#qsxLineBody [id*="GV_IdeaGrid"] > tbody > tr:first-child > td,
+#qsxLineBody [id*="GV_IdeaGrid"] > thead > tr > th,
+#qsxLineBody [id*="GV_IdeaGrid"] > thead > tr > td {
+  vertical-align: middle !important;
+  text-align: center !important;
+}
+
+/* ── 30 · ENTRY-ROW CONTROLS — top-align every input box ──────────── */
+/* The new-row entry controls sit in the header area (grd_head class), so
+   the §18 top-align skipped them and §29 centered them. Pin ANY cell that
+   holds a form control to the top, so all boxes start at the top and taller
+   ones (Description) grow downward. (Overrides §29 for those cells; label
+   cells have no controls so they stay centered.) */
+#qsxLineBody [id*="GV_IdeaGrid"] td:has(input),
+#qsxLineBody [id*="GV_IdeaGrid"] td:has(select),
+#qsxLineBody [id*="GV_IdeaGrid"] td:has(textarea),
+#qsxLineBody [id*="GV_IdeaGrid"] th:has(input),
+#qsxLineBody [id*="GV_IdeaGrid"] th:has(select),
+#qsxLineBody [id*="GV_IdeaGrid"] th:has(textarea) {
+  vertical-align: top !important;
+}
+
+/* ── 31 · (removed) Tax Summary row height now matches the other grids ─
+   The earlier 8px override (to match Order Summary) was reverted per item 6:
+   Tax Summary uses the same grd_content row height as the main / Other
+   Charges grids (GridStyle default), so no override here. */
+
+/* ── 32 · DARK MODE — grid rows (item 8) ─────────────────────────── */
+/* §7 hard-codes light row backgrounds with !important, which blocked dark
+   mode. Re-assert theme-correct dark colours for the main grid + Other
+   Charges grid (both GV_IdeaGrid) and Tax Summary (gvtax). Order Summary
+   (gvtotal) is excluded — it stays transparent over the card. */
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.grd_content > td,
+[data-theme="dark"] [id*="gvtax"] tr.grd_content > td {
+  background: #1e293b !important;
+  color: var(--qs-text) !important;
+}
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.grd_altcolrs > td,
+[data-theme="dark"] [id*="gvtax"] tr.grd_altcolrs > td {
+  background: #161f33 !important;
+  color: var(--qs-text) !important;
+}
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.grd_content:hover > td,
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.grd_altcolrs:hover > td,
+[data-theme="dark"] [id*="gvtax"] tr.grd_content:hover > td,
+[data-theme="dark"] [id*="gvtax"] tr.grd_altcolrs:hover > td {
+  /* Light, OPAQUE hover highlight (the translucent blue blended with the
+     light GridStyle hover behind it). Dark text so values stay readable. */
+  background: #dbeafe !important;
+  color: #0f172a !important;
+}
+/* grid cell text follows the dark theme (beats GridStyle's dark #1e293b text) */
+[data-theme="dark"] [id*="GV_IdeaGrid"] td,
+[data-theme="dark"] [id*="gvtax"] td { color: var(--qs-text) !important; }
+
+/* ── 33 · FOCUS BACKGROUND (item 9) ──────────────────────────────── */
+/* stylz.css (loaded after us) sets .txtbox:focus { background: var(--bg2) }
+   and a tinted .txtbox_focus — which read as white in dark mode. Keep the
+   control's own theme background on focus (border/ring still highlights). */
+input.txtbox:focus, select.txtbox:focus, textarea.txtbox:focus,
+input.txtbox_bold:focus, textarea.txtbox_bold:focus,
+.txtbox_focus, input.txtbox_focus, select.txtbox_focus, textarea.txtbox_focus {
+  background: var(--qs-surface-raised) !important;
+}
+
+/* ── 34 · TERMS & CONDITIONS — control widths match header (item 7) ── */
+/* Header-panel controls fill their cell; make the Terms controls fill too. */
+.qsx-termscard input.txtbox,
+.qsx-termscard textarea.txtbox,
+.qsx-termscard textarea.txtbox_bold,
+.qsx-termscard input[id*="txtsearch"] {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+.qsx-termscard td > div,
+.qsx-termscard td > div > table { width: 100% !important; }
+/* Validity / Remarks / Prepared By sit inside an <asp:UpdatePanel> or SearchList
+   wrapper <div>; the .qs-form-row__ctrl is a flex row, so those wrappers shrink to
+   content and the fields looked short. Stretch any wrapper in a Terms ctrl (and the
+   SearchList's inner table) so they fill the column like Cust Ref / Payment Terms. */
+.qsx-termscard .qs-form-row__ctrl > div { flex: 1 1 auto; min-width: 0; }
+.qsx-termscard .qs-form-row__ctrl table { width: 100% !important; }
+
+/* ── 35 · TEXT-WITH-LIST controls — height + dropdown width (items 1,2) ─ */
+/* 1 · the search input keeps the standard txtbox height (no auto-expand). */
+input[id*="txtsearch"] {
+  height: 26px !important;
+  box-sizing: border-box;
+}
+/* 2 · the dropdown list aligns flush under the input at the same width.
+   The list sits in an absolute div; anchoring it to the .qsx-sl wrapper
+   (made relative) and width:100% makes it equal the input width. */
+.qsx-sl { position: relative; }
+.qsx-sl div[style*="absolute"] { width: 100% !important; left: 0 !important; }
+.qsx-sl [id*="lstitems"] { width: 100% !important; box-sizing: border-box; }
+
+/* ── 36 · GRID ROW HEIGHT — identical across all data grids (item 1) ── */
+/* Force the same vertical padding + line-height on the main grid, Other
+   Charges grid (both GV_IdeaGrid) and Tax Summary (gvtax) data cells so the
+   row height is identical everywhere. Order Summary (gvtotal) is excluded —
+   it's a key/value list, not a row grid. */
+#qsxLineBody [id*="GV_IdeaGrid"] td:not(.grd_head),
+.qsx-subcard [id*="GV_IdeaGrid"] td:not(.grd_head),
+.qsx-subcard [id*="gvtax"] td:not(.grd_head) {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  line-height: 1.3 !important;
+}
+
+/* ── 37 · DARK MODE — grid selected/highlight + foreground (item 2) ── */
+/* Selected rows (GridStyle .selected, or the keyboard-nav highlight) must
+   use a dark-theme highlight, not a stuck light colour. Covers default /
+   hover / selected / alternating — all theme-driven (defaults & hover are
+   in §32). */
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.selected > td,
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.grd_content.selected > td,
+[data-theme="dark"] [id*="GV_IdeaGrid"] tr.grd_altcolrs.selected > td,
+[data-theme="dark"] [id*="gvtax"] tr.selected > td,
+[data-theme="dark"] [id*="gvtax"] tr.grd_content.selected > td,
+[data-theme="dark"] [id*="gvtax"] tr.grd_altcolrs.selected > td {
+  background: rgba(37,99,235,.40) !important;
+  color: #ffffff !important;
+}
+
+/* ── 38 · DARK MODE — Text-with-List dropdown colours (item 3) ─────── */
+/* The dropdown list (.list_box / lstitems) rendered with light surfaces in
+   dark mode. Drive its background, item text, hover and selected-item and
+   border from the dark theme. */
+[data-theme="dark"] .list_box,
+[data-theme="dark"] [id*="lstitems"] {
+  background: #1e293b !important;
+  color: var(--qs-text) !important;
+  border: 1px solid var(--qs-border) !important;
+}
+[data-theme="dark"] .list_box option,
+[data-theme="dark"] [id*="lstitems"] option {
+  background: #1e293b !important;
+  color: var(--qs-text) !important;
+}
+[data-theme="dark"] .list_box option:hover,
+[data-theme="dark"] .list_box option:checked,
+[data-theme="dark"] .list_box option:focus,
+[data-theme="dark"] [id*="lstitems"] option:hover,
+[data-theme="dark"] [id*="lstitems"] option:checked {
+  background: rgba(37,99,235,.45) !important;
+  color: #ffffff !important;
+}
+
+/* ── 39 · DATE PICKER (jscalendar) — modern, theme-aware ──────────── */
+/* Restyles the legacy win2k calendar popup. The popup is appended to <body>,
+   but it inherits the qs-* tokens from :root, so these styles auto-adapt to
+   light/dark with the active theme. !important beats calendar-win2k-cold-1.css. */
+.calendar {
+  border: 1px solid var(--qs-border) !important;
+  border-radius: var(--qs-r) !important;
+  box-shadow: 0 12px 34px rgba(2,6,23,.35) !important;
+  background: var(--qs-surface-raised) !important;
+  color: var(--qs-text) !important;
+  font-family: var(--qs-font) !important;
+  font-size: var(--qs-fs-sm) !important;
+  overflow: hidden;
+}
+.calendar table {
+  border: none !important;
+  background: var(--qs-surface-raised) !important;
+  color: var(--qs-text) !important;
+  font-family: var(--qs-font) !important;
+  border-collapse: collapse;
+}
+.calendar .button {
+  border: none !important;
+  background: var(--qs-surface-2) !important;
+  color: var(--qs-text) !important;
+  padding: 4px 7px !important;
+}
+.calendar thead .title {
+  background: var(--qs-grad-primary) !important;
+  color: var(--qs-text-inv) !important;
+  border: none !important;
+  font-weight: 700;
+  padding: 7px !important;
+  letter-spacing: .02em;
+}
+.calendar thead .name {
+  background: var(--qs-surface-2) !important;
+  color: var(--qs-text-2) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--qs-border-soft) !important;
+  padding: 6px 4px !important;
+  font-weight: 700;
+}
+.calendar thead .weekend { color: var(--qs-danger) !important; }
+.calendar thead .hilite,
+.calendar tfoot .hilite {
+  background: var(--qs-accent-ghost) !important;
+  border: none !important;
+  color: var(--qs-accent) !important;
+}
+.calendar thead .active,
+.calendar tfoot .active {
+  background: var(--qs-accent) !important;
+  border: none !important;
+  color: #fff !important;
+}
+.calendar tbody .day {
+  padding: 6px 8px !important;
+  text-align: center !important;
+  border: none !important;
+  border-radius: var(--qs-r-sm);
+}
+.calendar tbody .rowhilite td { background: var(--qs-accent-ghost) !important; }
+.calendar tbody td.hilite {
+  background: var(--qs-accent-ghost) !important;
+  color: var(--qs-accent) !important;
+  border: none !important;
+}
+.calendar tbody td.selected {
+  background: var(--qs-accent) !important;
+  color: #fff !important;
+  border: none !important;
+  font-weight: 700;
+}
+.calendar tbody td.today { color: var(--qs-accent) !important; font-weight: 700; }
+/* When today's cell is also the selected date, keep the number white so it
+   stays visible on the blue selected background (not blue-on-blue). */
+.calendar tbody td.today.selected,
+.calendar tbody td.selected.today { color: #fff !important; }
+.calendar tbody td.weekend { color: var(--qs-danger) !important; }
+.calendar tbody .disabled { color: var(--qs-text-3) !important; }
+.calendar .wn,
+.calendar table .wn {
+  background: var(--qs-surface-2) !important;
+  color: var(--qs-text-3) !important;
+  border: none !important;
+}
+.calendar tfoot .ttip {
+  background: var(--qs-surface-2) !important;
+  color: var(--qs-text-2) !important;
+  border: none !important;
+  border-top: 1px solid var(--qs-border-soft) !important;
+  padding: 6px !important;
+}
+/* month / year quick-pick dropdowns */
+.combo {
+  background: var(--qs-surface-raised) !important;
+  border: 1px solid var(--qs-border) !important;
+  border-radius: var(--qs-r-sm) !important;
+  box-shadow: 0 8px 22px rgba(2,6,23,.30) !important;
+  color: var(--qs-text) !important;
+}
+.combo .label { padding: 4px 8px !important; text-align: center; }
+.combo .active { background: var(--qs-accent-ghost) !important; border: none !important; }
+.combo .hilite { background: var(--qs-accent) !important; color: #fff !important; }
+
+/* ── 40 · PROPERTY DETAILS TAB — modernize to match the main tab ───── */
+.qsx-proptab { padding: 2px; }
+
+/* Top summary (Q.No / Q.Date / Customer / …) → a clean card strip,
+   split into 3 equal columns × 2 rows. */
+.qsx-prop-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 24px;
+  align-items: baseline;
+  background: var(--qs-surface-1);
+  border: 1px solid var(--qs-border);
+  border-radius: var(--qs-r);
+  box-shadow: var(--qs-shadow-xs);
+  padding: 14px 18px;
+  margin-bottom: var(--qs-gap);
+}
+.qsx-prop-item {
+  display: flex;
+  gap: 6px;
+  font-family: var(--qs-font);
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text);
+  min-width: 0;
+}
+.qsx-prop-item .qsx-prop-lbl {
+  font-weight: 700;
+  color: var(--qs-text);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.qsx-prop-item span:last-child,
+.qsx-prop-item .lbl_invoice { word-break: break-word; min-width: 0; }
+
+/* PROPERTIES section header → rounded card top, like other section heads */
+.qsx-proptab .subhead_item {
+  border-radius: var(--qs-r) var(--qs-r) 0 0;
+  padding: 8px 14px !important;
+  height: auto !important;
+  line-height: 1.4;
+}
+
+/* property label — fixed width so every input starts at the same edge,
+   kept on a SINGLE line (no wrapping); width fits the longest label. */
+.qsx-proptab td.lbl_property,
+.qsx-proptab .lbl_property {
+  width: 200px !important;
+  min-width: 200px;
+  font-family: var(--qs-font);
+  font-weight: 700;
+  font-size: var(--qs-fs-sm);
+  color: var(--qs-text);
+  vertical-align: middle;
+  white-space: nowrap !important;
+}
+
+/* property inputs / dropdowns — consistent modern size */
+.qsx-proptab input.txtbox,
+.qsx-proptab select.txtbox {
+  width: 300px !important;
+  height: 28px !important;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+/* format hint ([Format .99] / [10] / […]) — one line, muted, aligned */
+.qsx-proptab .lbl_property1 {
+  white-space: nowrap !important;
+  color: var(--qs-text-3);
+  font-size: var(--qs-fs-xs);
+  font-family: var(--qs-font);
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   MODERN APP HEADER — Quotation page only
+   Replaces the legacy global header (Header.ascx) with a clean bar like
+   WelcomMenu's. This CSS file is linked ONLY from TN_Quotation.aspx, so
+   the hide rule below affects no other page. Uses qs-* tokens, so it
+   follows the light/dark theme toggle automatically.
+   ════════════════════════════════════════════════════════════════ */
+
+/* Hide the legacy master header on this page only */
+.qsx-master-header { display: none !important; }
+
+.qsx-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;   /* keep everything on ONE row */
+  padding: 12px 20px;
+  /* SOLID opaque (not the 0.98 token) so scrolling content can't bleed
+     through the frozen bar. */
+  background: #ffffff;
+  border-bottom: 1px solid var(--qs-border, #e5e7eb);
+  box-shadow: var(--qs-shadow-sm);
+  font-family: var(--qs-font);
+  margin-bottom: 12px;
+  /* FREEZE at the very top — the top of the three-level frozen stack. */
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+html[data-theme="dark"] .qsx-appbar { background: #0f172a; }
+/* Brand grows to absorb the empty middle space (assigned to company name);
+   buttons stay a fixed block on the right. */
+.qsx-appbar__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 1 1 auto; min-width: 0; }
+.qsx-appbar__logo {
+  width: 34px; height: 34px; flex-shrink: 0;
+  object-fit: contain; border-radius: 8px; background: #fff;
+}
+.qsx-appbar__company {
+  flex: 1 1 auto; min-width: 0;
+  font-weight: 700; font-size: 15px; color: var(--qs-text);
+  letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.qsx-appbar__right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; flex: 0 0 auto; }
+
+.qsx-appbar__btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 99px;
+  font-family: var(--qs-font); font-size: 12.5px; font-weight: 600;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  transition: all .18s ease; white-space: nowrap;
+}
+.qsx-appbar__btn--grad { background: linear-gradient(135deg, #4f8ef7, #a78bfa); color: #fff; }
+.qsx-appbar__btn--grad:hover { opacity: .9; box-shadow: 0 4px 14px rgba(79,142,247,.4); color: #fff; text-decoration: none; }
+.qsx-appbar__btn--logout { background: transparent; color: #ef4444; border-color: rgba(239,68,68,.4); }
+.qsx-appbar__btn--logout:hover { background: rgba(239,68,68,.10); border-color: rgba(239,68,68,.7); color: #ef4444; text-decoration: none; }
+
+.qsx-appbar__badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 99px;
+  background: var(--qs-surface-2, #f1f5f9);
+  border: 1px solid var(--qs-border, #e5e7eb);
+  font-family: var(--qs-font); font-size: 12px; color: var(--qs-text-2, #475569);
+  white-space: nowrap;
+}
+/* FY badge rendered as a clickable link → no underline + hover affordance */
+a.qsx-appbar__badge, .qsx-appbar__badge--link {
+  text-decoration: none; cursor: pointer; transition: all .18s ease;
+}
+a.qsx-appbar__badge:hover {
+  border-color: var(--qs-accent, #4f8ef7);
+  color: var(--qs-text);
+}
+.qsx-appbar__theme {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--qs-surface-2, #f1f5f9);
+  border: 1px solid var(--qs-border, #e5e7eb);
+  color: var(--qs-text-2); cursor: pointer; transition: all .18s ease;
+}
+.qsx-appbar__theme:hover { background: var(--qs-surface-1, #e2e8f0); }
+.qsx-appbar i { font-size: 15px; line-height: 1; }
+
+/* Narrow screens: drop the date/user badges so the bar stays tidy */
+@media (max-width: 720px) {
+  .qsx-appbar__badge { display: none; }
+}
+
+/* ── Module navigation bar (between app bar and the blue page header) ──
+   A horizontal strip of module links (Masters, Maintenance, … Admin) that
+   mirrors the legacy Milonic top menu. Scrolls horizontally if it can't
+   fit, so it never wraps or breaks the layout. */
+.qsx-modnav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: 0 16px 10px;
+  padding: 7px 10px;
+  background: var(--qs-surface-1, #fff);
+  border-radius: var(--qs-r, 14px);
+  box-shadow: var(--qs-shadow-sm, 0 1px 4px rgba(2,6,23,.08));
+  scrollbar-width: thin;
+}
+.qsx-modnav::-webkit-scrollbar { height: 6px; }
+.qsx-modnav::-webkit-scrollbar-thumb { background: rgba(100,116,139,.4); border-radius: 3px; }
+.qsx-modnav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border-radius: 99px;
+  font-family: var(--qs-font);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--qs-text, #1e293b);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: var(--qs-transition, all .15s ease);
+}
+.qsx-modnav__item i { font-size: 16px; color: var(--qs-accent, #2563eb); transition: inherit; }
+.qsx-modnav__item:hover {
+  background: var(--qs-grad-primary, linear-gradient(135deg, #2563eb, #4f46e5));
+  color: #fff;
+}
+.qsx-modnav__item:hover i { color: #fff; }
+
+/* ── Move-to-top button ────────────────────────────────────────── */
+.qsx-totop {
+  position: fixed;
+  right: 24px; bottom: 24px;
+  width: 46px; height: 46px;
+  border-radius: 50%; border: none;
+  background: linear-gradient(135deg, #4f8ef7, #2563eb);
+  color: #fff; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37,99,235,.40);
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  z-index: 70;   /* above the frozen app bar (60) */
+}
+.qsx-totop.is-shown { opacity: 1; visibility: visible; transform: none; }
+.qsx-totop:hover { box-shadow: 0 8px 22px rgba(37,99,235,.55); }
+/* ==== END PSI ENTERPRISE REDESIGN ==== */
+
+
+/* ---- module navigation bar (modulenav.css) ---- */
+
+/* ============================================================
+   Module navigation bar + dropdown mega-menu (ModuleNav.ascx)
+   Self-contained — used on every transaction page (via Header.ascx)
+   and on the Quotation page directly. Pure-CSS hover/focus dropdowns.
+   ============================================================ */
+
+.mn-bar {
+  --mn-accent: #2563eb;
+  --mn-accent-2: #4f46e5;
+  --mn-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --mn-text: #1e293b;
+  --mn-muted: #64748b;
+  --mn-border: #e2e8f0;
+  --mn-font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* spread items edge-to-edge, fill the bar */
+  gap: 2px;
+  flex-wrap: nowrap;               /* single line, all modules visible, no scrollbar */
+  overflow: visible;
+  margin: 0 16px 10px;
+  padding: 6px 16px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(2, 6, 23, .10);
+  font-family: var(--mn-font);
+  z-index: 200;
+}
+
+/* top-level item */
+.mn-item { position: relative; flex: 0 0 auto; }
+.mn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mn-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.mn-link i { font-size: 14px; color: var(--mn-accent); transition: color .15s ease; }
+.mn-item:hover > .mn-link,
+.mn-item:focus-within > .mn-link {
+  background: var(--mn-grad);
+  color: #fff;
+}
+.mn-item:hover > .mn-link i,
+.mn-item:focus-within > .mn-link i { color: #fff; }
+
+/* dropdown panel */
+.mn-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 300;
+  background: #fff;
+  border: 1px solid var(--mn-border);
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(2, 6, 23, .22);
+  padding: 8px;
+  min-width: 230px;
+  max-height: 78vh;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .14s ease, transform .14s ease, visibility .14s;
+}
+.mn-item:hover > .mn-panel,
+.mn-item:focus-within > .mn-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* keep the last items' panels from overflowing the right edge */
+.mn-item:nth-last-child(-n+4) > .mn-panel { left: auto; right: 0; }
+
+.mn-panel a {
+  display: block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mn-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mn-panel a:hover { background: #eef2ff; color: var(--mn-accent-2); }
+
+/* two-column dropdown for longer single lists */
+.mn-panel--cols { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 0 6px; }
+
+/* mega panel (grouped sections: Masters, GSTR) */
+.mn-panel--mega { display: flex; gap: 14px; min-width: 0; }
+.mn-sec { min-width: 190px; }
+.mn-sec__hd {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--mn-muted);
+  padding: 6px 12px 4px;
+}
+.mn-sec--wide { min-width: 380px; }
+.mn-sec--wide .mn-sec__list { display: grid; grid-template-columns: repeat(2, minmax(170px, 1fr)); gap: 0 6px; }
+
+/* dark theme (Quotation page uses html[data-theme="dark"]) */
+html[data-theme="dark"] .mn-bar { background: #0f172a; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+html[data-theme="dark"] .mn-link { color: #e2e8f0; }
+html[data-theme="dark"] .mn-panel { background: #0f172a; border-color: #1e293b; }
+html[data-theme="dark"] .mn-panel a { color: #e2e8f0; }
+html[data-theme="dark"] .mn-panel a:hover { background: #1e293b; color: #fff; }
+
+
+/* ── Classic-style inset for NON-GRID cards (2026-08-10) ─────────────────────
+   The header/terms FORM content is capped & centred so it sits inset with
+   left/right padding from the card border (like the classic layout) instead of
+   stretching edge-to-edge. The Line Items grid card (#qsxLineBody) is NOT
+   touched, so the grid still spans full width. Tune max-width to taste. */
+.qsx-headcard  > .qs-card__body > table,
+.qsx-termscard > .qs-card__body > table {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Totals row (Tax Summary / Other Charges / Order Summary): cap & centre to the
+   same width as the header/terms so it doesn't stretch edge-to-edge. */
+.qsx-totals-wrap {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Inset the whole content panel from the window's left/right edges, like the
+   classic design's main panel (which had space on both sides). Responsive:
+   ~12px on narrow screens up to ~56px on wide ones. */
+.qsx-page {
+    padding-left: clamp(12px, 3vw, 56px);
+    padding-right: clamp(12px, 3vw, 56px);
+}
+
+/* ── Compact the Line Items grid so it fits the panel width ──────────────────
+   The global modern .txtbox styling inflated every grid input (padding/height),
+   widening the many-column item grid past the panel. Shrink the inputs, cells
+   and font INSIDE the grid only (scoped to #qsxLineBody) so it fits.
+   EXCLUDE the row-action icon buttons (<input type="image"> = GridSelect ✓ /
+   GridDelete ✗): this ID-scoped rule out-specifies §24 and was shrinking them
+   to height:20px, so the Line Items icons looked smaller/thinner than the
+   Other Charges ones. Excluding type="image" lets §24's 22×22 box + 18px icon
+   apply here too, so both grids' Select/Delete icons match in size. */
+#qsxLineBody table { font-size: 11px; }
+#qsxLineBody td,
+#qsxLineBody th { padding: 1px 2px !important; }
+#qsxLineBody input:not([type="image"]),
+#qsxLineBody select:not([id*="lstitems"]) {
+    padding: 1px 3px !important;
+    min-height: 0 !important;
+    height: 20px !important;
+    font-size: 11px !important;
+    border-radius: 3px !important;
+    line-height: 1.2 !important;
+}
+/* The item-search ListBox (asp:ListBox Rows="4" → <select size="4">) must KEEP
+   its multi-row height so the match list shows in full — the compact rule above
+   was squishing it to a single 20px line ("not showing full"). Give it its
+   natural multi-row height with its own internal scrollbar for long lists. */
+#qsxLineBody select[id*="lstitems"] {
+    height: auto !important;
+    min-height: 200px !important;   /* ~10-11 rows visible before scrolling */
+    max-height: 320px !important;
+    overflow-y: auto !important;    /* long lists scroll inside the box */
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+#qsxLineBody textarea {
+    padding: 1px 3px !important;
+    min-height: 20px !important;
+    font-size: 11px !important;
+    border-radius: 3px !important;
+}
+
+/* ── Zoom / narrow-viewport resilience ──────────────────────────────────────
+   Higher browser zoom = narrower CSS viewport. The app bar and module nav were
+   forced to a single line (flex-wrap:nowrap), so they overflowed and pushed the
+   whole page into horizontal scroll (shifting the form controls "out of focus").
+   Letting them WRAP keeps everything on-screen at any zoom; at 100% they still
+   fit on one line, so the normal view is unchanged. */
+/* Single-row bars — the scale-to-fit script (Header.ascx) shrinks the WHOLE page
+   with CSS zoom to fit the window at any browser zoom, so these never wrap. */
+.qsx-appbar        { flex-wrap: nowrap !important; }
+.qsx-appbar__right { flex-wrap: nowrap !important; }
+.mn-bar            { flex-wrap: nowrap !important; }
+
+/* jscalendar popup — it's appended to <body> with NO z-index in its theme CSS
+   (z-index:auto), so the redesign's sticky header / cards / the Quotation
+   AjaxToolkit TabContainer (whose stacking contexts sit above z-auto) rendered
+   OVER it — the calendar opened BEHIND the page and looked like it wasn't showing.
+   Force it above all page chrome. Only affects the popup while it's visible. */
+.calendar { z-index: 100000 !important; }
+
+/* GUARANTEE the wide item grid scrolls INSIDE its own card and never pushes the
+   whole page wider (CSS-only so it applies from stylz.css alone, regardless of
+   the inline style on the page). */
+#qsxLineBody {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+}
+/* The item-search dropdown is an ABSOLUTE overlay (its .ascx wraps the ListBox in
+   position:absolute), so #qsxLineBody's overflow-x:auto does NOT clip it — which
+   means we KEEP that horizontal scrollbar (do NOT switch the grid to
+   overflow:visible; that was removing the scrollbar). The dropdown was only
+   getting painted OVER by the following Tax Summary card, because every .qs-card
+   sets backdrop-filter → each card is its own stacking context, trapping the
+   dropdown's z-index inside the Line Items card. Lift the Line Items card above
+   its siblings while a cell is focused so the list paints over everything below.
+   Applies to BOTH Quotation and Sales Order (shared stylz.css). */
+.qs-card:has(#qsxLineBody:focus-within) {
+    position: relative;
+    z-index: 60;
+}
+
+/* ── Sales Order redesign: outer 853-wide table blends into its card ─────────
+   (mirrors the Quotation 907 rule). The 1100px inset cap + centring already
+   apply via the existing `.qsx-headcard > .qs-card__body > table` rule. */
+table.bor_table[width="853"] {
+    width: 100% !important;
+    /* Auto table-layout grows the cell to fit the very wide Line Items grid,
+       pushing the WHOLE page into horizontal scroll. Fixed layout pins the
+       (single-column) table to viewport width so the grid scrolls INSIDE its
+       own #qsxLineBody card instead — matching the Quotation form's behaviour. */
+    table-layout: fixed !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}

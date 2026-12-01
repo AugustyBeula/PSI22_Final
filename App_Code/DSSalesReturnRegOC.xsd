@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSSalesReturnRegOC" targetNamespace="http://tempuri.org/DSSalesReturnRegOC.xsd" xmlns:mstns="http://tempuri.org/DSSalesReturnRegOC.xsd" xmlns="http://tempuri.org/DSSalesReturnRegOC.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSSalesReturnRegOC" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSSalesReturnRegOC" msprop:Generator_DataSetName="DSSalesReturnRegOC">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SalesReturnRegOC" msprop:Generator_UserTableName="SalesReturnRegOC" msprop:Generator_RowDeletedName="SalesReturnRegOCRowDeleted" msprop:Generator_RowChangedName="SalesReturnRegOCRowChanged" msprop:Generator_RowClassName="SalesReturnRegOCRow" msprop:Generator_RowChangingName="SalesReturnRegOCRowChanging" msprop:Generator_RowEvArgName="SalesReturnRegOCRowChangeEvent" msprop:Generator_RowEvHandlerName="SalesReturnRegOCRowChangeEventHandler" msprop:Generator_TableClassName="SalesReturnRegOCDataTable" msprop:Generator_TableVarName="tableSalesReturnRegOC" msprop:Generator_RowDeletingName="SalesReturnRegOCRowDeleting" msprop:Generator_TablePropName="SalesReturnRegOC">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SaleReturnID" msprop:Generator_UserColumnName="SaleReturnID" msprop:Generator_ColumnVarNameInTable="columnSaleReturnID" msprop:Generator_ColumnPropNameInRow="SaleReturnID" msprop:Generator_ColumnPropNameInTable="SaleReturnIDColumn" type="xs:long" />
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

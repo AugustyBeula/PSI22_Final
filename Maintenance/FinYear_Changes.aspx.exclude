@@ -1,0 +1,54 @@
+<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="FinYear_Changes.aspx.vb" Inherits="Maintenance_FinYear_Changes" %>
+<%--<%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx"  %>
+--%>
+<%@ Register TagPrefix="usrctrl" TagName="AMDVC" Src="~/Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2.ascx" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceholder1" Runat="Server">
+<br />
+<script language='javascript' src="../js/ideavalidation.js"></script>
+<script language='javascript' src="../js/calendar.js"></script>
+<script language='javascript' src="../js/calendar-en.js"></script>
+<script language='javascript' src="../js/calendar-setup.js"></script>
+<script language='javascript' src="../js/Usrctrl.js"></script>
+    <div >
+
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+            <services>
+<asp:ServiceReference></asp:ServiceReference>
+</services>
+ </asp:ScriptManager>
+<asp:UpdatePanel ID="UpdatePanelSecond" runat=server UpdateMode="Conditional" ChildrenAsTriggers="false" >
+<ContentTemplate>
+<TABLE class="bor_table" cellSpacing=0 cellPadding=0 width=800 align=center border=0>
+<TBODY>
+<TR><TD class="head">Fin Year</TD></TR>
+<TR><TD height=20></TD></TR>
+<TR><TD>
+<table cellSpacing=0 cellPadding=0 width=500 align=right border=0>
+<tbody>
+<tr>
+<td class="lbl">Current FinYear</td>
+<td><asp:TextBox ID="txtCurrentFin" runat="server" CssClass="txtbox"></asp:TextBox></td>
+<td class="lbl">Finyear</td>
+<td><asp:DropDownList id="cboFinYear" runat="server" cssclass="txtbox"></asp:DropDownList></td>
+<td>
+</td>
+</tr>
+</tbody>
+</table>
+</TD></TR>
+<TR><TD height=20></TD></TR>
+<TR><TD><asp:Button ID="btnFinyear" Text="FinYear" runat="server" /></TD></TR>
+<TR><TD align=center><asp:UpdatePanel id="UpdatePanelCtrl" runat="server" updatemode="conditional">
+<ContentTemplate>
+<usrctrl:AMDVC id="AMDVC" runat="server"></usrctrl:AMDVC>
+</ContentTemplate>
+</asp:UpdatePanel></TD></TR>
+</TBODY>
+</TABLE>
+</ContentTemplate>
+</asp:UpdatePanel>
+</div> 
+<%--<usrctrl:Color id="GridColor" runat="server"></usrctrl:Color>
+--%><br />
+</asp:Content>

@@ -1,0 +1,378 @@
+Imports System.Data
+Partial Class FA_TN_Voucher
+    Inherits System.Web.UI.Page
+    Dim dbac As New DBAccess.DBAccess
+    Dim ds As New DataSet
+    Dim modRights As New ModuleRights
+    Dim intindex, intADelet As Int16
+    'Function fn_FinancialYear() As String
+    '    Dim strParam As String = ""
+    '    ds = dbac.fn_sp_DataSet("SP_FA_01087_S_CompanyStartDate", strParam)
+    '    Dim strStartDate As String = ds.Tables(0).Rows(0)("SDate")
+    '    Dim strDateSplit() As String = strStartDate.Split("-")
+    '    Dim strCurrFinDate As String
+    '    Dim strEndFinDate As String
+    '    Dim strReturnDate As String = ""
+    '    Dim strcheckdate As String = DateAdd(DateInterval.Day, 0, dbac.fn_LocalDt(Session("timeoffset")))
+    '    Dim strcheclDSplit() As String = strcheckdate.Split("/") 'Format(CDate(strcheckdate), "dd/mm/yyyy")
+    '    If strcheclDSplit(0) < 4 Then
+    '        strCurrFinDate = strDateSplit(0) & "-" & strDateSplit(1) & "-" & CInt(Session("Finyear")) - 1
+    '        strEndFinDate = DateAdd(DateInterval.Day, -1, Date.Parse(strDateSplit(0) & "-" & strDateSplit(1) & "-" & Session("Finyear")))
+    '        strEndFinDate = Format(CDate(strEndFinDate), "dd-MMM-yyyy")
+    '    Else
+    '        strCurrFinDate = strDateSplit(0) & "-" & strDateSplit(1) & "-" & Session("Finyear")
+    '        strEndFinDate = DateAdd(DateInterval.Day, -1, Date.Parse(strDateSplit(0) & "-" & strDateSplit(1) & "-" & CInt(Session("Finyear")) + 1))
+    '        strEndFinDate = Format(CDate(strEndFinDate), "dd-MMM-yyyy")
+    '    End If
+    '    Return strCurrFinDate & "~" & strEndFinDate
+    'End Function
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Try
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+            sb_ModuleDet()
+            lblReconsileDate.Style.Add("display", "none")
+
+            Session("PurchaseIndex") = Nothing
+            Session("SalesIndex") = Nothing
+            Session("GeneralIndex") = Nothing
+            Session("FAIndex") = 2
+            txtVoucherNo.Enabled = False
+            txtDate.Text = dbac.fn_LocalDt(Session("timeoffset"))
+            hidDate.Value = dbac.fn_LocalDt(Session("timeoffset"))
+            hidYear.Value = Session("Finyear")
+            Session("sessionquery") = " branchid=" & Session("branchid") & " AND Year = " & Session("FinYear")
+            'Financial Year Check
+            'Dim strFindateSplit() As String = fn_FinancialYear().Split("~")
+            'hidStartFin.Value = strFindateSplit(0)
+            'hidEndFin.Value = strFindateSplit(1)
+
+            If Page.IsPostBack Then
+                Exit Sub
+            End If
+            cboVoucherType.Attributes.Add("onchange", "return fnvoucher();")
+            btnOtherInfo.Attributes.Add("onclick", "return fnOtherInfo();")
+            Me.RegisterStartupScript("closedate", "<SCRIPT type=text/javascript>Calendar.setup({inputField:'" & ConfigurationManager.AppSettings("TransactionId") & "_" & ConfigurationManager.AppSettings("ContentId") & "_txtDate',ifFormat:'dd-M-y',button:'btnDate',singleClick:false});</SCRIPT>")
+            txtDated.Text = dbac.fn_LocalDt(Session("timeoffset"))
+            Me.RegisterStartupScript("closedate1", "<SCRIPT type=text/javascript>Calendar.setup({inputField:'" & ConfigurationManager.AppSettings("TransactionId") & "_" & ConfigurationManager.AppSettings("ContentId") & "_txtDated',ifFormat:'dd-M-y',button:'btnDated',singleClick:false});</SCRIPT>")
+
+            divPayInfo.Style.Add("display", "none")
+            divPaid.Style.Add("display", "none")
+            btnOtherInfo.Style.Add("display", "none")
+            'lblhead.Style.Add("display", "none")
+            If Not IsPostBack Then
+                Session("SessVOCTypeID") = Nothing
+                hid_GridFormat.Value = dbac.fnFormatGridVer1("GD_Voucher", Server.MapPath(ConfigurationManager.AppSettings("GRIDXMLFILENM").ToString()))
+                If (Not Request.QueryString("id") Is Nothing) Then
+                    hidid.Value = Request.QueryString("id").ToString()
+                Else
+                    hidid.Value = "0"
+                End If
+            End If
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            If (hidid.Value <> "0") Then
+                hidmode.Value = Session("Voucherflag")
+            Else
+                hidmode.Value = "0"
+            End If
+            Me.RegisterStartupScript("close3", "<script language='javascript'>fnload(1);</script>")
+            Dim ArSQL As ArrayList = New ArrayList()
+            Dim ArParam As ArrayList = New ArrayList()
+            Dim ArTblNm As ArrayList = New ArrayList()
+            Dim strparam As String = ""
+            ArSQL.Add("sp_FA_01071_S_Branch")
+            ArParam.Add(strparam)
+            ArTblNm.Add("Branch")
+            ArSQL.Add("sp_FA_01072_S_VoucherTypes")
+            ArParam.Add(strparam)
+            ArTblNm.Add("VoucherTypes")
+
+            modRights.sb_RightsProc(ArSQL, ArTblNm, ArParam, dbac.ModuleId, Session("empid"))
+
+            ArSQL.Add("SP_FA_01076_S_ChequeType")
+            ArParam.Add(strparam)
+            ArTblNm.Add("ChequeType")
+            If (hidid.Value <> "0" And Not Session("Voucherflag") Is Nothing) Then
+                strparam = dbac.fn_concat("FA_VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, hidid.Value, 0)
+                ArSQL.Add("SP_FA_01077_S_Voucher")
+                ArTblNm.Add("Vouchers")
+                ArParam.Add(strparam)
+            End If
+
+            ds = dbac.fn_sp_DataSetTblNm(ArSQL, ArParam, ArTblNm)
+            If Not ds Is Nothing Then
+                sb_Rights()
+                If (Not Page.IsPostBack) Then
+                    dbac.sb_SelectInAssign_SI(cboBranch, "Name", "BranchID", ds.Tables("Branch"))
+                    dbac.sb_SelectInAssign_SI(cboVoucherType, "Name", "FA_VoucherTypeID", ds.Tables("VoucherTypes"))
+                    dbac.sb_SelectInAssign_SI(cboChequeType, "Name", "ID", ds.Tables("ChequeType"))
+                    Dim lst As New ListItem
+                    lst = New ListItem("{General}", 0)
+                    cboBranch.Items.Add(lst)
+                End If
+            End If
+
+            ScriptManager1.SetFocus(cboVoucherType)
+            If (hidid.Value <> "0" And Not Session("Voucherflag") Is Nothing) Then
+                If ds.Tables("Vouchers").Rows.Count > 0 Then
+                    Dim intBaLedID As Int16 'Base_LedgerTypeID
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("FA_BranchID")) Then
+                        cboBranch.SelectedValue = ds.Tables("Vouchers").Rows(0)("FA_BranchID")
+                        cboBranch.Enabled = False
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("FA_VoucherTypeID")) Then
+                        cboVoucherType.SelectedValue = ds.Tables("Vouchers").Rows(0)("FA_VoucherTypeID")
+                        cboVoucherType.Enabled = False
+                        Dim strsplit() As String
+
+                        strsplit = ds.Tables("Vouchers").Rows(0)("FA_VoucherTypeID").ToString.Split(":")
+                        intBaLedID = CInt(strsplit(0))
+                        If intBaLedID = 1 Or intBaLedID = 2 Then
+                            btnOtherInfo.Style.Add("display", "table-cell")
+                            'If ds.Tables("Vouchers1").Rows.Count = 2 Then
+                            '    divPayInfo.Style.Add("display", "table-cell")
+                            'End If
+                        End If
+                        If CInt(strsplit(0)) = 1 Or CInt(strsplit(0)) = 2 Or CInt(strsplit(0)) = 5 Or CInt(strsplit(0)) = 6 Or CInt(strsplit(0)) = 1012 Or CInt(strsplit(0)) = 1013 Then
+                            Me.RegisterStartupScript("Print", "<script language='javascript'>fnPrint();</script>")
+                        End If
+                        'Me.RegisterStartupScript("Print", "<script language='javascript'>fnPrint();</script>")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("VoucherNo")) Then
+                        txtVoucherNo.Text = ds.Tables("Vouchers").Rows(0)("VoucherNo")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("Reference")) Then
+                        txtRef.Text = ds.Tables("Vouchers").Rows(0)("Reference")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("VoucherDate")) Then
+                        txtDate.Text = Format(ds.Tables("Vouchers").Rows(0)("VoucherDate"), "dd-MMM-yyyy")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("Reconsiled")) Then
+                        If ds.Tables("Vouchers").Rows(0)("Reconsiled") = 1 Then
+                            lblReconsileDate.Style.Add("display", "table-cell")
+                            lblReconsileDate.Text += Format(ds.Tables("Vouchers").Rows(0)("Date"), "dd-MMM-yyyy")
+                            divdt.Style.Add("display", "none")
+                        End If
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("Narration")) Then
+                        txtNarration.Text = ds.Tables("Vouchers").Rows(0)("Narration")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("AffectsBalance")) Then
+                        Dim bolAffB As Boolean
+                        bolAffB = ds.Tables("Vouchers").Rows(0)("AffectsBalance")
+                        If bolAffB = True Then
+                            'chkAffectsBalance.Checked = True
+                        Else
+                            'chkAffectsBalance.Checked = False
+                        End If
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("FromTo")) Then
+                        txtPaidTo.Text = ds.Tables("Vouchers").Rows(0)("FromTo")
+                    End If
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("FromTo")) Then
+                        txtPaidToCash.Text = ds.Tables("Vouchers").Rows(0)("FromTo")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("External")) Then
+                        Dim intExternal As Integer = 0
+                        intExternal = ds.Tables("Vouchers").Rows(0)("External")
+                        If intExternal = 1 Then
+
+                            Dim btnupdate As HtmlInputButton = CType(AMDVC.FindControl("btnMod"), HtmlInputButton)
+                            Dim btndelete As HtmlInputButton = CType(AMDVC.FindControl("btnDel"), HtmlInputButton)
+                            btndelete.Disabled = True
+                            btnupdate.Disabled = True
+
+                        End If
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("ChequeType")) Then
+                        Dim strCheqType As Int16 = ds.Tables("Vouchers").Rows(0)("ChequeType")
+                        If strCheqType > 1 Then
+
+                            If intBaLedID = 1 Or intBaLedID = 2 Then
+                                If ds.Tables("Vouchers1").Rows.Count = 2 Then
+                                    divPayInfo.Style.Add("display", "table-cell")
+                                End If
+                            End If
+                        End If
+                        cboChequeType.SelectedValue = ds.Tables("Vouchers").Rows(0)("ChequeType")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("ChequeNo")) Then
+                        txtCheqNo.Text = ds.Tables("Vouchers").Rows(0)("ChequeNo")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("ChequeDate")) Then
+                        txtDated.Text = Format(ds.Tables("Vouchers").Rows(0)("ChequeDate"), "dd-MMM-yyyy")
+                    End If
+
+                    If Not IsDBNull(ds.Tables("Vouchers").Rows(0)("External")) Then
+                        Dim intExternal As Integer
+                        intExternal = ds.Tables("Vouchers").Rows(0)("External")
+                        If intExternal = 1 Then
+                            Dim btnUpdate As HtmlInputButton = CType(AMDVC.FindControl("btnMod"), HtmlInputButton)
+                            Dim btnDelete As HtmlInputButton = CType(AMDVC.FindControl("btnDel"), HtmlInputButton)
+                            btnUpdate.Disabled = True
+                            btnDelete.Disabled = True
+                        End If
+                    End If
+
+                End If
+
+            End If
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Sub sb_Rights()
+        Try
+            If (ds.Tables("ModulesUserRights").Rows.Count > 0) Then
+                dbac.ModuleName = ds.Tables("ModulesUserRights").Rows(0)("Name")
+                Me.Title = ds.Tables("ModulesUserRights").Rows(0)("PageTitle")
+            End If
+
+            If (Session("isSupervisor") = False) Then
+                If (ds.Tables("ModulesUserRights1").Rows.Count = 0 And ds.Tables("ModulesUserRights2").Rows.Count = 0) Then
+                    Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+                End If
+            End If
+
+            'If (ds.Tables("ModulesUserRights1").Rows.Count = 0 And ds.Tables("ModulesUserRights2").Rows.Count = 0) Then
+            '    Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+            'End If
+
+            Dim HidRights As HiddenField = CType(AMDVC.FindControl("hid_Rights"), HiddenField)
+            HidRights.Value = dbac.fn_Get2DTString(ds.Tables("ModulesUserRights"), ds.Tables("ModulesUserRights1"), ds.Tables("ModulesUserRights2"), Session("isSupervisor"))
+            Dim strRights As String = HidRights.Value
+            Dim arRights = strRights.Split("_")
+            Dim strDateRights As String = arRights(ConfigurationManager.AppSettings("dtRightsIndex"))
+            'If (strDateRights.ToLower = "y") Then
+            '    divdt.Style.Add("Display", "table-cell")
+            'Else
+            '    divdt.Style.Add("Display", "none")
+            'End If
+            If (HidRights.Value.Trim = "") Then
+                If (HidRights.Value.Trim = "" Or HidRights.Value.ToUpper = ConfigurationManager.AppSettings("ErrorString")) Then
+                    Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+                End If
+            End If
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Sub sb_ModuleDet()
+        dbac.ModuleId = ModuleRights.ModuleEnumtype.VOUCHER
+        Dim strpath As String = Request.CurrentExecutionFilePath.ToString
+        dbac.ModuleURL = strpath.Substring(strpath.LastIndexOf("/") + 1)
+    End Sub
+
+    Protected Sub btnOtherInfo_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnOtherInfo.Click
+
+    End Sub
+    Sub sb_loadGrid(ByVal sender As Object, ByVal e As EventArgs) Handles hidGridFill.ValueChanged
+        Dim dt As New DataTable
+           Try
+            If Not (HttpContext.Current.Session("SessVOCType") Is Nothing) Then
+                dt = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            End If
+            If Not (HttpContext.Current.Session("FillGridret") Is Nothing) Then
+
+                Dim strret As String = HttpContext.Current.Session("FillGridret")
+                Dim strLedSplit() As String = strret.Split(":")
+                Dim i As Int16
+
+                If strLedSplit(3) = 1 Then
+                    hiddiv.Value = 1
+                    UpdatePanelHidden.Update()
+                End If
+                If strLedSplit(3) = 2 Then
+                    hiddiv.Value = 2
+                    UpdatePanelHidden.Update()
+                End If
+                Dim strCurrentMode = ConfigurationManager.AppSettings("ModeFlagNm") & "='X'"
+                dt.AcceptChanges()
+
+                Dim dr As DataRow = dt.NewRow()
+                dr("ACType") = strLedSplit(5)
+                dr("ACType_id") = strLedSplit(6)
+                dr("LedgerName") = strLedSplit(7)
+                dr("LedgerID") = strLedSplit(2)
+                dr("BaseLedgerID") = strLedSplit(3)
+                dr("FA_VoucherDetailsID") = 0
+                dr("Debit") = 0
+                dr("Credit") = 0
+                dr("Closing") = 0
+                dr("ICURRENT_AMD") = "I"
+                dt.Rows.Add(dr)
+                dt.AcceptChanges()
+                If (dt.Rows.Count >= 1) Then
+                    Dim drDel() As DataRow
+                    drDel = dt.Select(strCurrentMode)
+                    If (drDel.Length >= 1) Then
+                        For i = 0 To drDel.Length - 1
+                            Dim delIndex As Int16 = dt.Rows.IndexOf(drDel(i))
+                            dt.Rows(delIndex).Delete()
+                        Next
+                    End If
+                    dt.AcceptChanges()
+                End If
+                HttpContext.Current.Session("SessVOCType") = dt
+            End If
+            Me.THIRDLEVEL.gridFill()
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Public Sub sessionclear(ByVal sender As Object, ByVal e As EventArgs) Handles hidSessclr.ValueChanged
+        Try
+            Session("Voucherflag") = Nothing
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            hidmode.Value = Session("Voucherflag")
+            Session("SessVOCTypeID") = Nothing
+            If Not (Session("SessVOCType") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("SessVOCType"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("SessVOCType") = dt
+            End If
+            Me.THIRDLEVEL.gridFill()
+            Me.THIRDLEVEL.sb_ctrlEnable()
+            lblReconsileDate.Text = ""
+            lblReconsileDate.Style.Add("display", "none")
+
+            'lblhead.Text = ""
+            'divPayInfo.Attributes.Add("display", "none")
+            'divPaid.Attributes.Add("display", "none")
+            'divPayInfo.Style.Add("display", "none")
+            'divPaid.Style.Add("display", "none")
+            ' divPayInfo.Visible = False
+            ScriptManager1.SetFocus(cboVoucherType)
+        Catch ex As Exception
+            Dim lblerrmsg As Label = CType(THIRDLEVEL.FindControl("lblerrmsg"), Label)
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+    Sub sb_GridClear(ByVal sender As Object, ByVal e As EventArgs) Handles hidSessGridClr.ValueChanged
+        Session("SessVOCTypeID") = Nothing
+        If Not (Session("SessVOCType") Is Nothing) Then
+            Dim dt As DataTable
+            dt = CType(Session("SessVOCType"), DataTable)
+            dt.Rows.Clear()
+            dt.AcceptChanges()
+            Session("SessVOCType") = dt
+        End If
+        Me.THIRDLEVEL.gridFill()
+        Me.THIRDLEVEL.sb_ctrlEnable()
+    End Sub
+End Class

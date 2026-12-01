@@ -1,0 +1,660 @@
+Imports Microsoft.VisualBasic
+Imports System.Data
+Public Class Grid_Voucher
+    Implements ITIdeaGRIDEvents
+
+    Dim dbac As New DBAccess.DBAccess
+    Dim ParentObj As Object
+    Dim objSL As Object
+    Dim lblerrmsg1 As Label
+    Dim usrctrThirdLevel As New UserControl
+    Dim usrctrlSecondLevel As New usrctrl_IdeaGridVer21
+    Dim lblerrmsg As Label
+    Dim objGridGen As New GridGen
+    Dim ds As DataSet
+    Public Sub DisabledGridAdd()
+        Try
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            Dim lblerrmsg As Label = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+            Dim btnGridAdd As Button = CType(usrctrlSecondLevel.FindControl("GridView_btnAdd"), Button)
+            Dim btnGridClear As Button = CType(usrctrlSecondLevel.FindControl("btnClear"), Button)
+            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 1).HeaderStyle.CssClass = "viscol"
+            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 1).ItemStyle.CssClass = "viscol"
+            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 1).FooterStyle.CssClass = "viscol"
+            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 2).HeaderStyle.CssClass = "viscol"
+            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 2).ItemStyle.CssClass = "viscol"
+            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 2).FooterStyle.CssClass = "viscol"
+            btnGridAdd.Style.Add("display", "table-cell")
+            btnGridClear.Style.Add("display", "table-cell")
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Public Sub AfterColumnUpdate(ByVal intRow As Short, ByVal intCol As Short, ByVal Value As String) Implements ITIdeaGRIDEvents.AfterColumnUpdate
+
+    End Sub
+
+    Public Sub AfterGridLoad(ByRef bolAfterGridLoadCancel As Boolean) Implements ITIdeaGRIDEvents.AfterGridLoad
+        Try
+
+            Dim inti As Integer
+            Dim strData As String = ""
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            Dim lblerrmsg As Label = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+            Dim hid_div As HtmlInputHidden = CType(ParentObj.Parent.FindControl("hiddiv"), HtmlInputHidden)
+            Dim dt As New DataTable
+            dt = CType(HttpContext.Current.Session("SessAdhocStockIN"), DataTable)
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim btnGridAdd As Button = CType(usrctrlSecondLevel.FindControl("GridView_btnAdd"), Button)
+            Dim btnGridClear As Button = CType(usrctrlSecondLevel.FindControl("btnClear"), Button)
+            Dim btnpopup As Button = CType(headerRow.FindControl("btn_item"), Button)
+            Dim ID As String = HttpContext.Current.Request.QueryString("ID")
+            If Not ID Is Nothing Then
+                If (ID <> "0" And Not HttpContext.Current.Session("Voucherflag") Is Nothing) Then
+
+                    Dim astrData As New ArrayList
+                    Dim astrSql As New ArrayList
+                    Dim astrNme As New ArrayList
+
+                    astrData.Add(dbac.fn_concat("FA_VoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, ID, 0))
+                    astrSql.Add("SP_FA_01077_S_Voucher")
+                    astrNme.Add("Voucher")
+
+                    ds = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
+                    If Not ds Is Nothing Then
+                        dt = ds.Tables("Voucher1")
+
+                        For inti = 0 To dt.Rows.Count - 1
+                            hid_div.Value = dt.Rows(inti)("BaseLedgerID")
+                            If hid_div.Value = 1 Or hid_div.Value = 2 Then
+                                Exit For
+                            End If
+                        Next
+
+                        For inti = 0 To dt.Rows.Count - 1
+                            strData = dbac.fn_concat("CompanyID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("companyid"), 1)
+                            strData &= dbac.fn_concat("Year", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("FinYear"), 1)
+                            strData &= dbac.fn_concat("LedgerID", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, dt.Rows(inti)("LedgerID"), 1)
+                            strData &= dbac.fn_concat("FA_BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, HttpContext.Current.Session("Branchid"), 0)
+                            astrData.Add(strData)
+                            astrSql.Add("SP_FA_01086_Closing")
+                            astrNme.Add("ClosingBal" & CStr(inti))
+                        Next
+
+                        ds = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
+
+                        If Not ds Is Nothing Then
+
+                            For inti = 0 To dt.Rows.Count - 1
+                                If ds.Tables("ClosingBal" & CStr(inti)).Rows.Count > 0 Then
+                                    If dt.Rows(inti)("ACType_id") = "1" Then
+                                        If ds.Tables("ClosingBal" & CStr(inti)).Rows(0)("Amount") < 0 Then
+                                            dt.Rows(inti)("Closing") = Math.Abs(CDbl(ds.Tables("ClosingBal" & CStr(inti)).Rows(0)("Amount")) * -1)
+                                        Else
+                                            dt.Rows(inti)("Closing") = Math.Abs(CDbl(ds.Tables("ClosingBal" & CStr(inti)).Rows(0)("Amount")))
+                                        End If
+                                    Else
+                                        If ds.Tables("ClosingBal" & CStr(inti)).Rows(0)("Amount") < 0 Then
+                                            dt.Rows(inti)("Closing") = Math.Abs(CDbl(ds.Tables("ClosingBal" & CStr(inti)).Rows(0)("Amount")) * -1)
+                                        Else
+                                            dt.Rows(inti)("Closing") = Math.Abs(CDbl(ds.Tables("ClosingBal" & CStr(inti)).Rows(0)("Amount")))
+                                        End If
+                                    End If
+                                End If
+                            Next
+                        End If
+
+                        'For inti = 0 To dt.Rows.Count - 1
+                        '    If dt.Rows(inti)("Amount") < 0 Then
+                        '        dt.Rows(inti)("Credit") = Math.Abs(dt.Rows(inti)("Amount"))
+                        '        dt.Rows(inti)("ACType") = "CR"
+                        '        dt.Rows(inti)("ACType_id") = 1
+                        '    Else
+                        '        dt.Rows(inti)("Debit") = dt.Rows(inti)("Amount")
+                        '        dt.Rows(inti)("ACType") = "DR"
+                        '        dt.Rows(inti)("ACType_id") = 2
+                        '    End If
+                        'Next
+                        'dt.AcceptChanges()
+                        HttpContext.Current.Session("SessVOCType") = dt
+
+                        If CInt(ds.Tables("Voucher").Rows(0)("External")) = 1 Then
+                            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 1).HeaderStyle.CssClass = "hiddencol"
+                            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 1).ItemStyle.CssClass = "hiddencol"
+                            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 1).FooterStyle.CssClass = "hiddencol"
+                            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 2).HeaderStyle.CssClass = "hiddencol"
+                            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 2).ItemStyle.CssClass = "hiddencol"
+                            GVIdeaGrid.Columns(GVIdeaGrid.Columns.Count - 2).FooterStyle.CssClass = "hiddencol"
+                            btnGridAdd.Style.Add("display", "none")
+                            btnGridClear.Style.Add("display", "none")
+                            btnpopup.Style.Add("display", "none")
+                        End If
+
+                        '
+                        usrctrlSecondLevel.GridViewDataBind("SessVOCType")
+
+                        'For inti = 0 To dt.Rows.Count - 1
+                        '    If CDbl(dt.Rows(inti)("Debit")) = 0 Then
+                        '        dt.Rows(inti)("Debit") = ""
+                        '    End If
+                        '    If CDbl(dt.Rows(inti)("Credit")) = 0 Then
+                        '        dt.Rows(inti)("Credit") = ""
+                        '    End If
+                        'Next
+                        dt.AcceptChanges()
+                        HttpContext.Current.Session("SessVOCType") = dt
+                        objGridGen.sb_FocusDDL("txt_LedgerName", ParentObj, usrctrlSecondLevel)
+
+                    End If
+                End If
+            End If
+
+            If (GVIdeaGrid.Rows.Count >= 1) Then
+                usrctrlSecondLevel.GridHeader()
+            End If
+            loadDropdown()
+
+            'objGridGen.sbSelectMaxUomScale("SessAdhocStockIN", usrctrThirdLevel)
+        Catch ex As Exception
+            lblerrmsg1.Text = ex.Message
+        End Try
+    End Sub
+
+    Public Sub AfterRowAdd(ByVal intRowIndex As Short) Implements ITIdeaGRIDEvents.AfterRowAdd
+
+        Try
+            Dim intIndex As Integer
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim AMDVC As UserControl
+            Dim dt As New DataTable
+            AMDVC = ParentObj.Parent.FindControl("AMDVC")
+            Dim hid_BaseLedgerID As HiddenField = CType(headerRow.FindControl("txt_BaseLedgerID"), HiddenField)
+            Dim hiddiv As HtmlInputHidden = CType(ParentObj.Parent.FindControl("hiddiv"), HtmlInputHidden)
+            Dim uplhid As UpdatePanel = CType(ParentObj.Parent.FindControl("UpdatePanelHidden"), UpdatePanel)
+            dt = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            For intIndex = 0 To dt.Rows.Count - 1
+                If dt.Rows(intIndex)("Debit") = "" Then
+                    dt.Rows(intIndex)("Debit") = "0.00"
+                End If
+                If dt.Rows(intIndex)("Credit") = "" Then
+                    dt.Rows(intIndex)("Credit") = "0.00"
+                End If
+            Next
+
+            hid_BaseLedgerID.Value = ""
+            hid_BaseLedgerID.Value = dt.Rows(intRowIndex)("BaseLedgerID")
+            If hid_BaseLedgerID.Value = 1 Then
+                hiddiv.Value = 1
+                uplhid.Update()
+            End If
+            If hid_BaseLedgerID.Value = 2 Then
+                hiddiv.Value = 2
+                uplhid.Update()
+            End If
+            loadDropdown()
+            objGridGen.sb_FocusDDL("txt_LedgerName", ParentObj, usrctrlSecondLevel)
+            'objGridGen.sbSelectMaxUomScale("SessVOCType", usrctrThirdLevel)
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+
+
+    End Sub
+
+    Public Sub AfterRowDelete(ByVal RowIndex As Short) Implements ITIdeaGRIDEvents.AfterRowDelete
+        Try
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim AMDVC As UserControl
+            Dim dt As New DataTable
+            AMDVC = ParentObj.Parent.FindControl("AMDVC")
+            Dim hiddiv As HtmlInputHidden = CType(ParentObj.Parent.FindControl("hiddiv"), HtmlInputHidden)
+            Dim hid_BaseLedgerID As HiddenField = CType(headerRow.FindControl("txt_BaseLedgerID"), HiddenField)
+            Dim uplhid As UpdatePanel = CType(ParentObj.Parent.FindControl("UpdatePanelHidden"), UpdatePanel)
+            dt = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            Dim dvRow() As DataRow
+            dvRow = dbac.fn_UpdateDetail_Dt_X(dt)
+            If dvRow.Length > 0 Then
+
+                hid_BaseLedgerID.Value = ""
+                If RowIndex = 0 Then
+                    hid_BaseLedgerID.Value = dt.Rows(RowIndex)("BaseLedgerID")
+                Else
+                    hid_BaseLedgerID.Value = dt.Rows(RowIndex - 1)("BaseLedgerID")
+                End If
+
+                If hid_BaseLedgerID.Value = 1 Then
+                    hiddiv.Value = 1
+                    uplhid.Update()
+                End If
+                If hid_BaseLedgerID.Value = 2 Then
+                    hiddiv.Value = 2
+                    uplhid.Update()
+                End If
+            End If
+
+            objGridGen.sb_FocusDDL("txt_LedgerName", ParentObj, usrctrlSecondLevel)
+            'objGridGen.sbSelectMaxUomScale("SessVOCType", usrctrThirdLevel)
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+
+
+    End Sub
+
+    Public Sub AfterRowEdit(ByVal intRow As Short) Implements ITIdeaGRIDEvents.AfterRowEdit
+        Try
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+
+            Dim dtDCret As DataTable = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim txt_Debit As TextBox
+            Dim txt_Credit As TextBox
+            Dim ddACType As DropDownList
+            ddACType = CType(headerRow.FindControl("dd_ACTypeId"), DropDownList)
+            txt_Debit = CType(headerRow.FindControl("txt_Debit"), TextBox)
+            txt_Credit = CType(headerRow.FindControl("txt_Credit"), TextBox)
+            If dtDCret.Rows(intRow)("ACType_Id") = 1 Then
+                txt_Debit.Enabled = False
+                txt_Credit.Enabled = True
+                ddACType.Attributes.Add("disabled", "table-cell")
+            End If
+            If dtDCret.Rows(intRow)("ACType_Id") = 2 Then
+                txt_Debit.Enabled = True
+                txt_Credit.Enabled = False
+                ddACType.Attributes.Add("disabled", "table-cell")
+            End If
+            If CDbl(dtDCret.Rows(intRow)("Debit")) = 0 Then
+                txt_Debit.Text = ""
+            End If
+            If CDbl(dtDCret.Rows(intRow)("Credit")) = 0 Then
+                txt_Credit.Text = ""
+            End If
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+
+    End Sub
+
+    Public Sub AfterRowUpdate(ByVal intRow As Short) Implements ITIdeaGRIDEvents.AfterRowUpdate
+        objGridGen.sb_FocusDDL("txt_LedgerName", ParentObj, usrctrlSecondLevel)
+        'objGridGen.sbSelectMaxUomScale("SessVOCType", usrctrThirdLevel)
+    End Sub
+
+    Public Sub BeforeColumnEdit(ByVal intRow As Short, ByVal intCol As Short, ByRef Value As String) Implements ITIdeaGRIDEvents.BeforeColumnEdit
+
+    End Sub
+
+    Public Sub BeforeColumnUpdate(ByVal intRow As Short, ByVal intCol As Short, ByRef Value As String) Implements ITIdeaGRIDEvents.BeforeColumnUpdate
+
+    End Sub
+
+    Public Sub BeforeRowAdd(ByVal intRow As Short, ByRef Cancel As Boolean) Implements ITIdeaGRIDEvents.BeforeRowAdd
+        Try
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim dd_Actype As DropDownList
+            Dim dd_Actype_ID As HiddenField
+            Dim hid_LedgerID As HiddenField
+            Dim txt_Debit As TextBox
+            Dim txt_Credit As TextBox
+            dd_Actype = CType(headerRow.FindControl("dd_ACTypeId"), DropDownList)
+            dd_Actype_ID = CType(headerRow.FindControl("dd_ACType_Id"), HiddenField)
+            hid_LedgerID = CType(headerRow.FindControl("txt_LedgerID"), HiddenField)
+            txt_Debit = CType(headerRow.FindControl("txt_Debit"), TextBox)
+            txt_Credit = CType(headerRow.FindControl("txt_Credit"), TextBox)
+            Dim txtClosing As TextBox = CType(headerRow.FindControl("txt_Closing"), TextBox)
+            Dim dt As DataTable = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            Dim dr() As DataRow
+            dr = dt.Select("LedgerID=" & hid_LedgerID.Value)
+            If (dr.Length >= 1) Then
+                Cancel = False
+                lblerrmsg.Text = "Ledger - Duplication"
+            End If
+
+            If txt_Debit.Text = "" Then
+                txt_Debit.Text = "0.00"
+            End If
+            If txt_Credit.Text = "" Then
+                txt_Credit.Text = "0.00"
+            End If
+            If txtClosing.Text = "" Then
+                txtClosing.Text = "0.00"
+            End If
+        Catch ex As Exception
+            lblerrmsg1.Text = ex.Message
+        End Try
+    End Sub
+
+    Public Sub BeforeRowDelete(ByVal intRow As Short, ByRef Cancel As Boolean) Implements ITIdeaGRIDEvents.BeforeRowDelete
+        Cancel = True
+    End Sub
+
+    Public Sub BeforeRowEdit(ByVal intRow As Short, ByRef Cancel As Boolean) Implements ITIdeaGRIDEvents.BeforeRowEdit
+        Try
+            Cancel = True
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+
+            Dim dtDCret As DataTable = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim txt_Debit As TextBox
+            Dim txt_Credit As TextBox
+            Dim ddACType As DropDownList
+            ddACType = CType(headerRow.FindControl("dd_ACTypeId"), DropDownList)
+            txt_Debit = CType(headerRow.FindControl("txt_Debit"), TextBox)
+            txt_Credit = CType(headerRow.FindControl("txt_Credit"), TextBox)
+            If dtDCret.Rows(intRow)("ACType_Id") = 1 Then
+                txt_Debit.Enabled = False
+                txt_Credit.Enabled = True
+                'ddACType.Attributes.Add("disabled", "none")
+                objGridGen.sb_FocusTxt("txt_Credit", ParentObj, usrctrlSecondLevel)
+            End If
+            If dtDCret.Rows(intRow)("ACType_Id") = 2 Then
+                txt_Debit.Enabled = True
+                txt_Credit.Enabled = False
+                'ddACType.Attributes.Add("disabled", "none")
+                objGridGen.sb_FocusTxt("txt_Debit", ParentObj, usrctrlSecondLevel)
+            End If
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Public Sub BeforeRowUpdate(ByVal intRow As Short, ByRef Cancel As Boolean) Implements ITIdeaGRIDEvents.BeforeRowUpdate
+        Try
+
+            Cancel = True
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim txt_Debit As TextBox
+            Dim txt_Credit As TextBox
+            txt_Debit = CType(headerRow.FindControl("txt_Debit"), TextBox)
+            txt_Credit = CType(headerRow.FindControl("txt_Credit"), TextBox)
+            Dim txtClosing As TextBox = CType(headerRow.FindControl("txt_Closing"), TextBox)
+            If txt_Debit.Text = "" Then
+                txt_Debit.Text = "0.00"
+            End If
+            If txt_Credit.Text = "" Then
+                txt_Credit.Text = "0.00"
+            End If
+            If txtClosing.Text = "" Then
+                txtClosing.Text = "0.00"
+            End If
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Public Sub ControlClear(ByRef Cancel As Boolean) Implements ITIdeaGRIDEvents.ControlClear
+        Try
+            'If Cancel = False Then
+            Cancel = False
+            'Else
+            'Cancel = True
+            'End If
+
+
+            Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+            lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+
+            Dim ddACType As DropDownList
+            Dim ddACType_id As HiddenField
+            Dim hid_LedgerID As HiddenField
+            Dim hid_BaseLedgerID As HiddenField
+            Dim hid_FAVoucherTypeID As HiddenField
+            Dim txt_Debit As TextBox
+            Dim txt_Credit As TextBox
+            Dim txt_Closing As TextBox
+            Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+            Dim AMDVC As UserControl
+            AMDVC = ParentObj.Parent.FindControl("AMDVC")
+            ddACType = CType(headerRow.FindControl("dd_ACTypeId"), DropDownList)
+            ddACType_id = CType(headerRow.FindControl("dd_ACType_Id"), HiddenField)
+            hid_LedgerID = CType(headerRow.FindControl("txt_LedgerID"), HiddenField)
+            hid_BaseLedgerID = CType(headerRow.FindControl("txt_BaseLedgerID"), HiddenField)
+            hid_FAVoucherTypeID = CType(headerRow.FindControl("txt_FA_VoucherTypeID"), HiddenField)
+            txt_Debit = CType(headerRow.FindControl("txt_Debit"), TextBox)
+            txt_Credit = CType(headerRow.FindControl("txt_Credit"), TextBox)
+            txt_Closing = CType(headerRow.FindControl("txt_Closing"), TextBox)
+            Dim txtLedger As Usr_Ctrl_SearchListVer2 = CType(headerRow.FindControl("txt_LedgerName"), Usr_Ctrl_SearchListVer2)
+            ddACType.Items.Clear()
+            ddACType.Enabled = True
+            txtLedger.UsrCtrlText = ""
+            txtLedger.UsrCtrlValue = ""
+            txtLedger.UsrCtrl_AcceptChanges()
+            hid_LedgerID.Value = "0"
+            hid_FAVoucherTypeID.Value = "0"
+            hid_BaseLedgerID.Value = "0"
+            txt_Debit.Text = ""
+            txt_Credit.Text = ""
+            txt_Closing.Text = ""
+            loadDropdown()
+            'ddACType.Style.Add("disabled", "none")
+            objGridGen.sb_FocusDDL("txt_LedgerName", ParentObj, usrctrlSecondLevel)
+            'objGridGen.sbSelectMaxUomScale("SessVOCType", usrctrThirdLevel)
+            ddACType.Attributes.Remove("disabled")
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+
+
+    End Sub
+
+    Public Function fnSessionNm() As String Implements ITIdeaGRIDEvents.fnSessionNm
+        Return "SessVOCType"
+    End Function
+
+    Public Sub GetParentObj(ByRef varParentObj As System.Web.UI.Control) Implements ITIdeaGRIDEvents.GetParentObj
+        ParentObj = varParentObj
+        usrctrThirdLevel = CType(ParentObj.FindControl("ThirdLevel"), UserControl)
+        usrctrlSecondLevel = CType(usrctrThirdLevel.FindControl("Secondlevel"), usrctrl_IdeaGridVer21)
+    End Sub
+
+    Public Sub GridFill() Implements ITIdeaGRIDEvents.GridFill
+
+        Dim dt As New DataTable
+        Dim hiddiv As HtmlInputHidden = CType(ParentObj.Parent.FindControl("hiddiv"), HtmlInputHidden)
+        Dim UpdatePanelHidden As UpdatePanel = CType(ParentObj.Parent.FindControl("UpdatePanelHidden"), UpdatePanel)
+        Try
+            'If Not (HttpContext.Current.Session("SessVOCType") Is Nothing) Then
+            '    dt = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+            'End If
+            'If Not (HttpContext.Current.Session("FillGridret") Is Nothing) Then
+
+            '    Dim strret As String = HttpContext.Current.Session("FillGridret")
+            '    Dim strLedSplit() As String = strret.Split(":")
+            '    Dim i As Int16
+
+            '    If strLedSplit(3) = 1 Then
+            '        hiddiv.Value = 1
+            '        UpdatePanelHidden.Update()
+            '    End If
+            '    If strLedSplit(3) = 2 Then
+            '        hiddiv.Value = 2
+            '        UpdatePanelHidden.Update()
+            '    End If
+            '    Dim strCurrentMode = ConfigurationManager.AppSettings("ModeFlagNm") & "='X'"
+            '    dt.AcceptChanges()
+
+            '    Dim dr As DataRow = dt.NewRow()
+            '    dr("ACType") = strLedSplit(5)
+            '    dr("ACType_id") = strLedSplit(6)
+            '    dr("LedgerName") = strLedSplit(7)
+            '    dr("LedgerID") = strLedSplit(2)
+            '    dr("BaseLedgerID") = strLedSplit(3)
+            '    dr("FA_VoucherDetailsID") = 0
+            '    dr("Debit") = 0
+            '    dr("Credit") = 0
+            '    dr("Closing") = 0
+            '    dr("ICURRENT_AMD") = "I"
+            '    dt.Rows.Add(dr)
+            '    dt.AcceptChanges()
+            '    If (dt.Rows.Count >= 1) Then
+            '        Dim drDel() As DataRow
+            '        drDel = dt.Select(strCurrentMode)
+            '        If (drDel.Length >= 1) Then
+            '            For i = 0 To drDel.Length - 1
+            '                Dim delIndex As Int16 = dt.Rows.IndexOf(drDel(i))
+            '                dt.Rows(delIndex).Delete()
+            '            Next
+            '        End If
+            '        dt.AcceptChanges()
+            '    End If
+            '    HttpContext.Current.Session("SessVOCType") = dt
+            'End If
+            loadDropdown()
+            DisabledGridAdd()
+            objGridGen.sb_FocusDDL("txt_LedgerName", ParentObj, usrctrlSecondLevel)
+            'objGridGen.sbSelectMaxUomScale("SessVOCType", usrctrThirdLevel)
+
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+
+
+    End Sub
+
+    Public Sub loadDropdown() Implements ITIdeaGRIDEvents.loadDropdown
+        Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+        lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+        Dim headerRow As GridViewRow = GVIdeaGrid.HeaderRow
+
+        Dim dt As DataTable
+        Dim ddACType As DropDownList = CType(headerRow.FindControl("dd_ACTypeId"), DropDownList)
+        Dim ddACType_ID As HiddenField = CType(headerRow.FindControl("dd_ACType_Id"), HiddenField)
+        Dim hid_Debit As HtmlInputHidden = CType(ParentObj.Parent.FindControl("hidDebit"), HtmlInputHidden)
+        Dim hid_Credit As HtmlInputHidden = CType(ParentObj.Parent.FindControl("hidCredit"), HtmlInputHidden)
+        Dim uplhid As UpdatePanel = CType(ParentObj.Parent.FindControl("UpdatePanelHidden"), UpdatePanel)
+        Dim txtDebit As TextBox = CType(headerRow.FindControl("txt_Debit"), TextBox)
+        Dim txtCredit As TextBox = CType(headerRow.FindControl("txt_Credit"), TextBox)
+        Dim txtClosing As TextBox = CType(headerRow.FindControl("txt_Closing"), TextBox)
+        Dim inti As Int16
+        Dim intACType As Int16 = 0
+        Dim intAmount As Double = 0
+        Dim intCRAmt, intDRAmt As Double
+        Dim lstACT As New ListItem
+        lstACT = New ListItem("CR", 1)
+        ddACType.Items.Add(lstACT)
+        lstACT = New ListItem("DB", 2)
+        ddACType.Items.Add(lstACT)
+        ddACType.SelectedValue = 1
+        ddACType_ID.Value = 1
+        dt = CType(HttpContext.Current.Session("SessVOCType"), DataTable)
+        If dt.Rows.Count >= 1 Then
+            If Not IsDBNull(dt.Rows(dt.Rows.Count - 1).Item("ACType_id")) Then
+                intACType = CInt(dt.Rows(dt.Rows.Count - 1).Item("ACType_id"))
+            End If
+            For inti = 0 To dt.Rows.Count - 1
+                If Not IsDBNull(dt.Rows(inti).Item("Credit")) Then
+                    If dt.Rows(inti).Item("Credit") = "" Then
+                        intCRAmt += 0
+                    Else
+                        intCRAmt += Math.Round(CDec(dt.Rows(inti).Item("Credit")), 2)
+                    End If
+                End If
+                If Not IsDBNull(dt.Rows(inti).Item("Debit")) Then
+                    If dt.Rows(inti).Item("Debit") = "" Then
+                        intDRAmt += 0
+                    Else
+                        intDRAmt += Math.Round(CDec(dt.Rows(inti).Item("Debit")), 2)
+                    End If
+                End If
+            Next
+            hid_Debit.Value = Math.Round(intDRAmt, 2)
+            hid_Credit.Value = Math.Round(intCRAmt, 2)
+            uplhid.Update()
+            intAmount = Math.Round(intCRAmt, 2) - Math.Round(intDRAmt, 2)
+            If intACType = 1 Then
+                If hid_Credit.Value >= hid_Debit.Value Then
+                    ddACType.SelectedIndex = 1
+                    ddACType_ID.Value = 2
+                    If intAmount < 0 Then
+                        txtDebit.Text = Math.Round(intAmount, 2) * -1
+                    Else
+                        txtDebit.Text = Math.Round(intAmount, 2)
+                    End If
+                Else
+                    ddACType.SelectedIndex = 0
+                    ddACType_ID.Value = 1
+                    If intAmount < 0 Then
+                        txtCredit.Text = Math.Round(intAmount, 2) * -1
+                    Else
+                        txtCredit.Text = Math.Round(intAmount, 2)
+                    End If
+                End If
+            Else
+                If hid_Debit.Value >= hid_Credit.Value Then
+                    ddACType.SelectedIndex = 0
+                    ddACType_ID.Value = 1
+                    If intAmount < 0 Then
+                        txtCredit.Text = Math.Round(intAmount, 2) * -1
+                    Else
+                        txtCredit.Text = Math.Round(intAmount, 2)
+                    End If
+                Else
+                    ddACType.SelectedIndex = 1
+                    ddACType_ID.Value = 2
+                    If intAmount < 0 Then
+                        txtDebit.Text = Math.Round(intAmount, 2) * -1
+                    Else
+                        txtDebit.Text = Math.Round(intAmount, 2)
+                    End If
+                End If
+            End If
+            If txtDebit.Text = "0" Then
+                txtDebit.Text = ""
+            End If
+            If txtCredit.Text = "0" Then
+                txtCredit.Text = ""
+            End If
+            If txtClosing.Text = "0" Then
+                txtClosing.Text = ""
+            End If
+        End If
+        ddACType.Attributes.Remove("disabled")
+        Dim btnpopup As Button = CType(headerRow.FindControl("btn_item"), Button)
+        If Not ds Is Nothing Then
+            If CInt(ds.Tables("Voucher").Rows(0)("External")) = 1 Then
+                btnpopup.Style.Add("display", "none")
+            End If
+        End If
+    End Sub
+
+    Public Sub HideCol() Implements ITIdeaGRIDEvents.HideCol
+
+    End Sub
+
+    Public Sub sb_ctrlEnable() Implements ITIdeaGRIDEvents.sb_ctrlEnable
+        Dim gvbtnAdd As Button = CType(usrctrlSecondLevel.FindControl("GridView_btnAdd"), Button)
+        Dim gvbtnUpdate As Button = CType(usrctrlSecondLevel.FindControl("GridView_btnUpdate"), Button)
+        Dim gvbtnClear As Button = CType(usrctrlSecondLevel.FindControl("btnClear"), Button)
+        gvbtnAdd.Visible = True
+        gvbtnUpdate.Visible = False
+        gvbtnClear.Visible = True
+        Dim GVIdeaGrid As GridView = CType(usrctrlSecondLevel.FindControl("GV_IdeaGrid"), GridView)
+        lblerrmsg = CType(usrctrlSecondLevel.FindControl("lblerrmsg"), Label)
+        Dim intIndex As Int16
+        For intIndex = 0 To GVIdeaGrid.Rows.Count - 1
+            GVIdeaGrid.Rows(intIndex).Cells(GVIdeaGrid.Columns.Count - 1).CssClass = "viscol"
+            GVIdeaGrid.Rows(intIndex).Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
+        Next
+        GVIdeaGrid.HeaderRow.Cells(GVIdeaGrid.Columns.Count - 1).CssClass = "viscol"
+        GVIdeaGrid.FooterRow.Cells(GVIdeaGrid.Columns.Count - 1).CssClass = "viscol"
+        GVIdeaGrid.HeaderRow.Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
+        GVIdeaGrid.FooterRow.Cells(GVIdeaGrid.Columns.Count - 2).CssClass = "viscol"
+        gvbtnAdd.CssClass = "btn"
+        gvbtnUpdate.CssClass = "btn"
+        gvbtnClear.CssClass = "btn"
+    End Sub
+End Class

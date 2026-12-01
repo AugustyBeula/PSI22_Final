@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSMRReg" targetNamespace="http://tempuri.org/DSMRReg.xsd" xmlns:mstns="http://tempuri.org/DSMRReg.xsd" xmlns="http://tempuri.org/DSMRReg.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSMRReg" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSMRReg" msprop:Generator_DataSetName="DSMRReg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="MRReg" msprop:Generator_UserTableName="MRReg" msprop:Generator_RowDeletedName="MRRegRowDeleted" msprop:Generator_RowChangedName="MRRegRowChanged" msprop:Generator_RowClassName="MRRegRow" msprop:Generator_RowChangingName="MRRegRowChanging" msprop:Generator_RowEvArgName="MRRegRowChangeEvent" msprop:Generator_RowEvHandlerName="MRRegRowChangeEventHandler" msprop:Generator_TableClassName="MRRegDataTable" msprop:Generator_TableVarName="tableMRReg" msprop:Generator_RowDeletingName="MRRegRowDeleting" msprop:Generator_TablePropName="MRReg">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MachineReceiptID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="MachineReceiptID" msprop:Generator_ColumnVarNameInTable="columnMachineReceiptID" msprop:Generator_ColumnPropNameInRow="MachineReceiptID" msprop:Generator_ColumnPropNameInTable="MachineReceiptIDColumn" type="xs:long" />
+              <xs:element name="No" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:int" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="DueDate" msprop:Generator_UserColumnName="DueDate" msprop:Generator_ColumnVarNameInTable="columnDueDate" msprop:Generator_ColumnPropNameInRow="DueDate" msprop:Generator_ColumnPropNameInTable="DueDateColumn" type="xs:dateTime" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Type" msprop:Generator_UserColumnName="Type" msprop:Generator_ColumnVarNameInTable="columnType" msprop:Generator_ColumnPropNameInRow="Type" msprop:Generator_ColumnPropNameInTable="TypeColumn" type="xs:unsignedByte" />
+              <xs:element name="SecurityGuard" msprop:Generator_UserColumnName="SecurityGuard" msprop:Generator_ColumnVarNameInTable="columnSecurityGuard" msprop:Generator_ColumnPropNameInRow="SecurityGuard" msprop:Generator_ColumnPropNameInTable="SecurityGuardColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="InpassNo" msprop:Generator_UserColumnName="InpassNo" msprop:Generator_ColumnVarNameInTable="columnInpassNo" msprop:Generator_ColumnPropNameInRow="InpassNo" msprop:Generator_ColumnPropNameInTable="InpassNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Remarks" msprop:Generator_UserColumnName="Remarks" msprop:Generator_ColumnVarNameInTable="columnRemarks" msprop:Generator_ColumnPropNameInRow="Remarks" msprop:Generator_ColumnPropNameInTable="RemarksColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Assessor" msprop:Generator_UserColumnName="Assessor" msprop:Generator_ColumnVarNameInTable="columnAssessor" msprop:Generator_ColumnPropNameInRow="Assessor" msprop:Generator_ColumnPropNameInTable="AssessorColumn" type="xs:string" />
+              <xs:element name="MacName" msprop:Generator_UserColumnName="MacName" msprop:Generator_ColumnVarNameInTable="columnMacName" msprop:Generator_ColumnPropNameInRow="MacName" msprop:Generator_ColumnPropNameInTable="MacNameColumn" type="xs:string" />
+              <xs:element name="MacDesc" msprop:Generator_UserColumnName="MacDesc" msprop:Generator_ColumnVarNameInTable="columnMacDesc" msprop:Generator_ColumnPropNameInRow="MacDesc" msprop:Generator_ColumnPropNameInTable="MacDescColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SerialNo" msprop:Generator_UserColumnName="SerialNo" msprop:Generator_ColumnVarNameInTable="columnSerialNo" msprop:Generator_ColumnPropNameInRow="SerialNo" msprop:Generator_ColumnPropNameInTable="SerialNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="JobNo" msprop:Generator_UserColumnName="JobNo" msprop:Generator_ColumnVarNameInTable="columnJobNo" msprop:Generator_ColumnPropNameInRow="JobNo" msprop:Generator_ColumnPropNameInTable="JobNoColumn" type="xs:int" />
+              <xs:element name="SparesEstimate" msprop:Generator_UserColumnName="SparesEstimate" msprop:Generator_ColumnVarNameInTable="columnSparesEstimate" msprop:Generator_ColumnPropNameInRow="SparesEstimate" msprop:Generator_ColumnPropNameInTable="SparesEstimateColumn" type="xs:decimal" />
+              <xs:element name="ServiceEstimate" msprop:Generator_UserColumnName="ServiceEstimate" msprop:Generator_ColumnVarNameInTable="columnServiceEstimate" msprop:Generator_ColumnPropNameInRow="ServiceEstimate" msprop:Generator_ColumnPropNameInTable="ServiceEstimateColumn" type="xs:decimal" />
+              <xs:element name="TotalEstimate" msprop:Generator_UserColumnName="TotalEstimate" msprop:Generator_ColumnVarNameInTable="columnTotalEstimate" msprop:Generator_ColumnPropNameInRow="TotalEstimate" msprop:Generator_ColumnPropNameInTable="TotalEstimateColumn" type="xs:decimal" />
+              <xs:element name="Customer" msprop:Generator_UserColumnName="Customer" msprop:Generator_ColumnVarNameInTable="columnCustomer" msprop:Generator_ColumnPropNameInRow="Customer" msprop:Generator_ColumnPropNameInTable="CustomerColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="MachineID" msprop:Generator_UserColumnName="MachineID" msprop:Generator_ColumnVarNameInTable="columnMachineID" msprop:Generator_ColumnPropNameInRow="MachineID" msprop:Generator_ColumnPropNameInTable="MachineIDColumn" type="xs:int" />
+              <xs:element name="JobID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="JobID" msprop:Generator_ColumnVarNameInTable="columnJobID" msprop:Generator_ColumnPropNameInRow="JobID" msprop:Generator_ColumnPropNameInTable="JobIDColumn" type="xs:long" />
+              <xs:element name="JobRemarks" msprop:Generator_UserColumnName="JobRemarks" msprop:Generator_ColumnVarNameInTable="columnJobRemarks" msprop:Generator_ColumnPropNameInRow="JobRemarks" msprop:Generator_ColumnPropNameInTable="JobRemarksColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalSparesEstimate" msprop:Generator_UserColumnName="TotalSparesEstimate" msprop:Generator_ColumnVarNameInTable="columnTotalSparesEstimate" msprop:Generator_ColumnPropNameInRow="TotalSparesEstimate" msprop:Generator_ColumnPropNameInTable="TotalSparesEstimateColumn" type="xs:decimal" />
+              <xs:element name="TotalServiceEstimate" msprop:Generator_UserColumnName="TotalServiceEstimate" msprop:Generator_ColumnVarNameInTable="columnTotalServiceEstimate" msprop:Generator_ColumnPropNameInRow="TotalServiceEstimate" msprop:Generator_ColumnPropNameInTable="TotalServiceEstimateColumn" type="xs:decimal" />
+              <xs:element name="GrandTotalEstimate" msprop:Generator_UserColumnName="GrandTotalEstimate" msprop:Generator_ColumnVarNameInTable="columnGrandTotalEstimate" msprop:Generator_ColumnPropNameInRow="GrandTotalEstimate" msprop:Generator_ColumnPropNameInTable="GrandTotalEstimateColumn" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

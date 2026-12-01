@@ -1,0 +1,413 @@
+﻿// JScript File
+
+
+// JScript File
+
+ 
+  var masterctrl="IdeatecTransaction";
+  var contentholder="ContentPlaceHolder1";
+  var pageCtrlBaseStr=masterctrl +"_" + contentholder+"_";
+  var usrctrlPartNumber;
+  var usrctrlPartNumberid;
+  var usrctrlItem;
+  var usrctrlItemid;
+  var hidPartNumber;
+  var hidItem;
+  var hidExecutive;
+  var hidExecName;
+  var usrctrlExec;
+  var usrctrlExecid;
+  var strCheckParam;
+  var usrctrlCustomer;
+  var hidCustomer;
+  var usrctrlForm;
+  var usrctrlFormid;
+  var hidFormID;
+  var hidForm;
+  var hidPOItem;
+  var usrctrlPOItem;
+  var chkDetail;
+  var txtItem;
+
+                function fnElements()
+                {    
+                       usrctrlPartNumber=document.getElementById(pageCtrlBaseStr+"usrctrlPartNumber_txtsearch");
+                       usrctrlPartNumberid=document.getElementById(pageCtrlBaseStr+"usrctrlPartNumber_id");
+                       usrctrlItem=document.getElementById(pageCtrlBaseStr+"usrctrlItem_txtsearch");
+                       usrctrlItemid=document.getElementById(pageCtrlBaseStr+"usrctrlItem_id");
+                       usrctrlItemidList=document.getElementById(pageCtrlBaseStr+"usrctrlItem_lstitems");
+                       usrctrlExec=document.getElementById(pageCtrlBaseStr+"usrctrlExec_txtsearch");
+                       usrctrlExecid=document.getElementById(pageCtrlBaseStr+"usrctrlExec_id");
+                       usrctrlForm=document.getElementById(pageCtrlBaseStr+"usrctrlForm_txtsearch");
+                       usrctrlFormid=document.getElementById(pageCtrlBaseStr+"usrctrlForm_id");
+                       hidPartNumber=document.getElementById(pageCtrlBaseStr+"hidPartNumber");
+                       hidItem = document.getElementById(pageCtrlBaseStr + "hiditem");
+                       hidExecutive=document.getElementById(pageCtrlBaseStr+"hidExec");
+                       hidExecName=document.getElementById(pageCtrlBaseStr+"hidExecname");
+                       hidItemID = document.getElementById(pageCtrlBaseStr + "hidItemId");
+                       hidFormID=document.getElementById(pageCtrlBaseStr+"hidFormID");
+                       hidForm=document.getElementById(pageCtrlBaseStr+"hidForm");
+                       usrctrlPOItem=document.getElementById(pageCtrlBaseStr+"usrctrlPOItem_txtsearch");
+                       chkDetail=document.getElementById(pageCtrlBaseStr+"chkIsDetailed");
+                       hidPOItem=document.getElementById(pageCtrlBaseStr+"hidPOItem");
+                       txtItem=document.getElementById(pageCtrlBaseStr+"txtItem");
+                }
+                
+                
+         function fnItemselected()
+        {
+            fnElements();
+            var ItemPartNumber =new Array();
+            var strSplitTxt=usrctrlItem.value;
+            ItemPartNumber=strSplitTxt.split(",");
+            //usrctrlPartNumber.value = ItemPartNumber[1];
+            usrctrlItem.value = ItemPartNumber[0];
+            //hidPartNumber.value = ItemPartNumber[1];
+            hidItem.value =ItemPartNumber[0];
+        }
+        
+        
+         
+           function fnItemselectedPart()
+        {
+           
+            fnElements();
+            usrctrlItem.disabled = false; 
+            var ItemPartNumber =new Array();
+            var strSplitTxt=usrctrlPartNumber.value;
+            ItemPartNumber=strSplitTxt.split(",");
+            usrctrlPartNumber.value = ItemPartNumber[0];
+            usrctrlItem.value = ItemPartNumber[1];
+            hidPartNumber.value = ItemPartNumber[0];
+            hidItem.value =ItemPartNumber[1];
+            hidItemID.value=usrctrlPartNumberid.value;
+            usrctrlItem.disabled = true;
+           
+        }
+        
+         function fnPartNumberValidate()
+        {
+            fnElements();
+            txt_ParamPart=document.getElementById(pageCtrlBaseStr+"usrctrlPartNumber_webfnparam");
+            if(trimAll(txt_ParamPart.value)=="")
+            if(trimAll(usrctrlPartNumber.value)=="")
+            {
+                hidPartNumber.value="";
+                hidItem.value="";
+                hidItemID.value="";
+                txtItem.value="";
+//                usrctrlPartNumberid.value="";
+//                usrctrlItem.value="";
+//                usrctrlItemid.value="";
+//                txt_ItemList=document.getElementById(pageCtrlBaseStr+"usrctrlItem_lstitems");
+//                txt_ItemList.disabled=false;
+//                usrctrlItem.disabled=false;
+                
+            }   
+                
+        }
+        
+         function fnExecutiveSelected()
+        {
+            fnElements();           
+            hidExecutive.value =usrctrlExecid.value;
+            hidExecName.value =usrctrlExec.value; 
+        }
+        function fnExecSelected()
+        {
+             usrctrlExec=document.getElementById(pageCtrlBaseStr+"usrctrlExecutive_txtsearch");
+             usrctrlExecid=document.getElementById(pageCtrlBaseStr+"usrctrlExecutive_id");      
+             hidexecutiveid=document.getElementById(pageCtrlBaseStr+"hidexecutiveid");
+             hidexecutivename=document.getElementById(pageCtrlBaseStr+"hidexecutivename");
+             hidexecutiveid.value =usrctrlExecid.value;
+             hidexecutivename.value =usrctrlExec.value; 
+        }
+        
+        
+        function fnFormSelected()
+        {
+            fnElements();           
+            hidFormID.value =usrctrlFormid.value;
+            hidForm.value =usrctrlForm.value; 
+        }
+         
+        function fnCustomerSelected()
+        {
+        
+          usrctrlCustomer=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch");
+          hidCustomer=document.getElementById(pageCtrlBaseStr+"hidCustomer");
+          hidCustomer.value=usrctrlCustomer.value;
+        
+        }
+         function fnMachineSelected()
+        {
+        
+          usrctrlMachine=document.getElementById(pageCtrlBaseStr+"usrctrlMachine_txtsearch");
+          hidMachine=document.getElementById(pageCtrlBaseStr+"hidMachine");
+          hidMachine.value=usrctrlMachine.value;
+        
+        }
+         
+         
+        function fnSupplierSelected()
+        {
+        
+          usrctrlSupplier=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch");
+          hidSupplier=document.getElementById(pageCtrlBaseStr+"hidSupplier");
+          hidSupplier.value=usrctrlSupplier.value;
+        
+        }
+        function fnCustomerSearch(flag)
+        {
+            if(flag==1)
+                window.open("../General/GN_CustomerPopup.aspx?pathflag=1"); 
+            if(flag==2)
+                window.open("../Masters/Customer.aspx?popup=1&custname=" + document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch").value );
+            if(flag==3)
+                window.open("../Masters/Item.aspx?popup=1"); 
+        }
+  
+        function fncustomerAssign(result)
+        {
+            var strCustomerid= result.split(":");
+            hid_customerid=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_id");
+            txt_Customer=document.getElementById(pageCtrlBaseStr+"usrctrlCustomer_txtsearch");
+         
+            hid_customerid.value=strCustomerid[0];
+            txt_Customer.value=strCustomerid[1];
+         
+            fnCustomerSelected();
+        }
+        
+        function fnCheck()
+        {
+              fnElements();     
+              chkReportType=document.getElementById(pageCtrlBaseStr+"chkIsDetailed"); 
+              if(chkReportType.checked==true)
+              { 
+                  usrctrlItem.disabled = false;
+                  usrctrlPartNumber.disabled=false; 
+                  txt_ItemList=document.getElementById(pageCtrlBaseStr+"usrctrlItem_lstitems");
+                  txt_ItemList.disabled=false;
+                  txt_PartList=document.getElementById(pageCtrlBaseStr+"usrctrlPartNumber_lstitems");
+                  txt_PartList.disabled=false; 
+              }
+              else
+              {
+                 usrctrlItem.disabled = true;
+                 usrctrlPartNumber.disabled=true;    
+              
+              }    
+        }
+        
+        function fnsplock()
+        {
+             cboVType=document.getElementById(pageCtrlBaseStr+"cboVType");
+             cboStockPoint=document.getElementById(pageCtrlBaseStr+"cboStockPoint");
+             PurVoucherType=document.getElementById(pageCtrlBaseStr+"PurVoucherType");
+             cboE1voucher=document.getElementById(pageCtrlBaseStr+"cboE1voucher");
+             
+             if(cboVType.value == 2)
+             {
+                cboStockPoint.disabled = false;
+               cboE1voucher.style.display ="table-cell";
+               PurVoucherType.style.display ="table-cell";
+             }
+             else
+             {
+                cboStockPoint.disabled = true;
+                cboE1voucher.style.display ="none";
+                PurVoucherType.style.display ="none";
+             }
+             
+        }     
+        
+        function fnSuCuExe(flag)
+        {   
+            cboReceivedFrom=document.getElementById(pageCtrlBaseStr+"cboReceivedFrom");
+            txtName=document.getElementById(pageCtrlBaseStr+"txtName");
+            txt_Param=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_webfnparam");
+            usrctrlSupplier=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch");
+            hidSupplier=document.getElementById(pageCtrlBaseStr+"hidSupplier");
+            if(flag==1)
+            {
+                if(cboReceivedFrom.value=="4")
+                {
+                      usrctrlSupplier.value="";
+                      hidSupplier.value="";
+                      usrctrlSupplier.style.display ="none";
+                       txtName.style.display ="table-cell";
+                      //postBackHiddenField(pageCtrlBaseStr+'hidGenChange');
+                }
+                else if(cboReceivedFrom.value=="0")
+                {
+                    usrctrlSupplier.disabled=true;
+                    txtName.style.display ="none";
+                    usrctrlSupplier.value="";
+                    hidSupplier.value="";
+                    usrctrlSupplier.style.display ="table-cell";
+                }
+            
+                else
+                {
+                  
+                    txt_Param.value="," + cboReceivedFrom.value;
+                    txtName.style.display ="none";
+                    txtName.value="";
+                    usrctrlSupplier.disabled=false;
+                    usrctrlSupplier.style.display ="table-cell";
+                }
+           } 
+           else if(flag==2)
+           {
+              if(cboReceivedFrom.value=="4")
+                {
+                      usrctrlSupplier.value="";
+                      hidSupplier.value="";
+                      usrctrlSupplier.style.display ="none";
+                       txtName.style.display ="table-cell";
+                      //postBackHiddenField(pageCtrlBaseStr+'hidGenChange');
+                }
+                else if(cboReceivedFrom.value=="0")
+                {
+                    usrctrlSupplier.disabled=true;
+                    txtName.style.display ="none";
+                    usrctrlSupplier.value="";
+                    hidSupplier.value="";
+                    usrctrlSupplier.style.display ="table-cell";
+                }
+            
+                else
+                {
+                    usrctrlSupplier.value="";
+                    hidSupplier.value="";
+                    txt_Param.value="," + cboReceivedFrom.value;
+                    txtName.style.display ="none";
+                    txtName.value="";
+                    usrctrlSupplier.disabled=false;
+                    usrctrlSupplier.style.display ="table-cell";
+                }
+           
+           }   
+         }       
+         function Receivedchange()
+         {
+            cboReceivedFrom=document.getElementById(pageCtrlBaseStr+"cboReceivedFrom");
+            txtName=document.getElementById(pageCtrlBaseStr+"txtName");
+            usrctrlSupplier=document.getElementById(pageCtrlBaseStr+"usrctrlSupplier_txtsearch");
+              hidSupplier=document.getElementById(pageCtrlBaseStr+"hidSupplier");
+            if(cboReceivedFrom.value=="0")
+            {
+                usrctrlSupplier.disabled=true;
+                usrctrlSupplier.value="";
+                hidSupplier.value="";
+                txtName.style.display ="none";
+                
+            }
+            else
+            {
+                if(cboReceivedFrom.value=="4")
+                {
+                      usrctrlSupplier.style.display ="none";
+                      txtName.style.display ="table-cell";
+                }
+                else
+                {
+                    txtName.style.display ="none";
+                    usrctrlSupplier.disabled=false;
+                    usrctrlSupplier.style.display ="table-cell";
+                }
+            }    
+         }       
+           
+        function fnBrExecutiveSelected()
+        {
+            fnElements();           
+            hidExecutive.value =usrctrlExecid.value;
+            hidExecName.value =usrctrlExec.value; 
+            txt_Param=document.getElementById(pageCtrlBaseStr+"usrctrlExec_webfnparam");
+            cboBranch=document.getElementById(pageCtrlBaseStr+"cboBranch");
+            if (cboBranch.value=="-1")
+            {
+                txt_Param.value=",'"+"0'";
+            }
+            else
+            {
+               txt_Param.value=",'" +cboBranch.value + "'"; 
+            }
+            
+                
+            
+            
+        }  
+        
+        function fnbrchange()
+        {
+            fnElements();           
+            hidExecutive.value ="";
+            hidExecName.value ="";
+            usrctrlExec.value=""             
+        
+        
+        }
+        
+function fnPOItemSelected()
+{
+  fnElements();
+  hidPOItem.value = document.getElementById(ctrlstr+"usrctrlPOItem_txtsearch").value;
+}
+function fnchkDetail()
+{
+    
+ fnElements();
+     if (chkDetail.checked == true)
+     {
+      usrctrlPartNumber.disabled=false
+     }
+     else
+     {
+      usrctrlPartNumber.value="";
+      hidItem.value="";
+      hidPartNumber.value ="";
+      hidItemID.value="";
+      txtItem.value="";
+      usrctrlPartNumber.disabled=true;
+     }
+}
+function fnItemselectedPartNumber()
+{
+    
+    fnElements();
+    var ItemPartNumber =new Array();
+    var strSplitTxt=usrctrlPartNumber.value;
+    ItemPartNumber = strSplitTxt.split(",");
+    if (ItemPartNumber.length >1) {
+        usrctrlPartNumber.value = ItemPartNumber[0];
+        txtItem.value = ItemPartNumber[1];
+        hidPartNumber.value = ItemPartNumber[0];
+        hidItem.value = ItemPartNumber[1];
+        hidItemID.value = usrctrlPartNumberid.value;
+    }
+    
+}
+
+
+        
+        
+        
+        
+        
+              
+                    
+        
+        
+        
+        
+        
+        
+        
+         
+        
+
+
+

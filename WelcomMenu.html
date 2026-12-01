@@ -1,0 +1,874 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartNav — Application Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+:root{
+  --bg:#08090d;
+  --bg2:#0f1117;
+  --bg3:#161820;
+  --bg4:#1e2030;
+  --border:#ffffff0d;
+  --border2:#ffffff18;
+  --accent:#4f8ef7;
+  --accent2:#a78bfa;
+  --accent3:#34d399;
+  --accent4:#f472b6;
+  --accent5:#fb923c;
+  --text:#e8eaf0;
+  --text2:#9399a6;
+  --text3:#555c6e;
+  --glow:rgba(79,142,247,.18);
+  --card-h:rgba(255,255,255,.03);
+  --radius:14px;
+  --radius-sm:8px;
+  --font:'Sora',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── BG MESH ── */
+.bg-mesh{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%,rgba(79,142,247,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 80%,rgba(167,139,250,.06) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 30% at 60% 40%,rgba(52,211,153,.04) 0%,transparent 60%);
+}
+.grid-overlay{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 60px}
+
+/* ── HEADER ── */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0 0;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:600;letter-spacing:-.3px;color:var(--text);
+}
+.logo-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;color:#fff;
+}
+.header-meta{
+  display:flex;align-items:center;gap:12px;
+  font-size:12px;color:var(--text3);
+}
+.header-badge{
+  padding:4px 10px;border-radius:99px;
+  background:var(--bg3);border:1px solid var(--border2);
+  font-size:11px;color:var(--text2);
+  display:flex;align-items:center;gap:5px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);box-shadow:0 0 6px var(--accent3)}
+
+/* ── HERO SECTION ── */
+.hero{
+  text-align:center;padding:52px 0 44px;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;
+  font-family:var(--mono);
+}
+.hero-title{
+  font-size:clamp(28px,4vw,46px);font-weight:700;
+  line-height:1.15;letter-spacing:-.03em;
+  color:var(--text);margin-bottom:12px;
+}
+.hero-title span{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:14px;color:var(--text2);line-height:1.7;max-width:480px;margin:0 auto 36px}
+
+/* ── SEARCH BOX ── */
+.search-wrap{
+  position:relative;max-width:680px;margin:0 auto;
+}
+.search-box{
+  width:100%;padding:17px 56px 17px 54px;
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:16px;
+  color:var(--text);font-size:15px;font-family:var(--font);
+  outline:none;transition:all .25s;
+  box-shadow:0 4px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.search-box::placeholder{color:var(--text3)}
+.search-box:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--glow),0 4px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.search-icon{
+  position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-size:20px;color:var(--text3);pointer-events:none;transition:color .2s;
+}
+.search-box:focus~.search-icon,.search-icon.active{color:var(--accent)}
+.search-clear{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;
+  background:var(--bg4);border:none;cursor:pointer;
+  display:none;align-items:center;justify-content:center;
+  color:var(--text2);font-size:14px;transition:all .15s;
+}
+.search-clear:hover{background:var(--border2);color:var(--text)}
+.search-count{
+  position:absolute;right:50px;top:50%;transform:translateY(-50%);
+  font-size:11px;color:var(--text3);font-family:var(--mono);
+  display:none;
+}
+
+/* ── SHORTCUT PILLS ── */
+.shortcut-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;flex-wrap:wrap;margin-top:14px;
+}
+.shortcut-pill{
+  padding:5px 12px;border-radius:99px;font-size:11px;font-weight:500;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--text2);cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;gap:5px;
+}
+.shortcut-pill:hover{background:var(--bg4);border-color:var(--border2);color:var(--text)}
+.shortcut-pill.active{background:rgba(79,142,247,.12);border-color:rgba(79,142,247,.35);color:var(--accent)}
+
+/* ── SEARCH RESULTS ── */
+#search-results{display:none;margin-top:8px}
+.results-panel{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.results-header{
+  padding:10px 16px;border-bottom:1px solid var(--border);
+  font-size:11px;color:var(--text3);font-family:var(--mono);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.result-item{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;cursor:pointer;
+  border-bottom:1px solid var(--border);
+  transition:background .12s;
+  text-decoration:none;
+}
+.result-item:last-child{border-bottom:none}
+.result-item:hover,.result-item.focused{background:var(--card-h)}
+.result-item:hover .result-arrow,.result-item.focused .result-arrow{opacity:1;transform:translateX(0)}
+.result-icon{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.result-text{flex:1;min-width:0}
+.result-name{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.result-name mark{background:rgba(79,142,247,.25);color:var(--accent);border-radius:3px;padding:0 2px}
+.result-path{font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:2px}
+.result-badge{
+  font-size:10px;padding:2px 7px;border-radius:99px;
+  font-weight:500;white-space:nowrap;flex-shrink:0;
+}
+.result-arrow{
+  font-size:16px;color:var(--text3);
+  opacity:0;transform:translateX(-4px);transition:all .15s;flex-shrink:0;
+}
+.no-results{
+  padding:32px;text-align:center;
+  font-size:13px;color:var(--text3);
+}
+.no-results i{font-size:28px;display:block;margin-bottom:8px;color:var(--text3)}
+
+/* ── SECTIONS ── */
+.sections{margin-top:48px;display:flex;flex-direction:column;gap:40px}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.section-title{
+  display:flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--text);
+}
+.section-title i{font-size:17px}
+.section-count{
+  font-size:11px;color:var(--text3);font-family:var(--mono);
+  background:var(--bg3);border:1px solid var(--border);
+  padding:2px 8px;border-radius:99px;
+}
+.see-all{
+  font-size:11px;color:var(--accent);cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+  background:none;border:none;font-family:var(--font);
+  transition:opacity .15s;
+}
+.see-all:hover{opacity:.7}
+
+/* ── CARD GRIDS ── */
+.card-grid{display:grid;gap:10px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-5{grid-template-columns:repeat(5,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+
+/* ── MODULE CARD ── */
+.m-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;cursor:pointer;
+  transition:all .2s;position:relative;overflow:hidden;
+  text-decoration:none;display:block;
+}
+.m-card::before{
+  content:'';position:absolute;inset:0;
+  background:var(--card-accent,rgba(79,142,247,.06));
+  opacity:0;transition:opacity .2s;
+}
+.m-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.m-card:hover::before{opacity:1}
+.m-card-icon{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;margin-bottom:12px;flex-shrink:0;
+}
+.m-card-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
+.m-card-module{font-size:11px;color:var(--text3)}
+.m-card-fav{
+  position:absolute;top:10px;right:10px;
+  background:none;border:none;cursor:pointer;
+  font-size:15px;color:var(--text3);transition:all .15s;padding:2px;
+}
+.m-card-fav:hover{color:#f59e0b}
+.m-card-fav.starred{color:#f59e0b}
+
+/* ── RECENT CARD (horizontal) ── */
+.r-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:12px;
+  text-decoration:none;
+}
+.r-card:hover{border-color:var(--border2);background:var(--bg3)}
+.r-card-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.r-card-body{flex:1;min-width:0}
+.r-card-name{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-card-meta{font-size:11px;color:var(--text3);margin-top:2px}
+.r-card-time{font-size:10px;color:var(--text3);font-family:var(--mono);flex-shrink:0}
+
+/* ── ACTIVE CARD (with bar) ── */
+.a-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:14px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;
+}
+.a-card:hover{border-color:var(--border2);background:var(--bg3)}
+.a-rank{
+  width:22px;font-size:11px;font-weight:600;
+  color:var(--text3);font-family:var(--mono);flex-shrink:0;text-align:center;
+}
+.a-rank.top{color:var(--accent5)}
+.a-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.a-body{flex:1;min-width:0}
+.a-name{font-size:12px;font-weight:500;color:var(--text)}
+.a-bar-wrap{height:3px;background:var(--bg4);border-radius:99px;margin-top:5px;overflow:hidden}
+.a-bar{height:100%;border-radius:99px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.a-count{font-size:11px;color:var(--text3);font-family:var(--mono);flex-shrink:0}
+
+/* ── FAVOURITE EMPTY STATE ── */
+.fav-empty{
+  grid-column:1/-1;
+  padding:28px;text-align:center;
+  background:var(--bg2);border:1px dashed var(--border2);
+  border-radius:var(--radius);color:var(--text3);font-size:13px;
+}
+.fav-empty i{font-size:26px;display:block;margin-bottom:8px;color:var(--text3)}
+
+/* ── CATEGORY CHIP ── */
+.cat-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-weight:500;padding:2px 7px;
+  border-radius:99px;
+}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--radius-sm);padding:10px 16px;
+  font-size:13px;color:var(--text);
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+  transform:translateY(80px);opacity:0;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+}
+#toast.show{transform:translateY(0);opacity:1}
+#toast i{font-size:16px}
+
+/* ── FOOTER ── */
+footer{
+  margin-top:60px;padding:20px 0;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--text3);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.grid-4,.grid-5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){
+  .grid-4,.grid-5,.grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-title{font-size:24px}
+  .header-meta{display:none}
+}
+@media(max-width:380px){.grid-4,.grid-5,.grid-3{grid-template-columns:1fr}}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .5s ease both}
+.delay-1{animation-delay:.05s}.delay-2{animation-delay:.1s}
+.delay-3{animation-delay:.15s}.delay-4{animation-delay:.2s}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="grid-overlay"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="animate">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-apps"></i></div>
+      <!--Enterprise Portal-->
+        OneSource - Perfect Systems Integrator
+    </div>
+    <div class="header-meta">
+      <div class="header-badge"><div class="dot"></div> System Online</div>
+      <div class="header-badge"><i class="ti ti-user" style="font-size:12px"></i> Nathan </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero animate delay-1">
+      <div class="hero-label" style="font-size:24px"><i class="ti ti-command" style="font-size:24px"></i> Central Command Centre</div> <!--Smart Navigation-->
+    <h1 class="hero-title">Find any page,<br><span>instantly.</span></h1>
+    <p class="hero-sub">Search across all modules, reports, and tools in your enterprise system. Use filters or browse your favourites below.</p>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <input class="search-box" id="searchBox" type="text"
+        placeholder="Search pages, reports, modules… (try 'invoice')"
+        autocomplete="off" spellcheck="false"/>
+      <i class="ti ti-search search-icon" id="searchIcon"></i>
+      <span class="search-count" id="searchCount"></span>
+      <button class="search-clear" id="searchClear" title="Clear"><i class="ti ti-x"></i></button>
+
+      <!-- RESULTS DROPDOWN -->
+      <div id="search-results">
+        <div class="results-panel" id="resultsPanel"></div>
+      </div>
+    </div>
+
+    <!-- SHORTCUT FILTERS -->
+    <div class="shortcut-row" id="shortcuts">
+      <span class="shortcut-pill active" data-filter="all"><i class="ti ti-layout-grid"></i> All</span>
+      <span class="shortcut-pill" data-filter="Masters"><i class="ti ti-database"></i> Masters</span>
+      <span class="shortcut-pill" data-filter="Maintenance"><i class="ti ti-tool"></i> Maintenance</span>
+      <span class="shortcut-pill" data-filter="Design"><i class="ti ti-flask"></i> Design</span>
+      <span class="shortcut-pill" data-filter="Manufacture"><i class="ti ti-cpu"></i> Manufacture</span>
+      <span class="shortcut-pill" data-filter="Purchase"><i class="ti ti-shopping-bag"></i> Purchase</span>
+      <span class="shortcut-pill" data-filter="Sales"><i class="ti ti-shopping-cart"></i> Sales</span>
+      <span class="shortcut-pill" data-filter="Services"><i class="ti ti-briefcase"></i> Services</span>
+      <span class="shortcut-pill" data-filter="Stock"><i class="ti ti-package"></i> Stock</span>
+      <span class="shortcut-pill" data-filter="GSTR"><i class="ti ti-file-invoice"></i> GSTR</span>
+      <span class="shortcut-pill" data-filter="Finance"><i class="ti ti-cash"></i> Finance</span>
+      <span class="shortcut-pill" data-filter="Upload to Voucher"><i class="ti ti-upload"></i> Upload</span>
+      <span class="shortcut-pill" data-filter="Gen Trans"><i class="ti ti-arrows-exchange"></i> Gen Trans</span>
+      <span class="shortcut-pill" data-filter="Web Sales"><i class="ti ti-world"></i> Web Sales</span>
+      <span class="shortcut-pill" data-filter="Admin"><i class="ti ti-shield"></i> Admin</span>
+    </div>
+  </div>
+
+  <!-- SECTIONS -->
+  <div class="sections">
+
+    <!-- FAVOURITES -->
+    <div class="animate delay-2" id="fav-section">
+      <div class="section-header">
+        <div class="section-title" style="color:#f59e0b"><i class="ti ti-star-filled" style="color:#f59e0b"></i> Favourite Pages</div>
+        <span class="section-count" id="fav-count">0</span>
+      </div>
+      <div class="card-grid grid-5" id="fav-grid">
+        <div class="fav-empty" id="fav-empty">
+          <i class="ti ti-star"></i>
+          Click the ★ on any page card below to add it to your favourites
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT -->
+    <div class="animate delay-3">
+      <div class="section-header">
+        <div class="section-title"><i class="ti ti-clock" style="color:var(--accent)"></i> Recently Visited</div>
+        <button class="see-all" onclick="showToast('Viewing full history…')">See all <i class="ti ti-arrow-right"></i></button>
+      </div>
+      <div class="card-grid grid-3" id="recent-grid"></div>
+    </div>
+
+    <!-- MOST ACTIVE -->
+    <div class="animate delay-4">
+      <div class="section-header">
+        <div class="section-title"><i class="ti ti-flame" style="color:var(--accent5)"></i> Most Active Pages</div>
+        <button class="see-all" onclick="showToast('Viewing full analytics…')">See all <i class="ti ti-arrow-right"></i></button>
+      </div>
+      <div class="card-grid grid-3" id="active-grid"></div>
+    </div>
+
+    <!-- ALL MODULES -->
+    <div class="animate delay-4" id="all-section">
+      <div class="section-header">
+        <div class="section-title"><i class="ti ti-layout-grid" style="color:var(--accent2)"></i> All Modules</div>
+        <span class="section-count" id="all-count"></span>
+      </div>
+      <div class="card-grid grid-5" id="all-grid"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>Enterprise Portal v2.0 — 121 forms across 15 modules</span>
+    <span id="clock" style="font-family:var(--mono)"></span>
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div id="toast"><i class="ti ti-check" id="toast-icon"></i><span id="toast-msg"></span></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const MODULES = [
+  // ── Masters › Admin ──
+  {id:1,  name:'Company',                       module:'Masters',              icon:'ti-building',             color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/Company.aspx',                                    visits:210},
+  {id:2,  name:'Item Attribute',                module:'Masters',              icon:'ti-tag',                  color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Masters/Item_Attribute.aspx',                             visits:88},
+  {id:3,  name:'Item Property',                 module:'Masters',              icon:'ti-list-check',           color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Masters/Item_Property.aspx',                              visits:76},
+  {id:4,  name:'Customer Property',             module:'Masters',              icon:'ti-user-check',           color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Masters/Customer_Property.aspx',                          visits:54},
+  {id:5,  name:'Ledger Attribute',              module:'Masters',              icon:'ti-book',                 color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/Ledger_Attribute.aspx',                           visits:62},
+  {id:6,  name:'Form Property',                 module:'Masters',              icon:'ti-forms',                color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Masters/Form_Property.aspx',                              visits:47},
+  {id:7,  name:'Module Form Property',          module:'Masters',              icon:'ti-layout-grid',          color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/Module_Form_Property.aspx',                       visits:39},
+  // Masters › Branch
+  {id:8,  name:'Customer',                      module:'Masters',              icon:'ti-users',                color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Masters/Customer.aspx',                                   visits:312},
+  {id:9,  name:'Executive',                     module:'Masters',              icon:'ti-user-star',            color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Masters/Executive.aspx',                                  visits:143},
+  {id:10, name:'Supplier',                      module:'Masters',              icon:'ti-truck',                color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Masters/Supplier.aspx',                                   visits:189},
+  // Masters › Centralized
+  {id:11, name:'Department',                    module:'Masters',              icon:'ti-building-community',   color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Masters/Department.aspx',                                 visits:97},
+  {id:12, name:'Designation',                   module:'Masters',              icon:'ti-id-badge',             color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/Designation.aspx',                                visits:84},
+  {id:13, name:'Branch',                        module:'Masters',              icon:'ti-git-branch',           color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/Branch.aspx',                                     visits:121},
+  {id:14, name:'Tax',                           module:'Masters',              icon:'ti-receipt-tax',          color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Masters/tax.aspx',                                        visits:108},
+  {id:15, name:'Tax Area',                      module:'Masters',              icon:'ti-map-pin',              color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Masters/Tax_area.aspx',                                   visits:76},
+  {id:16, name:'Machine Group',                 module:'Masters',              icon:'ti-cpu',                  color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Masters/Machine_group.aspx',                              visits:65},
+  {id:17, name:'Machine Model',                 module:'Masters',              icon:'ti-device-desktop',       color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Masters/Machine_modal.aspx',                              visits:58},
+  {id:18, name:'DDL Master',                    module:'Masters',              icon:'ti-list',                 color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/Item_Property_DDLE.aspx',                         visits:44},
+  {id:19, name:'Customer DDL Master',           module:'Masters',              icon:'ti-user-cog',             color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/Customer_Property_DDLE.aspx',                     visits:37},
+  {id:20, name:'Form DDL Master',               module:'Masters',              icon:'ti-forms',                color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Masters/Form_Property_DDLE.aspx',                         visits:33},
+  {id:21, name:'Complaint',                     module:'Masters',              icon:'ti-message-report',       color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Masters/Complaint.aspx',                                  visits:92},
+  {id:22, name:'Service Status',                module:'Masters',              icon:'ti-circle-check',         color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Masters/service_status.aspx',                             visits:68},
+  {id:23, name:'Other Charge',                  module:'Masters',              icon:'ti-cash',                 color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Masters/other_charge.aspx',                               visits:55},
+  {id:24, name:'UOM',                           module:'Masters',              icon:'ti-ruler',                color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/uom.aspx',                                        visits:74},
+  {id:25, name:'Item Single',                   module:'Masters',              icon:'ti-box',                  color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/Item.aspx?SngMltid=1',                            visits:198},
+  {id:26, name:'Item Multi',                    module:'Masters',              icon:'ti-packages',             color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Masters/Item.aspx?SngMltid=2',                            visits:176},
+  {id:27, name:'Bank',                          module:'Masters',              icon:'ti-building-bank',        color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Masters/Bank.aspx',                                       visits:112},
+  {id:28, name:'Country',                       module:'Masters',              icon:'ti-world',                color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Masters/country.aspx',                                    visits:41},
+  {id:29, name:'Currency',                      module:'Masters',              icon:'ti-currency-dollar',      color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Masters/currency.aspx',                                   visits:63},
+  {id:30, name:'Ports',                         module:'Masters',              icon:'ti-anchor',               color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/ports.aspx',                                      visits:29},
+  {id:31, name:'Stock Point',                   module:'Masters',              icon:'ti-map-pin-2',            color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/stock_point.aspx',                                visits:87},
+  {id:32, name:'HSN/SAC Master',                module:'Masters',              icon:'ti-file-code',            color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Masters/ComodityMaster.aspx',                             visits:95},
+  {id:33, name:'Commodity Item Group',          module:'Masters',              icon:'ti-category',             color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Masters/CommodityItmGroup.aspx',                          visits:52},
+  {id:34, name:'LedgerDDL Master',              module:'Masters',              icon:'ti-book-2',               color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Masters/Ledger_Property.aspx',                            visits:38},
+  {id:35, name:'Ageing Definition - FA',        module:'Masters',              icon:'ti-calendar-stats',       color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Masters/AgeingDefinition.aspx',                           visits:46},
+  {id:36, name:'Ageing Definition - Stock',     module:'Masters',              icon:'ti-calendar-time',        color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/StockAgeingDefinition.aspx',                      visits:43},
+
+  // ── Maintenance ──
+  {id:37, name:'Opening Stock',                 module:'Maintenance',          icon:'ti-archive',              color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Maintenance/Opening_StockFinal.aspx',                     visits:134},
+  {id:38, name:'Item Pricing [Branch]',         module:'Maintenance',          icon:'ti-currency-rupee',       color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Maintenance/Item_Pricing_Final.aspx',                     visits:118},
+  {id:39, name:'Item Pricing [Common]',         module:'Maintenance',          icon:'ti-tag',                  color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Maintenance/Item_Pricing_Final.aspx?BranchCommon=1',      visits:102},
+  {id:40, name:'Item Pricing [Bulk]',           module:'Maintenance',          icon:'ti-stack',                color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Maintenance/ItemPricing_Bulk.aspx',                       visits:89},
+  {id:41, name:'Customer Item Rate',            module:'Maintenance',          icon:'ti-user-dollar',          color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Maintenance/TN_CustomerItemRate.aspx',                    visits:76},
+  {id:42, name:'Change Financial Year',         module:'Maintenance',          icon:'ti-calendar-event',       color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Maintenance/TN_Change_Finyear.aspx',                      visits:55},
+  {id:43, name:'Executive Target',              module:'Maintenance',          icon:'ti-target',               color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Maintenance/TN_Executives_Target.aspx',                   visits:61},
+
+  // ── Design ──
+  {id:44, name:'Master Formulation',            module:'Design',               icon:'ti-flask',                color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Maintenance/TN_ProductDesign.aspx',                       visits:98},
+  {id:45, name:'Pre Costing',                   module:'Design',               icon:'ti-calculator',           color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Maintenance/TN_PreCosting.aspx',                          visits:87},
+
+  // ── Manufacture ──
+  {id:46, name:'Work Order',                    module:'Manufacture',          icon:'ti-clipboard-list',       color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Manufacture/TN_WorkOrder.aspx',                           visits:221},
+  {id:47, name:'New Job Card',                  module:'Manufacture',          icon:'ti-file-plus',            color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Manufacture/TN_JobCard.aspx',                             visits:198},
+  {id:48, name:'View Job Card',                 module:'Manufacture',          icon:'ti-file-search',          color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Manufacture/TN_MfgViewJobs.aspx',                         visits:176},
+  {id:49, name:'Production Issues',             module:'Manufacture',          icon:'ti-arrow-bar-up',         color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Manufacture/TN_Production_Issues.aspx',                   visits:154},
+  {id:50, name:'Production Entry',              module:'Manufacture',          icon:'ti-pencil',               color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Manufacture/TN_ProductionEntry.aspx',                     visits:167},
+  {id:51, name:'Finished Goods Receipt',        module:'Manufacture',          icon:'ti-package-import',       color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Manufacture/TN_GoodsReceivedNote.aspx',                   visits:143},
+  {id:52, name:'Production Return',             module:'Manufacture',          icon:'ti-arrow-back-up',        color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Manufacture/TN_Production_Return.aspx',                   visits:89},
+  {id:53, name:'Production Expenses',           module:'Manufacture',          icon:'ti-report-money',         color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Manufacture/TN_Production_Expenses.aspx',                 visits:112},
+
+  // ── Purchase ──
+  {id:54, name:'Purchase Order',                module:'Purchase',             icon:'ti-shopping-bag',         color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Purchase/TN_Purchase_Order.aspx?id=0',                    visits:321},
+  {id:55, name:'DC Purchase',                   module:'Purchase',             icon:'ti-truck-delivery',       color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Purchase/TN_DC_Purchase.aspx?id=0',                       visits:187},
+  {id:56, name:'Purchase Bill',                 module:'Purchase',             icon:'ti-receipt',              color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Purchase/TN_Purchase_bill.aspx?id=0',                     visits:278},
+  {id:57, name:'Purchase Receipt',              module:'Purchase',             icon:'ti-package-import',       color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Purchase/TN_Purchase_Receipt.aspx',                       visits:245},
+  {id:58, name:'DC Purchase Return',            module:'Purchase',             icon:'ti-arrow-back-up',        color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Purchase/TN_DC_PurReturn.aspx',                           visits:98},
+  {id:59, name:'Purchase Return',               module:'Purchase',             icon:'ti-package-export',       color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Purchase/TN_Purchase_Return.aspx',                        visits:134},
+  {id:60, name:'Payment Voucher',               module:'Purchase',             icon:'ti-cash',                 color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Purchase/TN_Payment_Voucher.aspx',                        visits:298},
+
+  // ── Sales ──
+  {id:61, name:'Quotation',                     module:'Sales',                icon:'ti-file-description',     color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Sales/TN_Quotation.aspx',                                 visits:176},
+  {id:62, name:'Sales Order',                   module:'Sales',                icon:'ti-shopping-cart',        color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Sales/TN_Sales_Order.aspx?id=0',                          visits:487},
+  {id:63, name:'Sales Delivery',                module:'Sales',                icon:'ti-truck',                color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Sales/TN_Sales_Delivery.aspx',                            visits:312},
+  {id:64, name:'Delivery Return',               module:'Sales',                icon:'ti-arrow-back-up',        color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Sales/TN_Delivery_Return.aspx',                           visits:89},
+  {id:65, name:'Proforma Invoice',              module:'Sales',                icon:'ti-file-invoice',         color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Sales/TN_Proforma_Invoice.aspx',                          visits:134},
+  {id:66, name:'Proforma Invoice OLD',          module:'Sales',                icon:'ti-file-time',            color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Sales/TN_Proforma_Invoice_Old.aspx',                      visits:67},
+  {id:67, name:'Invoice',                       module:'Sales',                icon:'ti-receipt',              color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Sales/TN_InvoiceV1.aspx?id=0',                            visits:445},
+  {id:68, name:'Sales Return',                  module:'Sales',                icon:'ti-package-export',       color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Sales/TN_Sales_Return.aspx?id=0',                         visits:112},
+  {id:69, name:'Receipt Voucher',               module:'Sales',                icon:'ti-cash',                 color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Sales/TN_Receipts.aspx',                                  visits:267},
+
+  // ── Services ──
+  {id:70, name:'MRN',                           module:'Services',             icon:'ti-device-desktop-check', color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./service/TN_MachineRec_Notes.aspx',                        visits:154},
+  {id:71, name:'Job',                           module:'Services',             icon:'ti-briefcase',            color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./service/TN_JobCardDetails.aspx',                          visits:198},
+  {id:72, name:'Spares Issue',                  module:'Services',             icon:'ti-tool',                 color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./service/TN_Spares_Issues.aspx',                           visits:132},
+  {id:73, name:'Spares Return',                 module:'Services',             icon:'ti-arrow-back-up',        color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./service/TN_Spares_Return.aspx',                           visits:76},
+  {id:74, name:'Machine Delivery',              module:'Services',             icon:'ti-truck',                color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./service/TN_Machine_Delivery.aspx',                        visits:143},
+  {id:75, name:'Job Completion',                module:'Services',             icon:'ti-circle-check',         color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./service/TN_JobCardDetails.aspx?PFlag=1',                  visits:167},
+
+  // ── Stock ──
+  {id:76, name:'Physical Stock',                module:'Stock',                icon:'ti-clipboard-check',      color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Maintenance/Physical_StockFinal.aspx',                    visits:212},
+  {id:77, name:'Stock Out Stock Point',         module:'Stock',                icon:'ti-arrow-bar-up',         color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Stock/TN_Stock_Outward_Stock.aspx',                       visits:178},
+  {id:78, name:'Stock In Stock Point',          module:'Stock',                icon:'ti-arrow-bar-down',       color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./stock/TN_StockInbranch.aspx?pathflag=1',                  visits:165},
+  {id:79, name:'Stock Request',                 module:'Stock',                icon:'ti-clipboard-text',       color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Stock/TN_Stock_Request.aspx',                             visits:98},
+  {id:80, name:'Stock Out Branch',              module:'Stock',                icon:'ti-git-branch',           color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Stock/TN_Stock_Outward_Branch.aspx',                      visits:143},
+  {id:81, name:'Stock In Branch',               module:'Stock',                icon:'ti-git-branch',           color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./stock/TN_StockInbranches.aspx?pathflag=1',                visits:132},
+  {id:82, name:'Ad-hoc Stock Out',              module:'Stock',                icon:'ti-package-export',       color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./stock/TN_AdhocStock_Out.aspx',                            visits:89},
+  {id:83, name:'Ad-hoc Stock In',               module:'Stock',                icon:'ti-package-import',       color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./stock/TN_AdhocStock_IN.aspx',                             visits:94},
+  {id:84, name:'Stock Modification',            module:'Stock',                icon:'ti-pencil',               color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./stock/TN_Stock_Modification.aspx',                        visits:76},
+  {id:85, name:'Item Conversion',               module:'Stock',                icon:'ti-arrows-exchange',      color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./admin/AM_Item_Conversion.aspx',                           visits:65},
+
+  // ── GSTR ──
+  {id:86, name:'GSTR2B Download',               module:'GSTR',                 icon:'ti-cloud-download',       color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Purchase/GSTR2B.aspx',                                    visits:87},
+  {id:87, name:'GSTR2B Reconciliation',         module:'GSTR',                 icon:'ti-arrows-exchange',      color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Purchase/TN_GSTR2B_Reconciliation.aspx',                  visits:74},
+  {id:88, name:'GSTR1 Filing',                  module:'GSTR',                 icon:'ti-file-invoice',         color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Admin/GSTRFiling.aspx',                                   visits:68},
+
+  // ── Finance ──
+  {id:89, name:'Ledger Master',                 module:'Finance',              icon:'ti-book',                 color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./FA/TN_Ledger_Master.aspx',                                visits:234},
+  {id:90, name:'Ledger Type',                   module:'Finance',              icon:'ti-bookmark',             color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./FA/TN_Ledger_Type.aspx',                                  visits:112},
+  {id:91, name:'Openings',                      module:'Finance',              icon:'ti-database-import',      color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./FA/TN_Opening_Ledger.aspx',                               visits:87},
+  {id:92, name:'Voucher Type',                  module:'Finance',              icon:'ti-file-invoice',         color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./FA/TN_Voucher_Type.aspx',                                 visits:98},
+  {id:93, name:'Voucher',                       module:'Finance',              icon:'ti-file-dollar',          color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./FA/TN_Voucher.aspx',                                      visits:356},
+  {id:94, name:'Bank Reconciliation',           module:'Finance',              icon:'ti-building-bank',        color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./FA/TN_BankReconciliation.aspx',                           visits:187},
+  {id:95, name:'Transaction Reconciliation',    module:'Finance',              icon:'ti-arrows-exchange',      color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./FA/TN_TransactionReconciliation.aspx',                    visits:145},
+  {id:96, name:'Audit',                         module:'Finance',              icon:'ti-shield-check',         color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./admin/AM_AuditingFacility.aspx',                          visits:123},
+  {id:97, name:'Bank Statement Upload',         module:'Finance',              icon:'ti-upload',               color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./FA/BankStatementUpload.aspx',                             visits:98},
+
+  // ── Upload to Voucher ──
+  {id:98, name:'File Uploader',                 module:'Upload to Voucher',    icon:'ti-file-upload',          color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./Admin/A_DuplicationCheck.aspx',                           visits:67},
+  {id:99, name:'Voucher Template',              module:'Upload to Voucher',    icon:'ti-template',             color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./Admin/CreateTemplate.aspx',                               visits:54},
+  {id:100,name:'Voucher Upload',                module:'Upload to Voucher',    icon:'ti-cloud-upload',         color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./Admin/AM_UploadedFilesaspx.aspx',                         visits:72},
+  {id:101,name:'Pending Voucher Files',         module:'Upload to Voucher',    icon:'ti-clock',                color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./Admin/AM_PendingVoucherFiles.aspx',                       visits:48},
+    // ── General Transaction ──
+  {id:102,name:'General Inward',                module:'Gen Trans',            icon:'ti-package-import',       color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./GeneralInOut/General_Inward.aspx',                        visits:134},
+  {id:103,name:'General Delivery',              module:'Gen Trans',            icon:'ti-truck-delivery',       color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./GeneralInOut/General_Delivery.aspx',                      visits:118},
+
+  // ── Web Sales ──
+  {id:104,name:'Invoice',                       module:'Web Sales',            icon:'ti-receipt',              color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./WebSales/TN_OnlineSaleOrders.aspx?pathflag=1',            visits:89},
+  {id:105,name:'Despatch Advice',               module:'Web Sales',            icon:'ti-send',                 color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./WebSales/TN_Despatch_Advice.aspx',                        visits:76},
+
+  // ── Admin ──
+  {id:106,name:'Change Password',               module:'Admin',                icon:'ti-lock',                 color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./admin/AM_Change_Pwd.aspx',                                visits:245},
+  {id:107,name:'Executive Group Assign',        module:'Admin',                icon:'ti-users-group',          color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./admin/AM_Group_ExeAssign.aspx',                           visits:87},
+  {id:108,name:'Group Rights',                  module:'Admin',                icon:'ti-shield',               color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./admin/UserGroupRights.aspx',                              visits:134},
+  {id:109,name:'User Rights',                   module:'Admin',                icon:'ti-user-shield',          color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./admin/AM_User_rights.aspx',                               visits:167},
+  {id:110,name:'User Group',                    module:'Admin',                icon:'ti-users',                color:'#a78bfa', bg:'rgba(167,139,250,.12)', path:'./admin/User_Group.aspx',                                   visits:112},
+  {id:111,name:'Ledger Merging',                module:'Admin',                icon:'ti-git-merge',            color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./admin/AM_LedgerMerging.aspx',                             visits:48},
+  {id:112,name:'Ledger Binding',                module:'Admin',                icon:'ti-link',                 color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./FA/TN_Ledger_Binding.aspx',                               visits:43},
+  {id:113,name:'FA - Carry Forward',            module:'Admin',                icon:'ti-arrow-forward',        color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./FA/TN_FA_CarryForward.aspx',                              visits:67},
+  {id:114,name:'Stock - Carry Forward',         module:'Admin',                icon:'ti-stack-forward',        color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Admin/StockCarryForward.aspx',                            visits:59},
+  {id:115,name:'Property Regrouping',           module:'Admin',                icon:'ti-category-2',           color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./admin/AM_PropertyReGrouping.aspx',                        visits:38},
+  {id:116,name:'Attribute Regrouping',          module:'Admin',                icon:'ti-adjustments-horizontal',color:'#a78bfa',bg:'rgba(167,139,250,.12)', path:'./admin/AM_AttributeReGrouping.aspx',                       visits:34},
+  {id:117,name:'Customer Merging',              module:'Admin',                icon:'ti-users',                color:'#34d399', bg:'rgba(52,211,153,.12)',  path:'./admin/AM_CustomerMerging.aspx',                           visits:45},
+  {id:118,name:'Vasool Settings',               module:'Admin',                icon:'ti-settings',             color:'#f472b6', bg:'rgba(244,114,182,.12)', path:'./admin/VasoolSettings.aspx',                               visits:72},
+  {id:119,name:'Vasool Upload History',         module:'Admin',                icon:'ti-history',              color:'#fb923c', bg:'rgba(251,146,60,.12)',  path:'./admin/VasoolUploadHistory.aspx',                          visits:58},
+  {id:120,name:'aOptions Settings',             module:'Admin',                icon:'ti-adjustments',          color:'#fbbf24', bg:'rgba(251,191,36,.12)',  path:'./Masters/OptionSettings.aspx',                             visits:81},
+  {id:121,name:'Logo Conversion',               module:'Admin',                icon:'ti-photo',                color:'#4f8ef7', bg:'rgba(79,142,247,.12)',  path:'./Masters/Logo.aspx',                                       visits:36},
+];
+
+const RECENT = [
+  {id:67,ago:'2 min ago'},{id:62,ago:'14 min ago'},{id:93,ago:'1 hr ago'},
+  {id:56,ago:'3 hrs ago'},{id:46,ago:'Yesterday'},{id:76,ago:'Yesterday'},
+];
+
+let favourites = JSON.parse(localStorage.getItem('nav_favs')||'[]');
+let activeFilter = 'all';
+
+// ── HELPERS ──────────────────────────────────────────────────────
+function byId(id){return MODULES.find(m=>m.id===id)}
+function isFav(id){return favourites.includes(id)}
+function toggleFav(id,e){
+  e.stopPropagation();e.preventDefault();
+  if(isFav(id)){
+    favourites=favourites.filter(f=>f!==id);
+    showToast('Removed from favourites','ti-star');
+  }else{
+    favourites.push(id);
+    showToast('Added to favourites ★','ti-star-filled');
+  }
+  localStorage.setItem('nav_favs',JSON.stringify(favourites));
+  renderFavs();renderAll();
+}
+//function navigate(page,name){
+//  addRecent(page);
+//  //showToast('Opening '+name+'…','ti-arrow-right');
+//  window.location.href = page;
+    //}
+function navigate(page, name) {
+    
+    addRecent(page);
+
+    // Open in new tab/window
+    window.open(page, '_blank');
+}
+function addRecent(path){
+  const m=MODULES.find(m=>m.path===path);if(!m)return;
+  const idx=RECENT.findIndex(r=>r.id===m.id);
+  if(idx>-1)RECENT.splice(idx,1);
+  RECENT.unshift({id:m.id,ago:'Just now'});
+  if(RECENT.length>6)RECENT.pop();
+  renderRecent();
+}
+
+// ── RENDER HELPERS ───────────────────────────────────────────────
+function favBtn(id){
+  return `<button class="m-card-fav ${isFav(id)?'starred':''}" onclick="toggleFav(${id},event)" title="${isFav(id)?'Remove favourite':'Add to favourites'}">
+    <i class="ti ${isFav(id)?'ti-star-filled':'ti-star'}"></i>
+  </button>`;
+}
+
+function moduleCard(m){
+  return `<a class="m-card" href="${m.path}" onclick="navigate('${m.path}','${m.name}');return false;"
+    style="--card-accent:${m.bg}">
+    <div class="m-card-icon" style="background:${m.bg};color:${m.color}"><i class="ti ${m.icon}"></i></div>
+    <div class="m-card-name">${m.name}</div>
+    <div class="m-card-module">${m.module}</div>
+    ${favBtn(m.id)}
+  </a>`;
+}
+
+// ── RENDER FAVS ──────────────────────────────────────────────────
+function renderFavs(){
+  const grid=document.getElementById('fav-grid');
+  const empty=document.getElementById('fav-empty');
+  document.getElementById('fav-count').textContent=favourites.length;
+  if(favourites.length===0){
+    grid.innerHTML='<div class="fav-empty" id="fav-empty"><i class="ti ti-star"></i>Click the ★ on any page card to add it to favourites</div>';
+    return;
+  }
+  grid.innerHTML=favourites.map(id=>{const m=byId(id);return m?moduleCard(m):''}).join('');
+}
+
+// ── RENDER RECENT ─────────────────────────────────────────────────
+function renderRecent(){
+  const grid=document.getElementById('recent-grid');
+  grid.innerHTML=RECENT.slice(0,6).map(r=>{
+    const m=byId(r.id);if(!m)return'';
+    return `<a class="r-card" href="${m.path}" onclick="navigate('${m.path}','${m.name}');return false;">
+      <div class="r-card-icon" style="background:${m.bg};color:${m.color}"><i class="ti ${m.icon}"></i></div>
+      <div class="r-card-body">
+        <div class="r-card-name">${m.name}</div>
+        <div class="r-card-meta">${m.module}</div>
+      </div>
+      <span class="r-card-time">${r.ago}</span>
+    </a>`;
+  }).join('');
+}
+
+// ── RENDER ACTIVE ─────────────────────────────────────────────────
+function renderActive(){
+  const sorted=[...MODULES].sort((a,b)=>b.visits-a.visits).slice(0,6);
+  const max=sorted[0].visits;
+  const grid=document.getElementById('active-grid');
+  grid.innerHTML=sorted.map((m,i)=>`
+    <a class="a-card" href="${m.path}" onclick="navigate('${m.path}','${m.name}');return false;">
+      <div class="a-rank ${i<3?'top':''}">${i+1}</div>
+      <div class="a-icon" style="background:${m.bg};color:${m.color}"><i class="ti ${m.icon}"></i></div>
+      <div class="a-body">
+        <div class="a-name">${m.name}</div>
+        <div class="a-bar-wrap"><div class="a-bar" style="width:0%;background:${m.color}" data-w="${Math.round(m.visits/max*100)}"></div></div>
+      </div>
+      <span class="a-count">${m.visits}</span>
+    </a>`).join('');
+  // animate bars
+  setTimeout(()=>{
+    document.querySelectorAll('.a-bar').forEach(b=>{b.style.width=b.dataset.w+'%'});
+  },200);
+}
+
+// ── RENDER ALL ────────────────────────────────────────────────────
+function renderAll(filter='all'){
+  const list=filter==='all'?MODULES:MODULES.filter(m=>m.module===filter);
+  document.getElementById('all-count').textContent=list.length+' pages';
+  document.getElementById('all-grid').innerHTML=list.map(m=>moduleCard(m)).join('');
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────
+const searchBox=document.getElementById('searchBox');
+const searchResults=document.getElementById('search-results');
+const resultsPanel=document.getElementById('resultsPanel');
+const searchClear=document.getElementById('searchClear');
+const searchCount=document.getElementById('searchCount');
+let focusIdx=-1;
+
+function highlight(text,q){
+  if(!q)return text;
+  const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+  return text.replace(re,'<mark>$1</mark>');
+}
+
+function catColor(module){
+  const map={Masters:'var(--accent)',Maintenance:'var(--accent3)',Design:'var(--accent2)',Manufacture:'var(--accent5)',Purchase:'var(--accent4)',Sales:'var(--accent3)',Services:'var(--accent)',Stock:'var(--accent2)',GSTR:'var(--accent4)',Finance:'var(--accent5)','Upload to Voucher':'var(--accent2)','Gen Trans':'var(--accent3)','Web Sales':'var(--accent)',Admin:'var(--accent4)'};
+  return map[module]||'var(--text2)';
+}
+
+function doSearch(q){
+  q=q.trim();
+  if(!q){closeSearch();return;}
+  let results=MODULES.filter(m=>
+    m.name.toLowerCase().includes(q.toLowerCase())||
+    m.module.toLowerCase().includes(q.toLowerCase())||
+    m.path.toLowerCase().includes(q.toLowerCase())
+  );
+  if(activeFilter!=='all')results=results.filter(m=>m.module===activeFilter);
+  results=results.sort((a,b)=>b.visits-a.visits).slice(0,10);
+
+  searchClear.style.display='flex';
+  searchCount.style.display='block';
+  searchCount.textContent=results.length+' found';
+  searchResults.style.display='block';
+  focusIdx=-1;
+
+  if(results.length===0){
+    resultsPanel.innerHTML=`<div class="no-results"><i class="ti ti-search-off"></i>No pages found for "<strong>${q}</strong>"<br><span style="font-size:12px;margin-top:4px;display:block">Try a different keyword</span></div>`;
+    return;
+  }
+  resultsPanel.innerHTML=`<div class="results-header"><span>${results.length} result${results.length>1?'s':''} for "<strong style="color:var(--text2)">${q}</strong>"</span><span>↑↓ to navigate · Enter to open</span></div>`+
+    results.map((m,i)=>`
+    <a class="result-item" data-idx="${i}" href="${m.path}" onclick="navigate('${m.path}','${m.name}');closeSearch();return false;">
+      <div class="result-icon" style="background:${m.bg};color:${m.color}"><i class="ti ${m.icon}"></i></div>
+      <div class="result-text">
+        <div class="result-name">${highlight(m.name,q)}</div>
+        <div class="result-path">${m.path}</div>
+      </div>
+      <span class="result-badge" style="background:${m.bg};color:${m.color}">${m.module}</span>
+      <i class="ti ti-arrow-right result-arrow"></i>
+    </a>`).join('');
+}
+
+function closeSearch(){
+  searchResults.style.display='none';
+  focusIdx=-1;
+}
+
+searchBox.addEventListener('input',e=>doSearch(e.target.value));
+searchBox.addEventListener('focus',()=>{if(searchBox.value)doSearch(searchBox.value)});
+searchClear.addEventListener('click',()=>{
+  searchBox.value='';
+  searchClear.style.display='none';
+  searchCount.style.display='none';
+  closeSearch();
+  searchBox.focus();
+});
+
+// keyboard nav
+searchBox.addEventListener('keydown',e=>{
+  const items=resultsPanel.querySelectorAll('.result-item');
+  if(!items.length)return;
+  if(e.key==='ArrowDown'){e.preventDefault();focusIdx=Math.min(focusIdx+1,items.length-1);updateFocus(items)}
+  else if(e.key==='ArrowUp'){e.preventDefault();focusIdx=Math.max(focusIdx-1,0);updateFocus(items)}
+  else if(e.key==='Enter'&&focusIdx>=0){e.preventDefault();items[focusIdx].click()}
+  else if(e.key==='Escape'){closeSearch();searchBox.blur()}
+});
+function updateFocus(items){
+  items.forEach((item,i)=>item.classList.toggle('focused',i===focusIdx));
+  if(focusIdx>=0)items[focusIdx].scrollIntoView({block:'nearest'});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))closeSearch()});
+
+// ── SHORTCUT FILTERS ─────────────────────────────────────────────
+document.querySelectorAll('.shortcut-pill').forEach(pill=>{
+  pill.addEventListener('click',()=>{
+    document.querySelectorAll('.shortcut-pill').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    activeFilter=pill.dataset.filter;
+    renderAll(activeFilter);
+    const allSection=document.getElementById('all-section');
+    if(searchBox.value)doSearch(searchBox.value);
+    // scroll to all section when filtering
+    if(activeFilter!=='all')allSection.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+// ── TOAST ─────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg,icon='ti-check'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  document.getElementById('toast-icon').className='ti '+icon;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ── CLOCK ─────────────────────────────────────────────────────────
+function tick(){
+  const d=new Date();
+  document.getElementById('clock').textContent=
+    d.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short'})+
+    '  '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+tick();setInterval(tick,1000);
+
+// ── INIT ──────────────────────────────────────────────────────────
+renderFavs();
+renderRecent();
+renderActive();
+renderAll();
+</script>
+</body>
+</html>

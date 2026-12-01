@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DS_FA_CostCentre" targetNamespace="http://tempuri.org/DS_FA_CostCentre.xsd" xmlns:mstns="http://tempuri.org/DS_FA_CostCentre.xsd" xmlns="http://tempuri.org/DS_FA_CostCentre.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DS_FA_CostCentre" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DS_FA_CostCentre" msprop:Generator_DataSetName="DS_FA_CostCentre">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DTCostCentre" msprop:Generator_UserTableName="DTCostCentre" msprop:Generator_RowDeletedName="DTCostCentreRowDeleted" msprop:Generator_TableClassName="DTCostCentreDataTable" msprop:Generator_RowChangedName="DTCostCentreRowChanged" msprop:Generator_RowClassName="DTCostCentreRow" msprop:Generator_RowChangingName="DTCostCentreRowChanging" msprop:Generator_RowEvArgName="DTCostCentreRowChangeEvent" msprop:Generator_RowEvHandlerName="DTCostCentreRowChangeEventHandler" msprop:Generator_TablePropName="DTCostCentre" msprop:Generator_TableVarName="tableDTCostCentre" msprop:Generator_RowDeletingName="DTCostCentreRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="FA_LedgerID" msprop:Generator_UserColumnName="FA_LedgerID" msprop:Generator_ColumnPropNameInRow="FA_LedgerID" msprop:Generator_ColumnVarNameInTable="columnFA_LedgerID" msprop:Generator_ColumnPropNameInTable="FA_LedgerIDColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="LedgerName" msprop:Generator_UserColumnName="LedgerName" msprop:Generator_ColumnPropNameInRow="LedgerName" msprop:Generator_ColumnVarNameInTable="columnLedgerName" msprop:Generator_ColumnPropNameInTable="LedgerNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="LAIE" msprop:Generator_UserColumnName="LAIE" msprop:Generator_ColumnPropNameInRow="LAIE" msprop:Generator_ColumnVarNameInTable="columnLAIE" msprop:Generator_ColumnPropNameInTable="LAIEColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="Sorter" msprop:Generator_UserColumnName="Sorter" msprop:Generator_ColumnPropNameInRow="Sorter" msprop:Generator_ColumnVarNameInTable="columnSorter" msprop:Generator_ColumnPropNameInTable="SorterColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Debit" msprop:Generator_UserColumnName="Debit" msprop:Generator_ColumnPropNameInRow="Debit" msprop:Generator_ColumnVarNameInTable="columnDebit" msprop:Generator_ColumnPropNameInTable="DebitColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Credit" msprop:Generator_UserColumnName="Credit" msprop:Generator_ColumnPropNameInRow="Credit" msprop:Generator_ColumnVarNameInTable="columnCredit" msprop:Generator_ColumnPropNameInTable="CreditColumn" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DTCostBDetailed" msprop:Generator_UserTableName="DTCostBDetailed" msprop:Generator_RowDeletedName="DTCostBDetailedRowDeleted" msprop:Generator_TableClassName="DTCostBDetailedDataTable" msprop:Generator_RowChangedName="DTCostBDetailedRowChanged" msprop:Generator_RowClassName="DTCostBDetailedRow" msprop:Generator_RowChangingName="DTCostBDetailedRowChanging" msprop:Generator_RowEvArgName="DTCostBDetailedRowChangeEvent" msprop:Generator_RowEvHandlerName="DTCostBDetailedRowChangeEventHandler" msprop:Generator_TablePropName="DTCostBDetailed" msprop:Generator_TableVarName="tableDTCostBDetailed" msprop:Generator_RowDeletingName="DTCostBDetailedRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SNO" msprop:Generator_UserColumnName="SNO" msprop:Generator_ColumnPropNameInRow="SNO" msprop:Generator_ColumnVarNameInTable="columnSNO" msprop:Generator_ColumnPropNameInTable="SNOColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="FA_LedgerID" msprop:Generator_UserColumnName="FA_LedgerID" msprop:Generator_ColumnPropNameInRow="FA_LedgerID" msprop:Generator_ColumnVarNameInTable="columnFA_LedgerID" msprop:Generator_ColumnPropNameInTable="FA_LedgerIDColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="LedgerName" msprop:Generator_UserColumnName="LedgerName" msprop:Generator_ColumnPropNameInRow="LedgerName" msprop:Generator_ColumnVarNameInTable="columnLedgerName" msprop:Generator_ColumnPropNameInTable="LedgerNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="GroupLevel" msprop:Generator_UserColumnName="GroupLevel" msprop:Generator_ColumnPropNameInRow="GroupLevel" msprop:Generator_ColumnVarNameInTable="columnGroupLevel" msprop:Generator_ColumnPropNameInTable="GroupLevelColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="IsGroup" msprop:Generator_UserColumnName="IsGroup" msprop:Generator_ColumnPropNameInRow="IsGroup" msprop:Generator_ColumnVarNameInTable="columnIsGroup" msprop:Generator_ColumnPropNameInTable="IsGroupColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="LAIE" msprop:Generator_UserColumnName="LAIE" msprop:Generator_ColumnPropNameInRow="LAIE" msprop:Generator_ColumnVarNameInTable="columnLAIE" msprop:Generator_ColumnPropNameInTable="LAIEColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="Debit" msprop:Generator_UserColumnName="Debit" msprop:Generator_ColumnPropNameInRow="Debit" msprop:Generator_ColumnVarNameInTable="columnDebit" msprop:Generator_ColumnPropNameInTable="DebitColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Credit" msprop:Generator_UserColumnName="Credit" msprop:Generator_ColumnPropNameInRow="Credit" msprop:Generator_ColumnVarNameInTable="columnCredit" msprop:Generator_ColumnPropNameInTable="CreditColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Sorter" msprop:Generator_UserColumnName="Sorter" msprop:Generator_ColumnPropNameInRow="Sorter" msprop:Generator_ColumnVarNameInTable="columnSorter" msprop:Generator_ColumnPropNameInTable="SorterColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="Basic_FA_LedgerTypeID" msprop:Generator_UserColumnName="Basic_FA_LedgerTypeID" msprop:Generator_ColumnPropNameInRow="Basic_FA_LedgerTypeID" msprop:Generator_ColumnVarNameInTable="columnBasic_FA_LedgerTypeID" msprop:Generator_ColumnPropNameInTable="Basic_FA_LedgerTypeIDColumn" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

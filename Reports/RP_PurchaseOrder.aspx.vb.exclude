@@ -1,0 +1,159 @@
+Imports System.Data.SqlClient
+Imports System.Data
+Imports System.IO
+Imports CrystalDecisions.CrystalReports.Engine
+Imports CrystalDecisions.Shared
+Partial Class Reports_RP_PurchaseOrder
+    Inherits System.Web.UI.Page
+    Dim Dspo As New PurchaseOrder
+    Dim dbac As New DBAccess.DBAccess
+    Dim strparam As String
+    Dim strSQL As String
+    Dim strdatime As String
+    Dim purno As Integer
+    Dim strCompAddress As String = ""
+    Dim strPhone As String = ""
+    Dim strFax As String = ""
+    Dim strEmail As String = ""
+    Dim strTIN As String = ""
+    Dim strCST As String = ""
+    Dim strPhone1 As String = ""
+    Dim ds As New System.Data.DataSet
+    Dim crReportDocument As New CrystalDecisions.CrystalReports.Engine.ReportDocument()
+    Dim ReportFileName As String
+    Dim dblgrandtotal As Double
+    Dim strgrandtotal As String
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+
+        Try
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+            sb_LoadReport()
+            dispPDF()
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+    Private Sub sb_LoadReport()
+        Try
+           
+            purno = Request.QueryString("PurOrderID")
+            strSQL = "RP_00016_PurchaseOrder"
+            strparam = dbac.fn_concat("PurchaseOrderid", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, purno, 1)
+            strparam &= dbac.fn_concat("repdatetime", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, strdatime, 1)
+            If Session("companynm") = Nothing Then
+                strparam &= dbac.fn_concat("Companyname", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 0)
+            Else
+                strparam &= dbac.fn_concat("Companyname", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Session("companynm"), 0)
+            End If
+
+
+            Dspo.Clear()
+            dbac.fn_ReportDataSet(strSQL, strparam, Dspo, "PurchaseOrder")
+            If Not Dspo Is Nothing Then
+                If Dspo.Tables("PurchaseOrder").Rows.Count > 0 Then
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CAddress1")) Then strCompAddress = Dspo.Tables("PurchaseOrder").Rows(0)("CAddress1")
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CAddress2")) Then
+                        If strCompAddress > "" Then strCompAddress = strCompAddress & ", "
+                        strCompAddress = strCompAddress & Dspo.Tables("PurchaseOrder").Rows(0)("CAddress2")
+                    End If
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CCity")) Then
+                        If strCompAddress > "" Then strCompAddress = strCompAddress & ", "
+                        strCompAddress = strCompAddress & Dspo.Tables("PurchaseOrder").Rows(0)("CCity")
+                    End If
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CPincode")) Then
+                        If strCompAddress > "" Then strCompAddress = strCompAddress & " - "
+                        strCompAddress = strCompAddress & Dspo.Tables("PurchaseOrder").Rows(0)("CPincode")
+                    End If
+
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CPhone1")) Then
+                        strPhone = Dspo.Tables("PurchaseOrder").Rows(0)("CPhone1")
+                    End If
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CPhone2")) Then
+                        strPhone1 = Dspo.Tables("PurchaseOrder").Rows(0)("CPhone2")
+                    End If
+
+
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CFax")) Then strFax = Dspo.Tables("PurchaseOrder").Rows(0)("CFax")
+                    'If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("Email")) Then strEmail = Dspo.Tables("PurchaseOrder").Rows(0)("Email")
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CTIN")) Then strTIN = Dspo.Tables("PurchaseOrder").Rows(0)("CTIN")
+                    If Not IsDBNull(Dspo.Tables("PurchaseOrder").Rows(0)("CCST")) Then strCST = Dspo.Tables("PurchaseOrder").Rows(0)("CCST")
+                End If
+            End If
+            dblgrandtotal = CDbl(Dspo.Tables("PurchaseOrder").Rows(0)("TotalAmount"))
+            Try
+                strgrandtotal = dbac.gWords(dblgrandtotal)
+            Catch ex As Exception
+                strgrandtotal = ""
+            End Try
+            ReportFileName = Server.MapPath(".") & "\PurchaseOrder.rpt"
+            crReportDocument.Load(ReportFileName)
+            For index As Integer = 0 To Dspo.Tables("PurchaseOrder").Rows.Count - 1
+                If Not String.IsNullOrEmpty(Dspo.Tables("PurchaseOrder").Rows(index).Item("ImageFile").ToString) Then
+                    LoadImage(Dspo.Tables("PurchaseOrder").Rows(index), "Image", _
+                    Dspo.Tables("PurchaseOrder").Rows(index).Item("ImageFile").ToString)
+                End If
+            Next
+            crReportDocument.SetDataSource(Dspo)
+            crReportDocument.SetParameterValue("GrTotal", strgrandtotal)
+            crReportDocument.SetParameterValue("CompName", IIf(Session("companynm") = Nothing, "", Session("companynm")))
+            crReportDocument.SetParameterValue("rpCompAddress", strCompAddress)
+            crReportDocument.SetParameterValue("rpCompPhone", strPhone)
+            crReportDocument.SetParameterValue("rpCompPhone1", strPhone1)
+            crReportDocument.SetParameterValue("rpCompFax", strFax)
+            crReportDocument.SetParameterValue("rpCompEmail", "")
+            crReportDocument.SetParameterValue("rpCompTIN", strTIN)
+            crReportDocument.SetParameterValue("rpCompCST", strCST)
+            crReportDocument.SetParameterValue("rpExecName", IIf(Session("empname") = Nothing, "", Session("empname")))
+            PurchaseOrderReportViewer.ReportSource = crReportDocument
+            PurchaseOrderReportViewer.DataBind()
+
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+    Public Sub dispPDF()
+        Response.Buffer = False
+        Response.ClearContent()
+        Response.ClearHeaders()
+        Try
+            crReportDocument.PrintOptions.PaperSize = PaperSize.PaperFanfoldStdGerman
+            crReportDocument.ExportToHttpResponse((ExportFormatType.PortableDocFormat), Response, True, "Purchase Order")
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+
+    End Sub
+    Private Sub AddImageColumn(ByVal objDataTable As DataTable, ByVal strFieldName As String)
+        Try
+            'create the column to hold the binary image
+            Dim objDataColumn As DataColumn = New DataColumn(strFieldName, Type.GetType("System.Byte[]"))
+            objDataTable.Columns.Add(objDataColumn)
+        Catch ex As Exception
+            Throw New Exception(ex.Message)
+        End Try
+    End Sub
+    Private Sub LoadImage(ByVal objDataRow As DataRow, ByVal strImageField As String, ByVal FilePath As String)
+        Try
+            Dim fs As System.IO.FileStream = New System.IO.FileStream(Server.MapPath("../images/") & FilePath, System.IO.FileMode.Open, System.IO.FileAccess.Read)
+            Dim Image() As Byte = New Byte(fs.Length) {}
+            fs.Read(Image, 0, CType(fs.Length, Integer))
+            fs.Close()
+            objDataRow(strImageField) = Image
+        Catch ex As Exception
+            Throw New Exception(ex.Message)
+        End Try
+    End Sub
+    Protected Sub Page_Unload(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Unload
+        Try
+            crReportDocument.Close()
+            crReportDocument.Dispose()
+
+            GC.Collect()
+        Catch ex As Exception
+            lblErrMsg.Text = ex.Message
+        End Try
+    End Sub
+End Class

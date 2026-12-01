@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSPurchaseInwardTaxOC" targetNamespace="http://tempuri.org/DSPurchaseInwardTaxOC.xsd" xmlns:mstns="http://tempuri.org/DSPurchaseInwardTaxOC.xsd" xmlns="http://tempuri.org/DSPurchaseInwardTaxOC.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSPurchaseInwardTaxOC" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSPurchaseInwardTaxOC" msprop:Generator_DataSetName="DSPurchaseInwardTaxOC">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PurchaseInwardTaxOC" msprop:Generator_UserTableName="PurchaseInwardTaxOC" msprop:Generator_RowDeletedName="PurchaseInwardTaxOCRowDeleted" msprop:Generator_RowChangedName="PurchaseInwardTaxOCRowChanged" msprop:Generator_RowClassName="PurchaseInwardTaxOCRow" msprop:Generator_RowChangingName="PurchaseInwardTaxOCRowChanging" msprop:Generator_RowEvArgName="PurchaseInwardTaxOCRowChangeEvent" msprop:Generator_RowEvHandlerName="PurchaseInwardTaxOCRowChangeEventHandler" msprop:Generator_TableClassName="PurchaseInwardTaxOCDataTable" msprop:Generator_TableVarName="tablePurchaseInwardTaxOC" msprop:Generator_RowDeletingName="PurchaseInwardTaxOCRowDeleting" msprop:Generator_TablePropName="PurchaseInwardTaxOC">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PurchaseReceiptID" msprop:Generator_UserColumnName="PurchaseReceiptID" msprop:Generator_ColumnVarNameInTable="columnPurchaseReceiptID" msprop:Generator_ColumnPropNameInRow="PurchaseReceiptID" msprop:Generator_ColumnPropNameInTable="PurchaseReceiptIDColumn" type="xs:long" />
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+              <xs:element name="SACCode" msprop:Generator_UserColumnName="SACCode" msprop:Generator_ColumnVarNameInTable="columnSACCode" msprop:Generator_ColumnPropNameInRow="SACCode" msprop:Generator_ColumnPropNameInTable="SACCodeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TaxAmount" msprop:Generator_UserColumnName="TaxAmount" msprop:Generator_ColumnVarNameInTable="columnTaxAmount" msprop:Generator_ColumnPropNameInRow="TaxAmount" msprop:Generator_ColumnPropNameInTable="TaxAmountColumn" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

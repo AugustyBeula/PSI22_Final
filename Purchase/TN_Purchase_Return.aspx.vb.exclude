@@ -1,0 +1,704 @@
+Imports System
+Imports System.Data
+Imports System.Configuration
+Imports System.Collections
+Imports System.Web
+Imports System.Web.Security
+Imports System.Web.UI
+Imports System.Web.UI.WebControls
+Imports System.Web.UI.WebControls.WebParts
+Imports System.Web.UI.HtmlControls
+
+Partial Class Purchase_System_Purchase_Return
+    Inherits System.Web.UI.Page
+    Dim DBAC As New DBAccess.DBAccess
+    Dim dt As New DataTable
+    Dim ds As New DataSet
+    Dim modRights As New ModuleRights
+    Public Shared intind As Int16
+    Dim lngsearchlist As New SearchList
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Try
+            Dim dtother As DataTable
+            Dim dttax As New DataTable
+
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+            sb_ModuleDet()
+
+            lblLastPurRetNo.Text = lngsearchlist.fnLastVNO("tmPurchaseReturns")
+            pnlPurRetNo.Update()
+            Me.RegisterStartupScript("PurRetDate", "<SCRIPT type=text/javascript>Calendar.setup({inputField:'IdeatecTransaction_ContentPlaceHolder1_txtDate',ifFormat:'dd-M-y',button:'btnreqdt',singleClick:false});</SCRIPT>")
+            cboAgainst.Attributes.Add("onchange", "fnagainstgrid();")
+            Session("sessionquery") = " tmPR.branchid=" & Session("branchid") & " and tmPR.year=" & Session("Finyear")
+            Session("PurchaseIndex") = "5"
+            Session("SalesIndex") = Nothing
+            hidpyear.Value = Session("FinYear")
+            Session("OtherChargesIndex") = "5"
+
+            If Page.IsPostBack Then Exit Sub
+
+            chkVat.Checked = True
+            cboTax.Enabled = False
+
+
+            'hidSupplierID.Value = Request.QueryString("Supplierid")
+            'txtSupplier.Text = Request.QueryString("Suppliername")
+            txtDate.Text = DBAC.fn_LocalDt(Session("timeoffset"))
+
+            hidDate.Value = DBAC.fn_LocalDt(Session("timeoffset"))
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            If (Session("PurchaseReturnflag") <> Nothing And Request.QueryString("id") <> 0) Then
+                hidmode.Value = Session("PurchaseReturnflag")
+            Else
+                hidmode.Value = "0"
+            End If
+
+            If (Request.QueryString("FA_VFlag") = 1) Then
+                hidmode.Value = 1
+                Session("PurchaseReturnflag") = 1
+            End If
+
+            Me.RegisterStartupScript("Load", "<script language='javascript'>fnload(1);</script>")
+            'Me.RegisterStartupScript("test", "<script language='javascript'>RequestHandlerload();</script>")
+
+
+
+            If (Not Request.QueryString("id") Is Nothing) Then
+                hidpr.Value = Request.QueryString("id").ToString()
+            Else
+                hidpr.Value = 0
+            End If
+
+            hidDate.Value = DBAC.fn_LocalDt(Session("timeoffset"))
+
+            If Not Page.IsPostBack Then
+                HttpContext.Current.Session("SessPurRetID") = Nothing
+                hidGridFormat.Value = DBAC.fnFormatGridVer1("GD_PurchaseReturn", Server.MapPath(ConfigurationManager.AppSettings("GRIDXMLFILENM").ToString()))
+                hidGridFormatOC.Value = DBAC.fnFormatGridVer1("GD_PurchaseReturnOtherCharges", Server.MapPath(ConfigurationManager.AppSettings("GRIDXMLFILENM").ToString()))
+                Dim strparam As String = ""
+                Dim ArSQL As ArrayList = New ArrayList()
+                Dim ArParam As ArrayList = New ArrayList()
+                Dim ArTblNm As ArrayList = New ArrayList
+                modRights.sb_RightsProc(ArSQL, ArTblNm, ArParam, DBAC.ModuleId, Session("empid"))
+                strparam = DBAC.fn_concat("Branchid", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Session("BranchID"), 0)
+                ArSQL.Add("sp_s_00202_Stock")
+                ArTblNm.Add("StockPoint")
+                ArParam.Add(strparam)
+
+                strparam = ""
+                ArSQL.Add("sp_00411_s_OtherCharges")
+                ArTblNm.Add("OthCharge")
+                ArParam.Add(strparam)
+
+                strparam = ""
+                ArTblNm.Add("NVatTax")
+                ArSQL.Add("sp_00401_s_TaxVat")
+                ArParam.Add(strparam)
+
+                If (Session("PurchaseReturnflag") <> Nothing And Request.QueryString("id") <> 0) Then
+                    'Dim dt As DataTable
+                    'dt = CType(Session("SessPurRet"), DataTable)
+                    strparam = DBAC.fn_concat("PurchaseReturnid", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, Request.QueryString("id"), 1)
+                    strparam &= DBAC.fn_concat("Year", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Session("FinYear"), 0)
+                    ArTblNm.Add("PurRet")
+                    '   ArSQL.Add("SP_00415_S_PurRetItemDet")
+                    ArSQL.Add("SP_00416_S_PurRetItemDet")
+                    ArParam.Add(strparam)
+                Else
+                    '  Me.RegisterStartupScript("close3", "<SCRIPT type=text/javascript>fnagainstgrid();</SCRIPT>")
+                End If
+
+                ' strparam = DBAC.fn_concat("Key", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, DBAC.ModuleId, 0)
+                strparam = DBAC.fn_concat("Key", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ModuleRights.ModuleOptions.DCPurchase, 0)
+
+                ArTblNm.Add("Options")
+                ArSQL.Add("SP_00425_Options")
+                ArParam.Add(strparam)
+
+                strparam = DBAC.fn_concat("key", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, ModuleRights.ModuleOptions.MultipleUom, 0)
+
+                ArTblNm.Add("aOpt")
+                ArSQL.Add("USP_00252_Options")
+                ArParam.Add(strparam)
+
+                ds = DBAC.fn_sp_DataSetTblNm(ArSQL, ArParam, ArTblNm)
+
+                '  Session("PurReturnTax") = dt
+
+
+                'gvTax.DataSource = dt
+                'gvTax.DataBind()
+
+                hidSupplierID.Value = Request.QueryString("Supplierid")
+                Dim pn As TextBox = CType(usrctrlSupplier.FindControl("txtsearch"), TextBox)
+                ScriptManager1.SetFocus(pn)
+
+                If Not ds Is Nothing Then
+                    sb_Rights()
+                    If (ds.Tables("Options").Rows.Count > 0) Then
+                        If (ds.Tables("Options").Rows(0)("Value").ToString.ToLower = "compulsory") Then
+                            cboAgainst.Items.Remove(New ListItem("Purchase Receipt", 2))
+                        End If
+                        If (ds.Tables("Options").Rows(0)("Value").ToString.ToLower = "not required") Then
+
+                            cboAgainst.Items.Remove(New ListItem("Purchase Bill", 1))
+                        End If
+                    End If
+                    If Not IsDBNull(ds.Tables("aOpt").Rows(0)("Value")) Then
+                        hidMultiUomController.Value = ds.Tables("aOpt").Rows(0)("Value")
+                    End If
+                    DBAC.sb_SelectInAssign_SI(cboStockPoint, "Name", "StockPointID", ds.Tables("StockPoint"))
+                    'DBAC.sb_SelectInList(cboStockPoint, -1)
+
+                    DBAC.sb_SelectInAssign_SI(cboTax, "Name", "TaxID", ds.Tables("NVatTax"))
+                    'DBAC.sb_SelectInList(cboTax, -1)
+
+                    If (Session("PurchaseReturnflag") <> Nothing And Request.QueryString("id") <> 0) Then
+                        Dim bolisvat As String
+                        If ds.Tables("PurRet").Rows.Count > 0 Then
+                            Me.RegisterStartupScript("Print", "<script language='javascript'>fnPrint();</script>")
+                            usrctrlSupplier.UsrCtrlEnabled = False
+                            usrctrlSupplier.UsrCtrl_AcceptChanges()
+
+                            If hidpyear.Value = ds.Tables("PurRet").Rows(0)("Year") Then
+                                If Not IsDBNull(ds.Tables("PurRet").Rows(0)("No")) Then
+                                    txtVNO.Text = ds.Tables("PurRet").Rows(0)("No")
+                                    txtVNO.Enabled = False
+                                End If
+                            Else
+                                If Not IsDBNull(ds.Tables("PurRet").Rows(0)("No")) Then
+                                    txtVNO.Text = ds.Tables("PurRet").Rows(0)("No") & "/" & ds.Tables("PurRet").Rows(0)("Year")
+                                    txtVNO.Enabled = False
+                                End If
+                            End If
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("Date")) Then
+                                txtDate.Text = Format(ds.Tables("PurRet").Rows(0)("Date"), "dd-MMM-yyyy")
+                            End If
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("Reference")) Then
+                                txtReference.Text = ds.Tables("PurRet").Rows(0)("Reference")
+                            End If
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("SupplierName")) Then
+                                usrctrlSupplier.UsrCtrlText = ds.Tables("PurRet").Rows(0)("SupplierName")
+                                usrctrlSupplier.UsrCtrlValue = ds.Tables("PurRet").Rows(0)("SupplierId")
+                                usrctrlSupplier.UsrCtrl_AcceptChanges()
+                            End If
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("SupplierID")) Then
+                                hidSupplierID.Value = ds.Tables("PurRet").Rows(0)("SupplierID")
+                            End If
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("StockPointId")) Then
+                                cboStockPoint.SelectedValue = ds.Tables("PurRet").Rows(0)("StockPointId")
+                                hidStockPoint.Value = ds.Tables("PurRet").Rows(0)("StockPointId")
+                                cboStockPoint.Enabled = False
+                            End If
+
+                            'If Not IsDBNull(ds.Tables("PurRet").Rows(0)("StockPointId")) Then
+                            '    cboStockPoint.SelectedIndex = ds.Tables("PurRet").Rows(0)("StockPointId")
+                            'End If
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("IsVat")) Then
+                                bolisvat = ds.Tables("PurRet").Rows(0)("IsVat")
+                                If bolisvat = True Then
+                                    chkVat.Checked = True
+                                Else
+                                    chkVat.Checked = False
+                                    'If Not IsDBNull(ds.Tables("PurRet1").Rows(0)("Taxid")) Then
+                                    '    cboTax.SelectedValue = ds.Tables("PurRet1").Rows(0)("Taxid")
+                                    'End If
+                                    If Not IsDBNull(ds.Tables("PurRet").Rows(0)("Taxid")) Then
+                                        '    cboTax.SelectedValue = ds.Tables("PurRet1").Rows(0)("Taxid")
+                                        DBAC.sb_SelectIn_AddList(cboTax, ds.Tables("PurRet").Rows(0)("TaxName"), ds.Tables("PurRet").Rows(0)("Taxid"))
+                                    End If
+                                End If
+                            End If
+
+                            'If Not IsDBNull(ds.Tables("PurRet").Rows(0)("Against")) Then
+                            '    cboAgainst.SelectedItem.Value = ds.Tables("PurRet").Rows(0)("Against")
+                            'End If
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("Against")) Then
+
+                                DBAC.sb_SelectIn_AddList(cboAgainst, ds.Tables("PurRet").Rows(0)("AgainstName"), ds.Tables("PurRet").Rows(0)("Against"))
+                                cboAgainst.Enabled = False
+                            End If
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("Remarks")) Then
+                                txtRemarks.Text = ds.Tables("PurRet").Rows(0)("Remarks")
+                            End If
+                            btnSearch.Style.Add("display", "none")
+                            btnnew.Style.Add("display", "none")
+
+                            If Not IsDBNull(ds.Tables("PurRet").Rows(0)("BranchID")) Then
+                                If CInt(Session("BranchID")) <> CInt(ds.Tables("PurRet").Rows(0)("BranchID")) Then
+                                    AMDVC.Visible = False
+                                End If
+                            End If
+
+                            If (CInt(Request.QueryString("FinYear"))) > 0 Then
+                                If (CInt(Request.QueryString("FinYear")) <> CInt(Session("FinYear"))) Then
+                                    AMDVC.Visible = False
+                                End If
+                            End If
+
+
+                        End If
+
+
+                        dtother = CType(Session("PurRetOtherCharges"), DataTable)
+                        dtother = ds.Tables("PurRet3")
+                        dttax = ds.Tables("PurRet4")
+                        Session("PurRetOtherCharges") = dtother
+                        Session("PurReturnTax") = dttax
+                        Session("PurchaseIndexPopup") = True
+                        If dtother.Rows.Count > 0 Then
+                            '   grdOthercharge.DataSource = dtother
+                            '  grdOthercharge.DataBind()
+                        End If
+                        If dttax.Rows.Count > 0 Then
+                            gvTax.DataSource = dttax
+                            gvTax.DataBind()
+                        End If
+                        ' displaygridtotal()
+                        CalculateTotals()
+                    End If
+                End If
+            End If
+            If (cboAgainst.SelectedItem.Value = "1") Then
+                Session("sessionPopUpQuery") = " supplierid =" & usrctrlSupplier.UsrCtrlValue & " and tm.branchid=" & Session("branchid")
+            Else
+                Session("sessionPopUpQuery") = " supplierid =" & usrctrlSupplier.UsrCtrlValue & " and tm.branchid=" & Session("branchid")
+            End If
+
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+    Sub sb_Loadgridclear()
+        Try
+            HttpContext.Current.Session("SessPurRet") = Nothing
+            If Not (Session("SessPurRet") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("SessPurRet"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("SessPurRet") = dt
+            End If
+            Dim GVIdeaGrid As GridView
+            GVIdeaGrid = CType(Header.FindControl("GV_IdeaGrid"), GridView)
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+    'Protected Sub loadDropdown()
+    '    Try
+    '        DBAC = New DBAccess.DBAccess()
+    '        Dim ds As DataSet = New System.Data.DataSet()
+    '        Dim strparam As String = ""
+    '        ds = DBAC.fn_sp_DataSetTblNm("sp_00411_s_OtherCharges", strparam, "OthCharge")
+    '        If Not ds Is Nothing Then
+    '            '  If (ds.Tables(0).Rows.Count > 0) Then
+    '            DBAC.sb_SelectInAssign_SI(cboOthercharges, "Name", "OtherChargeID", ds.Tables("OthCharge"))
+    '            'End If
+    '        End If
+    '    Catch ex As Exception
+    '        CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+    '    End Try
+    'End Sub
+    Sub gridctrclear()
+        Try
+            'btnOtherGridAdd.Visible = True
+            'btnOtherGridUpdate.Visible = False
+            'cboOthercharges.SelectedValue = "-1"
+            'txtAmount.Text = ""
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+    'Protected Sub grdOthercharge_RowCommand(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.GridViewCommandEventArgs) Handles grdOthercharge.RowCommand
+    '    Try
+    '        intind = e.CommandArgument
+    '        dt = CType(Session("DT_OthCharge"), System.Data.DataTable)
+    '        If e.CommandName = "Select" Then
+    '            'cboOthercharges.SelectedValue = dt.Rows(intind)("otherchargesid")
+    '            'txtAmount.Text = dt.Rows(intind)("otheramount")
+    '            'btnOtherGridAdd.Visible = False
+    '            'btnOtherGridUpdate.Visible = True
+    '        ElseIf e.CommandName = "Delete" Then
+    '            dt.Rows(intind).Delete()
+    '            dt.AcceptChanges()
+    '            Session("DT_OthCharge") = dt
+    '            'grdOthercharge.DataSource = dt
+    '            'grdOthercharge.DataBind()
+    '            THIRDLEVEL.LoadTaxGrid()
+    '        End If
+    '    Catch ex As Exception
+    '        CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+    '    End Try
+    'End Sub
+
+    'Protected Sub btnOtherGridUpdate_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnOtherGridUpdate.Click
+    '    Try
+    '        dt = CType(Session("DT_OthCharge"), System.Data.DataTable)
+    '        '  If txtAmount.Text <> "" Then
+    '        If Not dt Is Nothing Then
+    '            '    dt.Rows(intind)("OtherAmount") = txtAmount.Text
+    '            dt.Rows(intind)("ICURRENT_AMD") = "U"
+    '        End If
+    '        ' End If
+    '        dt.AcceptChanges()
+    '        Session("DT_OthCharge") = dt
+    '        ' grdOthercharge.DataSource = dt
+    '        ' grdOthercharge.DataBind()
+    '        Call gridctrclear()
+    '        THIRDLEVEL.LoadTaxGrid()
+    '    Catch ex As Exception
+    '        CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+    '    End Try
+    'End Sub
+    'Protected Sub grdOthercharge_RowDeleting(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.GridViewDeleteEventArgs) Handles grdOthercharge.RowDeleting
+
+    'End Sub
+
+    'Protected Sub btnOtherGridReset_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnOtherGridReset.Click
+    '    Try
+    '        gridctrclear()
+    '    Catch ex As Exception
+    '        CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+    '    End Try
+    'End Sub
+
+    Protected Sub cboOthercharges_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs)
+
+    End Sub
+
+    ' Protected Sub btnOtherGridAdd_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnOtherGridAdd.Click
+    'Try
+    '    dt = CType(Session("DT_OthCharge"), System.Data.DataTable)
+    '    Dim dr As DataRow
+    '    If Not dt Is Nothing Then
+    '        If txtAmount.Text <> "" Then
+    '            dr = dt.NewRow
+    '            dr("OtherChargesId") = cboOthercharges.SelectedItem.Value
+    '            dr("OtherCharges") = cboOthercharges.SelectedItem.Text
+    '            dr("OtherAmount") = txtAmount.Text
+    '            dr("PurchaseReturnOtherID") = 0
+    '            dr("ICURRENT_AMD") = "I"
+    '            dt.Rows.Add(dr)
+    '        End If
+    '    End If
+    '    dt.AcceptChanges()
+    '    Session("DT_OthCharge") = dt
+    '    grdOthercharge.DataSource = dt
+    '    grdOthercharge.DataBind()
+    '    Call gridctrclear()
+    '    Exit Sub
+    'Dim inti As Integer
+    '    Try
+    '        dt = CType(Session("DT_OthCharge"), System.Data.DataTable)
+    'Dim dr As DataRow
+    '        If Not dt Is Nothing Then
+    ''   If txtAmount.Text <> "" Then
+    '            dr = dt.NewRow
+    ''For inti = 1 To dt.Rows.Count
+    ''    If cboOthercharges.SelectedItem.Value = dt.Rows(inti - 1).Item("OtherChargesId") Then
+    '            Call gridctrclear()
+    ''lblerr.Text = "Item - Duplication"
+    '            Exit Sub
+    '        End If
+    'Next
+    '    dr("OtherChargesId") = cboOthercharges.SelectedItem.Value 'OtherChargesId
+    '    dr("OtherCharges") = cboOthercharges.SelectedItem.Text
+    '    dr("OtherAmount") = txtAmount.Text
+    '    dr("PurchaseReturnOtherID") = 0
+    '    dr("ICURRENT_AMD") = "I"
+    '    dt.Rows.Add(dr)
+    'End If
+    'End If
+    '        dt.AcceptChanges()
+    '        Session("DT_OthCharge") = dt
+    ''  grdOthercharge.DataSource = dt
+    '' grdOthercharge.DataBind()
+    '        Call gridctrclear()
+    '        THIRDLEVEL.LoadTaxGrid()
+    '    Catch ex As Exception
+    '        CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+    '    End Try
+
+
+    'End Sub
+
+    Protected Sub chkVat_CheckedChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles chkVat.CheckedChanged
+        'THIRDLEVEL.LoadTaxGrid()
+    End Sub
+
+    Protected Sub cboTax_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles cboTax.SelectedIndexChanged
+        '  THIRDLEVEL.LoadTaxGrid()
+    End Sub
+    Protected Sub HidChangeIndex_ValueChanged(ByVal sender As Object, ByVal e As System.EventArgs)
+
+    End Sub
+    Protected Sub sb_vattax(ByVal sender As Object, ByVal e As System.EventArgs) Handles Hidvat_tax.ValueChanged
+        'If Not Session("PurReturnTax") Is Nothing Then
+        '    Dim dttax As DataTable = CType(Session("PurReturnTax"), DataTable)
+        '    dttax.Rows.Clear()
+        '    dttax.AcceptChanges()
+        '    Session("PurReturnTax") = dttax
+        'End If
+        THIRDLEVEL.LoadTaxGrid()
+    End Sub
+
+
+    Sub sb_Rights()
+
+        Try
+            If (Not ds.Tables("ModulesUserRights") Is Nothing) Then
+                If (ds.Tables("ModulesUserRights").Rows.Count > 0) Then
+                    DBAC.ModuleName = ds.Tables("ModulesUserRights").Rows(0)("Name")
+                    Me.Title = ds.Tables("ModulesUserRights").Rows(0)("PageTitle")
+                End If
+            End If
+            If (Session("isSupervisor") = False) Then
+                If (ds.Tables("ModulesUserRights1") Is Nothing And ds.Tables("ModulesUserRights2") Is Nothing) Then
+                    ' If (ds.Tables("ModulesUserRights1").Rows.Count = 0 And ds.Tables("ModulesUserRights2").Rows.Count = 0) Then
+                    Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+                    'End If
+                End If
+            End If
+            Dim HidRights As HiddenField = CType(AMDVC.FindControl("hid_Rights"), HiddenField)
+            HidRights.Value = DBAC.fn_Get2DTString(ds.Tables("ModulesUserRights"), ds.Tables("ModulesUserRights1"), ds.Tables("ModulesUserRights2"), Session("isSupervisor"))
+            Dim strRights As String = HidRights.Value
+            'If (HidRights.Value.Trim = "") Then
+            If (HidRights.Value.Trim = "" Or HidRights.Value.ToUpper = ConfigurationManager.AppSettings("ErrorString")) Then
+                Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+            End If
+            Dim arRights = strRights.Split("_")
+            Dim strDateRights As String = arRights(ConfigurationManager.AppSettings("dtRightsIndex"))
+            If (strDateRights.ToLower = "y") Then
+                divdt.Style.Add("Display", "table-cell")
+            Else
+                divdt.Style.Add("Display", "none")
+            End If
+
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Sub sb_ModuleDet()
+        DBAC.ModuleId = ModuleRights.ModuleEnumtype.PURCHASERETURN
+        Dim strpath As String = Request.CurrentExecutionFilePath.ToString
+        DBAC.ModuleURL = strpath.Substring(strpath.LastIndexOf("/") + 1)
+
+        Dim lodoptions As String
+        lodoptions = ModuleRights.ModuleOptions.DCPurchase
+
+    End Sub
+    Sub sb_loadGrid(ByVal sender As Object, ByVal e As EventArgs) Handles hidGridFill.ValueChanged
+        Me.THIRDLEVEL.gridFill()
+    End Sub
+
+    Public Sub sessionclear(ByVal sender As Object, ByVal e As EventArgs) Handles hid_SessionClear.ValueChanged
+        Try
+            Dim gv As GridView, obj As Object
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            If Not (Session("SessPurRet") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("SessPurRet"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("SessPurRet") = dt
+            End If
+            If Not (Session("PurRtn_OthCharge") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("PurRtn_OthCharge"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("PurRtn_OthCharge") = dt
+            End If
+            If Not (Session("PurReturnTax") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("PurReturnTax"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("PurReturnTax") = dt
+            End If
+            ' ScriptManager1.SetFocus(usrctrlSupplier.FindControl("txtsearch"))
+            gvTax.DataSource = Session("PurReturnTax")
+            gvTax.DataBind()
+            obj = FIFTHLEVEL.FindControl("SECONDLEVEL") ' resetting other charges grid
+            obj.bolHeaderFlag = False
+            obj.GridView_DataBind()
+            obj.GridHeader()
+            gv = CType(obj.FindControl("GV_IdeaGrid"), GridView)
+            gv.FooterRow.Visible = False
+            gv.Rows(0).Visible = False
+            Me.THIRDLEVEL.gridFill()
+            Me.FIFTHLEVEL.gridFill()
+            FIFTHLEVEL.loadDropdown()
+            '  displaygridtotal()
+            CalculateTotals()
+            hidmode.Value = "0"
+        
+            Session("PurchaseReturnflag") = Nothing
+            cboAgainst.Enabled = True
+            '   UpdatePanel1.Update()
+            UpdatePanelCtrl.Update()
+            Me.THIRDLEVEL.sb_ctrlEnable()
+            FIFTHLEVEL.sb_ctrlEnable()
+            ScriptManager1.SetFocus(usrctrlSupplier.FindControl("txtsearch"))
+            HttpContext.Current.Session("SessPurRetID") = Nothing
+            HttpContext.Current.Session("PurRtn_OthChargeID") = Nothing
+            HttpContext.Current.Session("PurchaseReturnflag") = Nothing
+            hidpr.Value = "0"
+            If cboStockPoint.Items.Count = 2 Then
+                cboStockPoint.Enabled = True
+                cboStockPoint.SelectedIndex = "1"
+                pnlstockpoint.Update()
+            End If
+            If cboTax.Items.Count = 2 Then
+                cboTax.SelectedIndex = "1"
+                pnlcbotax.Update()
+            End If
+
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+    Public Sub sbSupplierselect(ByVal sender As Object, ByVal e As EventArgs) Handles hidSupplierselect.ValueChanged
+        Try
+            Dim gv As GridView, obj As Object
+            Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+            If Not (Session("SessPurRet") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("SessPurRet"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("SessPurRet") = dt
+            End If
+            If Not (Session("PurRtn_OthCharge") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("PurRtn_OthCharge"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("PurRtn_OthCharge") = dt
+            End If
+            If Not (Session("PurReturnTax") Is Nothing) Then
+                Dim dt As DataTable
+                dt = CType(Session("PurReturnTax"), DataTable)
+                dt.Rows.Clear()
+                dt.AcceptChanges()
+                Session("PurReturnTax") = dt
+            End If
+            ' ScriptManager1.SetFocus(usrctrlSupplier.FindControl("txtsearch"))
+            gvTax.DataSource = Session("PurReturnTax")
+            gvTax.DataBind()
+            obj = FIFTHLEVEL.FindControl("SECONDLEVEL") ' resetting other charges grid
+            obj.bolHeaderFlag = False
+            obj.GridView_DataBind()
+            obj.GridHeader()
+            gv = CType(obj.FindControl("GV_IdeaGrid"), GridView)
+            gv.FooterRow.Visible = False
+            gv.Rows(0).Visible = False
+            Me.THIRDLEVEL.gridFill()
+            Me.FIFTHLEVEL.gridFill()
+            FIFTHLEVEL.loadDropdown()
+            '  displaygridtotal()
+            CalculateTotals()
+            hidmode.Value = "0"
+
+            Session("PurchaseReturnflag") = Nothing
+            cboAgainst.Enabled = True
+            '   UpdatePanel1.Update()
+            UpdatePanelCtrl.Update()
+            Me.THIRDLEVEL.sb_ctrlEnable()
+            FIFTHLEVEL.sb_ctrlEnable()
+            ScriptManager1.SetFocus(cboStockPoint)
+            HttpContext.Current.Session("SessPurRetID") = Nothing
+            HttpContext.Current.Session("PurRtn_OthChargeID") = Nothing
+            HttpContext.Current.Session("PurchaseReturnflag") = Nothing
+            hidpr.Value = "0"
+            If cboStockPoint.Items.Count = 2 Then
+                cboStockPoint.SelectedIndex = "1"
+                pnlstockpoint.Update()
+            End If
+            If cboTax.Items.Count = 2 Then
+                cboTax.SelectedIndex = "1"
+                pnlcbotax.Update()
+            End If
+
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+
+    Protected Sub sb_seeclear(ByVal sender As Object, ByVal e As System.EventArgs) Handles Hid_against.ValueChanged
+        '  Dim gv As GridView, obj As Object
+        If Not (Session("SessPurRet") Is Nothing) Then
+            Dim dt As System.Data.DataTable
+            dt = CType(Session("SessPurRet"), System.Data.DataTable)
+            dt.Rows.Clear()
+            Session("SessPurRet") = dt
+
+            '   ScriptManager1.SetFocus(usrctrlSupplier.FindControl("txtsearch"))
+        End If
+        Me.THIRDLEVEL.gridFill()
+        'obj = THIRDLEVEL.FindControl("SECONDLEVEL")
+        'obj.bolHeaderFlag = False
+        'obj.GridView_DataBind()
+        'obj.GridHeader()
+        'gv = CType(obj.FindControl("GV_IdeaGrid"), GridView)
+        'gv.FooterRow.Visible = False
+        'gv.Rows(0).Visible = False
+        '  CalculateTotals()
+    End Sub
+
+
+    Public Sub CalculateTotals()
+        Try
+            Dim gridPurret As Grid_PurchaseReturn = New Grid_PurchaseReturn
+            gridPurret.GetParentObj(Me.THIRDLEVEL.Parent)
+            gridPurret.CalculateTotals()
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+
+    'Private Sub displaygridtotal()
+    '    Dim dttot As New DataTable()
+    '    Dim drtot As DataRow
+    '    Dim Description As New DataColumn("Description")
+    '    Dim Amount As New DataColumn("Amount")
+
+    '    dttot.Columns.Add(Description)
+    '    dttot.Columns.Add(Amount)
+
+    '    drtot = dttot.NewRow
+    '    drtot("Description") = "Total Amount"
+    '    drtot("Amount") = Format(ds.Tables("PurRet").Rows(0)("TotalAmount"), "F")
+    '    dttot.Rows.Add(drtot)
+    '    drtot = dttot.NewRow
+    '    drtot("Description") = "Total Tax Amount"
+    '    drtot("Amount") = Format(ds.Tables("PurRet").Rows(0)("TotalTaxAmount"), "F")
+    '    dttot.Rows.Add(drtot)
+    '    drtot = dttot.NewRow
+    '    drtot("Description") = "Total Other Amount"
+    '    drtot("Amount") = Format(ds.Tables("PurRet").Rows(0)("TotalOtherAmount"), "F")
+    '    dttot.Rows.Add(drtot)
+    '    drtot = dttot.NewRow
+    '    drtot("Description") = "Grand Total Amount"
+    '    drtot("Amount") = Format(ds.Tables("PurRet").Rows(0)("GrandTotalAmount"), "F")
+    '    dttot.Rows.Add(drtot)
+    '    dttot.AcceptChanges()
+
+    '    gvtotal.DataSource = dttot
+    '    gvtotal.DataBind()
+    'End Sub
+End Class

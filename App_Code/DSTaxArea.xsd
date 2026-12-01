@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSTaxArea" targetNamespace="http://tempuri.org/DSTaxArea.xsd" xmlns:mstns="http://tempuri.org/DSTaxArea.xsd" xmlns="http://tempuri.org/DSTaxArea.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSTaxArea" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSTaxArea" msprop:Generator_DataSetName="DSTaxArea">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="mTaxArea" msprop:Generator_UserTableName="mTaxArea" msprop:Generator_RowDeletedName="mTaxAreaRowDeleted" msprop:Generator_RowChangedName="mTaxAreaRowChanged" msprop:Generator_RowClassName="mTaxAreaRow" msprop:Generator_RowChangingName="mTaxAreaRowChanging" msprop:Generator_RowEvArgName="mTaxAreaRowChangeEvent" msprop:Generator_RowEvHandlerName="mTaxAreaRowChangeEventHandler" msprop:Generator_TableClassName="mTaxAreaDataTable" msprop:Generator_TableVarName="tablemTaxArea" msprop:Generator_RowDeletingName="mTaxAreaRowDeleting" msprop:Generator_TablePropName="mTaxArea">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TaxAreaID" msprop:Generator_UserColumnName="TaxAreaID" msprop:Generator_ColumnVarNameInTable="columnTaxAreaID" msprop:Generator_ColumnPropNameInRow="TaxAreaID" msprop:Generator_ColumnPropNameInTable="TaxAreaIDColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="TaxArea" msprop:Generator_UserColumnName="TaxArea" msprop:Generator_ColumnVarNameInTable="columnTaxArea" msprop:Generator_ColumnPropNameInRow="TaxArea" msprop:Generator_ColumnPropNameInTable="TaxAreaColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Branch" msprop:Generator_UserColumnName="Branch" msprop:Generator_ColumnVarNameInTable="columnBranch" msprop:Generator_ColumnPropNameInRow="Branch" msprop:Generator_ColumnPropNameInTable="BranchColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,788 @@
+<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
+    CodeFile="TN_Purchase_Order.aspx.vb" Inherits="Purchase_System_Purchase_Order"
+    Title="Purchase Order" %>
+
+<%@ Register TagPrefix="usrctrl" TagName="GRID" Src="~/Usr_Ctrl/IdeaGrid_Purchase.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="AMDVC" Src="~/Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx" %>
+<%@ Register Src="~/Usr_Ctrl/IdeaGRID_OtherCharges.ascx" TagName="UsrCtrlOtherCharges"
+    TagPrefix="uc3" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <br />
+
+    <script lang='javascript' src="../js/ideavalidation.js" type="text/javascript"></script>
+
+    <script lang='javascript' src="../js/calendar.js" type="text/javascript"></script>
+
+    <script lang='javascript' src="../js/calendar-en.js" type="text/javascript"></script>
+
+    <script lang='javascript' src="../js/calendar-setup.js" type="text/javascript"></script>
+
+    <script lang='javascript' src="../js/PurchaseorderVer8.js?v=3.3" type="text/javascript"></script>
+
+    <script lang='javascript' src="../js/UsrCtrl.js" type="text/javascript"></script>
+
+    <script lang='javascript' src="../js/POOtherChargesGridVer1.js?v=1" type="text/javascript"></script>
+
+    <div>
+        <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
+            <Services>
+                <asp:ServiceReference Path="~/webservice/PurchaseOrderService.asmx" />
+                <asp:ServiceReference Path="~/webservice/SearchList.asmx" />
+            </Services>
+        </asp:ScriptManager>
+        <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
+            <ContentTemplate>
+                <table class="bor_table" cellspacing="0" cellpadding="0" width="95%" align="center"
+                    border="0">
+                    <tbody>
+                        <tr>
+                            <td class="head">Purchase Order
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="15">
+                                <asp:HiddenField ID="hidDate" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidGridFormat" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidSupplierSessClear" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hiduomscale" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidpyear" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidpo" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="HidPopUp" runat="server" Value="0"></asp:HiddenField>
+                                <asp:HiddenField ID="hidGridFill" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hid_SessClear" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidreateoverride" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidSupplierID" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidSupplierName" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidStatusComplete" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidMultiUomController" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidGridFormatOC" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidsetfocus" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidChkStatus" runat="server" />
+                                <asp:HiddenField ID="Hidvat_tax" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidGSTApplicable" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidSupplierStateID" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidGST" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidSupplierGST" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="hidGID" runat="Server"></asp:HiddenField>
+                                <asp:HiddenField ID="HidGSTScheme" runat="Server"></asp:HiddenField>
+                            </td>
+                        </tr>
+                        <!--top-->
+                        <tr>
+                            <td  align="center">
+                                <table cellspacing="0" cellpadding="0" width="80%" border="0">
+                                    <tbody>
+                                        <tr>
+                                            <!--left-->
+                                            <td valign="top" width="450" align="center">
+                                                <table cellspacing="0" cellpadding="0" width="450" border="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td></td>
+                                                            <td colspan="3">
+                                                                <asp:UpdatePanel ID="pnlLastPONO" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <table border="0" cellpadding="0" cellspacing="0" width="300">
+                                                                            <tr>
+                                                                                <td width="108">
+                                                                                    <img src="../images/Last_VNO.gif" />
+                                                                                </td>
+                                                                                <td width="28">
+                                                                                    <img src="../images/arrow.gif" />
+                                                                                </td>
+                                                                                <td>
+                                                                                    <asp:Label ID="lblLastPONO" runat="server" Text="12" CssClass="lbl_invoice"></asp:Label>
+                                                                                </td>
+                                                                                <td width="418"></td>
+                                                                                <td>
+                                                                                    <asp:Label ID="lblStatus" runat="server" CssClass="status_lbl"></asp:Label>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </table>
+                                                                    </ContentTemplate>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="105">P.O.NO
+                                                            </td>
+                                                            <td>
+                                                                <asp:TextBox ID="txtPONO" TabIndex="1" runat="server" Enabled="False" CssClass="txtbox_no"></asp:TextBox>
+                                                            </td>
+                                                            <td class="lbl">Date
+                                                            </td>
+                                                            <td align="left">
+                                                                <table>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <asp:TextBox ID="txtDate" TabIndex="2" runat="server" CssClass="txtbox_disable" Enabled="false"
+                                                                                MaxLength="50" BorderWidth="1px"></asp:TextBox>&nbsp;
+                                                                        </td>
+                                                                        <td style="padding-bottom:20px;">
+                                                                            <div style="position: absolute" id="divdt" runat="server">
+                                                                                <button id="btnreqdt" class="btn" type="button" causesvalidation="false">
+                                                                                    ...</button>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="105">Supplier
+                                                            </td>
+                                                            <td colspan="3">
+                                                                <table cellspacing="0" cellpadding="0" width="345" border="0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td width="283">
+                                                                                <usrctrl:SearchList ID="usrctrlSupplier" TabIndex="4" runat="server" MaxLength="50"
+                                                                                    UsrCtrlListWidth="275" WebFunctionName="GetSuppData" WebServiceName="SearchList"
+                                                                                    ValidateJsFn="fnSupplierValidate();" ItemSelectedJsFn="fnSupplierselected();"
+                                                                                    DelayTime="250" ListHeight="170" UsrCtrlWidth="275"></usrctrl:SearchList>
+                                                                            </td>
+                                                                            <td>
+                                                                                <input id="btnSearch" class="btn" tabindex="5" onclick="fnSupplierSearch(1);" type="button"
+                                                                                    value="..." runat="server" />
+                                                                            </td>
+                                                                            <td>
+                                                                                <input id="btnnew" class="btn" tabindex="6" onclick="fnSupplierSearch(2);" type="button"
+                                                                                    value="New" runat="server" />
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="110">Supplier Incharge
+                                                            </td>
+                                                            <td colspan="3">
+                                                                <table cellspacing="0" cellpadding="0" width="345" border="0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td width="283">
+                                                                                <usrctrl:SearchList ID="UsrCtrlSupIncharge" runat="server" MaxLength="50" UsrCtrlListWidth="275"
+                                                                                    DelayTime="250" ListHeight="170" UsrCtrlWidth="275" TabIndex="7" WebServiceName="PurchaseOrderService"
+                                                                                    WebFunctionName="GetSupplierContact" ValidateJsFn="fnIncchargeValidate();" ItemSelectedJsFn="fnInchargeSelected();" />
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="105">Incharge Mobile
+                                                            </td>
+                                                            <td colspan="3">
+                                                                <table cellspacing="0" cellpadding="0" width="345" border="0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td width="283">
+                                                                                <asp:TextBox ID="txtInchargeMobile" runat="server" CssClass="txtbox_bold" Enabled="false"
+                                                                                    ReadOnly="True" TabIndex="8" Width="275" MaxLength="10"></asp:TextBox>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="105">Incharge Email
+                                                            </td>
+                                                            <td colspan="3">
+                                                                <table cellspacing="0" cellpadding="0" width="345" border="0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td width="283">
+                                                                                <asp:TextBox ID="txtInchargeEmail" runat="server" CssClass="txtbox_bold" Enabled="false"
+                                                                                    ReadOnly="True" TabIndex="9" Width="275" MaxLength="50"></asp:TextBox>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="4" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="105">Incharge Designation
+                                                            </td>
+                                                            <td colspan="3">
+                                                                <table cellspacing="0" cellpadding="0" width="345" border="0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td width="283">
+                                                                                <asp:TextBox ID="txtInchargeDesignation" runat="server" CssClass="txtbox_bold" Enabled="false"
+                                                                                    ReadOnly="True" TabIndex="10" Width="275" MaxLength="50"></asp:TextBox>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <!--end left-->
+                                            <!--right-->
+                                            <td valign="top" width="450" align="center">
+                                                <table cellspacing="0" cellpadding="0" width="450" border="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td colspan="2" style="height: 35px"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" style="width: 109px; height: 19px;">Reference
+                                                            </td>
+                                                            <td style="height: 19px; width: 313px;">
+                                                                <asp:TextBox ID="txtReference" runat="server" CssClass="txtbox_big" MaxLength="50"
+                                                                    Width="275" TabIndex="11"></asp:TextBox>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="3" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" style="height: 22px; width: 109px;"></td>
+                                                            <td valign="top" width="349" colspan="3">
+                                                                <table>
+                                                                    <tr>
+                                                                        <td style="height: 22px" width="163">
+                                                                            <asp:CheckBox ID="chkExcTax" onclick="chkStatus();" AutoPostBack="false" runat="server"
+                                                                                CssClass="lbl_chk" Text="TaxExtra" TabIndex="12"></asp:CheckBox>
+                                                                        </td>
+                                                                        <td>
+                                                                            <asp:UpdatePanel ID="uplGST" runat="server" ChildrenAsTriggers="false" UpdateMode="Conditional">
+                                                                                <ContentTemplate>
+                                                                                    <asp:Panel ID="pnlGST" runat="server">
+                                                                                        <table>
+                                                                                            <tr>
+                                                                                                <td>
+                                                                                                    <asp:CheckBox ID="chkGST" TabIndex="13" onclick="fn_ChkGST()" runat="server" CssClass="lbl_chk"
+                                                                                                        Text="Is GST"></asp:CheckBox>
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        </table>
+                                                                                    </asp:Panel>
+                                                                                </ContentTemplate>
+                                                                            </asp:UpdatePanel>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 109px"></td>
+                                                            <td valign="top" width="349" colspan="3">
+                                                                <asp:UpdatePanel ID="pnlVAT" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <table border="0" cellpadding="0" cellspacing="0" width="349">
+                                                                            <tr>
+                                                                                <td style="width: 100px">
+                                                                                    <asp:CheckBox ID="chkVat" TabIndex="14" onclick="fn_ChkVat();" runat="server" CssClass="lbl_chk"
+                                                                                        Text="Is Vat"></asp:CheckBox>
+                                                                                </td>
+                                                                                <td class="lbl" width="73">Tax
+                                                                                </td>
+                                                                                <td width="176">
+                                                                                    <asp:HiddenField ID="Hid_ChangeIndex" runat="server" Value="0"></asp:HiddenField>
+                                                                                    <%--<asp:HiddenField id="Hidvat_tax" runat="server"></asp:HiddenField>--%>
+                                                                                    <asp:DropDownList ID="cboTax" TabIndex="15" runat="server" Width="105" CssClass="txtbox"
+                                                                                        Onchange="fn_ChkVat();">
+                                                                                    </asp:DropDownList>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </table>
+                                                                    </ContentTemplate>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td height="5px" colspan="2"></td>
+                                                        </tr>
+
+
+                                                        <tr>
+
+                                                            <td class="lbl" style="width: 109px; height: 19px;">Executive
+                                                            </td>
+
+                                                            <td style="height: 19px; width: 323px;">
+                                                                <table cellspacing="0" cellpadding="0" width="323px" border="0">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td width="290">
+                                                                                <usrctrl:SearchList ID="OurExecutive" TabIndex="16" runat="server" DelayTime="250"
+                                                                                    ListHeight="200" UsrCtrlWidth="275" UsrCtrlMaxLength="50" WebFunctionName="GetExeData"
+                                                                                    WebServiceName="PurchaseOrderService" ValidateJsFn="fnExecutiveValidate();"
+                                                                                    ItemSelectedJsFn="fnExecutiveSelected();"></usrctrl:SearchList>
+                                                                            </td>
+
+
+                                                                            <td style="height: 26px; width: 10">
+                                                                                <input id="btnExeView" class="btn" tabindex="17" onclick="fnExecutiveSearch(1);" type="button"
+                                                                                    value="..." runat="server" />
+                                                                            </td>
+                                                                            <td style="height: 26px; width: 10">
+                                                                                <input id="btnExeNew" class="btn" tabindex="18" onclick="fnExecutiveSearch(2);" type="button"
+                                                                                    value="New" runat="server" />
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </td>
+
+
+
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="2" style="height: 5px"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" style="width: 109px; height: 19px;">Internal Reference
+                                                            </td>
+
+                                                            <td style="height: 19px; width: 275px;">
+                                                                <asp:TextBox ID="txtIntReference" runat="server" CssClass="txtbox_big"
+                                                                    MaxLength="50" Width="275" TabIndex="19"> </asp:TextBox>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td style="width: 109px"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <!--end right-->
+                                        </tr>
+                                        <tr>
+                                            <td class="lbl" colspan="2"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <!--end top-->
+                        <!--middle-->
+                        <tr>
+                            <td width="100%" >
+                                <table cellspacing="0" cellpadding="0" width="100%" border="0">
+                                    <tbody>
+                                        <tr>
+                                            <td height="20"></td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center" >
+                                                <div style="width:100%;padding:5px;" >
+
+                                              
+                                                <usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID>
+                                                      </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td height="20"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <!--endmiddle-->
+                        <!--bottom-->
+                        <tr>
+                            <td align="center">
+                                <table cellspacing="0" cellpadding="0" width="900" border="0">
+                                    <tbody>
+                                        <tr>
+                                            <td width="50">&nbsp;
+                                            </td>
+                                            <!--tax-->
+                                            <td valign="top" width="201">
+                                                <table cellspacing="0" cellpadding="0" width="150" border="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="lbl_gridHeading">TAX
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <asp:UpdatePanel ID="pnltax" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <asp:GridView ID="gvTax" runat="server" AutoGenerateColumns="False">
+                                                                            <Columns>
+                                                                                <asp:BoundField DataField="%" HeaderText="%">
+                                                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                                                </asp:BoundField>
+                                                                                <asp:BoundField DataField="Ass.Value" HeaderText="Ass.Value">
+                                                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                                                </asp:BoundField>
+                                                                                <asp:BoundField DataField="Amount" HeaderText="Amount">
+                                                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                                                </asp:BoundField>
+                                                                            </Columns>
+                                                                            <RowStyle CssClass="grd_content"></RowStyle>
+                                                                            <HeaderStyle CssClass="grd_head"></HeaderStyle>
+                                                                            <AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
+                                                                        </asp:GridView>
+                                                                    </ContentTemplate>
+                                                                    <Triggers>
+                                                                        <asp:AsyncPostBackTrigger ControlID="chkVat" EventName="CheckedChanged"></asp:AsyncPostBackTrigger>
+                                                                        <asp:AsyncPostBackTrigger ControlID="cboTax" EventName="SelectedIndexChanged"></asp:AsyncPostBackTrigger>
+                                                                    </Triggers>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <!--end tax-->
+                                            <td width="10">&nbsp;
+                                            </td>
+                                            <!--Othercharges-->
+                                            <td width="251">
+                                                <table cellspacing="0" cellpadding="0" width="251" border="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td valign="top">
+                                                                <asp:UpdatePanel ID="pnlOTherCharges" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <table border="0" cellpadding="0" cellspacing="0" width="251">
+                                                                            <tr>
+                                                                                <td>
+                                                                                    <uc3:UsrCtrlOtherCharges ID="FIFTHLEVEL" runat="server"></uc3:UsrCtrlOtherCharges>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </table>
+                                                                    </ContentTemplate>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <!--endOthercharges-->
+                                            <td width="60">&nbsp;
+                                            </td>
+                                            <!--totalgrid-->
+                                            <td valign="top" width="251">
+                                                <table cellspacing="0" cellpadding="0" width="251" border="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <asp:UpdatePanel ID="pnlGridTotal" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <asp:GridView ID="gvtotal" runat="server" AutoGenerateColumns="False">
+                                                                            <Columns>
+                                                                                <asp:BoundField DataField="Description" HeaderText="Description"></asp:BoundField>
+                                                                                <asp:BoundField DataField="Amount" HeaderText="Total Amount">
+                                                                                    <ItemStyle HorizontalAlign="Right" VerticalAlign="Middle"></ItemStyle>
+                                                                                </asp:BoundField>
+                                                                            </Columns>
+                                                                            <RowStyle CssClass="grd_content"></RowStyle>
+                                                                            <HeaderStyle CssClass="grd_head"></HeaderStyle>
+                                                                            <AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
+                                                                        </asp:GridView>
+                                                                    </ContentTemplate>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <td width="40">&nbsp;
+                                            </td>
+                                            <!--End totlgrid-->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" height="15"></td>
+                        </tr>
+                        <!--end middle1-->
+                        <!--bottom-->
+                        <tr>
+                            <td align="center">
+                                <table cellspacing="0" cellpadding="0" width="900" border="0">
+                                    <tbody>
+                                        <tr>
+                                            <!--left-->
+                                            <td valign="top" width="450">
+                                                <table cellspacing="0" cellpadding="0" width="450" border="0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="lbl">Due Date
+                                                            </td>
+                                                            <td>
+                                                                <table>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <asp:TextBox ID="txtDueDate" TabIndex="64" runat="server" Enabled="False" CssClass="txtbox_disable"></asp:TextBox>&nbsp;
+                                                                        </td>
+                                                                        <td style="padding-bottom:20px;">
+                                                                            <div style="position: absolute" id="divDueDate">
+                                                                                <button id="btnduedate" class="btn" tabindex="65" type="button" causesvalidation="false">
+                                                                                    ...</button>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+
+
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="2" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl">Others
+                                                            </td>
+                                                            <td>
+                                                                <asp:UpdatePanel ID="pnlOthers" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <asp:TextBox ID="txtOthers" TabIndex="66" runat="server" CssClass="txtbox_big" MaxLength="200"
+                                                                            Width="275" TextMode="MultiLine" Height="40px"></asp:TextBox>
+                                                                    </ContentTemplate>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td colspan="2" height="5"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl" width="100">Terms &amp; Conditions
+                                                            </td>
+                                                            <td>
+                                                                <asp:UpdatePanel ID="pnlTermsAndConiditions" runat="server" UpdateMode="Conditional">
+                                                                    <ContentTemplate>
+                                                                        <asp:TextBox ID="txtTermsConiditions" TabIndex="67" runat="server" CssClass="txtbox"
+                                                                            MaxLength="1000" Height="40" TextMode="MultiLine" Width="275"></asp:TextBox>
+                                                                    </ContentTemplate>
+                                                                </asp:UpdatePanel>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="lbl">Remarks 2
+                                                            </td>
+                                                            <td>
+                                                                <asp:TextBox ID="txtRemarks2" TabIndex="68" runat="server" CssClass="txtbox" MaxLength="1000"
+                                                                    Width="275" TextMode="MultiLine" Height="40"></asp:TextBox>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                            <!--end left-->
+                                            <!--right-->
+                                            <td valign="top" width="450">
+                                                <asp:UpdatePanel ID="pnlDefaultValues" runat="server" UpdateMode="Conditional">
+                                                    <ContentTemplate>
+                                                        <table cellspacing="0" cellpadding="0" width="450" border="0">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td class="lbl">Payment Terms
+                                                                    </td>
+                                                                    <td>
+                                                                        <asp:TextBox ID="txtPaymentTerms" TabIndex="69" runat="server" CssClass="txtbox_big"
+                                                                            MaxLength="200" TextMode="MultiLine" Width="275" Height="40px"></asp:TextBox>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="2" height="5"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="lbl">Delivery Terms
+                                                                    </td>
+                                                                    <td>
+                                                                        <asp:TextBox ID="txtDeliveryTerms" TabIndex="70" runat="server" CssClass="txtbox_big"
+                                                                            MaxLength="200" TextMode="MultiLine" Width="275" Height="40px"></asp:TextBox>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="2" height="5"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="lbl">Remarks
+                                                                    </td>
+                                                                    <td>
+                                                                        <asp:TextBox ID="txtRemarks" TabIndex="71" runat="server" CssClass="txtbox" MaxLength="1000"
+                                                                            Width="275" TextMode="MultiLine" Height="40"></asp:TextBox>
+                                                                    </td>
+                                                                </tr>
+                                                               
+                                                                <tr>
+                                                                    <td colspan="2" height="5"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td class="lbl">Prepared By
+                                                                    </td>
+                                                                    <td>
+                                                                        <usrctrl:SearchList ID="Preaparedby" TabIndex="76" runat="server" ItemSelectedJsFn=""
+                                                                            DelayTime="250" ListHeight="200" UsrCtrlWidth="275" UsrCtrlMaxLength="50" WebFunctionName="fnExecutives"
+                                                                            WebServiceName="PurchaseOrderService"></usrctrl:SearchList>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="2" height="5"></td>
+                                                                </tr>
+                                                                 <tr>
+                                                                     <td>
+
+                                                                     </td>
+                                                                    <td>
+                                                                        <div id="divShortClose" runat="server">
+                                                                            <asp:CheckBox ID="chkShortClose" TabIndex="72" runat="server" CssClass="lbl_chk"
+                                                                                Text="Short Close"></asp:CheckBox>
+                                                                        </div>
+                                                                    </td>                                                
+                                                                </tr>
+                                                                <tr id="tr1" runat="server">
+                                                                    <td colspan="2" height="5"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>
+
+                                                                     </td>
+                                                                    <td>
+                                                                        <div id="divCancelled" runat="server">
+                                                                            <asp:CheckBox ID="chkCancelled" TabIndex="73" runat="server" CssClass="lbl_chk" Text="Cancelled"></asp:CheckBox>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="2" height="5"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                     <div id="div1" class="hiddencol" runat="server">
+                                                                        <asp:CheckBox ID="chkcompleted" TabIndex="74" runat="server" Width="132px" Text="Completed"></asp:CheckBox>
+                                                                        <caption>
+                                                                            &nbsp;
+                                                                            <asp:CheckBox ID="Chkcancel" runat="server" TabIndex="75" Text="Cancel" Width="84px" Visible="false" />
+                                                                        </caption>
+                                                                    </div>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </ContentTemplate>
+                                                </asp:UpdatePanel>
+                                            </td>
+                                            <!--End right-->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="20"></td>
+                        </tr>
+                        <!--Part Number Panel-->
+                        <tr>
+                            <td>
+                                <asp:UpdatePanel ID="upnlPartNumber" runat="server" ChildrenAsTriggers="false" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <asp:Panel ID="pnlPartNumber" runat="server" CssClass="ANewPartNo">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="410" class="bor_table">
+                                                <tr>
+                                                    <td class="head">Available New Part Number
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td height="20">
+                                                        <asp:HiddenField ID="hidNewItemID" runat="Server"></asp:HiddenField>
+                                                        <asp:HiddenField ID="hidNewPartNumber" runat="Server"></asp:HiddenField>
+                                                        <asp:HiddenField ID="hidOLDItemID" runat="Server"></asp:HiddenField>
+                                                        <asp:HiddenField ID="hidOLDPartNumber" runat="Server"></asp:HiddenField>
+                                                        <asp:HiddenField ID="hidStockFlag" runat="Server" Value="0"></asp:HiddenField>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <table border="0" cellpadding="0" cellspacing="0" width="400">
+                                                            <tr>
+                                                                <td width="395" align="center">
+                                                                    <asp:Label ID="lblItems" runat="server" CssClass="error_msg"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="20">
+                                                                    <asp:UpdateProgress ID="udpMsg" runat="server">
+                                                                        <ProgressTemplate>
+                                                                            <span class="error_msg">Inprogress...</span><img src="../images/Progress.gif" />&nbsp;
+                                                                        </ProgressTemplate>
+                                                                    </asp:UpdateProgress>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td width="395" align="center">
+                                                                    <asp:Label ID="lblItemStock" runat="server" CssClass="msg_Green"></asp:Label>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="20"></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="center">
+                                                                    <table border="0" cellpadding="0" cellspacing="0" width="170">
+                                                                        <tr>
+                                                                            <td>
+                                                                                <input id="btnOk" class="btn" onclick="fnPartnoSelect(1);" type="button" value="OK"
+                                                                                    runat="Server" style="width: 80px;" tabindex="32" />
+                                                                            </td>
+                                                                            <td>
+                                                                                <input id="btnCancel" class="btn" onclick="fnPartnoSelect(0);" type="button" value="Cancel"
+                                                                                    runat="Server" style="width: 80px;" tabindex="33" />
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td height="20"></td>
+                                                </tr>
+                                            </table>
+                                        </asp:Panel>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </td>
+                        </tr>
+                        <!--Part Number Panel-->
+                        <tr>
+                            <td align="center">
+                                <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="conditional">
+                                    <ContentTemplate>
+                                        <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td height="20"></td>
+                        </tr>
+                        <!--end bottom-->
+                    </tbody>
+                </table>
+            </ContentTemplate>
+        </asp:UpdatePanel>
+    </div>
+    <usrctrl:Color ID="GridColor" runat="server"></usrctrl:Color>
+    <br />
+</asp:Content>

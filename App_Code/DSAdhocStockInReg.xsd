@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSAdhocStockInReg" targetNamespace="http://tempuri.org/DSAdhocStockInReg.xsd" xmlns:mstns="http://tempuri.org/DSAdhocStockInReg.xsd" xmlns="http://tempuri.org/DSAdhocStockInReg.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSAdhocStockInReg" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSAdhocStockInReg" msprop:Generator_DataSetName="DSAdhocStockInReg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="AdhocStockInReg" msprop:Generator_UserTableName="AdhocStockInReg" msprop:Generator_RowDeletedName="AdhocStockInRegRowDeleted" msprop:Generator_RowChangedName="AdhocStockInRegRowChanged" msprop:Generator_RowClassName="AdhocStockInRegRow" msprop:Generator_RowChangingName="AdhocStockInRegRowChanging" msprop:Generator_RowEvArgName="AdhocStockInRegRowChangeEvent" msprop:Generator_RowEvHandlerName="AdhocStockInRegRowChangeEventHandler" msprop:Generator_TableClassName="AdhocStockInRegDataTable" msprop:Generator_TableVarName="tableAdhocStockInReg" msprop:Generator_RowDeletingName="AdhocStockInRegRowDeleting" msprop:Generator_TablePropName="AdhocStockInReg">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="AdhocStockInID" msprop:Generator_UserColumnName="AdhocStockInID" msprop:Generator_ColumnVarNameInTable="columnAdhocStockInID" msprop:Generator_ColumnPropNameInRow="AdhocStockInID" msprop:Generator_ColumnPropNameInTable="AdhocStockInIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="InwNo" msdata:ReadOnly="true" msprop:Generator_UserColumnName="InwNo" msprop:Generator_ColumnPropNameInRow="InwNo" msprop:Generator_ColumnVarNameInTable="columnInwNo" msprop:Generator_ColumnPropNameInTable="InwNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="No" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:int" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceivedFrom" msprop:Generator_UserColumnName="ReceivedFrom" msprop:Generator_ColumnPropNameInRow="ReceivedFrom" msprop:Generator_ColumnVarNameInTable="columnReceivedFrom" msprop:Generator_ColumnPropNameInTable="ReceivedFromColumn" type="xs:unsignedByte" />
+              <xs:element name="OtherName" msprop:Generator_UserColumnName="OtherName" msprop:Generator_ColumnPropNameInRow="OtherName" msprop:Generator_ColumnVarNameInTable="columnOtherName" msprop:Generator_ColumnPropNameInTable="OtherNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PartyReference" msprop:Generator_UserColumnName="PartyReference" msprop:Generator_ColumnPropNameInRow="PartyReference" msprop:Generator_ColumnVarNameInTable="columnPartyReference" msprop:Generator_ColumnPropNameInTable="PartyReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AdhocStockInType" msprop:Generator_UserColumnName="AdhocStockInType" msprop:Generator_ColumnPropNameInRow="AdhocStockInType" msprop:Generator_ColumnVarNameInTable="columnAdhocStockInType" msprop:Generator_ColumnPropNameInTable="AdhocStockInTypeColumn" type="xs:unsignedByte" />
+              <xs:element name="AdhocStockOutID" msdata:ReadOnly="true" msprop:Generator_UserColumnName="AdhocStockOutID" msprop:Generator_ColumnPropNameInRow="AdhocStockOutID" msprop:Generator_ColumnVarNameInTable="columnAdhocStockOutID" msprop:Generator_ColumnPropNameInTable="AdhocStockOutIDColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="TotalQuantity" msprop:Generator_UserColumnName="TotalQuantity" msprop:Generator_ColumnPropNameInRow="TotalQuantity" msprop:Generator_ColumnVarNameInTable="columnTotalQuantity" msprop:Generator_ColumnPropNameInTable="TotalQuantityColumn" type="xs:decimal" />
+              <xs:element name="TotalAmount" msprop:Generator_UserColumnName="TotalAmount" msprop:Generator_ColumnPropNameInRow="TotalAmount" msprop:Generator_ColumnVarNameInTable="columnTotalAmount" msprop:Generator_ColumnPropNameInTable="TotalAmountColumn" type="xs:decimal" />
+              <xs:element name="ReceivedFromTxt" msdata:ReadOnly="true" msprop:Generator_UserColumnName="ReceivedFromTxt" msprop:Generator_ColumnPropNameInRow="ReceivedFromTxt" msprop:Generator_ColumnVarNameInTable="columnReceivedFromTxt" msprop:Generator_ColumnPropNameInTable="ReceivedFromTxtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AdhocStockInTypeTxt" msdata:ReadOnly="true" msprop:Generator_UserColumnName="AdhocStockInTypeTxt" msprop:Generator_ColumnPropNameInRow="AdhocStockInTypeTxt" msprop:Generator_ColumnVarNameInTable="columnAdhocStockInTypeTxt" msprop:Generator_ColumnPropNameInTable="AdhocStockInTypeTxtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AdhocInwNo" msdata:ReadOnly="true" msprop:Generator_UserColumnName="AdhocInwNo" msprop:Generator_ColumnPropNameInRow="AdhocInwNo" msprop:Generator_ColumnVarNameInTable="columnAdhocInwNo" msprop:Generator_ColumnPropNameInTable="AdhocInwNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Rate" msprop:Generator_UserColumnName="Rate" msprop:Generator_ColumnPropNameInRow="Rate" msprop:Generator_ColumnVarNameInTable="columnRate" msprop:Generator_ColumnPropNameInTable="RateColumn" type="xs:decimal" />
+              <xs:element name="Quantity" msprop:Generator_UserColumnName="Quantity" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" type="xs:decimal" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+              <xs:element name="DueDate" msprop:Generator_UserColumnName="DueDate" msprop:Generator_ColumnPropNameInRow="DueDate" msprop:Generator_ColumnVarNameInTable="columnDueDate" msprop:Generator_ColumnPropNameInTable="DueDateColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="SPName" msprop:Generator_UserColumnName="SPName" msprop:Generator_ColumnPropNameInRow="SPName" msprop:Generator_ColumnVarNameInTable="columnSPName" msprop:Generator_ColumnPropNameInTable="SPNameColumn" type="xs:string" />
+              <xs:element name="Incharge" msprop:Generator_UserColumnName="Incharge" msprop:Generator_ColumnPropNameInRow="Incharge" msprop:Generator_ColumnVarNameInTable="columnIncharge" msprop:Generator_ColumnPropNameInTable="InchargeColumn" type="xs:string" />
+              <xs:element name="Scale" msprop:Generator_UserColumnName="Scale" msprop:Generator_ColumnPropNameInRow="Scale" msprop:Generator_ColumnVarNameInTable="columnScale" msprop:Generator_ColumnPropNameInTable="ScaleColumn" type="xs:unsignedByte" />
+              <xs:element name="Item" msprop:Generator_UserColumnName="Item" msprop:Generator_ColumnPropNameInRow="Item" msprop:Generator_ColumnVarNameInTable="columnItem" msprop:Generator_ColumnPropNameInTable="ItemColumn" type="xs:string" />
+              <xs:element name="partNumer" msprop:Generator_UserColumnName="partNumer" msprop:Generator_ColumnPropNameInRow="partNumer" msprop:Generator_ColumnVarNameInTable="columnpartNumer" msprop:Generator_ColumnPropNameInTable="partNumerColumn" type="xs:string" />
+              <xs:element name="UOM" msprop:Generator_UserColumnName="UOM" msprop:Generator_ColumnPropNameInRow="UOM" msprop:Generator_ColumnVarNameInTable="columnUOM" msprop:Generator_ColumnPropNameInTable="UOMColumn" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,271 @@
+fixMozillaZIndex=true; //Fixes Z-Index problem  with Mozilla browsers but causes odd scrolling problem, toggle to see if it helps
+_menuCloseDelay=500;
+_menuOpenDelay=150;
+_subOffsetTop=2;
+_subOffsetLeft=-2;
+
+
+
+
+with(menuStyle=new mm_style()){
+bordercolor="#3F7DAE";
+borderstyle="solid";
+borderwidth=1;
+fontfamily="Verdana, Tahoma, Arial";
+fontsize="70%";
+fontstyle="normal";
+headerbgcolor="#ffffff";
+headercolor="#000000";
+offbgcolor="#EAF2FD";
+offcolor="#515151";
+onbgcolor="#3F7DAE";
+oncolor="#ffffff";
+padding=5;
+pagebgcolor="#82B6D7";
+pagecolor="black";
+separatorcolor="#2D729D";
+separatorsize=1;
+subimagepadding=2;
+}
+
+with(HeadermenuStyle=new mm_style()){
+bordercolor="#3F7DAE";
+borderstyle="solid";
+borderwidth=0;
+fontfamily="Verdana, Tahoma, Arial";
+fontsize="70%";
+fontstyle="normal";
+headerbgcolor="#ffffff";
+headercolor="#000000";
+offbgcolor="#EAF2FD";
+offcolor="#515151";
+onbgcolor="#3F7DAE";
+oncolor="#ffffff";
+padding=5;
+pagebgcolor="#82B6D7";
+pagecolor="black";
+separatorcolor="#2D729D";
+separatorsize=1;
+subimagepadding=2;
+}
+
+with(milonic=new menuname("Main Menu")){
+alwaysvisible=1;
+left=115;
+orientation="horizontal";
+style=HeadermenuStyle;
+top=108;
+itemwidth=75;
+borderwidth=0;
+align='center';
+aI("text=;");
+aI("showmenu=Masters;text=Masters;url=../General/Masters_Index.aspx");
+aI("showmenu=Maintenance;text=Maintenance;url=../General/Maintenance_Index.aspx");
+aI("showmenu=Purchase;text=Purchase;url=../General/Purchase_index.aspx");
+aI("showmenu=Sales;text=Sales;url=../General/Sales_index.aspx");
+aI("showmenu=Services;text=Services;url=../General/service_index.aspx");
+aI("showmenu=Stock;text=Stock;url=../General/stock_index.aspx");
+aI("showmenu=Finance;text=Finance;");
+//aI("showmenu=GeneralInOut;text=Gen Trans;");
+//aI("showmenu=Receipts;text=Receipts;");
+//<!--aI("showmenu=Reports;text=Reports;"); -->
+aI("showmenu=Admin;text=Admin;url=../General/Admin_index.aspx");
+aI("text=;");
+
+}
+
+with(milonic=new menuname("Masters")){
+style=menuStyle;
+itemwidth=100;
+aI("showmenu=M_Admin;text=Admin;");
+aI("showmenu=Branch;text=Branch;");
+aI("showmenu=Centralized;text=Centralized;");
+}
+
+with(milonic=new menuname("M_Admin")){
+style=menuStyle;
+itemwidth=100;
+aI("text=Company;url=../Masters/Company.aspx;");
+//aI("text=Item Attribute;url=../Masters/Item_Attribute.aspx;");
+//aI("text=Item Property;url=../Masters/Item_Property.aspx;");
+}
+
+
+with(milonic=new menuname("Branch")){
+style=menuStyle;
+itemwidth=100;
+//aI("text=Customer;url=../Masters/Customer.aspx");
+//aI("text=Executive;url=../Masters/Executive.aspx;");
+//aI("text=Supplier;url=../Masters/Supplier.aspx;");
+}
+
+
+with(milonic=new menuname("Centralized")){
+style=menuStyle;
+itemwidth=100;
+//aI("text=Department;url=../Masters/Department.aspx;");
+//aI("text=Branch;url=../Masters/Branch.aspx;");
+aI("text=Tax;url=../Masters/tax.aspx;");
+//aI("text=Machine Group;url=../Masters/Machine_group.aspx;");
+//aI("text=Machine Model;url=../Masters/Machine_modal.aspx;");
+//aI("text=Complaint;url=../Masters/Complaint.aspx;");
+aI("text=Service Status;url=../Masters/service_status.aspx;");
+//aI("text=Other Charge;url=../Masters/other_charge.aspx;");
+aI("text=UOM;url=../Masters/uom.aspx");
+aI("text=Item;url=../Masters/Item.aspx;");
+aI("text=Bank;url=../Masters/Bank.aspx;");
+aI("text=DDL Master;url=../Masters/Item_Property_DDLE.aspx;");
+//aI("text=Country;url=../Masters/country.aspx;");
+//aI("text=Currency;url=../Masters/currency.aspx;");
+//aI("text=Ports;url=../Masters/ports.aspx;");
+//aI("text=Stock Point;url=../Masters/stock_point.aspx;");
+}
+
+with(milonic=new menuname("Maintenance")){
+style=menuStyle;
+itemwidth=150;
+//aI("text=Opening Stock;url=../Maintenance/Opening_StockFinal.aspx;")
+aI("text=Item Pricing [Branch];url=../Maintenance/Item_Pricing_Final.aspx")
+aI("text=Item Pricing [Common];url=../Maintenance/Item_Pricing_Final.aspx?BranchCommon=1")
+//aI("text=Cust ItemRate;url=../Maintenance/TN_CustomerItemRate.aspx")
+//aI("text=Exchange Rate;url=../ITEMA/TN_Exchange_Rate.aspx;");
+//aI("text=Opening Stock;url=../Maintenance/TN_OpeningStock.aspx;")
+//aI("text=Item Pricing;url=../Maintenance/ItemPricing.aspx;")
+}
+
+with(milonic=new menuname("Purchase")){
+style=menuStyle;
+//aI("text=Purchase Order;url=../Purchase/TN_Purchase_Order.aspx?id=0;");
+//aI("text=DC Purchase;url=../General/GN_SupplierSearch.aspx?pathflag=2;");
+//aI("text=Purchase Bill;url=../General/GN_SupplierSearch.aspx?pathflag=3;");
+//aI("text=Purchase Receipt;url=../General/GN_SupplierSearch.aspx?pathflag=4;");
+//aI("text=DC Purchase Return;url=../General/GN_SupplierSearch.aspx?pathflag=5;");
+//aI("text=Purchase Return;url=../General/GN_SupplierSearch.aspx?pathflag=6;");
+aI("text=Purchase Receipt;url=../Purchase/TN_Purchase_Receipt.aspx;");
+aI("text=Payment Voucher;url=../Purchase/TN_Payment_Voucher.aspx;");
+}
+
+with(milonic=new menuname("Sales")){
+style=menuStyle;
+aI("text=Quotation;url=../Sales/TN_Quotation.aspx;");
+//aI("text=Sales Order;url=../General/GN_CustomerSearch.aspx?pathflag=1;");
+aI("text=Sales Order;url=../Sales/TN_Sales_Order.aspx?id=0;");
+//aI("text=Sales Delivery;url=../General/GN_CustomerSearch.aspx?pathflag=2;");
+aI("text=Delivery Return;url=../Sales/TN_Delivery_Return.aspx?id=0;");
+//aI("text=Proforma Invoice;url=../General/GN_CustomerSearch.aspx?pathflag=5;");
+aI("text=Invoice;url=../Sales/TN_InvoiceV1.aspx?id=0;");
+aI("text=Sales Return;url=../Sales/TN_Sales_Return.aspx?id=0;");
+aI("text=Receipt Voucher;url=../Sales/TN_Receipts.aspx;");
+}
+
+//with(milonic=new menuname("Services")){
+//style=menuStyle;
+//itemwidth=120;
+//aI("text=Job Card;url=../service/TN_Job_Card.aspx");
+//aI("text=Job Completion;url=../service/TN_Job_Completion.aspx");
+//aI("text=Job Search;url=../service/TN_Job_Search.aspx");
+//aI("text=Spare Issues;url=../service/TN_Spares_Issues.aspx");
+//aI("text=Spare Returns;url=../service/TN_Spares_Return.aspx");
+//}
+
+with(milonic=new menuname("Services")){
+ style=menuStyle;
+ itemwidth=120;
+aI("text=MRN;url=../service/TN_MachineRec_Notes.aspx;");
+aI("text=Job;url=../service/TN_JobCardDetails.aspx");
+aI("text=Spares Issue;url=../service/TN_Spares_Issues.aspx");
+aI("text=Spares Return;url=../service/TN_Spares_Return.aspx");
+aI("text=Machine Delivery;url=../service/TN_Machine_Delivery.aspx");
+}
+
+
+with(milonic=new menuname("Stock")){
+style=menuStyle;
+itemwidth=162;
+//aI("text=Physical Stock;url=../Maintenance/Physical_Stock.aspx;")
+aI("text=Physical Stock;url=../Maintenance/Physical_StockFinal.aspx;")
+aI("text=Stock OUT Stock Point;url=../Stock/TN_Stock_Outward_Stock.aspx;");
+aI("text=Stock OUT Branch;url=../Stock/TN_Stock_Outward_Branch.aspx;");
+aI("text=Stock Inward Stock Point;url=../stock/TN_StockInbranch.aspx?pathflag=1;");
+aI("text=Stock Inward Branch;url=../stock/TN_StockInbranches.aspx?pathflag=1;");
+aI("text=Ad-hoc StockOut;url=../stock/TN_AdhocStock_Out.aspx;");
+aI("text=Ad-hoc StockIn;url=../stock/TN_AdhocStock_IN.aspx;");
+aI("text=Stock Modification;url=../stock/TN_Stock_Modification.aspx;");
+}
+
+with(milonic=new menuname("Finance")){
+style=menuStyle;
+itemwidth=100;
+aI("text=Ledger Master;url=../FA/TN_Ledger_Master.aspx;");
+aI("text=Ledger Type;url=../FA/TN_Ledger_Type.aspx;");
+aI("text=Opening Ledger;url=../FA/TN_Opening_Ledger.aspx;");
+aI("text=Voucher Type;url=../FA/TN_Voucher_Type.aspx;");
+aI("text=Voucher;url=../FA/TN_Voucher.aspx;");
+}
+
+//with(milonic=new menuname("Receipts")){
+//style=menuStyle;
+//aI("text=Receipt Voucher;url=../Receipts/TN_Collection_Voucher.aspx;");
+//}
+
+with(milonic=new menuname("GeneralInOut")){
+style=menuStyle;
+itemwidth=115;
+aI("text=General Inward;url=../GeneralInOut/General_Inward.aspx;");
+aI("text=General Delivery;url=../GeneralInOut/General_Delivery.aspx;");
+
+}
+with(milonic=new menuname("Reports")){
+style=menuStyle;
+itemwidth=100;
+aI("showmenu=R_Admin;text=Admin;");
+aI("showmenu=R_Branch;text=Branch;");
+aI("showmenu=R_Centeralized;text=Centeralized;");
+}
+
+with(milonic=new menuname("R_Admin")){
+style=menuStyle;
+itemwidth=100;
+//aI("text=Item Attribute;url=../General/pageunderconstruction.aspx;");
+//aI("text=Item Property;url=../Reports/RP_ItemProperties.aspx;");
+}
+
+with(milonic=new menuname("R_Branch")){
+style=menuStyle;
+itemwidth=100;
+//aI("text=Customer;url=../Reports/RP_Customer.aspx");
+//aI("text=Executive;url=../Reports/RP_Executive.aspx;");
+//aI("text=Supplier;url=../Reports/RP_Suppliers.aspx;");
+}
+
+with(milonic=new menuname("R_Centeralized")){
+style=menuStyle;
+itemwidth=100;
+//aI("text=Department;url=../Reports/RP_Department.aspx;");
+//aI("text=Branch;url=../Reports/RP_Branch.aspx;");
+aI("text=Tax;url=../Reports/RP_tax.aspx;");
+//aI("text=Machine Group;url=../Reports/RP_MachineGroup.aspx;");
+//aI("text=Machine Model;url=../Reports/RP_MachineModal.aspx;");
+//aI("text=Complaint;url=../Reports/RP_Complaint.aspx;");
+//aI("text=Service Status;url=../Reports/RP_ServiceStatus.aspx;");
+//aI("text=Other Charge;url=../Reports/RP_OtherCharge.aspx;");
+aI("text=UOM;url=../Reports/RP_UOM.aspx");
+//aI("text=Item;url=../Reports/RP_Items.aspx;");
+aI("text=Bank;url=../Reports/RP_Bank.aspx;");
+aI("text=Country;url=../Reports/RP_Country.aspx;");
+//aI("text=Currency;url=../Reports/RP_Currency.aspx;");
+//aI("text=Ports;url=../Reports/RP_Ports.aspx;");
+aI("text=Stock Point;url=../Reports/RP_StockPoint.aspx;");
+}
+with(milonic=new menuname("Admin")){
+style=menuStyle;
+aI("text=Change Password;url=../admin/AM_Change_Pwd.aspx;");
+aI("text=Executive-Group Assign;url=../admin/AM_Group_ExeAssign.aspx;");
+aI("text=Group Rights;url=../admin/UserGroupRights.aspx;");
+aI("text=User Rights;url=../admin/AM_User_rights.aspx;");
+aI("text=User Group;url=../admin/User_Group.aspx;");
+}
+
+
+drawMenus();
+

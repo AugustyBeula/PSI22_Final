@@ -1,0 +1,79 @@
+﻿.lable
+{
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:10px;
+color:#000000;
+text-align:right;
+text-decoration:none;
+font-weight:bold;
+padding-right:5px;
+}
+.serh_tab_backgrd
+{
+background-color: #B1D6FA;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11;
+font-weight:normal;
+color:#000000;
+text-decoration:none;
+}
+
+.serh_sub_head
+{
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:12;
+font-weight:bold;
+color:#FFFFFF;
+text-decoration:none;
+background-color: #62A4D3;
+height:20px;
+text-align:center;
+}
+
+
+.serh_td_backgrd
+{
+background-color: #EBF3FB;
+}
+
+
+
+.contentbold{
+ font-family:Verdana, Arial, Helvetica, sans-serif;
+ font-size: 10px;
+ font-weight:normal;
+ color: #555555; 
+ text-decoration: none;
+ padding-top:0px;
+ padding-right:0px;
+ padding-left: 0px;
+ padding-bottom:0px;
+}
+
+.inputxt_trn
+{
+ BORDER-RIGHT:1px solid #3C7EAE;
+ BORDER-TOP: 1px solid #3C7EAE;
+ BORDER-LEFT: 1px solid #3C7EAE;
+ COLOR: #555555; 
+ BORDER-BOTTOM: 1px solid #3C7EAE;
+ FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif;
+ font-size:11px;  
+ BACKGROUND-COLOR: #ffffff; 
+ text-align:left; 
+ vertical-align:middle;  
+ width:125px; 
+ height:20px; 
+}
+
+.srch_btn
+{
+border-top: 1px solid #000000;
+border-right: 1px solid #000000;
+border-bottom:  1px solid #000000;
+border-left:1px solid #000000;
+background-color:#3C7EAE;
+font-family:Verdana, Arial, Helvetica, sans-serif;
+font-size:11px;
+color:#FFFFFF;
+}

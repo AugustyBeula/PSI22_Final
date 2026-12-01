@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSProformaInvoiceTax_new" targetNamespace="http://tempuri.org/DSProformaInvoiceTax_new.xsd" xmlns:mstns="http://tempuri.org/DSProformaInvoiceTax_new.xsd" xmlns="http://tempuri.org/DSProformaInvoiceTax_new.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSProformaInvoiceTax_new" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSProformaInvoiceTax_new" msprop:Generator_DataSetName="DSProformaInvoiceTax_new">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ProformaInvoiceRegTax" msprop:Generator_UserTableName="ProformaInvoiceRegTax" msprop:Generator_RowDeletedName="ProformaInvoiceRegTaxRowDeleted" msprop:Generator_RowChangedName="ProformaInvoiceRegTaxRowChanged" msprop:Generator_RowClassName="ProformaInvoiceRegTaxRow" msprop:Generator_RowChangingName="ProformaInvoiceRegTaxRowChanging" msprop:Generator_RowEvArgName="ProformaInvoiceRegTaxRowChangeEvent" msprop:Generator_RowEvHandlerName="ProformaInvoiceRegTaxRowChangeEventHandler" msprop:Generator_TableClassName="ProformaInvoiceRegTaxDataTable" msprop:Generator_TableVarName="tableProformaInvoiceRegTax" msprop:Generator_RowDeletingName="ProformaInvoiceRegTaxRowDeleting" msprop:Generator_TablePropName="ProformaInvoiceRegTax">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ProformaInvoiceID" msdata:Caption="SaleId" msprop:Generator_UserColumnName="ProformaInvoiceID" msprop:Generator_ColumnPropNameInRow="ProformaInvoiceID" msprop:Generator_ColumnVarNameInTable="columnProformaInvoiceID" msprop:Generator_ColumnPropNameInTable="ProformaInvoiceIDColumn" type="xs:long" />
+              <xs:element name="TaxID" msprop:Generator_UserColumnName="TaxID" msprop:Generator_ColumnPropNameInRow="TaxID" msprop:Generator_ColumnVarNameInTable="columnTaxID" msprop:Generator_ColumnPropNameInTable="TaxIDColumn" type="xs:int" />
+              <xs:element name="IsVat" msprop:Generator_UserColumnName="IsVat" msprop:Generator_ColumnPropNameInRow="IsVat" msprop:Generator_ColumnVarNameInTable="columnIsVat" msprop:Generator_ColumnPropNameInTable="IsVatColumn" type="xs:unsignedByte" />
+              <xs:element name="TaxDesc" msprop:Generator_UserColumnName="TaxDesc" msprop:Generator_ColumnPropNameInRow="TaxDesc" msprop:Generator_ColumnVarNameInTable="columnTaxDesc" msprop:Generator_ColumnPropNameInTable="TaxDescColumn" type="xs:string" />
+              <xs:element name="Percent" msprop:Generator_UserColumnName="Percent" msprop:Generator_ColumnPropNameInRow="Percent" msprop:Generator_ColumnVarNameInTable="columnPercent" msprop:Generator_ColumnPropNameInTable="PercentColumn" type="xs:decimal" />
+              <xs:element name="Tax" msprop:Generator_UserColumnName="Tax" msprop:Generator_ColumnPropNameInRow="Tax" msprop:Generator_ColumnVarNameInTable="columnTax" msprop:Generator_ColumnPropNameInTable="TaxColumn" type="xs:decimal" />
+              <xs:element name="Value" msprop:Generator_UserColumnName="Value" msprop:Generator_ColumnPropNameInRow="Value" msprop:Generator_ColumnVarNameInTable="columnValue" msprop:Generator_ColumnPropNameInTable="ValueColumn" type="xs:decimal" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

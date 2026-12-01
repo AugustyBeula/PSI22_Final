@@ -1,0 +1,174 @@
+/* CSS Document */
+.cmp_nm
+  {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:18pt;
+   color:#000000;
+   font-weight:bold;
+   text-align:center;
+   
+  }
+.rpt_sub_title
+  {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:12pt;
+   color:#000000;
+   font-weight:bold;
+   text-decoration:none;
+   text-align:center;  
+   }
+   
+   .rpt_second_pagetitle
+  {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:10pt;
+   color:#000000;
+   font-weight:bold;
+   text-decoration:none;
+   text-align:left; 
+   }
+   
+   
+.h1_view
+  {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:18pt;
+   color:#000000;
+   font-weight:bold;
+   text-decoration:none;
+   text-align:center;
+  }
+.h2_view
+  {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:12pt;
+   color:#000000;
+   font-weight:bold;
+   text-decoration:none;
+   }
+h3
+   {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:10pt;
+   color:#000000;
+   font-weight:normal;
+   text-decoration:none;
+   }
+.flds
+   {
+   font-family:tahoma;
+   font-size:10pt;
+   color:#000000;
+   font-weight:bold;
+   text-decoration:none;
+  
+  }
+.fld_info
+   {
+   font-family:Tahoma,Arial, Helvetica, sans-serif;
+   font-size:10pt;
+   color:#000000;
+   font-weight:normal;
+   text-decoration:none;
+    line-height:15px;
+   }
+   
+    .transaction_bc
+   {
+ font-family:Courier;
+ font-size:12pt;
+ font-weight:bold;
+ text-align:center;
+ color:#000000;
+   }
+   
+   .transaction_bl
+   {
+ font-family:Courier;
+ font-size:12pt;
+ font-weight:bold;
+ text-align:left;
+ color:#000000;
+   }
+   
+   .transaction_nc
+   {
+ font-family:Courier;
+ font-size:12pt;
+ font-weight:normal;
+ text-align:center;
+ color:#000000;
+   }
+   
+   .transaction_nl
+   {
+ font-family:Courier;
+ font-size:8pt;
+ font-weight:normal;
+ text-align:left;
+ color:#000000;
+   }
+   
+   .transaction_nr
+   {
+ font-family:Courier;
+ font-size:8pt;
+ font-weight:normal;
+ text-align:right;
+ color:#000000;
+   }
+   
+   
+    .transaction_head_bc
+   {
+ font-family:Courier;
+ font-size:14pt;
+ font-weight:bold;
+ text-align:center;
+ color:#000000;
+   }
+   
+   
+    .transaction_br
+   {
+ font-family:Courier;
+ font-size:12pt;
+ font-weight:bold;
+ text-align:right;
+ color:#000000;
+   }
+   
+   
+     
+    .transaction_sbr
+   {
+ font-family:Courier;
+ font-size:8pt;
+ font-weight:normal;
+ text-align:left;
+ color:#000000;
+   }
+   
+ #progressBackgroundFilter {
+position:absolute;
+top:0px;
+bottom:0px;
+left:0px;
+right:-37px;
+
+background-color:#000;
+filter:alpha(opacity=50);
+opacity:0.5;
+z-index:1000;
+height:200%;
+overflow:auto;
+}
+#processMessage {
+position:absolute;
+top:30%;
+left:43%;
+padding:10px;
+width:14%;
+z-index:1001;
+background-color:#fff;
+}

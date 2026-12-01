@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSInputVatReg" targetNamespace="http://tempuri.org/DSInputVatReg.xsd" xmlns:mstns="http://tempuri.org/DSInputVatReg.xsd" xmlns="http://tempuri.org/DSInputVatReg.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSInputVatReg" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSInputVatReg" msprop:Generator_DataSetName="DSInputVatReg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="InputVatStatus" msprop:Generator_UserTableName="InputVatStatus" msprop:Generator_RowDeletedName="InputVatStatusRowDeleted" msprop:Generator_RowChangedName="InputVatStatusRowChanged" msprop:Generator_RowClassName="InputVatStatusRow" msprop:Generator_RowChangingName="InputVatStatusRowChanging" msprop:Generator_RowEvArgName="InputVatStatusRowChangeEvent" msprop:Generator_RowEvHandlerName="InputVatStatusRowChangeEventHandler" msprop:Generator_TableClassName="InputVatStatusDataTable" msprop:Generator_TableVarName="tableInputVatStatus" msprop:Generator_RowDeletingName="InputVatStatusRowDeleting" msprop:Generator_TablePropName="InputVatStatus">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:string" />
+              <xs:element name="Party" msprop:Generator_UserColumnName="Party" msprop:Generator_ColumnPropNameInRow="Party" msprop:Generator_ColumnVarNameInTable="columnParty" msprop:Generator_ColumnPropNameInTable="PartyColumn" type="xs:string" />
+              <xs:element name="TIN" msprop:Generator_UserColumnName="TIN" msprop:Generator_ColumnPropNameInRow="TIN" msprop:Generator_ColumnVarNameInTable="columnTIN" msprop:Generator_ColumnPropNameInTable="TINColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="VNo" msprop:Generator_UserColumnName="VNo" msprop:Generator_ColumnPropNameInRow="VNo" msprop:Generator_ColumnVarNameInTable="columnVNo" msprop:Generator_ColumnPropNameInTable="VNoColumn" type="xs:int" />
+              <xs:element name="Type" msdata:ReadOnly="true" msprop:Generator_UserColumnName="Type" msprop:Generator_ColumnPropNameInRow="Type" msprop:Generator_ColumnVarNameInTable="columnType" msprop:Generator_ColumnPropNameInTable="TypeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Supp_x0020_Inv_x0020_No" msprop:Generator_UserColumnName="Supp Inv No" msprop:Generator_ColumnVarNameInTable="columnSupp_Inv_No" msprop:Generator_ColumnPropNameInRow="Supp_Inv_No" msprop:Generator_ColumnPropNameInTable="Supp_Inv_NoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Supp_x0020_Inv_x0020_Date" msprop:Generator_UserColumnName="Supp Inv Date" msprop:Generator_ColumnVarNameInTable="columnSupp_Inv_Date" msprop:Generator_ColumnPropNameInRow="Supp_Inv_Date" msprop:Generator_ColumnPropNameInTable="Supp_Inv_DateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AssVal" msprop:Generator_UserColumnName="AssVal" msprop:Generator_ColumnPropNameInRow="AssVal" msprop:Generator_ColumnVarNameInTable="columnAssVal" msprop:Generator_ColumnPropNameInTable="AssValColumn" type="xs:decimal" />
+              <xs:element name="VATPercent" msprop:Generator_UserColumnName="VATPercent" msprop:Generator_ColumnPropNameInRow="VATPercent" msprop:Generator_ColumnVarNameInTable="columnVATPercent" msprop:Generator_ColumnPropNameInTable="VATPercentColumn" type="xs:decimal" />
+              <xs:element name="VatAmount" msprop:Generator_UserColumnName="VatAmount" msprop:Generator_ColumnPropNameInRow="VatAmount" msprop:Generator_ColumnVarNameInTable="columnVatAmount" msprop:Generator_ColumnPropNameInTable="VatAmountColumn" type="xs:decimal" />
+              <xs:element name="TaxName" msprop:Generator_UserColumnName="TaxName" msprop:Generator_ColumnVarNameInTable="columnTaxName" msprop:Generator_ColumnPropNameInRow="TaxName" msprop:Generator_ColumnPropNameInTable="TaxNameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="OutputVatStatus" msprop:Generator_UserTableName="OutputVatStatus" msprop:Generator_RowDeletedName="OutputVatStatusRowDeleted" msprop:Generator_RowChangedName="OutputVatStatusRowChanged" msprop:Generator_RowClassName="OutputVatStatusRow" msprop:Generator_RowChangingName="OutputVatStatusRowChanging" msprop:Generator_RowEvArgName="OutputVatStatusRowChangeEvent" msprop:Generator_RowEvHandlerName="OutputVatStatusRowChangeEventHandler" msprop:Generator_TableClassName="OutputVatStatusDataTable" msprop:Generator_TableVarName="tableOutputVatStatus" msprop:Generator_RowDeletingName="OutputVatStatusRowDeleting" msprop:Generator_TablePropName="OutputVatStatus">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Party" msprop:Generator_UserColumnName="Party" msprop:Generator_ColumnVarNameInTable="columnParty" msprop:Generator_ColumnPropNameInRow="Party" msprop:Generator_ColumnPropNameInTable="PartyColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TIN" msprop:Generator_UserColumnName="TIN" msprop:Generator_ColumnVarNameInTable="columnTIN" msprop:Generator_ColumnPropNameInRow="TIN" msprop:Generator_ColumnPropNameInTable="TINColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="VNo" msprop:Generator_UserColumnName="VNo" msprop:Generator_ColumnVarNameInTable="columnVNo" msprop:Generator_ColumnPropNameInRow="VNo" msprop:Generator_ColumnPropNameInTable="VNoColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="Type" msprop:Generator_UserColumnName="Type" msprop:Generator_ColumnVarNameInTable="columnType" msprop:Generator_ColumnPropNameInRow="Type" msprop:Generator_ColumnPropNameInTable="TypeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AssVal" msprop:Generator_UserColumnName="AssVal" msprop:Generator_ColumnVarNameInTable="columnAssVal" msprop:Generator_ColumnPropNameInRow="AssVal" msprop:Generator_ColumnPropNameInTable="AssValColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="VATPercent" msprop:Generator_UserColumnName="VATPercent" msprop:Generator_ColumnVarNameInTable="columnVATPercent" msprop:Generator_ColumnPropNameInRow="VATPercent" msprop:Generator_ColumnPropNameInTable="VATPercentColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="VatAmount" msprop:Generator_UserColumnName="VatAmount" msprop:Generator_ColumnVarNameInTable="columnVatAmount" msprop:Generator_ColumnPropNameInRow="VatAmount" msprop:Generator_ColumnPropNameInTable="VatAmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TaxName" msprop:Generator_UserColumnName="TaxName" msprop:Generator_ColumnVarNameInTable="columnTaxName" msprop:Generator_ColumnPropNameInRow="TaxName" msprop:Generator_ColumnPropNameInTable="TaxNameColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

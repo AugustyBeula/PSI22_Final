@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSItemAttributesReg" targetNamespace="http://tempuri.org/DSItemAttributesReg.xsd" xmlns:mstns="http://tempuri.org/DSItemAttributesReg.xsd" xmlns="http://tempuri.org/DSItemAttributesReg.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSItemAttributesReg" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSItemAttributesReg" msprop:Generator_DataSetName="DSItemAttributesReg">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ItemAttributes" msprop:Generator_UserTableName="ItemAttributes" msprop:Generator_RowDeletedName="ItemAttributesRowDeleted" msprop:Generator_RowChangedName="ItemAttributesRowChanged" msprop:Generator_RowClassName="ItemAttributesRow" msprop:Generator_RowChangingName="ItemAttributesRowChanging" msprop:Generator_RowEvArgName="ItemAttributesRowChangeEvent" msprop:Generator_RowEvHandlerName="ItemAttributesRowChangeEventHandler" msprop:Generator_TableClassName="ItemAttributesDataTable" msprop:Generator_TableVarName="tableItemAttributes" msprop:Generator_RowDeletingName="ItemAttributesRowDeleting" msprop:Generator_TablePropName="ItemAttributes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PropertyGroup" msprop:Generator_UserColumnName="PropertyGroup" msprop:Generator_ColumnVarNameInTable="columnPropertyGroup" msprop:Generator_ColumnPropNameInRow="PropertyGroup" msprop:Generator_ColumnPropNameInTable="PropertyGroupColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Type" msprop:Generator_UserColumnName="Type" msprop:Generator_ColumnVarNameInTable="columnType" msprop:Generator_ColumnPropNameInRow="Type" msprop:Generator_ColumnPropNameInTable="TypeColumn" type="xs:unsignedByte" minOccurs="0" />
+              <xs:element name="Text_MaxLength" msprop:Generator_UserColumnName="Text_MaxLength" msprop:Generator_ColumnVarNameInTable="columnText_MaxLength" msprop:Generator_ColumnPropNameInRow="Text_MaxLength" msprop:Generator_ColumnPropNameInTable="Text_MaxLengthColumn" type="xs:unsignedByte" minOccurs="0" />
+              <xs:element name="Number_Precision" msprop:Generator_UserColumnName="Number_Precision" msprop:Generator_ColumnVarNameInTable="columnNumber_Precision" msprop:Generator_ColumnPropNameInRow="Number_Precision" msprop:Generator_ColumnPropNameInTable="Number_PrecisionColumn" type="xs:unsignedByte" minOccurs="0" />
+              <xs:element name="Number_Scale" msprop:Generator_UserColumnName="Number_Scale" msprop:Generator_ColumnVarNameInTable="columnNumber_Scale" msprop:Generator_ColumnPropNameInRow="Number_Scale" msprop:Generator_ColumnPropNameInTable="Number_ScaleColumn" type="xs:unsignedByte" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

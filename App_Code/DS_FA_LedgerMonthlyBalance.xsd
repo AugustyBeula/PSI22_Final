@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DS_FA_LedgerMonthlyBalance" targetNamespace="http://tempuri.org/DS_FA_LedgerMonthlyBalance.xsd" xmlns:mstns="http://tempuri.org/DS_FA_LedgerMonthlyBalance.xsd" xmlns="http://tempuri.org/DS_FA_LedgerMonthlyBalance.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DS_FA_LedgerMonthlyBalance" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DS_FA_LedgerMonthlyBalance" msprop:Generator_DataSetName="DS_FA_LedgerMonthlyBalance">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtMonthlyBalance" msprop:Generator_UserTableName="dtMonthlyBalance" msprop:Generator_RowDeletedName="dtMonthlyBalanceRowDeleted" msprop:Generator_RowChangedName="dtMonthlyBalanceRowChanged" msprop:Generator_RowClassName="dtMonthlyBalanceRow" msprop:Generator_RowChangingName="dtMonthlyBalanceRowChanging" msprop:Generator_RowEvArgName="dtMonthlyBalanceRowChangeEvent" msprop:Generator_RowEvHandlerName="dtMonthlyBalanceRowChangeEventHandler" msprop:Generator_TableClassName="dtMonthlyBalanceDataTable" msprop:Generator_TableVarName="tabledtMonthlyBalance" msprop:Generator_RowDeletingName="dtMonthlyBalanceRowDeleting" msprop:Generator_TablePropName="dtMonthlyBalance">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MonthNo" msprop:Generator_UserColumnName="MonthNo" msprop:Generator_ColumnPropNameInRow="MonthNo" msprop:Generator_ColumnVarNameInTable="columnMonthNo" msprop:Generator_ColumnPropNameInTable="MonthNoColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="Sequence" msprop:Generator_UserColumnName="Sequence" msprop:Generator_ColumnVarNameInTable="columnSequence" msprop:Generator_ColumnPropNameInRow="Sequence" msprop:Generator_ColumnPropNameInTable="SequenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="MonthName" msprop:Generator_UserColumnName="MonthName" msprop:Generator_ColumnVarNameInTable="columnMonthName" msprop:Generator_ColumnPropNameInRow="MonthName" msprop:Generator_ColumnPropNameInTable="MonthNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Debit" msprop:Generator_UserColumnName="Debit" msprop:Generator_ColumnVarNameInTable="columnDebit" msprop:Generator_ColumnPropNameInRow="Debit" msprop:Generator_ColumnPropNameInTable="DebitColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Credit" msprop:Generator_UserColumnName="Credit" msprop:Generator_ColumnVarNameInTable="columnCredit" msprop:Generator_ColumnPropNameInRow="Credit" msprop:Generator_ColumnPropNameInTable="CreditColumn" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtMonthlyBalanceSL" msprop:Generator_UserTableName="dtMonthlyBalanceSL" msprop:Generator_RowDeletedName="dtMonthlyBalanceSLRowDeleted" msprop:Generator_RowChangedName="dtMonthlyBalanceSLRowChanged" msprop:Generator_RowClassName="dtMonthlyBalanceSLRow" msprop:Generator_RowChangingName="dtMonthlyBalanceSLRowChanging" msprop:Generator_RowEvArgName="dtMonthlyBalanceSLRowChangeEvent" msprop:Generator_RowEvHandlerName="dtMonthlyBalanceSLRowChangeEventHandler" msprop:Generator_TableClassName="dtMonthlyBalanceSLDataTable" msprop:Generator_TableVarName="tabledtMonthlyBalanceSL" msprop:Generator_RowDeletingName="dtMonthlyBalanceSLRowDeleting" msprop:Generator_TablePropName="dtMonthlyBalanceSL">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MonthNo" msprop:Generator_UserColumnName="MonthNo" msprop:Generator_ColumnVarNameInTable="columnMonthNo" msprop:Generator_ColumnPropNameInRow="MonthNo" msprop:Generator_ColumnPropNameInTable="MonthNoColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="Sequence" msprop:Generator_UserColumnName="Sequence" msprop:Generator_ColumnVarNameInTable="columnSequence" msprop:Generator_ColumnPropNameInRow="Sequence" msprop:Generator_ColumnPropNameInTable="SequenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="MonthName" msprop:Generator_UserColumnName="MonthName" msprop:Generator_ColumnVarNameInTable="columnMonthName" msprop:Generator_ColumnPropNameInRow="MonthName" msprop:Generator_ColumnPropNameInTable="MonthNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Opening" msdata:Caption="Debit" msprop:Generator_UserColumnName="Opening" msprop:Generator_ColumnVarNameInTable="columnOpening" msprop:Generator_ColumnPropNameInRow="Opening" msprop:Generator_ColumnPropNameInTable="OpeningColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Closing" msdata:Caption="Credit" msprop:Generator_UserColumnName="Closing" msprop:Generator_ColumnVarNameInTable="columnClosing" msprop:Generator_ColumnPropNameInRow="Closing" msprop:Generator_ColumnPropNameInTable="ClosingColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Change" msprop:Generator_UserColumnName="Change" msprop:Generator_ColumnVarNameInTable="columnChange" msprop:Generator_ColumnPropNameInRow="Change" msprop:Generator_ColumnPropNameInTable="ChangeColumn" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtStockLedgerDailyBal" msprop:Generator_UserTableName="dtStockLedgerDailyBal" msprop:Generator_RowDeletedName="dtStockLedgerDailyBalRowDeleted" msprop:Generator_TableClassName="dtStockLedgerDailyBalDataTable" msprop:Generator_RowChangedName="dtStockLedgerDailyBalRowChanged" msprop:Generator_RowClassName="dtStockLedgerDailyBalRow" msprop:Generator_RowChangingName="dtStockLedgerDailyBalRowChanging" msprop:Generator_RowEvArgName="dtStockLedgerDailyBalRowChangeEvent" msprop:Generator_RowEvHandlerName="dtStockLedgerDailyBalRowChangeEventHandler" msprop:Generator_TablePropName="dtStockLedgerDailyBal" msprop:Generator_TableVarName="tabledtStockLedgerDailyBal" msprop:Generator_RowDeletingName="dtStockLedgerDailyBalRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="Opening" msprop:Generator_UserColumnName="Opening" msprop:Generator_ColumnPropNameInRow="Opening" msprop:Generator_ColumnVarNameInTable="columnOpening" msprop:Generator_ColumnPropNameInTable="OpeningColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Closing" msprop:Generator_UserColumnName="Closing" msprop:Generator_ColumnPropNameInRow="Closing" msprop:Generator_ColumnVarNameInTable="columnClosing" msprop:Generator_ColumnPropNameInTable="ClosingColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Change" msprop:Generator_UserColumnName="Change" msprop:Generator_ColumnPropNameInRow="Change" msprop:Generator_ColumnVarNameInTable="columnChange" msprop:Generator_ColumnPropNameInTable="ChangeColumn" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

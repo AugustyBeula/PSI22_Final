@@ -1,0 +1,73 @@
+
+Partial Class Reports_RP_SalesInvoice
+    Inherits System.Web.UI.Page
+    Dim DsSalInv As New DSSalesInvoice
+    Dim DsSalInvTax As New DSSalesInvoiceTax
+    Dim DsSalInvOC As New DSSalesInvoiceOC
+    Dim dbac As New DBAccess.DBAccess
+    Dim strparam As String
+    Dim strSQL As String
+    Dim strSQLTax As String
+    Dim strSQLOC As String
+    Dim strdatime As String
+    Dim intSaleID As Integer
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Try
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+            strdatime = dbac.fn_LocalDt(Session("offset"))
+            sb_LoadReport()
+
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+    Private Sub sb_LoadReport()
+        Dim ds As New System.Data.DataSet
+        Dim strAmt As String = ""
+        Dim dblAmt As Double = 0
+        Dim ReportFileName As String
+        Try
+            intSaleID = Request.QueryString("SaleID")            
+            strSQL = "RP_00064_S_SalesInvoice"
+            strSQLTax = "RP_00065_S_SalesInvoiceTax"
+            strSQLOC = "RP_00066_S_SalesInvoiceOC"
+
+            'Session("companynm") = "MEHALA SALES CORPORATION"
+            strparam = dbac.fn_concat("SaleID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, intSaleID, 0)
+            DsSalInv.Clear()
+            dbac.fn_ReportDataSet(strSQL, strparam, DsSalInv, "SalesInvoice")
+            dbac.fn_ReportDataSet(strSQLTax, strparam, DsSalInvTax, "SalesInvoiceTax")
+            dbac.fn_ReportDataSet(strSQLOC, strparam, DsSalInvOC, "SalesInvoiceOC")
+            'dbac.fn_ReportDataSet(strSQLPIOthers, strparam, Dspo, "ProformaInvoicesOthers")
+            Dim crReportDocument As New CrystalDecisions.CrystalReports.Engine.ReportDocument()
+            ReportFileName = Server.MapPath(".") & "\SalesInvoice.rpt"
+            crReportDocument.Load(ReportFileName)
+            crReportDocument.SetDataSource(DsSalInv)
+            crReportDocument.Subreports("SalesInvoiceTax").SetDataSource(DsSalInvTax)
+            crReportDocument.Subreports("SalesInvoiceOC").SetDataSource(DsSalInvOC)
+            dblAmt = DsSalInv.Tables("SalesInvoice").Rows(0)("GrandTotalAmount")
+            Try
+                strAmt = dbac.gWords(Math.Round(dblAmt, 2))
+            Catch exx As Exception
+                strAmt = ""
+            End Try
+            strAmt = "Rupees " & strAmt
+            crReportDocument.SetParameterValue("AmountInWords", strAmt)
+            crReportDocument.SetParameterValue("CompName", IIf(Session("companynm") = Nothing, "", Session("companynm")))
+            'crReportDocument.SetParameterValue("RepDateTime", strdatime)
+            'crReportDocument.VerifyDatabase()
+            crvSalesInvoice.ReportSource = crReportDocument
+            crvSalesInvoice.DataBind()
+
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Protected Sub crvSalesInvoice_Unload(ByVal sender As Object, ByVal e As System.EventArgs) Handles crvSalesInvoice.Unload
+
+    End Sub
+End Class

@@ -1,0 +1,60 @@
+<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="AM_Item_Merging.aspx.vb" Inherits="Admin_AM_Item_Merging" title="Item Merging" %>
+<%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="GRIDSOR" Src="~/Usr_Ctrl/IdeaGrid_Purchase.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="GRIDDES" Src="~/Usr_Ctrl/IdeaGrid_Sales.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="AMDVC"	Src="~/Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2.ascx"  %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<br />
+<asp:ScriptManager id="ScriptManager1" runat="server">
+    <services>
+<asp:ServiceReference Path="~\WebService\ItemMerging.asmx"></asp:ServiceReference>
+</services>
+</asp:ScriptManager>
+<script language='javascript' src="../js/ideavalidation.js" ></script>
+<script language='javascript' src="../js/calendar.js"></script>
+<script language='javascript' src="../js/calendar-en.js"></script>
+<script language='javascript' src="../js/calendar-setup.js"></script>
+<script language='javascript' src="../js/ItemMerging.js"></script>
+<script language='javascript' src="../js/UsrCtrl.js"></script>
+<asp:UpdatePanel id="pnlItemMerging" runat="server" ChildrenAsTriggers="False" UpdateMode="Conditional">
+<contenttemplate>
+<DIV id="divElements" runat="server"><TABLE class="bor_table" cellSpacing=0 cellPadding=0 width=800 align=center border=0><TBODY><TR><TD class="head">Item Merging</TD></TR><TR><TD height=20></TD></TR><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=800 border=0><TBODY><TR><TD class="lbl">Property Group</TD><TD><asp:DropDownList id="cboPropertyGroup" runat="server" __designer:wfdid="w87" width="305" cssclass="txtbox" onchange="fnPropretyGroup();"></asp:DropDownList></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD style="HEIGHT: 19px" align=center colSpan=2><TABLE cellSpacing=0 cellPadding=0 width=900 border=0><TBODY><TR><TD height=20><asp:HiddenField id="hid_Cursor" runat="server"></asp:HiddenField> <asp:HiddenField id="hid_GridFormat" runat="server">
+</asp:HiddenField> <asp:HiddenField id="hid_SessClear" runat="server">
+</asp:HiddenField> <asp:HiddenField id="hid_SessValidate" runat="server">
+</asp:HiddenField> </TD></TR><TR><TD align=center><usrctrl:GRIDSOR id="THIRDLEVEL" runat="server">
+</usrctrl:GRIDSOR></TD></TR><TR><TD height=20></TD></TR></TBODY></TABLE></TD></TR><TR><TD style="HEIGHT: 15px" colSpan=2></TD></TR><TR><TD style="HEIGHT: 19px" align=center colSpan=2><TABLE cellSpacing=0 cellPadding=0 width=900 border=0><TBODY><TR><TD height=20></TD></TR><TR><TD align=center><usrctrl:GRIDDES id="FOURTHLEVEL" runat="server" __designer:wfdid="w93"></usrctrl:GRIDDES></TD></TR><TR><TD height=20></TD></TR></TBODY></TABLE></TD></TR><TR><TD style="HEIGHT: 15px" colSpan=2></TD></TR><TR><TD align=center colSpan=2><asp:UpdatePanel id="pnlBtn" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<TABLE cellSpacing=0 cellPadding=0 width=200 align=center border=0><TBODY><TR><TD style="HEIGHT: 19px"><asp:Button id="btnMerge" tabIndex=101 runat="server" __designer:wfdid="w105" onclientClick="fnClientValidate();" Text="Merge" CssClass="btn" Width="60"></asp:Button></TD><TD style="HEIGHT: 19px"><asp:Button id="btnClear" tabIndex=102 onclick="btnClear_Click" runat="server" __designer:wfdid="w106" Text="Clear" CssClass="btn" Width="60"></asp:Button></TD><TD style="HEIGHT: 19px"><asp:Button id="btnExit" tabIndex=104 onclick="btnExit_Click" runat="server" __designer:wfdid="w107" Text="Exit" CssClass="btn" Width="60"></asp:Button> </TD></TR><TR><TD colSpan=4 height=20></TD></TR></TBODY></TABLE>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><TR><TD align=center>
+<asp:UpdatePanel id="pnlProgressImage" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<asp:UpdateProgress id="udpMsg" runat="server" __designer:wfdid="w1"><ProgressTemplate>
+<IMG src="../images/Progress.gif" />&nbsp;
+</ProgressTemplate>
+</asp:UpdateProgress> 
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="hid_SessValidate" EventName="ValueChanged"></asp:AsyncPostBackTrigger>
+</Triggers>
+</asp:UpdatePanel> </TD></TR><TR><TD colSpan=2><asp:UpdatePanel id="pnlErrMsg" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<TABLE cellSpacing=0 cellPadding=0 width=700 align=center border=0><TBODY><TR><TD><asp:Label id="lblErrMsg" runat="server" cssclass="error_msg" __designer:wfdid="w103"></asp:Label> </TD></TR><TR><TD style="HEIGHT: 5px"></TD></TR><TR><TD align=center><asp:GridView id="gvwErrMsg" runat="server" __designer:wfdid="w104" Width="700px" AutoGenerateColumns="False">
+<RowStyle CssClass="grd_content"></RowStyle>
+<Columns>
+<asp:BoundField DataField="Transaction" HeaderText="Transaction"></asp:BoundField>
+<asp:BoundField DataField="Field" HeaderText="Field"></asp:BoundField>
+<asp:BoundField DataField="No" HeaderText="No"></asp:BoundField>
+<asp:BoundField DataField="Date" HeaderText="Date"></asp:BoundField>
+<asp:BoundField DataField="Branch" HeaderText="Branch"></asp:BoundField>
+<asp:BoundField DataField="Description" HeaderText="Description"></asp:BoundField>
+</Columns>
+<HeaderStyle CssClass="grd_head"></HeaderStyle>
+<AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
+</asp:GridView></TD></TR></TBODY></TABLE>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR><TR><TD colSpan=2 height=15></TD></TR></TBODY></TABLE></TD></TR><TR><TD class="hiddencol"><usrctrl:AMDVC id="AMDVC" runat="server" __designer:wfdid="w102"></usrctrl:AMDVC> </TD></TR></TBODY></TABLE></DIV>
+</contenttemplate>
+</asp:UpdatePanel>
+<usrctrl:Color id="GridColor" runat="server"></usrctrl:Color>
+<br />
+</asp:Content>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSJobDetailsRegComplaints" targetNamespace="http://tempuri.org/DSJobDetailsRegComplaints.xsd" xmlns:mstns="http://tempuri.org/DSJobDetailsRegComplaints.xsd" xmlns="http://tempuri.org/DSJobDetailsRegComplaints.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSJobDetailsRegComplaints" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSJobDetailsRegComplaints" msprop:Generator_DataSetName="DSJobDetailsRegComplaints">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="JobDetailsRegComplaints" msprop:Generator_UserTableName="JobDetailsRegComplaints" msprop:Generator_RowDeletedName="JobDetailsRegComplaintsRowDeleted" msprop:Generator_RowChangedName="JobDetailsRegComplaintsRowChanged" msprop:Generator_RowClassName="JobDetailsRegComplaintsRow" msprop:Generator_RowChangingName="JobDetailsRegComplaintsRowChanging" msprop:Generator_RowEvArgName="JobDetailsRegComplaintsRowChangeEvent" msprop:Generator_RowEvHandlerName="JobDetailsRegComplaintsRowChangeEventHandler" msprop:Generator_TableClassName="JobDetailsRegComplaintsDataTable" msprop:Generator_TableVarName="tableJobDetailsRegComplaints" msprop:Generator_RowDeletingName="JobDetailsRegComplaintsRowDeleting" msprop:Generator_TablePropName="JobDetailsRegComplaints">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="JobID" msprop:Generator_UserColumnName="JobID" msprop:Generator_ColumnVarNameInTable="columnJobID" msprop:Generator_ColumnPropNameInRow="JobID" msprop:Generator_ColumnPropNameInTable="JobIDColumn" type="xs:long" />
+              <xs:element name="ComplaintID" msprop:Generator_UserColumnName="ComplaintID" msprop:Generator_ColumnVarNameInTable="columnComplaintID" msprop:Generator_ColumnPropNameInRow="ComplaintID" msprop:Generator_ColumnPropNameInTable="ComplaintIDColumn" type="xs:int" />
+              <xs:element name="Complaint" msprop:Generator_UserColumnName="Complaint" msprop:Generator_ColumnVarNameInTable="columnComplaint" msprop:Generator_ColumnPropNameInRow="Complaint" msprop:Generator_ColumnPropNameInTable="ComplaintColumn" type="xs:string" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,1547 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<searchcriteria>
+  <sr_Tax>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Tax Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select TaxID from mTaxes</kq>
+      <fq>select TaxID as IA00__TaxID , '' as [LA01__sno],Name  as  [LA02__Name]  ,Tax as   [LA03__Tax]  from mTaxes</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Tax Details</Title>
+      <PrimarykeyColumn>TaxID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Tax Name  ,3_Tax Percentage  </dishead>
+      <SortBy>Name$Tax Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Tax.aspx" colindex="2" kf="IA00__Taxid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Taxflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Tax>
+
+  <sr_Machine>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="MachineName" ctrlindex="1" ctrlnm="txt1" caption="Tax Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isworking" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Working~0$Not Working" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select MachineID from mMachine</kq>
+      <fq>select MachineID as IA00__MachineID , '' as [LA01__sno],MachineName  as  [LA02__Machine Name]  ,replace(CONVERT(CHAR(11),DateofInclusion,106), ' ','-') as   [LA03__Date Of Inclusion],replace(CONVERT(CHAR(11),DateofRemoval,106), ' ','-') as   [LA03__Date Of Removal]  from mMachine</fq>
+      <wc> Machineactive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Machine Details</Title>
+      <PrimarykeyColumn>MachineID</PrimarykeyColumn>
+      <DefaultSortColumn>MachineName</DefaultSortColumn>
+      <dishead>1_Sno,2_Machine Name  ,3_Date Of Inclusion,4_Date Of Removal  </dishead>
+      <SortBy>MachineName$Machine Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/AM_Machine.aspx" colindex="2" kf="IA00__Machineid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Machineflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Machine>
+  <sr_Process>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="ProcessName" ctrlindex="1" ctrlnm="txt1" caption="Tax Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      </Filters>
+
+    <Queries>
+      <kq>select ProcessID from mProcess</kq>
+      <fq>select ProcessID as IA00__ProcessID , '' as [LA01__sno],ProcessName  as  [LA02__Process Name]   ,unitrate as   [LA03__Unit Rate], minimumrate as   [LA03__MinimumRate]  from mProcess</fq>
+      <wc> Processactive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Process Details</Title>
+      <PrimarykeyColumn>ProcessID</PrimarykeyColumn>
+      <DefaultSortColumn>ProcessName</DefaultSortColumn>
+      <dishead>1_Sno,2_Process Name  ,3_Unit Rate,4_Minimum Rate  </dishead>
+      <SortBy>ProcessName$Process Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/AM_Process.aspx" colindex="2" kf="IA00__Processid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Processflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Process>
+
+  <sr_Employee>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="EmployeeName" ctrlindex="1" ctrlnm="txt1" caption="Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isworking" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Working~0$Not Working" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select employeeid from mEmployee</kq>
+      <fq>
+        select employeeid as IA00__employeeid , '' as [LA01__sno],EmployeeName  as  [LA02__Employee Name]   ,Designationid as [LA03__Employee Name] ,Address1 +'&lt;br&gt;' +  Address2 +'&lt;br&gt;' + city   as   [LA04__Address], 'P &#32;:&#32;' + phone +'&lt;br&gt;'+ 'M :&#32;'+  Mobile +'&lt;br&gt;' + 'E  :&#32;&#32;' +Email  as   [LA05__PhMoEmail]  from mEmployee
+      </fq>
+      <wc> employeeactive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Employee Details</Title>
+      <PrimarykeyColumn>employeeid</PrimarykeyColumn>
+      <DefaultSortColumn>EmployeeName</DefaultSortColumn>
+      <dishead>1_Sno,2_EmployeeName  ,3_Designation,4_Address,5_Phone  &lt;br&gt;  Mobile &lt;br&gt; Email  </dishead>
+      <SortBy>EmployeeName$Employee Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/AM_Employee.aspx" colindex="2" kf="IA00__employeeid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Employeeflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Employee>
+   
+
+  <sr_Branch>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="name" ctrlindex="1" ctrlnm="txt1" caption="Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+       </Filters>
+
+    <Queries>
+      <kq>select branchid from mBranches</kq>
+      <fq>select BranchID as IA00__branchid ,'' as [LA01__sno], Name  as  [LA02__Branch Name] ,
+      (isnull(Address1,'') +'&lt;br&gt;' + isnull(Address2,'')+'&lt;br&gt;' + isnull(City,'') +'&lt;br&gt;') as
+      LA02__Address1 , ('P1:&#32;' + isnull(Phone1,'')+'&lt;br&gt;' + 'P2:&#32;'+isnull(Phone2,'')+'&lt;br&gt;' + 
+      'P3:&#32;'+isnull(Mobile,'')) as  LA03__Phone,('F   :&#32;' + isnull(Fax,'')  +'&lt;br&gt;' + 'E  :&#32;' +isnull(Email,''))  
+      as  LA04__FE   from mBranches</fq>
+      <wc>IsActive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Branch Details</Title>
+      <PrimarykeyColumn>BranchId</PrimarykeyColumn>
+      <DefaultSortColumn>branchname</DefaultSortColumn>
+      <dishead>1_Sno,2_Branch Name,3_Address,4_Phone&lt;br&gt;Mobile,5_Fax/Email</dishead>
+      <SortBy>Name$BranchName</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Branch.aspx" colindex="2" kf="IA00__branchid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>branchflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+
+
+  </sr_Branch>
+  <sr_Executive>
+    <Filters>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Executivename" ctrlindex="1" ctrlnm="txt1" caption="Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select ExecutiveID from mExecutives</kq>
+      <fq>select ExecutiveID as IA00__ExecutiveID ,'' as [LA01__sno], Name  as  [LA02__ExecutiveName] ,(Address1 +'&lt;br&gt;' + Address2+'&lt;br&gt;' + City +'&lt;br&gt;') as  LA02__Address1 ,('P1:&#32;' + Phone1+'&lt;br&gt;' + 'P2:&#32;'+Phone2+'&lt;br&gt;' + 'P3:&#32;'+Mobile) as  LA03__Phone, ('F   :&#32;' + Fax  +'&lt;br&gt;' + 'E  :&#32;' +Email)  as  LA04__FE   from mExecutives</fq>
+      <wc>IsActive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Executive Details</Title>
+      <PrimarykeyColumn>ExecutiveID</PrimarykeyColumn>
+      <DefaultSortColumn>Executivename</DefaultSortColumn>
+      <dishead>1_Sno,2_Executive Name,3_Address,4_Phone&lt;br&gt;Mobile,5_Fax/Email</dishead>
+      <SortBy>Name$ExecutiveName</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Executive.aspx" colindex="2" kf="IA00__ExecutiveID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>executiveflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+
+
+  </sr_Executive>
+  <sr_Category>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="ProcessName" ctrlindex="1" ctrlnm="txt1" caption="Tax Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select CategoryID from mCategory</kq>
+      <fq>select CategoryID as IA00__CategoryID , '' as [LA01__sno],CategoryName  as  [LA02__Category Name]  from mCategory</fq>
+      <wc> Categoryactive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Category Details</Title>
+      <PrimarykeyColumn>CategoryID</PrimarykeyColumn>
+      <DefaultSortColumn>CategoryName</DefaultSortColumn>
+      <dishead>1_Sno,2_Category Name    </dishead>
+      <SortBy>CategoryName$Category Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/AM_Category.aspx" colindex="2" kf="IA00__Categoryid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Categoryflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Category>
+  
+   <sr_Category>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="ProcessName" ctrlindex="1" ctrlnm="txt1" caption="Tax Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select CategoryID from mCategory</kq>
+      <fq>select CategoryID as IA00__CategoryID , '' as [LA01__sno],CategoryName  as  [LA02__Category Name]  from mCategory</fq>
+      <wc> Categoryactive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Category Details</Title>
+      <PrimarykeyColumn>CategoryID</PrimarykeyColumn>
+      <DefaultSortColumn>CategoryName</DefaultSortColumn>
+      <dishead>1_Sno,2_Category Name    </dishead>
+      <SortBy>CategoryName$Category Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/AM_Category.aspx" colindex="2" kf="IA00__Categoryid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Categoryflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Category>
+  
+    
+    <sr_ServiceStatus>
+      <Filters>
+
+        <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="ServiceStatus Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+        </txt>
+        <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+        </cmb>
+      </Filters>
+
+      <Queries>
+        <kq>select ServiceStatusID from mServiceStatus</kq>
+        <fq>select ServiceStatusID as IA00__ServiceStatusID , '' as [LA01__sno],Name  as  [LA02__ServiceStatus Name]  ,Description as   [LA03__Description] ,Priority as   [LA04__Priority]  from mServiceStatus</fq>
+        <wc></wc>
+        <gc></gc>
+        <hc></hc>
+        <oc></oc>
+      </Queries>
+
+      <properties>
+        <DisplayQueryFlag>0</DisplayQueryFlag>
+        <Title>ServiceStatus Details</Title>
+        <PrimarykeyColumn>ServiceStatusID</PrimarykeyColumn>
+        <DefaultSortColumn>Name</DefaultSortColumn>
+        <dishead>1_Sno,2_ServiceStatus Name  ,3_Description,4_Priority  </dishead>
+        <SortBy>Name$ServiceStatus Name</SortBy>
+        <SelectColumn>
+          <sc url="Masters/Service_Status.aspx" colindex="2" kf="IA00__ServiceStatusid"  qs="id"></sc>
+        </SelectColumn>
+        <SelectData></SelectData>
+        <sessionname>ServiceStatusflag</sessionname>
+        <sessionQuery>0</sessionQuery>
+        <snoIndex>1</snoIndex>
+      </properties>
+    </sr_ServiceStatus>
+
+    <sr_Uom>
+      <Filters>
+
+        <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="UOM Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+        </txt>
+        <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="Kgs" ctrlindex="-1" ctrlnm="ddd2" caption="UOM Status" txtfield="" valfield="" sql="" staticval="1$Kgs~2$Ltrs~3$Mtrs~4$Nos" ctrltype="1"  >
+        </cmb>
+      </Filters>
+
+      <Queries>
+        <kq>select UOMID from mUOMs</kq>
+        <fq>select UOMID as IA00__UOMID , '' as [LA01__sno],Name  as  [LA02__UOM Name]  ,BasicUOMID as   [LA03__BasicUOMID] ,Scale as   [LA04__Scale]  from mUOMs</fq>
+        <wc></wc>
+        <gc></gc>
+        <hc></hc>
+        <oc></oc>
+      </Queries>
+
+      <properties>
+        <DisplayQueryFlag>0</DisplayQueryFlag>
+        <Title>UOM Details</Title>
+        <PrimarykeyColumn>UOMID</PrimarykeyColumn>
+        <DefaultSortColumn>Name</DefaultSortColumn>
+        <dishead>1_Sno,2_UOM Name  ,3_BasicUOMID,4_Scale  </dishead>
+        <SortBy>Name$UOM Name</SortBy>
+        <SelectColumn>
+          <sc url="Masters/UOM.aspx" colindex="2" kf="IA00__UOMID"  qs="id"></sc>
+        </SelectColumn>
+        <SelectData></SelectData>
+        <sessionname>UOMflag</sessionname>
+        <sessionQuery>0</sessionQuery>
+        <snoIndex>1</snoIndex>
+      </properties>
+    </sr_Uom>
+  <sr_MachineGroup>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Machine Group"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+
+    </Filters>
+    <Queries>
+      <kq>select MachineGroupID from mMachineGroups</kq>
+      <fq>select MachineGroupID as IA00__MachineGroupID, '' as [LA01__sno],Name  as  [LA02__Name]   ,Description as   [LA03__Description] from mMachineGroups</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Machine Group Details</Title>
+      <PrimarykeyColumn>MachineGroupID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Name  ,3_Description </dishead>
+      <SortBy>Name$Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Machine_Group.aspx" colindex="2" kf="IA00__MachineGroupID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>MachineGroupflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_MachineGroup>
+
+
+
+
+
+  <sr_Machines>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Machine Modal"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+
+    </Filters>
+    <Queries>
+      <kq>select MachineID from mMachines</kq>
+      <fq>select MachineID as IA00__MachineID, '' as [LA01__sno],Name  as  [LA02__Name]   ,Description as   [LA03__Description] from mMachines</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>2</DisplayQueryFlag>
+      <Title>Machine Modal Details</Title>
+      <PrimarykeyColumn>MachineID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Name ,3_Description </dishead>
+      <SortBy>Name$Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Machine_Modal.aspx" colindex="2" kf="IA00__MachineID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>MachineModalflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Machines>
+
+
+
+
+
+
+  <sr_OtherCharges>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Other Charges"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+
+    </Filters>
+    <Queries>
+      <kq>select OtherChargeID from mOtherCharges</kq>
+      <fq>select OtherChargeID as IA00__OtherChargeID, '' as [LA01__sno],Name  as  [LA02__Name]   ,LedgerID as   [LA03__LedgerID] from mOtherCharges</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Other Charges Details</Title>
+      <PrimarykeyColumn>OtherChargeID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Name  ,3_LedgerID </dishead>
+      <SortBy>Name$Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Other_Charge.aspx" colindex="2" kf="IA00__OtherChargeID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>OtherChargeflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_OtherCharges>
+
+
+  <sr_complaint>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Complaint Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$Not Active" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select ComplaintID from mComplaints</kq>
+      <fq>select ComplaintID as IA00__ComplaintID , '' as [LA01__sno],Name  as  [LA02__Complaint Name]  ,CASE Priority WHEN 1 THEN 'Low' WHEN 5 THEN 'Medium' WHEN 10 THEN 'High' END as   [LA03__Priority]  from mComplaints</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Complaints Details</Title>
+      <PrimarykeyColumn>ComplaintID</PrimarykeyColumn>
+      <DefaultSortColumn>Complaint Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Complaint Name  ,3_Priority  </dishead>
+      <SortBy>Name$Complaint Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/complaint.aspx" colindex="2" kf="IA00__complaintid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>complaintsflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_complaint>
+
+  <sr_stockpoint>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Stock Point Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="mStockPoints.isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$Not Active" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select StockPointID from mStockPoints</kq>
+      <fq>
+        SELECT     mStockPoints.StockPointID AS IA00__StockPointID, '' AS LA01__sno, mStockPoints.Name AS LA02__StockPointName,
+        mBranches.Name AS LA02__Branch, mExecutives.Name AS [LA02__Incharge Executive]
+        FROM         mStockPoints LEFT OUTER JOIN
+        mBranches ON mBranches.BranchID = mStockPoints.BranchID LEFT OUTER JOIN
+        mExecutives ON mExecutives.ExecutiveID = mStockPoints.InchargeExecutiveID
+      </fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Stock Points Details</Title>
+      <PrimarykeyColumn>StockPointID</PrimarykeyColumn>
+      <DefaultSortColumn>Stock Point Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Stock Point Name,3_Branch,4_Incharge Executive  </dishead>
+      <SortBy>mStockPoints.Name$Stock Point Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Stock_Point.aspx" colindex="2" kf="IA00__StockPointID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>stockpointflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_stockpoint>
+
+  <sr_Country>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Country Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select CountryID from mCountries</kq>
+      <fq>select CountryID as IA00__CountryID , '' as [LA01__sno],Name  as  [LA02__Country Name]  ,Alias as   [LA03__Alias] ,CurrencyID as   [LA04__CurrencyID]  from mCountries</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Country Details</Title>
+      <PrimarykeyColumn>CountryID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Country Name  ,3_Alias,4_CurrencyID  </dishead>
+      <SortBy>Name$Country Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Country.aspx" colindex="2" kf="IA00__CountryID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Countryflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Country>
+  <sr_Bank>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Bank Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select BankID from mBanks</kq>
+      <fq>select BankID as IA00__BankID , '' as [LA01__sno],Name  as  [LA02__Bank Name]  ,Address1 as   [LA03__Address1] ,City as   [LA04__City]  from mBanks</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Banks Details</Title>
+      <PrimarykeyColumn>BankID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Bank Name  ,3_Address,4_City  </dishead>
+      <SortBy>Name$Bank Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Bank.aspx" colindex="2" kf="IA00__BankID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Bankflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Bank>
+  <sr_Ports>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Port Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select PortID from mPorts</kq>
+      <fq>
+        select PortID as IA00__PortID , '' as [LA01__sno],mPorts.Name  as  [LA02__Port Name]  , mCountries.Name as   [LA03__CountryName]  from mPorts
+        inner join mCountries  on mCountries.CountryID=mPorts.CountryID
+      </fq >
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Port Details</Title>
+      <PrimarykeyColumn>PortID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_PortName  ,3_CountryName  </dishead>
+      <SortBy>mPorts.Name$Port Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Ports.aspx" colindex="2" kf="IA00__PortID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Portsflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Ports>
+
+  <sr_Currency>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Currency Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select CurrencyID from mCurrencies</kq>
+      <fq>select CurrencyID as IA00__CurrencyID , '' as [LA01__sno],Name  as  [LA02__Currency Name], ShortName as   [LA03__ShortName]   from mCurrencies</fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Currency Details</Title>
+      <PrimarykeyColumn>CurrencyID</PrimarykeyColumn>
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Currency Name,3_ShortName   </dishead>
+      <SortBy>Name$Currency Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Currency.aspx" colindex="2" kf="IA00__CurrencyID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Currencyflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Currency>
+  <sr_itemproperty>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="PropertyName" ctrlindex="1" ctrlnm="txt1" caption="Property Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select PropertyID from aitemProperties</kq>
+      <fq>select PropertyID as IA00__PropertyID , '' as [LA01__sno],Name as [LA02__PropertyName], CASE Type WHEN 1 THEN 'Text Box' WHEN 2 THEN 'Dropdown' WHEN 3 THEN 'Number' END AS [LA02__Type],PropertyGroup  as  [LA02__PropertyGroup] from aitemproperties</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Item Property Details</Title>
+      <PrimarykeyColumn>PropertyID</PrimarykeyColumn>
+      <DefaultSortColumn>PropertyName</DefaultSortColumn>
+      <dishead>1_Sno,2_Property Name,3_Property Type,4_Property Group </dishead>
+      <SortBy>Name$Property Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Item_Property.aspx" colindex="2" kf="LA02__PropertyGroup"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>itempropertyflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_itemproperty>
+
+  <sr_itemattribute>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="PropertyName" ctrlindex="1" ctrlnm="txt1" caption="Property Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>SELECT AttributeID from aitemAttributes</kq>
+      <fq>SELECT AttributeID as IA00__AttributeID , '' as [LA01__sno],Name as [LA02__AttributeName], CASE Type WHEN 1 THEN 'Text Box' WHEN 2 THEN 'Dropdown' WHEN 3 THEN 'Number' END AS [LA02__Type],PropertyGroup  as  [LA02__PropertyGroup] from aitemattributes</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Item Attribute Details</Title>
+      <PrimarykeyColumn>AttributeID</PrimarykeyColumn>
+      <DefaultSortColumn>AttributeName</DefaultSortColumn>
+      <dishead>1_Sno,2_Attribute Name,3_Attribute Type,4_Property Group </dishead>
+      <SortBy>Name$Attribute Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Item_Attribute.aspx" colindex="2" kf="LA02__PropertyGroup"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>itemAttributeflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_itemattribute>
+  <sr_item>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Item Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="IsActive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>SELECT ItemID FROM mItems</kq>
+      <fq>select ItemID as IA00__ItemID ,'' as [LA01__sno], ItemCode  as  [LA02__Item Code], Name as  [LA02__Item Name] FROM mItems</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Item Details</Title>
+      <PrimarykeyColumn>ItemID</PrimarykeyColumn>
+      <DefaultSortColumn>Item Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Item Code,3_Item Name</dishead>
+      <SortBy>Name$Item Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/item.aspx" colindex="2" kf="IA00__ItemID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>itemflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_item>
+  <sr_Customer>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Customername" ctrlindex="1" ctrlnm="txt1" caption="Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select customerid from mCustomers</kq>
+      <fq>select customerid as IA00__Customerid ,'' as [LA01__sno], name  as  [LA02__Customer Name] ,(address1 +'&lt;br&gt;' + address2+'&lt;br&gt;' + city +'&lt;br&gt;') as  LA02__Address1 ,('P1:&#32;' + Phone1+'&lt;br&gt;' + 'P2:&#32;'+Phone1+'&lt;br&gt;' +'M :&#32;'+Mobile) as  LA03__Phone, 'F :&#32;' + Fax  +'&lt;br&gt;' + 'E :&#32;' +Email +'&lt;br&gt;'   from mCustomers</fq>
+      <wc> IsActive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Customer Details</Title>
+      <PrimarykeyColumn>CustomerId</PrimarykeyColumn>
+      <DefaultSortColumn>Customername</DefaultSortColumn>
+      <dishead>1_Sno,2_Customer Name,3_Address,4_Phone&lt;br&gt;Mobile,5_Email  </dishead>
+      <SortBy>Name$Customer Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Customer.aspx" colindex="2" kf="IA00__Customerid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>customerflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+
+
+  </sr_Customer>
+
+
+
+
+
+
+
+  <sr_Supplier>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Suppliername" ctrlindex="1" ctrlnm="txt1" caption="Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+    </Filters>
+
+    <Queries>
+      <kq>select Supplierid from mSuppliers</kq>
+      <fq>select Supplierid as IA00__Supplierid ,'' as [LA01__sno], name  as  [LA02__Supplier Name] ,(address1 +'&lt;br&gt;' + address2+'&lt;br&gt;' + city +'&lt;br&gt;') as  LA02__Address1 ,('P1:&#32;' + Phone1+'&lt;br&gt;' + 'P2:&#32;'+Phone1+'&lt;br&gt;' +'M :&#32;'+Mobile) as  LA03__Phone, 'F :&#32;' + Fax  +'&lt;br&gt;' + 'E :&#32;' +Email +'&lt;br&gt;'   from mSuppliers</fq>
+      <wc> IsActive=1</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Supplier Details</Title>
+      <PrimarykeyColumn>Supplierid</PrimarykeyColumn>
+      <DefaultSortColumn>Suppliername</DefaultSortColumn>
+      <dishead>1_Sno,2_Supplier Name,3_Address,4_Phone&lt;br&gt;Mobile,5_Email  </dishead>
+      <SortBy>Name$Supplier Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Supplier.aspx" colindex="2" kf="IA00__Supplierid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Supplierflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+
+
+  </sr_Supplier>
+
+
+
+  <sr_PurchaseOrder>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""></txt>
+    </Filters>
+    <Queries>
+      <kq>select PurchaseOrderID from tmPurchaseOrders  tmPO,mSuppliers</kq>
+      <fq>
+        select tmPO.PurchaseOrderID as IA00__POID , '' as [LA01__sno],tmPO.No as [CA02__PO NO],
+        replace(convert(char(11),Date,106),' ','-') as  [CA03__PO DATE],tmPO.Reference as [CA04__Ref],
+        mSuppliers.Name as [CA05__Supplier],
+        tmPO.TotalQuantity  as   [RA06__T.Qty] ,tmPO.TotalAmount  as   [RA07__T.Amt],
+        replace(convert(char(11),tmPO.DueDate,106),' ','-') as   [CA08__Due Date]
+        from tmPurchaseOrders tmPO
+        Inner join mSuppliers
+        on tmPO.SupplierID=mSuppliers.SupplierID
+
+      </fq>
+      <wc>
+
+        tmPO.SupplierID=mSuppliers.SupplierID
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>PurchaseOrder Details</Title>
+      <PrimarykeyColumn>PurchaseOrderID</PrimarykeyColumn>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,4_Ref,5_Supplier,6_T.Qty,7_T.Amt,8_Due Date</dishead>
+      <SortBy>Date$Supplier Name</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_Purchase_Order.aspx" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseOrderflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder>
+
+  <sr_PurchaseOrder2>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""></txt>
+      <txt ctrlid="3" dt="3" mt="2" vt="1" kf="Date" ctrlnm="txt3" ctrlindex="2" caption="Created Dt" ctrltype="2"  FromNull="NO" ToNull="NO" FromMin=""  ToMin="" FromMax="" ToMax=""></txt >
+    </Filters>
+    <Queries>
+      <kq>select PurchaseOrderID from tmPurchaseOrders  tmPO,mSuppliers</kq>
+      <fq>
+        select tmPO.PurchaseOrderID as IA00__POID , '' as [LA01__sno],tmPO.No as [CA02__PO NO],
+        replace(convert(char(11),Date,106),' ','-') as  [CA03__PO DATE],mSuppliers.Name as   [LA04__SupplierName],replace(convert(char(11),tmPO.DueDate,106),' ','-') as   [LA05__DueDate],
+        tmPO.TotalQuantity  as   [RA06__TotQty] ,tmPO.TotalAmount  as   [RA07__TotAmt]
+        from tmPurchaseOrders tmPO,mSuppliers
+
+      </fq>
+      <wc>
+
+        tmPO.SupplierID=mSuppliers.SupplierID
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>PurchaseOrder Details</Title>
+      <PrimarykeyColumn>PurchaseOrderID</PrimarykeyColumn>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,4_Supplier Name,5_Due Date,6_Total Qty,7_Total Amount</dishead>
+      <SortBy>Date$Supplier Name</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_Purchase_Order.aspx" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseOrderflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder2>
+
+
+  <sr_UserGroup>
+    <Filters>
+
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="UserGroup Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select UserGroupID  from aUserGroups</kq>
+      <fq>select UserGroupID as IA00__UserGroupID , '' as [LA01__sno],Name as [LA02__UserGroupName] from aUserGroups</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>User Groups Details</Title>
+      <PrimarykeyColumn>UserGroupID</PrimarykeyColumn>
+      <DefaultSortColumn>UserGroupName</DefaultSortColumn>
+      <dishead>1_Sno,2_UserGroup Name</dishead>
+      <SortBy>Name$UserGroups Name</SortBy>
+      <SelectColumn>
+        <sc url="Admin/User_Group.aspx" colindex="2" kf="IA00__UserGroupID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>UserGroupflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_UserGroup>
+  <sr_Department>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Name" ctrlindex="1" ctrlnm="txt1" caption="Department Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+      <cmb ctrlid="1" dt="1" mt="1" vt="1" kf="isactive" ctrlindex="-1" ctrlnm="ddd2" caption="Status" txtfield="" valfield="" sql="" staticval="1$Active~0$InActive" ctrltype="1"  >
+      </cmb>
+
+    </Filters>
+    <Queries>
+      <kq>
+        select DepartmentID from mDepartments
+      </kq>
+      <fq>select DepartmentID as IA00__DepartmentID, '' as [LA01__sno],Name  as  [LA02__Name] from mDepartments</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Department Details</Title>
+
+      <PrimarykeyColumn>DepartmentID</PrimarykeyColumn>
+
+      <DefaultSortColumn>Name</DefaultSortColumn>
+      <dishead>1_Sno,2_Name </dishead>
+      <SortBy>Name$Name</SortBy>
+      <SelectColumn>
+        <sc url="Masters/Department.aspx" colindex="2" kf="IA00__DepartmentID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+
+      <sessionname>Departmentflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Department>
+  <sr_DCPurRet>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+
+    </Filters>
+
+    <Queries>
+      <kq>select DCPurchaseReturnID  from tmDCPurchaseReturns Inner join mSuppliers on mSuppliers.SupplierID=tmDCPurchaseReturns.SupplierID Inner join mStockPoints on mStockPoints.StockPointID=tmDCPurchaseReturns.StockPointID</kq>
+      <fq>select DCPurchaseReturnID as IA00__DCPurchaseReturnID , '' as [LA01__sno],DCPurchaseReturnID as [LA02__DCPurchaseReturnID],replace(Convert(char(11),Date,106),' ','-') as [LA03__Date],mSuppliers.Name as [LA04__SupplierName],mStockPoints.Name as [LA05__StockPointName],TotalQuantity as [LA06__TotalQuantity],TotalAmount as [LA07__TotalAmount] from tmDCPurchaseReturns  Inner join mSuppliers on mSuppliers.SupplierID=tmDCPurchaseReturns.SupplierID Inner join mStockPoints on mStockPoints.StockPointID=tmDCPurchaseReturns.StockPointID</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Return Details</Title>
+      <PrimarykeyColumn>DCPurchaseReturnID</PrimarykeyColumn>
+      <DefaultSortColumn>mSuppliers.Name</DefaultSortColumn>
+      <dishead>1_Sno,2_DCPurchaseReturnID,3_Date   ,4_Supplier Name  ,5_StockPoint Name  ,6_TotalQuantity ,7_TotalAmount</dishead>
+      <SortBy>Date$DCPurchase Date</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_DC_PurReturn.aspx" colindex="2" kf="IA00__DCPurchaseReturnID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Dcpurretflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurRet>
+
+
+  <sr_PurReceipt>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+
+    </Filters>
+
+    <Queries>
+      <kq>select PurchaseReceiptID  from tmPurchaseReceipts Inner join mSuppliers on mSuppliers.SupplierID=tmPurchaseReceipts.SupplierID</kq>
+      <fq>select PurchaseReceiptID as IA00__PurchaseReceiptID , '' as [LA01__sno],PurchaseReceiptID as [LA02__PurchaseReceiptID],replace(Convert(char(11),Date,106),' ','-') as [LA03__Date],mSuppliers.Name as [LA04__SupplierName],TotalQuantity as [LA06__TotalQuantity],TotalAmount as [LA07__TotalAmount] from tmPurchaseReceipts  Inner join mSuppliers on mSuppliers.SupplierID=tmPurchaseReceipts.SupplierID</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Delivery Details</Title>
+      <PrimarykeyColumn>PurchaseReceiptID</PrimarykeyColumn>
+      <DefaultSortColumn>mSuppliers.Name</DefaultSortColumn>
+      <dishead>1_Sno,2_PurchaseReceiptID,3_Date   ,4_Supplier Name  ,5_TotalQuantity ,6_TotalAmount</dishead>
+      <SortBy>Date$PurchaseReceipt Date</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_Purchase_Receipt.aspx" colindex="2" kf="IA00__PurchaseReceiptID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>purreceipttflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurReceipt>
+  <sr_PurchaseReturn>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""> </txt>
+    </Filters>
+    <Queries>
+      <kq>
+        select PurchaseReturnID from tmPurchaseReturns inner join mSuppliers
+        on tmPurchaseReturns.SupplierID=mSuppliers.SupplierID
+      </kq>
+      <fq>
+        select tmPR.PurchaseReturnID as IA00__PRID , '' as [LA01__sno],
+        (cast(No as Varchar(10))+'-'+ cast(Year  as Varchar(5))) as  [LA02__PRNumber],
+        replace(Convert(char(11),Date,106),' ','-') as   [LA03__PRDATE],
+        mSuppliers.Name as [LA04__SupplierName],
+        tmPR.TotalQuantity  as [LA05__TotQty],tmPR.TotalAmount as [LA06__TotAmt]
+
+        FROM tmPurchaseReturns tmPR
+        INNER JOIN mSuppliers
+        on tmPR.SupplierID=mSuppliers.SupplierID
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>PurchaseReturn Details</Title>
+      <PrimarykeyColumn>PurchaseReturnID</PrimarykeyColumn>
+      <DefaultSortColumn>PR DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PR Number,3_PR DATE,4_SupplierName,5_TotQty,6_TotAmt</dishead>
+      <SortBy>Date$PR DATE</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_Purchase_Return.aspx" colindex="2" kf="IA00__PRID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReturnflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseReturn>
+  <sr_DCPurchaseBill>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""> </txt>
+      <txt ctrlid="3" dt="3" mt="2" vt="1" kf="Date" ctrlnm="txt3" ctrlindex="2" caption="Created Dt" ctrltype="2"  FromNull="NO" ToNull="NO" FromMin=""  ToMin="" FromMax="" ToMax=""></txt >
+    </Filters>
+
+    <Queries>
+      <kq>
+        select DCPurchaseBillID from tmDCPurchaseBills
+        inner join mSuppliers
+        on tmDCPurchaseBills.SupplierID=mSuppliers.SupplierID
+      </kq>
+      <fq>
+        select tmDC.DCPurchaseBillID as IA00__DCPBID ,
+        '' as [LA01__sno],
+        No as  [LA02__Purchase Bill Number],
+        replace(Convert(char(11),Date,106),' ','-') as  [LA03__Purchase Bill DATE],
+        Reference as [LA04__Reference],
+        mSuppliers.Name as   [LA05__SupplierName],
+        SupplierInvoiceNo as [LA06__Supplier Inv No],
+        replace(Convert(char(11),SupplierInvoiceDate,106),' ','-') as  [LA07__Supplier Inv Date],
+        tmDC.TotalQuantity  as   [RA05__TotQty] ,tmDC.TotalAmount  as   [RA06__TotAmt]
+
+
+        from tmDCPurchaseBills tmDC
+        inner join mSuppliers
+        on tmDC.SupplierID=mSuppliers.SupplierID
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>DCPurchaseBillID</PrimarykeyColumnDet>
+      <DefaultSortColumn>Purchase Bill Date</DefaultSortColumn>
+      <dishead>1_Sno,2_Purchase Bill Number,3_Purchase Bill Date,4_Reference,5_SupplierName,6_Supplier Inv No,7_Supplier Inv Date,8_TotQty,9_TotAmt</dishead>
+      <BackURL>../General/GN_SupplierSearch.aspx?pathflag=3</BackURL>
+      <SortBy>Date$Purchase Bill Date~No$Purchase Bill Number~mSuppliers.Name$SupplierName</SortBy>
+      <SelectColumn>
+        <sc url="../Purchase/TN_Purchase_bill.aspx" colindex="2" kf="IA00__DCPBID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseBillflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurchaseBill>
+
+  <sr_DCPurchase>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""> </txt>
+      <txt ctrlid="3" dt="3" mt="2" vt="1" kf="Date" ctrlnm="txt3" ctrlindex="2" caption="Created Dt" ctrltype="2"  FromNull="NO" ToNull="NO" FromMin=""  ToMin="" FromMax="" ToMax=""></txt >
+    </Filters>
+
+    <Queries>
+      <kq>
+        select DCPurchaseID from tmDCPurchases
+        inner join mSuppliers
+        on tmDCPurchases.SupplierID=mSuppliers.SupplierID
+      </kq>
+      <fq>
+        select tmDC.DCPurchaseID as IA00__DCID ,
+        '' as [LA01__sno],
+        No as  [LA02__DC Number],
+        replace(Convert(char(11),Date,106),' ','-') as  [LA03__DC DATE],
+        Reference as [LA04__Reference],
+        mSuppliers.Name as   [LA05__SupplierName],
+        SupplierDCNO as [LA06__Supplier Ref No],
+        replace(Convert(char(11),SupplierDCDate,106),' ','-') as  [LA07__Supplier Date],
+        mStockPoints.Name as   [LA08__Stock Point],
+        tmDC.TotalQuantity  as   [RA05__TotQty] ,tmDC.TotalAmount  as   [RA06__TotAmt]
+
+
+        from tmDCPurchases tmDC
+        inner join mStockPoints
+        on tmDC.StockpointID = mStockPoints.StockPointID
+        inner join mSuppliers
+        on tmDC.SupplierID=mSuppliers.SupplierID
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>DCPurchaseID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead>1_Sno,2_DC Number,3_DC Date,4_Reference,5_SupplierName,6_Supplier Ref No,7_Supplier Date,8_StockPoint,9_TotQty,10_TotAmt</dishead>
+      <BackURL>../General/GN_SupplierSearch.aspx?pathflag=2</BackURL>
+      <SortBy>Date$DC Date~No$DC Number~mSuppliers.Name$SupplierName</SortBy>
+      <SelectColumn>
+        <sc url="../Purchase/TN_DC_Purchase.aspx" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>DCPurchaseflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurchase>
+  <sr_SalesOrder>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="Customername" ctrlindex="1" ctrlnm="txt1" caption="Customer Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+    </Filters>
+
+    <Queries>
+      <kq>select SaleOrderID from tmSaleOrders</kq>
+      <fq>
+        select tmSO.SaleOrderID as IA00__SOID , '' as [LA01__sno],tmSO.No as [CA02__SO NO],
+        replace(convert(char(11),Date,106),' ','-') as  [CA03__SO DATE],mCustomers.Name as   [LA04__CustomerName],replace(convert(char(11),tmSO.DueDate,106),' ','-') as   [LA05__DueDate],
+        tmSO.TotalQuantity  as   [RA06__TotQty] ,tmSO.TotalAmount  as   [RA07__TotAmt]
+
+
+        from tmSaleOrders tmSO
+        Inner join mCustomers
+        on tmSO.CustomerID=mCustomers.CustomerID
+
+
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>SalesOrder Details</Title>
+      <PrimarykeyColumn>SaleOrderID</PrimarykeyColumn>
+      <DefaultSortColumn>SO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_SO No,3_SO DATE,4_Customer Name,5_Due Date,6_Total Qty,7_Total Amount</dishead>
+
+
+      <SortBy>Date$Supplier Name</SortBy>
+      <SelectColumn>
+        <sc url="Sales/TN_Sales_Order.aspx" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>SalesOrderflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesOrder>
+  <sr_PurReceipt>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+
+    </Filters>
+
+    <Queries>
+      <kq>select PurchaseReceiptID  from tmPurchaseReceipts Inner join mSuppliers on mSuppliers.SupplierID=tmPurchaseReceipts.SupplierID</kq>
+      <fq>select PurchaseReceiptID as IA00__PurchaseReceiptID , '' as [LA01__sno],PurchaseReceiptID as [LA02__PurchaseReceiptID],replace(Convert(char(11),Date,106),' ','-') as [LA03__Date],mSuppliers.Name as [LA04__SupplierName],TotalQuantity as [LA06__TotalQuantity],TotalAmount as [LA07__TotalAmount] from tmPurchaseReceipts  Inner join mSuppliers on mSuppliers.SupplierID=tmPurchaseReceipts.SupplierID</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Receipt Details</Title>
+      <PrimarykeyColumn>PurchaseReceiptID</PrimarykeyColumn>
+      <DefaultSortColumn>mSuppliers.Name</DefaultSortColumn>
+      <dishead>1_Sno,2_PurchaseReceiptID,3_Date   ,4_Supplier Name  ,5_TotalQuantity ,6_TotalAmount</dishead>
+      <SortBy>Date$PurchaseReceipt Date</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_Purchase_Receipt.aspx" colindex="2" kf="IA00__PurchaseReceiptID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>purreceipttflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurReceipt>
+
+
+  <sr_DCPurRet>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mSuppliers.Name" ctrlindex="1" ctrlnm="txt1" caption="Supplier Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+
+    </Filters>
+
+    <Queries>
+      <kq>select DCPurchaseReturnID  from tmDCPurchaseReturns Inner join mSuppliers on mSuppliers.SupplierID=tmDCPurchaseReturns.SupplierID Inner join mStockPoints on mStockPoints.StockPointID=tmDCPurchaseReturns.StockPointID</kq>
+      <fq>select DCPurchaseReturnID as IA00__DCPurchaseReturnID , '' as [LA01__sno],DCPurchaseReturnID as [LA02__DCPurchaseReturnID],replace(Convert(char(11),Date,106),' ','-') as [LA03__Date],mSuppliers.Name as [LA04__SupplierName],mStockPoints.Name as [LA05__StockPointName],TotalQuantity as [LA06__TotalQuantity],TotalAmount as [LA07__TotalAmount] from tmDCPurchaseReturns  Inner join mSuppliers on mSuppliers.SupplierID=tmDCPurchaseReturns.SupplierID Inner join mStockPoints on mStockPoints.StockPointID=tmDCPurchaseReturns.StockPointID</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Return Details</Title>
+      <PrimarykeyColumn>DCPurchaseReturnID</PrimarykeyColumn>
+      <DefaultSortColumn>mSuppliers.Name</DefaultSortColumn>
+      <dishead>1_Sno,2_DCPurchaseReturnID,3_Date   ,4_Supplier Name  ,5_StockPoint Name  ,6_TotalQuantity ,7_TotalAmount</dishead>
+      <SortBy>Date$DCPurchase Date</SortBy>
+      <SelectColumn>
+        <sc url="Purchase/TN_DC_PurReturn.aspx" colindex="2" kf="IA00__DCPurchaseReturnID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Dcpurretflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurRet>
+
+
+
+  <sr_SalesDelivery>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mcustomers.Name" ctrlindex="1" ctrlnm="txt1" caption="Customers Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+
+    </Filters>
+
+    <Queries>
+      <kq>select DCSaleID  from tmdcsales Inner join mcustomers on mcustomers.CustomerID=tmdcsales.CustomerID</kq>
+      <fq>select DCSaleID as IA00__DCSaleID , '' as [LA01__sno],DCSaleID as [LA02__DCSaleID],replace(Convert(char(11),Date,106),' ','-') as [LA03__Date],mcustomers.Name as [LA04__customerName],TotalQuantity as [LA06__TotalQuantity],TotalAmount as [LA07__TotalAmount] from tmdcsales  Inner join mcustomers on mcustomers.CustomerID=tmdcsales.CustomerID</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Delivery Details</Title>
+      <PrimarykeyColumn>DCSaleID</PrimarykeyColumn>
+      <DefaultSortColumn>mcustomers.Name</DefaultSortColumn>
+      <dishead>1_Sno,2_DCSaleID,3_Date   ,4_Customer Name  ,5_TotalQuantity ,6_TotalAmount</dishead>
+      <SortBy>Date$SalesDelivery Date</SortBy>
+      <SelectColumn>
+        <sc url="Sales/TN_Sales_Delivery.aspx" colindex="2" kf="IA00__DCSaleID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>salesdeliveryflage</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesDelivery>
+
+  <sr_Deliveryreturn>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mcustomers.Name" ctrlindex="1" ctrlnm="txt1" caption="Customers Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax="">
+      </txt>
+
+    </Filters>
+
+    <Queries>
+      <kq>select DCSaleReturnID  from tmdcsalereturns Inner join mcustomers on mcustomers.CustomerID=tmdcsalereturns.CustomerID</kq>
+      <fq>select DCSaleReturnID as IA00__DCSaleReturnID , '' as [LA01__sno],DCSaleReturnID as [LA02__DCSaleReturnID],replace(Convert(char(11),Date,106),' ','-') as [LA03__Date],mcustomers.Name as [LA04__customerName],TotalQuantity as [LA06__TotalQuantity],TotalAmount as [LA07__TotalAmount] from tmdcsalereturns  Inner join mcustomers on mcustomers.CustomerID=tmdcsalereturns.CustomerID</fq>
+      <wc></wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Delivery Return Details</Title>
+      <PrimarykeyColumn>DCSaleReturnID</PrimarykeyColumn>
+      <DefaultSortColumn>mcustomers.Name</DefaultSortColumn>
+      <dishead>1_Sno,2_DCSaleReturnID,3_Date   ,4_Customer Name  ,5_TotalQuantity ,6_TotalAmount</dishead>
+      <SortBy>Date$SalesDelivery Date</SortBy>
+      <SelectColumn>
+        <sc url="Sales/TN_Delivery_Return.aspx" colindex="2" kf="IA00__DCSaleReturnID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>deliveryreturnflage</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Deliveryreturn>
+  <sr_SalesReturn>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mCustomers.Name" ctrlindex="1" ctrlnm="txt1" caption="Customer Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""> </txt>
+    </Filters>
+    <Queries>
+      <kq>
+        select SaleReturnID from tmSaleReturns inner join mCustomers
+        on tmSaleReturns.CustomerID=mCustomers.CustomerID
+      </kq>
+      <fq>
+        select tmSR.SaleReturnID as IA00__SRID , '' as [LA01__sno],
+        No as  [LA02__SRNumber],
+        replace(Convert(char(11),Date,106),' ','-') as   [LA03__PRDATE],
+        mCustomers.Name as [LA04__CustomerName],
+        tmSR.TotalQuantity  as [LA05__TotQty],tmSR.TotalAmount as [LA06__TotAmt]
+
+
+        FROM tmSaleReturns tmSR
+        INNER JOIN mCustomers
+        on tmSR.CustomerID=mCustomers.CustomerID
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>SalesReturn Details</Title>
+      <PrimarykeyColumn>SaleReturnID</PrimarykeyColumn>
+      <DefaultSortColumn>SR DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_SR Number,3_SR DATE,4_CustomerName,5_Total Qty,6_Total Amount</dishead>
+      <SortBy>Date$PR DATE</SortBy>
+      <SelectColumn>
+        <sc url="Sales/TN_Sales_Return.aspx" colindex="2" kf="IA00__SRID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>SalesReturnflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesReturn>
+
+  <sr_invoice>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mCustomers.Name" ctrlindex="1" ctrlnm="txt1" caption="Customer Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""> </txt>
+
+
+
+    </Filters>
+
+    <Queries>
+      <kq>
+        select SaleID from tmSales
+      </kq>
+      <fq>
+        select tmS.SaleID as IA00__PIID , '' as [LA01__sno],
+        (cast(No as Varchar(10))+'-'+ cast(Year  as Varchar(5))) as  [LA02__Invoice Number],
+        replace(Convert(char(11),Date,106),' ','-') as  [LA03__Invoice Date],mCustomers.Name as   [LA04__CustomerName],
+        tmS.TotalQuantity  as   [LA05__TotQty] ,tmS.TotalAmount  as   [LA06__TotAmt]
+
+
+        from tmSales tmS
+        inner join mCustomers
+        on tmS.CustomerID=mCustomers.CustomerID
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Invoice Details</Title>
+      <PrimarykeyColumn>SaleID</PrimarykeyColumn>
+      <DefaultSortColumn>Invoice Date</DefaultSortColumn>
+      <dishead>1_Sno,2_Invoice  Number,3_Invoice Date,4_CustomerName,5_TotQty,6_TotAmt</dishead>
+
+
+      <SortBy>Date$Invoice Date</SortBy>
+      <SelectColumn>
+        <sc url="Sales/TN_Invoice.aspx" colindex="2" kf="IA00__PIID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>invoiceflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_invoice>
+
+  <sr_proformainvoice>
+    <Filters>
+      <txt ctrlid="2" dt="2" mt="1" vt="2" kf="mCustomers.Name" ctrlindex="1" ctrlnm="txt1" caption="Customer Name"  ctrltype="2"  FromNull="" ToNull="" FromMin=""  FromMax="" ToMin="" ToMax=""> </txt>
+
+
+
+    </Filters>
+
+    <Queries>
+      <kq>
+        select ProformaInvoiceID from tmProformaInvoices
+      </kq>
+      <fq>
+        select tmPI.ProformaInvoiceID as IA00__PIID , '' as [LA01__sno],
+        (cast(No as Varchar(10))+'-'+ cast(Year  as Varchar(5))) as  [LA02__Proforma Invoice Number],
+        replace(Convert(char(11),Date,106),' ','-') as  [LA03__Proforma Invoice Date],mCustomers.Name as   [LA04__CustomerName],
+        tmPI.TotalQuantity  as   [LA05__TotQty] ,tmPI.TotalAmount  as   [LA06__TotAmt]
+
+
+        from tmProformaInvoices tmPI
+        inner join mCustomers
+        on tmPI.CustomerID=mCustomers.CustomerID
+
+      </fq>
+      <wc> </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Proforma Invoice Details</Title>
+      <PrimarykeyColumn>ProformaInvoiceID</PrimarykeyColumn>
+      <DefaultSortColumn>Proforma Invoice Date</DefaultSortColumn>
+      <dishead>1_Sno,2_Proforma Invoice  Number,3_Proforma Invoice Date,4_CustomerName,5_TotQty,6_TotAmt</dishead>
+
+
+      <SortBy>Date$Proforma Invoice Date</SortBy>
+      <SelectColumn>
+        <sc url="Sales/TN_Proforma_Invoice.aspx" colindex="2" kf="IA00__PIID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>proformainvoiceflag</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_proformainvoice>
+</searchcriteria>

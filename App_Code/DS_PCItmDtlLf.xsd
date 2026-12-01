@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DS_PCItmDtlLf" targetNamespace="http://tempuri.org/DS_PCItmDtlLf.xsd" xmlns:mstns="http://tempuri.org/DS_PCItmDtlLf.xsd" xmlns="http://tempuri.org/DS_PCItmDtlLf.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DS_PCItmDtlLf" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DS_PCItmDtlLf" msprop:Generator_DataSetName="DS_PCItmDtlLf">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DT_PCItmDtlLf" msprop:Generator_UserTableName="DT_PCItmDtlLf" msprop:Generator_RowDeletedName="DT_PCItmDtlLfRowDeleted" msprop:Generator_TableClassName="DT_PCItmDtlLfDataTable" msprop:Generator_RowChangedName="DT_PCItmDtlLfRowChanged" msprop:Generator_RowClassName="DT_PCItmDtlLfRow" msprop:Generator_RowChangingName="DT_PCItmDtlLfRowChanging" msprop:Generator_RowEvArgName="DT_PCItmDtlLfRowChangeEvent" msprop:Generator_RowEvHandlerName="DT_PCItmDtlLfRowChangeEventHandler" msprop:Generator_TablePropName="DT_PCItmDtlLf" msprop:Generator_TableVarName="tableDT_PCItmDtlLf" msprop:Generator_RowDeletingName="DT_PCItmDtlLfRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Description" msprop:Generator_UserColumnName="Description" msprop:Generator_ColumnPropNameInRow="Description" msprop:Generator_ColumnVarNameInTable="columnDescription" msprop:Generator_ColumnPropNameInTable="DescriptionColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Value" msprop:Generator_UserColumnName="Value" msprop:Generator_ColumnPropNameInRow="Value" msprop:Generator_ColumnVarNameInTable="columnValue" msprop:Generator_ColumnPropNameInTable="ValueColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="JobStatus" msprop:Generator_UserColumnName="JobStatus" msprop:Generator_ColumnPropNameInRow="JobStatus" msprop:Generator_ColumnVarNameInTable="columnJobStatus" msprop:Generator_ColumnPropNameInTable="JobStatusColumn" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

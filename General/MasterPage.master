@@ -1,0 +1,71 @@
+<%@ Master Language="VB" CodeFile="MasterPage.master.vb" Inherits="Masters_MasterPage" %>
+<%@ Register TagPrefix="usrctrl" TagName="Header"	Src="~/Usr_Ctrl/Header.ascx"%>
+<%@ Register TagPrefix="usrctrl" TagName="Footer"	Src="~/Usr_Ctrl/footer.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="communicationdetails" Src="~/Usr_Ctrl/communicationdetails.ascx" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<script language="JavaScript" src="../js/ideavalidation.js" type="text/javascript" ></script>
+<script language="JavaScript" src="../js/SearchListVer2.js" type="text/javascript" ></script>
+<script language="JavaScript" src="../js/pagetracker.js" type="text/javascript" ></script>
+<script language="javascript" src="../js/DarkTheme.js?v=1" type="text/javascript"></script>
+<script language="javascript" type="text/javascript">
+function fnSearchList_HideLstBox()
+{
+  elm=document.all;
+   var OldClassNm;
+   for(i=0;i<elm.length;i++)
+   {
+        var lstNm =elm[i].id;
+        if(lstNm.indexOf("_lstitems")!=-1)
+        document.getElementById(elm[i].id).style.display="none";
+  }
+}
+</script>
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head runat="server">
+    <title></title>
+  <script type="text/javascript" language="javascript" src="../js/datetimepicker.js"></script>
+ <link href="../css/stylz.css?v=5" rel="stylesheet" type="text/css" />
+ <asp:Literal ID="litRedesignCss" runat="server" EnableViewState="false" />
+ <link href="../css/GridStyle.css" rel="stylesheet" type="text/css" />
+ <link href="../css/calendar-win2k-cold-1.css" rel="stylesheet" type="text/css" />
+ <link href="../css/stylz_rept.css" rel="stylesheet"/>
+ <link href="../css/dx-grid.css?v=4" rel="stylesheet" type="text/css" />
+
+</head>
+<body onmouseup="return ItemSelectedMouse(this);">
+    <form id="Mst_Frm" autocomplete="off"  onmouseup="return ItemSelectedMouse(this);" runat="server">
+    <div> 
+    <table cellpadding=0 cellspacing=0 border=0 width=100%>
+        <!--header-->
+        <asp:HiddenField ID="hidToggleCheck" runat="server" />
+        <asp:HiddenField ID="hidListDark" runat="server" />
+        <tr>
+            <td valign=top>
+                <usrctrl:Header id="usrctrlHeader" runat="server"></usrctrl:Header>
+            </td>
+        </tr>
+		
+       </table>
+      </div>
+       <!--Body-->
+        <div id="qsxContent">
+            <asp:contentplaceholder id="ContentPlaceHolder1" runat="server">
+            </asp:contentplaceholder>
+        </div>
+         <!--End-Body-->
+        <!--Footer-->
+        <div>
+         <table cellpadding=0 cellspacing=0 border=0 width=100%>
+          
+         <tr>
+              <td valign=bottom> 
+                 <usrctrl:Footer id="footer1" runat="server"></usrctrl:Footer>
+              </td>
+        </tr>
+     </table>
+     
+     </div>  
+    </form>
+</body>
+</html>

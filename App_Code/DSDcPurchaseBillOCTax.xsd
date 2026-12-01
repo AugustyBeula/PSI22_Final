@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSDcPurchaseBillOCTax" targetNamespace="http://tempuri.org/DSDcPurchaseBillOCTax.xsd" xmlns:mstns="http://tempuri.org/DSDcPurchaseBillOCTax.xsd" xmlns="http://tempuri.org/DSDcPurchaseBillOCTax.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSDcPurchaseBillOCTax" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSDcPurchaseBillOCTax" msprop:Generator_DataSetName="DSDcPurchaseBillOCTax">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="RP_00048_S_PurchaseBillOchargeTax" msprop:Generator_UserTableName="RP_00048_S_PurchaseBillOchargeTax" msprop:Generator_RowDeletedName="RP_00048_S_PurchaseBillOchargeTaxRowDeleted" msprop:Generator_TableClassName="RP_00048_S_PurchaseBillOchargeTaxDataTable" msprop:Generator_RowChangedName="RP_00048_S_PurchaseBillOchargeTaxRowChanged" msprop:Generator_RowClassName="RP_00048_S_PurchaseBillOchargeTaxRow" msprop:Generator_RowChangingName="RP_00048_S_PurchaseBillOchargeTaxRowChanging" msprop:Generator_RowEvArgName="RP_00048_S_PurchaseBillOchargeTaxRowChangeEvent" msprop:Generator_RowEvHandlerName="RP_00048_S_PurchaseBillOchargeTaxRowChangeEventHandler" msprop:Generator_TablePropName="RP_00048_S_PurchaseBillOchargeTax" msprop:Generator_TableVarName="tableRP_00048_S_PurchaseBillOchargeTax" msprop:Generator_RowDeletingName="RP_00048_S_PurchaseBillOchargeTaxRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DcPurchaseBillID" msprop:Generator_UserColumnName="DcPurchaseBillID" msprop:Generator_ColumnPropNameInRow="DcPurchaseBillID" msprop:Generator_ColumnVarNameInTable="columnDcPurchaseBillID" msprop:Generator_ColumnPropNameInTable="DcPurchaseBillIDColumn" type="xs:long" />
+              <xs:element name="Name" msprop:Generator_UserColumnName="Name" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInTable="NameColumn">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+              <xs:element name="SACCode" msprop:Generator_UserColumnName="SACCode" msprop:Generator_ColumnPropNameInRow="SACCode" msprop:Generator_ColumnVarNameInTable="columnSACCode" msprop:Generator_ColumnPropNameInTable="SACCodeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="TaxAmount" msprop:Generator_UserColumnName="TaxAmount" msprop:Generator_ColumnPropNameInRow="TaxAmount" msprop:Generator_ColumnVarNameInTable="columnTaxAmount" msprop:Generator_ColumnPropNameInTable="TaxAmountColumn" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,122 @@
+<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="TN_Purchase_Return.aspx.vb" Inherits="Purchase_System_Purchase_Return" title="Purchase Return" %>
+<%@ Register TagPrefix="usrctrl" TagName="GRID" Src="~/Usr_Ctrl/IdeaGrid_Purchase.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx"  %>
+<%@ Register TagPrefix="usrctrl" TagName="AMDVC"	Src="~/Usr_Ctrl/usrctrl_GENAMDVC_RightsVer2.ascx" %>
+<%@ Register Src="~/Usr_Ctrl/IdeaGRID_OtherCharges.ascx" TagName="UsrCtrlOtherCharges" TagPrefix="uc3" %>
+<%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx"  %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+<br />
+<script language='javascript' src="../js/ideavalidation.js"></script>
+<script language='javascript' src="../js/calendar.js"></script>
+<script language='javascript' src="../js/calendar-en.js"></script>
+<script language='javascript' src="../js/calendar-setup.js"></script>
+<script language='javascript' src="../js/PurchaseReturn.js"></script>
+<script language='javascript' src="../js/Grid_PurchaseReturn.js"></script>
+<script language ='javascript'  src="../js/UsrCtrl.js"></script>
+<div>
+<asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat=server>
+	<Services>
+	   <asp:ServiceReference Path="~/webservice/PurchaseReturnService.asmx" />
+	   <asp:ServiceReference Path="../WebService/SearchList.asmx"></asp:ServiceReference>
+	</Services>
+</asp:ScriptManager>
+<asp:UpdatePanel ID="UpdatePanelSecond" runat=server UpdateMode="Conditional" ChildrenAsTriggers="false" >
+<ContentTemplate>
+<TABLE class="bor_table" cellSpacing=0 cellPadding=0 width=853 align=center border=0><TBODY><TR><TD class="head">Purchase Return</TD></TR><TR><TD height=20><asp:HiddenField id="hidStockPoint" runat="server"></asp:HiddenField> <asp:HiddenField id="hidGridFormat" runat="server"></asp:HiddenField> <asp:HiddenField id="HidGridChangeIndex" runat="server"></asp:HiddenField> <asp:HiddenField id="hidGridFormatOC" runat="server"></asp:HiddenField> <asp:HiddenField id="hidpr" runat="server"></asp:HiddenField> <asp:HiddenField id="hidGridFill" runat="server"></asp:HiddenField> <INPUT id="hidDate" type=hidden runat="server" /> <INPUT id="hidSupplierID" type=hidden runat="server" /> <INPUT id="hidpyear" type=hidden runat="server" /> <asp:HiddenField id="hid_SessionClear" runat="server"></asp:HiddenField> <asp:HiddenField id="hidMultiUomController" runat="server"></asp:HiddenField> <asp:HiddenField id="hidSupplierselect" runat="server"></asp:HiddenField> </TD></TR><TR><!--top--></TR><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><!--left--><TD vAlign=top width=427><TABLE cellSpacing=0 cellPadding=0 width=427 border=0><TBODY><TR><TD></TD><TD colSpan=3><asp:updatepanel id="pnlPurRetNo" runat="server" updatemode="conditional">
+<contenttemplate>
+<table border="0" cellpadding="0" cellspacing="0" width="300">
+<tr>
+<td width="108"><img src="../images/Last_VNO.gif" /></td>
+<td width="28"><img src="../images/arrow.gif" /></td>
+<td><asp:Label id="lblLastPurRetNo" runat="server" Text="12" cssclass="lbl_invoice"></asp:Label></td>
+</tr>
+</table>
+</contenttemplate>
+</asp:updatepanel> </TD></TR><TR><TD colSpan=4 height=5></TD></TR><TR><TD class="lbl">V.NO</TD><TD><asp:TextBox id="txtVNO" tabIndex=1 runat="server" CssClass="txtbox_no" Width="75" Enabled="False"></asp:TextBox></TD><TD class="lbl">Date</TD><TD><asp:TextBox id="txtDate" tabIndex=2 runat="server" CssClass="txtbox_disable" Enabled="False"></asp:TextBox>&nbsp;<DIV style="POSITION: absolute" id="divdt" runat="server"><BUTTON id="btnreqdt" class="btn" tabIndex=3 type=reset causesvalidation="false">...</BUTTON> </DIV></TD></TR><TR><TD colSpan=4 height=5></TD></TR><TR><TD class="lbl">Supplier</TD><TD colSpan=3><TABLE cellSpacing=0 cellPadding=0 width=350 border=0><TBODY><TR><TD width=295><usrctrl:SearchList id="usrctrlSupplier" tabIndex=5 runat="server" MaxLength="50" UsrCtrlWidth="287" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnSupplierselected();" WebServiceName="SearchList" WebFunctionName="GetSuppData"></usrctrl:SearchList> </TD><TD><INPUT id="btnSearch" class="btn" onclick="fnSupplierSearch(1);" type=button value="..." runat="server" /></TD>
+<!--<TD><INPUT id="btnnew" class="btn" onclick="fnSupplierSearch(2);" type=button value="New" runat="server" /></TD> -->
+
+</TR></TBODY></TABLE></TD></TR><TR><TD colSpan=4 height=4></TD></TR><TR><TD></TD><TD><asp:CheckBox id="chkVat" tabIndex=8 onclick="fn_ChkVat();" runat="server" CssClass="lbl_chk"   text="Is VAT"></asp:CheckBox></TD><TD class="lbl">Tax</TD>
+<TD>
+<asp:updatepanel id="pnlcbotax" runat="server" updatemode="conditional">
+<contenttemplate>
+<asp:DropDownList id="cboTax" tabIndex=9 runat="server" Width="105" cssclass="txtbox" Onchange="fn_ChkVat();"></asp:DropDownList>
+</contenttemplate>
+</asp:updatepanel> 
+
+
+<asp:HiddenField id="hidtax" runat="server"></asp:HiddenField> <asp:HiddenField id="Hid_ChangeIndex" runat="server" Value="0" OnValueChanged="HidChangeIndex_ValueChanged"></asp:HiddenField> <asp:HiddenField id="Hidvat_tax" runat="server"></asp:HiddenField> <asp:HiddenField id="Hid_against" runat="server"></asp:HiddenField></TD></TR>
+<!--<TR><TD colSpan=4 height=5></TD></TR><TR><TD class="lbl">Credit Acct</TD><TD colSpan=3><asp:DropDownList id="cboCreditAcct" tabIndex=11 runat="server" CssClass="txtbox">
+<asp:listitem value="-1">Select</asp:listitem>
+</asp:DropDownList></TD></TR>-->
+</TBODY></TABLE></TD><!--end left--><!--right--><TD vAlign=top width=426><TABLE cellSpacing=0 cellPadding=0 width=426 border=0><TBODY><TR><TD colSpan=2 height=35></TD></TR><TR><TD class="lbl">Reference</TD><TD><asp:TextBox id="txtReference" tabIndex=4 runat="server" CssClass="txtbox" Width="280" MaxLength="50"></asp:TextBox></TD></TR><TR><TD colSpan=2 height=5></TD></TR><TR><TD class="lbl">Stock Point</TD><TD>
+<asp:updatepanel id="pnlstockpoint" runat="server" updatemode="conditional"> <contenttemplate>
+<asp:DropDownList id="cboStockPoint" tabIndex=7 runat="server" CssClass="txtbox"></asp:DropDownList>
+</contenttemplate> 
+</asp:updatepanel> 
+</TD></TR><TR><TD colSpan=2 height=7></TD></TR><TR><TD class="lbl">Against</TD><TD><asp:UpdatePanel id="UpdatePanel1" runat="server"><ContentTemplate>
+<asp:DropDownList id="cboAgainst" runat="server" CssClass="txtbox" TabIndex="10">
+<asp:ListItem Value="2">Purchase Receipt</asp:ListItem>
+<asp:ListItem Value="1">Purchase Bill</asp:ListItem>
+</asp:DropDownList>
+</ContentTemplate>
+</asp:UpdatePanel></TD></TR>
+<!--<TR><TD colSpan=2 height=7></TD></TR>
+<TR>
+<TD class="lbl">Debit Acct</TD>
+<TD><asp:DropDownList id="cboDebitAcct" tabIndex=12 runat="server" CssClass="txtbox">
+<asp:listitem value="-1">Select</asp:listitem>
+</asp:DropDownList></TD>
+</TR>-->
+</TBODY></TABLE></TD><!--End right--></TR></TBODY></TABLE></TD></TR><!--end Top--><!--Middle1--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><TD height=20></TD></TR><TR><TD align=center><usrctrl:GRID id="THIRDLEVEL" runat="server"></usrctrl:GRID></TD></TR><TR><TD height=20></TD></TR></TBODY></TABLE></TD></TR><!--end middle1--><!--middle--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><TD width=50></TD><!--tax--><TD vAlign=top><TABLE cellSpacing=0 cellPadding=0 width=100 border=0><TBODY><TR><TD class="lbl_grid">TAX</TD></TR><TR><TD><asp:UpdatePanel id="pnltax" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:GridView id="gvTax" runat="server" AutoGenerateColumns="False"><Columns>
+<asp:BoundField DataField="%" HeaderText="%">
+<ItemStyle HorizontalAlign="Right"></ItemStyle>
+</asp:BoundField>
+<asp:BoundField DataField="Ass.Value" HeaderText="Ass.Value">
+<ItemStyle HorizontalAlign="Right"></ItemStyle>
+</asp:BoundField>
+<asp:BoundField DataField="Amount" HeaderText="Amount">
+<ItemStyle HorizontalAlign="Right"></ItemStyle>
+</asp:BoundField>
+</Columns>
+
+<RowStyle CssClass="grd_content"></RowStyle>
+
+<HeaderStyle CssClass="grd_head"></HeaderStyle>
+
+<AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
+</asp:GridView> 
+</ContentTemplate>
+<Triggers>
+<asp:AsyncPostBackTrigger ControlID="chkVat" EventName="CheckedChanged"></asp:AsyncPostBackTrigger>
+<asp:AsyncPostBackTrigger ControlID="cboTax" EventName="SelectedIndexChanged"></asp:AsyncPostBackTrigger>
+</Triggers>
+</asp:UpdatePanel></TD></TR></TBODY></TABLE></TD><!--End tax--><TD width=50></TD><!--Other charges--><TD vAlign=top><TABLE cellSpacing=0 cellPadding=0 width=200 border=0><TBODY><TR><TD><asp:UpdatePanel id="pnlOTherCharges" runat="server" UpdateMode="Conditional">
+<ContentTemplate>
+<uc3:UsrCtrlOtherCharges id="FIFTHLEVEL" runat="server"></uc3:UsrCtrlOtherCharges>
+</ContentTemplate>
+</asp:UpdatePanel> </TD></TR></TBODY></TABLE></TD><!--End Other charges--><TD width=50></TD><!--Total--><TD valign ="top" ><TABLE cellSpacing=0 cellPadding=0 width=250 border=0><TBODY><TR><TD><asp:updatePanel id="pnlGridTotal" runat="server" UpdateMode="Conditional"><ContentTemplate>
+<asp:GridView id="gvtotal" runat="server" AutoGenerateColumns="False"><Columns>
+<asp:BoundField DataField="Description" HeaderText="Description"></asp:BoundField>
+<asp:BoundField DataField="Amount" HeaderText="Total Amount">
+<ItemStyle HorizontalAlign="Right" VerticalAlign="Middle"></ItemStyle>
+</asp:BoundField>
+</Columns>
+<RowStyle CssClass="grd_content"></RowStyle>
+<HeaderStyle CssClass="grd_head"></HeaderStyle>
+<AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
+</asp:GridView> 
+</ContentTemplate>
+</asp:updatePanel></TD></TR></TBODY></TABLE></TD><!--End total--><TD width=30></TD></TR><TR><TD colSpan=6 height=20></TD></TR></TBODY></TABLE></TD></TR><!--end middle1--><!--bottom--><TR><TD><TABLE cellSpacing=0 cellPadding=0 width=853 border=0><TBODY><TR><!--left--><TD vAlign=top width=427><TABLE cellSpacing=0 cellPadding=0 width=427 border=0><TBODY><TR><TD class="lbl" width=63>Remarks</TD><TD><asp:TextBox id="txtRemarks" tabIndex=51 runat="server" CssClass="txtbox" Width="282" TextMode="MultiLine" Height="40"></asp:TextBox></TD></TR></TBODY></TABLE></TD><!--end left--><!--Right--><TD vAlign=top width=426></TD><!--End right--></TR></TBODY></TABLE></TD></TR><TR><TD height=20></TD></TR><TR><TD align=center><asp:UpdatePanel id="UpdatePanelCtrl" runat="server" updatemode="conditional">
+<ContentTemplate>
+ <usrctrl:AMDVC id="AMDVC" runat="server"></usrctrl:AMDVC>
+</ContentTemplate>
+</asp:UpdatePanel></TD></TR><TR><TD height=20></TD></TR><!--end bottom--></TBODY></TABLE>
+</ContentTemplate>
+</asp:UpdatePanel>
+<usrctrl:Color id="GridColor" runat="server"></usrctrl:Color>
+</div>
+<br />
+</asp:Content>
+
+

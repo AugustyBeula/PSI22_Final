@@ -1,0 +1,3982 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<searchcriteria>
+  <sr_PurchaseOrder>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+		  SELECT     tx.purchaseorderdetailid ,date
+		  FROM       tmpurchaseorders tm
+		  INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+		  LEFT JOIN mitems itms ON  tx.itemid=itms.itemid
+		  LEFT  JOIN
+		  (select sum(quantity_returned) as retQty,purchaseorderid,itemid from
+		  txdcPurchases txdcPur   group by purchaseorderid,itemid  ) as DCPur
+		  ON  tm.purchaseorderid=DCPur.purchaseorderid and tx.itemid=DCPur.itemid
+
+	  </kq>
+      <fq>
+		  SELECT    tm.purchaseorderid as IA00__POID,
+		  '' as [LA01__sno],
+		  [no] as [CA02__PO NO],
+		  date as [CA03__Date],
+		  tx.itemid as [IA04__Item Id],
+		  itemcode as [CA05__Item Code],
+		  itms.name as [CA06__Item],
+		  isnull(tx.Quantity,0) as [CA07__OQty] ,
+		  isnull(tx.Quantity_Received,0) as [CA08__RecQty],
+		  isnull(DCPur.RetQty,0) as [IA09__RetQty],
+		  (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)-isnull(DCPur.RetQty,0)) as  [CA010__BalQty],
+		  purchaseorderdetailid as [CA11__purchaseorderdetailid],
+		  itms.uomid as [IA12__uomid],
+		  uom.name as [CA13__UOMdesc],
+		  scale as [CA14__Scale],
+		  1 as CurrentQty
+		  FROM       tmpurchaseorders tm
+		  INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+		  LEFT JOIN mitems itms ON  tx.itemid=itms.itemid
+		  INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+		  LEFT  JOIN
+		  (select sum(quantity_returned) as retQty,purchaseorderid,itemid from
+		  txdcPurchases txdcPur   group by purchaseorderid,itemid  ) as DCPur
+		  ON  tm.purchaseorderid=DCPur.purchaseorderid and tx.itemid=DCPur.itemid
+
+
+
+
+	  </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)-isnull(DCPur.RetQty,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchaseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,5_Item Code,6_Item,7_Ordered Qty,8_Received Qty,10_Balance Qty,12_Current Qty</dishead>
+      <SortBy>date$PO Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseOrderflag1</sessionname>
+      <sessionQuery>0</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder>
+  <sr_PurchaseRtnRepold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        select distinct tm.purchaseReceiptid,tx.PurchaseReceiptDetailid
+        FROM tmPurchaseReceipts tm
+        INNER JOIN txPurchaseReceipts tx ON tm.purchaseReceiptid=tx.purchaseReceiptid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        Inner Join
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,PurchaseReceiptid,
+        itemid from
+        txPurchaseReceipts txdPurRec   group by purchaseReceiptid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.purchaseReceiptid=PurRep.purchaseReceiptid and tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT  distinct  tm.purchaseReceiptid as IA00__RepID,
+        '' as [LA01__sno],
+        [no] as [CA02__Rep NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Qty] ,
+        isnull(tx.Quantity_Returned,0) as [RA08__RtnQty],
+        (isnull(tx.Quantity,0)-(Quantity_Returned)) as  [RA10__BalQty],
+        ltrim(purchaseReceiptdetailid) as [IA11__purchaseReceiptdetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        tx.Rate as  [IA15__Rate],
+        MT.Tax as [IA16__TAx],MT.Taxid as  [IA17__TAxid],
+        Isnull(tx.Ratetype,0) as [IA18__RateType],
+        scale as [IA14__Scale],
+        1 as CurrentQty
+        FROM       tmPurchaseReceipts tm
+        INNER JOIN txPurchaseReceipts tx ON tm.purchaseReceiptid=tx.purchaseReceiptid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        Inner Join
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,PurchaseReceiptid,
+        itemid from
+        txPurchaseReceipts txdPurRec   group by purchaseReceiptid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.purchaseReceiptid=PurRep.purchaseReceiptid and tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        Quantity-Quantity_Returned > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Receipt Details</Title>
+      <PrimarykeyColumnMain>purchaseReceiptdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseReceiptdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Rep NO,3_Date,4_Item Id ,5_Part Number,6_Item,7_Qty,8_Returned Qty,9_Bal Qty,10_DetailId,11_UOMID,12_UOM,13_Rate,14_Scale,15_Current Qty</dishead>
+      <SortBy>tm.purchaseReceiptid$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__RepID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+
+  </sr_PurchaseRtnRepold>
+
+  <sr_PurchaseRtnRepOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        select distinct tm.purchaseReceiptid,tx.PurchaseReceiptDetailid
+        FROM tmPurchaseReceipts tm
+        INNER JOIN txPurchaseReceipts tx ON tm.purchaseReceiptid=tx.purchaseReceiptid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        Inner Join
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,PurchaseReceiptid,
+        itemid from
+        txPurchaseReceipts txdPurRec   group by purchaseReceiptid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.purchaseReceiptid=PurRep.purchaseReceiptid and tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT  distinct  tm.purchaseReceiptid as IA00__RepID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__Rep NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Qty] ,
+        isnull(tx.Quantity_Returned,0) as [RA08__RtnQty],
+        (isnull(tx.Quantity,0)-(Quantity_Returned)) as  [RA10__BalQty],
+        ltrim(purchaseReceiptdetailid) as [IA11__purchaseReceiptdetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        tx.Rate as  [IA15__Rate],
+        MT.Tax as [IA16__TAx],MT.Taxid as  [IA17__TAxid],
+        Isnull(tx.Ratetype,0) as [IA18__RateType],
+        scale as [IA14__Scale],
+        1 as CurrentQty
+        FROM       tmPurchaseReceipts tm
+        INNER JOIN txPurchaseReceipts tx ON tm.purchaseReceiptid=tx.purchaseReceiptid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        Inner Join
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,PurchaseReceiptid,
+        itemid from
+        txPurchaseReceipts txdPurRec   group by purchaseReceiptid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.purchaseReceiptid=PurRep.purchaseReceiptid and tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        Quantity-Quantity_Returned > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Receipt Details</Title>
+      <PrimarykeyColumnMain>purchaseReceiptdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseReceiptdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Rep NO,3_Date,4_Item Id ,5_Part Number,6_Item,7_Qty,8_Returned Qty,9_Bal Qty,10_DetailId,11_UOMID,12_UOM,13_Rate,14_Scale,15_Current Qty</dishead>
+      <SortBy>tm.purchaseReceiptid$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__RepID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+
+  </sr_PurchaseRtnRepOLD>
+  
+
+
+  <sr_PurchaseRtnDcPurold>
+
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+
+        select tx.DCPurchaseBillDetailid
+        FROM   tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        INNER JOIN
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,DCPurchaseBillid,
+        itemid from
+        txDCPurchaseBills txdPurRec   group by DCPurchaseBillid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.DCPurchaseBillid=PurRep.DCPurchaseBillid and tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT    tm.DCPurchaseBillid as IA00__RepID,
+        '' as [LA01__sno],
+        [no] as [CA02__Rep NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        uom.name as [CA13__UOMdesc],
+        isnull(tx.Quantity,0) as [RA07__Qty] ,
+        isnull(tx.Quantity_Returned,0) as [RA08__RtnQty],
+        (isnull(tx.Quantity,0)-(Quantity_Returned)) as  [RA10__BalQty],
+        ltrim(DCPurchaseBillDetailid) as  [IA11__DCPurchaseBillDetailid],
+        itms.uomid as [IA12__uomid],
+        tx.Rate as  [IA15__Rate],
+        MT.Tax as [IA16__TAx],
+        MT.Taxid as  [IA17__TAxid],
+        Isnull(tx.RateType,0) as [IA18__RateType],
+        scale as [IA14__Scale],
+        1 as CurrentQty
+        FROM       tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        INNER JOIN
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,DCPurchaseBillid,
+        itemid from
+        txDCPurchaseBills txdPurRec   group by DCPurchaseBillid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.DCPurchaseBillid=PurRep.DCPurchaseBillid and tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        Quantity-Quantity_Returned > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Bill Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillDetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseBillDetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>
+        <dishead>1_Sno,2_PB No,3_PB DATE,4_Item Id,5_Item Code,6_Item,7_UOM,8_Purchase Bill Qty,9_Returned Qty,10_Balance Qty,11_DetailId,12_UOMID,13_Rate,14_Scale,15_Current Qty</dishead>
+      </dishead>
+      <SortBy>date$PB Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseDcPurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseRtnDcPurold>
+
+  <sr_PurchaseRtnDcPurOLD>
+
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+
+        select tx.DCPurchaseBillDetailid
+        FROM   tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        INNER JOIN
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,DCPurchaseBillid,
+        itemid from
+        txDCPurchaseBills txdPurRec   group by DCPurchaseBillid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.DCPurchaseBillid=PurRep.DCPurchaseBillid and tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT    tm.DCPurchaseBillid as IA00__RepID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__Rep NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        uom.name as [CA13__UOMdesc],
+        isnull(tx.Quantity,0) as [RA07__Qty] ,
+        isnull(tx.Quantity_Returned,0) as [RA08__RtnQty],
+        (isnull(tx.Quantity,0)-(Quantity_Returned)) as  [RA10__BalQty],
+        ltrim(DCPurchaseBillDetailid) as  [IA11__DCPurchaseBillDetailid],
+        itms.uomid as [IA12__uomid],
+        tx.Rate as  [IA15__Rate],
+        MT.Tax as [IA16__TAx],
+        MT.Taxid as  [IA17__TAxid],
+        Isnull(tx.RateType,0) as [IA18__RateType],
+        scale as [IA14__Scale],
+        1 as CurrentQty
+        FROM       tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        INNER JOIN
+        (Select Quantity-sum(Quantity_Returned) as ReyQty,DCPurchaseBillid,
+        itemid from
+        txDCPurchaseBills txdPurRec   group by DCPurchaseBillid,itemid,Quantity
+        having Quantity-sum(Quantity_Returned)>0) as PurRep
+        ON  tm.DCPurchaseBillid=PurRep.DCPurchaseBillid and tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        Quantity-Quantity_Returned > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Bill Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillDetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseBillDetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>
+        <dishead>1_Sno,2_PB No,3_PB DATE,4_Item Id,5_Item Code,6_Item,7_UOM,8_Purchase Bill Qty,9_Returned Qty,10_Balance Qty,11_DetailId,12_UOMID,13_Rate,14_Scale,15_Current Qty</dishead>
+      </dishead>
+      <SortBy>date$PB Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseDcPurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseRtnDcPurOLD>
+  
+  <sr_DCPurchase_PBold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.dcpurchasedetailid ,date
+        FROM       tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT JOIN (SELECT DCPurchaseDetailID, SUM(Quantity)
+        AS Quantity FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB ON
+        DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </kq>
+      <fq>
+
+        SELECT    tm.dcpurchaseid as IA00__DCID,
+        '' as [LA01__sno],
+        [no] as [CA02__DC NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        CASE (CASE DCR.Rate WHEN 0 THEN ISNULL(POR.Rate,0) ELSE ISNULL(DCR.Rate,0) END) WHEN 0 THEN ISNULL(dbo.fn_00523_S_PurchaseItemRates(tx.itemid,getdate(),tm.BranchID),0) ELSE (CASE DCR.Rate WHEN 0 THEN ISNULL(POR.Rate,0) ELSE ISNULL(DCR.Rate,0) END) END AS [RRT07__Rate] ,
+        isnull(tx.Quantity,0) as [RA08__DCQty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0)-isnull(tx.Quantity_Billed,0)) as  [RA010__Balance Qty],
+        CAST(tx.dcpurchasedetailid AS VARCHAR) + ',' + CAST(itms.itemid AS VARCHAR) as [IA11__dcpurchasedetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        scale as [IA14__Scale],
+        mta.TaxID as [IA15__TaxID],
+        mta.Tax as [IA16__TaxPercent],
+        tx.dcpurchasedetailid as [IA17__dcpurchasedetailid],
+        1 as CurrentQty
+        FROM       tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON itms.ItemID=mxi.ItemID
+        and tm.Branchid=mxi.BranchID
+        LEFT JOIN mtaxes  mta ON mxi.TaxID=mta.TaxID
+        LEFT JOIN
+        (SELECT Rate,DCPurchaseDetailID FROM txDCPurchases) AS DCR
+        ON  DCR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN
+        (SELECT txPO.Rate,txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (SELECT DCPurchaseDetailID, SUM(Quantity)
+        AS Quantity FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB ON
+        DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0)-isnull(tx.Quantity_Billed,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_DC No,3_DC DATE,4_Item Id,5_Item Code,6_Item,7_Rate,8_DCP Qty,9_Balance Qty,10_DetailId ,11_UOMID,12_UOM,13_Scale,14_Taxid,15_Tax Percent,16_detailid,17_Qty</dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurchase_PBold>
+
+  <sr_PurchaseOrder_DCold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.purchaseorderdetailid ,date
+        FROM       tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT  JOIN
+        (select sum(quantity_returned) as Qty,purchaseorderid,itemid from
+        txdcPurchases txdcPur   group by purchaseorderid,itemid  ) as DCPur
+        ON  tm.purchaseorderid=DCPur.purchaseorderid and tx.itemid=DCPur.itemid
+      </kq>
+      <fq>
+        SELECT    tm.purchaseorderid as IA00__POID,
+        '' as [LA01__sno],
+        [no] as [CA02__PO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__OQty] ,
+        isnull(tx.Quantity_Received,0) as [RA08__RecQty],
+        isnull(DCPur.Qty,0) as [IA09__RetQty],
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)) as  [RA010__BalQty],
+        CAST(purchaseorderdetailid AS VARCHAR)+ ',' + CAST(tx.itemid AS VARCHAR) as [IA11__purchaseorderdetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        scale as [IA14__Scale],
+        dbo.FORMAT_NUM(tx.Rate,2) As [RA15__Rate],
+        RateType as [IA16_RateType],
+        1 as CurrentQty
+        FROM       tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT  JOIN
+        (select sum(quantity) as Qty,purchaseorderid,itemid from
+        txdcPurchases txdcPur   group by purchaseorderid,itemid  ) as DCPur
+        ON  tm.purchaseorderid=DCPur.purchaseorderid and tx.itemid=DCPur.itemid
+      </fq>
+      <wc>
+        ISNULL(tx.Quantity, 0) - ISNULL(tx.Quantity_Received, 0)  + ISNULL(dcpur.Qty,0) > 0 and  (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchaseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,4_Item Id,5_Item Code,6_Item,7_Ordered Qty,8_Received Qty,9_Ret Qty,10_Balance Qty,11_DetailId ,12_UOMID,13_UOM,14_UOMScale,15_Rate,16_Current Qty</dishead>
+      <SortBy>No$Po No$DESC~date$PO Date$DESC</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>dcPurchaseflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder_DCold>
+
+  <sr_PurchaseOrder_DCOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.purchaseorderdetailid ,date
+        FROM       tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT  JOIN
+        (select sum(quantity_returned) as Qty,purchaseorderid,itemid from
+        txdcPurchases txdcPur   group by purchaseorderid,itemid  ) as DCPur
+        ON  tm.purchaseorderid=DCPur.purchaseorderid and tx.itemid=DCPur.itemid
+      </kq>
+      <fq>
+        SELECT    tm.purchaseorderid as IA00__POID,
+        '' as [LA01__sno],
+        LTRIM([no])+'/'+ LTRIM(tm.Year) as [CA02__PO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__OQty] ,
+        isnull(tx.Quantity_Received,0) as [RA08__RecQty],
+        isnull(DCPur.Qty,0) as [IA09__RetQty],
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)) as  [RA010__BalQty],
+        CAST(purchaseorderdetailid AS VARCHAR)+ ',' + CAST(tx.itemid AS VARCHAR) as [IA11__purchaseorderdetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        scale as [IA14__Scale],
+        dbo.FORMAT_NUM(tx.Rate,2) As [RA15__Rate],
+        RateType as [IA16_RateType],
+        1 as CurrentQty
+        FROM       tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT  JOIN
+        (select sum(quantity) as Qty,purchaseorderid,itemid from
+        txdcPurchases txdcPur   group by purchaseorderid,itemid  ) as DCPur
+        ON  tm.purchaseorderid=DCPur.purchaseorderid and tx.itemid=DCPur.itemid
+      </fq>
+      <wc>
+        ISNULL(tx.Quantity, 0) - ISNULL(tx.Quantity_Received, 0)  + ISNULL(dcpur.Qty,0) > 0 and  (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchaseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,4_Item Id,5_Item Code,6_Item,7_Ordered Qty,8_Received Qty,9_Ret Qty,10_Balance Qty,11_DetailId ,12_UOMID,13_UOM,14_UOMScale,15_Rate,16_Current Qty</dishead>
+      <SortBy>No$Po No$DESC~date$PO Date$DESC</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>dcPurchaseflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder_DCOLD>
+  
+
+  <sr_PurReceiptOld>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+		  SELECT tx.purchaseorderdetailid ,date
+		  FROM tmpurchaseorders tm
+		  INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+		  INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+		  INNER JOIN mxItems mxi ON itms.ItemID=mxi.ItemID
+		  and tm.Branchid=mxi.BranchID
+		  INNER JOIN mtaxes  mta ON mxi.TaxID=mta.TaxID
+		  LEFT  JOIN
+		  (select sum(quantity_returned) as retQty,purchaseorderid,itemid from
+		  txpurchasereceipts txPR   group by purchaseorderid,itemid  ) as PurR
+		  ON  tm.purchaseorderid=PurR.purchaseorderid and tx.itemid=PurR.itemid
+	  </kq>
+      <fq>
+        SELECT    tm.PurchaseOrderID as IA00__POID,
+        '' as [LA01__sno],
+        [no] as [CA02__PO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.ItemID as [IA04__Item Id],
+        ItemCode as [CA05__Item Code],
+        itms.Name as [CA06__Item],
+        isnull(tx.Quantity,0) as [CA07__OQty] ,
+        isnull(tx.Quantity_Received,0) as [CA08__RecQty],
+        isnull(PurR.RetQty,0) as [IA09__RetQty],
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)-isnull(PurR.RetQty,0)) as  [CA010__BalQty],
+         ltrim(purchaseorderdetailid) as [IA11__purchaseorderdetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        scale as [IA14__Uomscale],
+        mta.TaxID as [IA15__TaxID],
+        mta.Tax as [IA16__TaxPre],
+        tx.rate as [IA17__Rate],
+        tx.RateType as [IA18__RateType],
+        1 as CurrentQty
+        FROM       tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems mxi ON itms.ItemID=mxi.ItemID
+        and tm.Branchid=mxi.BranchID
+        INNER JOIN mtaxes  mta ON mxi.TaxID=mta.TaxID
+        LEFT  JOIN
+        (select sum(quantity_returned) as retQty,purchaseorderid,itemid from
+        txpurchasereceipts txPR   group by purchaseorderid,itemid  ) as PurR
+        ON  tm.purchaseorderid=PurR.purchaseorderid and tx.itemid=PurR.itemid
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)-isnull(PurR.RetQty,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchaseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,4_Item ID,5_Part Number,6_Item,7_Ordered Qty,8_Received Qty,9_Returned Qty,10_Balance Qty,11_DetailId,12_UOMID,13_UOM,14_Scale,15_Taxpid,16_TaxPer,17_Rate,18_Current Qty</dishead>
+      <SortBy>date$PO Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurReceiptOld>
+
+  <sr_PurReceiptOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.purchaseorderdetailid ,date
+        FROM tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN mxItems mxi ON itms.ItemID=mxi.ItemID
+        and tm.Branchid=mxi.BranchID
+        INNER JOIN mtaxes  mta ON mxi.TaxID=mta.TaxID
+        LEFT  JOIN
+        (select sum(quantity_returned) as retQty,purchaseorderid,itemid from
+        txpurchasereceipts txPR   group by purchaseorderid,itemid  ) as PurR
+        ON  tm.purchaseorderid=PurR.purchaseorderid and tx.itemid=PurR.itemid
+      </kq>
+      <fq>
+        SELECT    tm.PurchaseOrderID as IA00__POID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__PO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.ItemID as [IA04__Item Id],
+        ItemCode as [CA05__Item Code],
+        itms.Name as [CA06__Item],
+        isnull(tx.Quantity,0) as [CA07__OQty] ,
+        isnull(tx.Quantity_Received,0) as [CA08__RecQty],
+        isnull(PurR.RetQty,0) as [IA09__RetQty],
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)-isnull(PurR.RetQty,0)) as  [CA010__BalQty],
+        ltrim(purchaseorderdetailid) as [IA11__purchaseorderdetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        scale as [IA14__Uomscale],
+        mta.TaxID as [IA15__TaxID],
+        mta.Tax as [IA16__TaxPre],
+        tx.rate as [IA17__Rate],
+        tx.RateType as [IA18__RateType],
+        1 as CurrentQty
+        FROM       tmpurchaseorders tm
+        INNER JOIN txpurchaseorders tx ON tm.purchaseorderid=tx.purchaseorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        INNER JOIN mxItems mxi ON itms.ItemID=mxi.ItemID
+        and tm.Branchid=mxi.BranchID
+        INNER JOIN mtaxes  mta ON mxi.TaxID=mta.TaxID
+        LEFT  JOIN
+        (select sum(quantity_returned) as retQty,purchaseorderid,itemid from
+        txpurchasereceipts txPR   group by purchaseorderid,itemid  ) as PurR
+        ON  tm.purchaseorderid=PurR.purchaseorderid and tx.itemid=PurR.itemid
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Received,0)-isnull(PurR.RetQty,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchaseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_PO No,3_PO DATE,4_Item ID,5_Part Number,6_Item,7_Ordered Qty,8_Received Qty,9_Returned Qty,10_Balance Qty,11_DetailId,12_UOMID,13_UOM,14_Scale,15_Taxpid,16_TaxPer,17_Rate,18_Current Qty</dishead>
+      <SortBy>date$PO Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurReceiptOLD>
+  
+  <sr_DCPurRetold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.dcpurchasedetailid ,date
+        FROM tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT JOIN (SELECT DCPurchaseDetailID,itemid,
+        SUM(Quantity) AS Quantity FROM txdcpurchasereturns GROUP BY DCPurchaseDetailID,itemid)AS DCPR ON
+        DCPR.DCPurchaseDetailID = tx.DCPurchaseDetailID AND tx.itemid=DCPR.itemid
+      </kq>
+      <fq>
+        SELECT    tm.dcpurchaseid as IA00__DCID,
+        '' as [LA01__sno],
+        [no] as [CA02__DCPurchaseNo],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Item Code],
+        itms.name as [CA06__Item],
+
+        CASE DCR.Rate WHEN 0 THEN dbo.Format_num(ISNULL(POR.Rate,0),2) ELSE dbo.Format_num(DCR.Rate,2) END AS [RA07__Rate] ,
+        isnull(tx.Quantity,0) as [RA08__DCQty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0))-isnull(tx.Quantity_Billed,0)   as  [RA010__Balance Qty],
+        itms.name as [IA11__dcpurchasedetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        ltrim(tx.dcpurchasedetailid) as  [IA15__dcpurchasedetailid_id],
+        scale as [IA14__Scale],
+        tx.RateType as [IA15__RateType],
+        1 as CurrentQty
+        FROM       tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN
+        (SELECT Rate,DCPurchaseDetailID FROM txDCPurchases) AS DCR
+        ON  DCR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN
+        (SELECT txPO.Rate,txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (SELECT DCPurchaseDetailID,itemid,
+        SUM(Quantity) AS Quantity FROM txdcpurchasereturns GROUP BY DCPurchaseDetailID,itemid)AS DCPR ON
+        DCPR.DCPurchaseDetailID = tx.DCPurchaseDetailID AND tx.itemid=DCPR.itemid
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0))-isnull(tx.Quantity_Billed,0)>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>dcpurchasedetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.dcpurchasedetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_DC Purchase No,3_DC Purchase Date,4_Item Id,5_Part Number ,6_Item Code,6_Item,7_Rate,8_DC Purchase Qty,9_Balance Qty,10_DetailID,11_UOMID,12_UOM,13_DetailId,14_Scale,15_Current Qty</dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Dcpurretflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurRetold>
+  <sr_SalesDeliveryold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.SaleOrderDetailID ,date
+        FROM       tmsaleorders tm
+        INNER JOIN txsaleorders tx ON tm.saleorderid=tx.saleorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxitems mxi ON itms.itemid=mxi.itemid
+        AND mxi.Branchid=tm.Branchid
+        INNER JOIN mcustomers mc
+        ON tm.Customerid=mc.CustomerID
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity,SaleOrderDetailID,itemid from
+        txdcsales txds   group by SaleOrderDetailID,itemid ) as DCS
+        ON  tx.SaleOrderDetailID=DCS.SaleOrderDetailID and tx.itemid=DCS.itemid
+      </kq>
+      <fq>
+        SELECT    tm.saleOrderID as IA00__SOID,
+        '' as [LA01__sno],
+        [no] as [CA02__SO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        itms.ItemCode as [IA4__SOItem_SODetailId],
+        ltrim(tx.saleorderdetailid) as [IA5__SOItem_SODetailId_Id],
+        ItemCode as [CA06__Part Number],
+        itms.Name as [CA15__ItemName],
+        tx.ItemID as [IA07__Item Id],
+        dbo.Format_Num(tx.rate,2) as [RRA8__Rate],
+        ISNULL(mxi.DiscountPercent,0) as [RA9__IDisPer],
+        ISNULL(mc.Discount,0) AS [RA10__CDisPer],
+        dbo.Format_num((ISNULL(tx.quantity, 0) - ISNULL(tx.Quantity_Delivered, 0) - ISNULL(DCS.Cu_Quantity, 0))+ISNULL(DCS.Cu_Quantity, 0),scale) AS [RA11__Qty],
+        uom.name as [CA12__UOM],
+        itms.uomid as [IA13__uomid],
+        scale as [IA14__Uomscale],
+        tx.RateType As [IA15__RateType],
+        1 as CurrentQty
+        FROM       tmsaleorders tm
+        INNER JOIN txsaleorders tx ON tm.saleorderid=tx.saleorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxitems mxi ON itms.itemid=mxi.itemid
+        AND mxi.Branchid=tm.Branchid
+        INNER JOIN mcustomers mc
+        ON tm.Customerid=mc.CustomerID
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity,SaleOrderDetailID,itemid from
+        txdcsales txds   group by SaleOrderDetailID,itemid ) as DCS
+        ON  tx.SaleOrderDetailID=DCS.SaleOrderDetailID and tx.itemid=DCS.itemid
+      </fq>
+      <wc>
+        (ISNULL(tx.quantity, 0) - ISNULL(tx.Quantity_Delivered, 0) - ISNULL(DCS.Cu_Quantity, 0))+ISNULL(DCS.Cu_Quantity, 0) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Order Details</Title>
+      <PrimarykeyColumnMain>SaleOrderDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.SaleOrderDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>PR DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_SO No,3_SO DATE,4_PartNumber,5_DetailID,6_PartNumber,7_Item,8_ItemId,9_Rate,10_IDisPer,11_CDisPer,12_Qty,13_UOM,14_UOMID,15_UOMScale,16_Current Qty</dishead>
+      <SortBy>date$PR Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>salesdeliveryflage1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesDeliveryold>
+
+  <sr_SalesDelivery>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.SaleOrderDetailID ,date
+        FROM       tmsaleorders tm
+        INNER JOIN txsaleorders tx ON tm.saleorderid=tx.saleorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxitems mxi ON itms.itemid=mxi.itemid
+        AND mxi.Branchid=tm.Branchid
+        INNER JOIN mcustomers mc
+        ON tm.Customerid=mc.CustomerID
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity,SaleOrderDetailID,itemid from
+        txdcsales txds   group by SaleOrderDetailID,itemid ) as DCS
+        ON  tx.SaleOrderDetailID=DCS.SaleOrderDetailID and tx.itemid=DCS.itemid
+      </kq>
+      <fq>
+        SELECT    tm.saleOrderID as IA00__SOID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__SO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        itms.ItemCode as [IA4__SOItem_SODetailId],
+        ltrim(tx.saleorderdetailid) as [IA5__SOItem_SODetailId_Id],
+        ItemCode as [CA06__Part Number],
+        itms.Name as [CA15__ItemName],
+        tx.ItemID as [IA07__Item Id],
+        dbo.Format_Num(tx.rate,2) as [RRA8__Rate],
+        ISNULL(mxi.DiscountPercent,0) as [RA9__IDisPer],
+        ISNULL(mc.Discount,0) AS [RA10__CDisPer],
+        dbo.Format_num((ISNULL(tx.quantity, 0) - ISNULL(tx.Quantity_Delivered, 0) - ISNULL(DCS.Cu_Quantity, 0))+ISNULL(DCS.Cu_Quantity, 0),scale) AS [RA11__Qty],
+        uom.name as [CA12__UOM],
+        itms.uomid as [IA13__uomid],
+        scale as [IA14__Uomscale],
+        tx.RateType As [IA15__RateType],
+        1 as CurrentQty
+        FROM       tmsaleorders tm
+        INNER JOIN txsaleorders tx ON tm.saleorderid=tx.saleorderid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxitems mxi ON itms.itemid=mxi.itemid
+        AND mxi.Branchid=tm.Branchid
+        INNER JOIN mcustomers mc
+        ON tm.Customerid=mc.CustomerID
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity,SaleOrderDetailID,itemid from
+        txdcsales txds   group by SaleOrderDetailID,itemid ) as DCS
+        ON  tx.SaleOrderDetailID=DCS.SaleOrderDetailID and tx.itemid=DCS.itemid
+      </fq>
+      <wc>
+        (ISNULL(tx.quantity, 0) - ISNULL(tx.Quantity_Delivered, 0) - ISNULL(DCS.Cu_Quantity, 0))+ISNULL(DCS.Cu_Quantity, 0) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Order Details</Title>
+      <PrimarykeyColumnMain>SaleOrderDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.SaleOrderDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>PR DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_SO No,3_SO DATE,4_PartNumber,5_DetailID,6_PartNumber,7_Item,8_ItemId,9_Rate,10_IDisPer,11_CDisPer,12_Qty,13_UOM,14_UOMID,15_UOMScale,16_Current Qty</dishead>
+      <SortBy>date$PR Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>salesdeliveryflage1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesDelivery>
+  
+  <sr_Deliveryreturnold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.DCSaleDetailID ,date
+        FROM tmdcsales tm
+        INNER JOIN txdcsales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity, DCSaleID,itemid from
+        txdcsalereturns txsr   group by  DCSaleID,itemid ) as DCSR
+        ON  tm. DCSaleID=DCSR.DCSaleID and tx.itemid=DCSR.itemid
+      </kq>
+      <fq>
+        SELECT    tm.DCSaleID as IA00__DCSaleID,
+        '' as [LA01__sno],
+        [no] as [CA02__DCSaleNo],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        ItemCode as [CA4__DCSItem_DetailId],
+        ltrim(tx.DCSaleDetailID) as [IA5__DCSItem_DetailId_id],
+        itms.Name as [CA06__ItemName],
+        tx.ItemID as [IA07__ItemId],
+        dbo.Format_NUM(tx.SaleRate,2) as [RR8__Rate],
+        dbo.Format_NUM(((ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0))-ISNULL(tx.Quantity_Billed,0)-ISNULL(DCSR.Cu_Quantity,0))+ISNULL(DCSR.Cu_Quantity,0),scale) as [RX9__Qty],
+        uom.name as [CA10__UOM],
+        itms.uomid as [IA11__uomid],
+        scale as [IA12__Uomscale],
+        tx.RateType AS [IA13__RateType],
+        1 as CurrentQty
+        FROM       tmdcsales tm
+        INNER JOIN txdcsales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity, DCSaleID,itemid from
+        txdcsalereturns txsr   group by  DCSaleID,itemid ) as DCSR
+        ON  tm. DCSaleID=DCSR.DCSaleID and tx.itemid=DCSR.itemid
+      </fq>
+      <wc>
+        (ISNULL(tx.quantity, 0) - ISNULL(tx.Quantity_Returned, 0)-(ISNULL(tx.Quantity_Billed, 0)) - ISNULL(DCSR.Cu_Quantity, 0))+ISNULL(DCSR.Cu_Quantity, 0) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Delivery Details</Title>
+      <PrimarykeyColumnMain>DCSaleDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCSaleDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DCSR DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_DCS No,3_DCS DATE,4_PartNumber,5_DetailId,6_Item,7_ItemID,8_Rate,9_Qty,10_UOM,11_UOMID,12_UOMScale,13_Current Qty</dishead>
+      <SortBy>date$DCSR Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>deliveryreturnflage1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Deliveryreturnold>
+
+
+  <sr_Deliveryreturn>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.DCSaleDetailID ,tm.date
+        FROM tmdcsales tm
+        INNER JOIN txdcsales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity, DCSaleID,itemid from
+        txdcsalereturns txsr   group by  DCSaleID,itemid ) as DCSR
+        ON  tm. DCSaleID=DCSR.DCSaleID and tx.itemid=DCSR.itemid
+      </kq>
+      <fq>
+        SELECT tm.DCSaleID as IA00__DCSaleID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DCSaleNo],
+        ISNULL(SOR.NO,0) AS [CA03__SORef],
+        replace(convert(char(11),tm.date,106),' ','-') as [CA04__Date],
+        ItemCode as [CA05__DCSItem_DetailId],
+        ltrim(tx.DCSaleDetailID) as [IA06__DCSItem_DetailId_id],
+        itms.Name as [CA07__ItemName],
+        tx.ItemID as [IA08__ItemId],
+        dbo.Format_NUM(tx.SaleRate,2) as [RR09__Rate],
+        dbo.Format_NUM(((ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0))-ISNULL(tx.Quantity_Billed,0)-ISNULL(DCSR.Cu_Quantity,0))+ISNULL(DCSR.Cu_Quantity,0),scale) as [RX10__Qty],
+        uom.name as [CA11__UOM],
+        itms.uomid as [IA12__uomid],
+        scale as [IA13__Uomscale],
+        tx.RateType AS [IA14__RateType],
+        1 as CurrentQty
+        FROM       tmdcsales tm
+        INNER JOIN txdcsales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN tmSaleOrders SOR
+        ON SOR.SaleOrderID = tx.SaleOrderID
+        LEFT  JOIN
+        (select sum(Quantity) as Cu_Quantity, DCSaleID,itemid from
+        txdcsalereturns txsr   group by  DCSaleID,itemid ) as DCSR
+        ON  tm. DCSaleID=DCSR.DCSaleID and tx.itemid=DCSR.itemid
+      </fq>
+      <wc>
+        (ISNULL(tx.quantity, 0) - ISNULL(tx.Quantity_Returned, 0)-(ISNULL(tx.Quantity_Billed, 0)) - ISNULL(DCSR.Cu_Quantity, 0))+ISNULL(DCSR.Cu_Quantity, 0) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Delivery Details</Title>
+      <PrimarykeyColumnMain>DCSaleDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCSaleDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DCSR DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_DCS No,3_SORef,4_DCS DATE,5_PartNumber,6_DetailId,7_Item,8_ItemID,9_Rate,10_Qty,11_UOM,12_UOMID,13_UOMScale,14_Current Qty</dishead>
+      <SortBy>tm.date$DCSR Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>deliveryreturnflage1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Deliveryreturn>
+  
+  
+  <sr_SpareIssueJob>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT  distinct   tmjobs.JobID,tmjobs.Date
+        FROM  tmjobs
+        Left Join mCustomers
+        on mCustomers.CustomerID=tmjobs.CustomerID
+        left join mMachines
+        on  mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+      </kq>
+      <fq>
+        Select distinct
+        tmjobs.JobID as [IA05__JobID],
+        '' as [LA01__SNo],
+        tmjobs.JobNo as [CA02__JobNo],
+        replace(convert(char(11),tmjobs.Date,106),' ','-') as [CA03__Date],
+
+        mCustomers.Name AS [CA04__CustomerName],
+        tmjobs.SerialNo AS [CA06__Serial No],
+        mMachines.Name AS [CA07__Machine Name],
+        mMachines.Name AS [CA08__Select] 
+        FROM  tmjobs
+        Left Join mCustomers
+        on mCustomers.CustomerID=tmjobs.CustomerID
+        left join mMachines
+        on  mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+      </fq>
+      <wc>Completedon Is Null and tmjobs.JobNo > 0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmjobs.JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>tmjobs.Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tmjobs.JobID$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA05__JobID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>spareIssflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SpareIssueJob>
+
+
+
+
+  <sr_SpareReturnJob>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT   distinct  tmjobs.JobID,tmjobs.Date
+        FROM  tmjobs
+        Left Join mCustomers
+        on mCustomers.CustomerID=tmjobs.CustomerID
+        left join mMachines
+        on  mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+      </kq>
+      <fq>
+        Select distinct
+        tmjobs.JobID as [IA05__JobID],
+        '' as [LA01__S No],
+        tmjobs.JobNo as [CA02__JobNo],
+        replace(convert(char(11),tmjobs.Date,106),' ','-') as [CA03__Date],
+
+        mCustomers.Name AS [CA04__CustomerName],
+        tmjobs.SerialNo AS [CA06__Serial No],
+        mMachines.Name AS [CA07__Machine Name],
+        mMachines.Name AS [CA08__Select]
+        FROM  tmjobs
+        Left Join mCustomers
+        on mCustomers.CustomerID=tmjobs.CustomerID
+        left join mMachines
+        on  mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+      </fq>
+      <wc>Completedon Is Null and tmjobs.JobNo > 0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmjobs.JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>tmjobs.Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tmjobs.JobID$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA05__JobID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>spareIssflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SpareReturnJob>
+  <sr_MachineDelold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tmjobs.JobID,tmjobs.Date
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        Left Join txSales_Service txs_s
+        on txs_s.Jobid=tmjobs.Jobid
+        Left Join tmsales
+        on txsales.Saleid=tmsales.Saleid
+        OR txs_s.Saleid=tmsales.Saleid
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </kq>
+      <fq>
+        SELECT  distinct
+        tmjobs.JobID as [IA05__JobID],
+        '' as [LA01__S No],
+        tmjobs.JobNo as [CA02__JobNo],
+        tmjobs.MachineId AS  [IA03__MachineId],
+        mMachines.Name AS [CA04__Machine],
+        mMR.MachineReceiptID AS [IA06__MRNId],
+        mMR.No AS  [CA07__MRNNo],
+        replace(convert(char(11),mMR.Date,106),' ','-') AS [CA08__MRNDate],
+        tmjobs.SerialNo AS [CA09__SerialNo],
+        Isnull(tmsales.No,0) as [CA10__InvNo],
+        ISNULL(txsales.SaleId,0) AS [IA11__InvID],
+        ' ' AS  [CA12__Select]
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        Left Join txSales_Service txs_s
+        on txs_s.Jobid=tmjobs.Jobid
+        Left Join tmsales
+        on txsales.Saleid=tmsales.Saleid
+        OR txs_s.Saleid=tmsales.Saleid
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </fq>
+      <wc>
+        JobStatus = 1
+        and tmjobs.Deliverable=1
+        AND xMD.JobID IS NULL
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmjobs.JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>tmjobs.Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tmjobs.jobid$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA05__JobID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>machinedelflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_MachineDelold>
+
+
+  <sr_MachineDel>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tmjobs.JobID,tmjobs.Date
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        Left Join txSales_Service txs_s
+        on txs_s.Jobid=tmjobs.Jobid
+        Left Join tmsales
+        on txsales.Saleid=tmsales.Saleid
+        OR txs_s.Saleid=tmsales.Saleid
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </kq>
+      <fq>
+        SELECT  distinct
+        tmjobs.JobID as [IA05__JobID],
+        '' as [LA01__S No],
+        LTRIM(tmjobs.JobNo)+'/'+LTRIM(tmjobs.JobYear) as [CA02__JobNo],
+        tmjobs.MachineId AS  [IA03__MachineId],
+        mMachines.Name AS [CA04__Machine],
+        mMR.MachineReceiptID AS [IA06__MRNId],
+        mMR.No AS  [CA07__MRNNo],
+        replace(convert(char(11),mMR.Date,106),' ','-') AS [CA08__MRNDate],
+        tmjobs.SerialNo AS [CA09__SerialNo],
+        Isnull(tmsales.No,0) as [CA10__InvNo],
+        ISNULL(txsales.SaleId,0) AS [IA11__InvID],
+        ' ' AS  [CA12__Select]
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        Left Join txSales_Service txs_s
+        on txs_s.Jobid=tmjobs.Jobid
+        Left Join tmsales
+        on txsales.Saleid=tmsales.Saleid
+        OR txs_s.Saleid=tmsales.Saleid
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </fq>
+      <wc>
+        JobStatus = 1
+        and tmjobs.Deliverable=1
+        AND xMD.JobID IS NULL
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmjobs.JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>tmjobs.Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tmjobs.jobid$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA05__JobID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>machinedelflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_MachineDel>
+
+
+  <sr_MachineDelReturnold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tmjobs.JobID,tmjobs.Date
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </kq>
+      <fq>
+        SELECT
+        tmjobs.JobID as [IA05__JobID],
+        '' as [LA01__S No],
+        tmjobs.JobNo as [CA02__JobNo],
+        tmjobs.MachineId AS  [IA03__MachineId],
+        mMachines.Name AS [CA04__Machine],
+        mMR.MachineReceiptID AS [IA06__MRNId],
+        mMR.No AS  [CA07__MRNNo],
+        replace(convert(char(11),mMR.Date,106),' ','-') AS [CA08__MRNDate],
+        tmjobs.SerialNo AS [CA09__SerialNo],
+        Isnull(tmsales.No,0) as [CA10__InvNo],
+        Isnull(txsales.SaleId,0) AS [IA11__InvID],
+        ' ' AS [CA12__Select]
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </fq>
+      <wc>
+
+        JobStatus = 2 AND xMD.JobID IS NULL
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmjobs.JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>tmjobs.Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tmjobs.date$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA05__JobID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>machinedelflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_MachineDelReturnold>
+
+  <sr_MachineDelReturn>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tmjobs.JobID,tmjobs.Date
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </kq>
+      <fq>
+        SELECT
+        tmjobs.JobID as [IA05__JobID],
+        '' as [LA01__S No],
+        LTRIM(tmjobs.JobNo)+'/'+LTRIM(tmjobs.JobYear) as [CA02__JobNo],
+        tmjobs.MachineId AS  [IA03__MachineId],
+        mMachines.Name AS [CA04__Machine],
+        mMR.MachineReceiptID AS [IA06__MRNId],
+        mMR.No AS  [CA07__MRNNo],
+        replace(convert(char(11),mMR.Date,106),' ','-') AS [CA08__MRNDate],
+        tmjobs.SerialNo AS [CA09__SerialNo],
+        Isnull(tmsales.No,0) as [CA10__InvNo],
+        Isnull(txsales.SaleId,0) AS [IA11__InvID],
+        ' ' AS [CA12__Select]
+        FROM  tmjobs
+        LEFT Join tmMachineReceipts mMR
+        ON mMR.MachineReceiptID=tmjobs.MachineReceiptID
+        left Join mMachines
+        ON mMachines.MachineId=tmjobs.MachineId
+        Left join txsales
+        on txsales.JOBID=tmjobs.JOBID
+        LEft Join tmsales
+        on tmsales.SaleID=txsales.SaleID
+        Left Join txMachineDeliveries xMD
+        ON tmjobs.Jobid=xMD.Jobid
+      </fq>
+      <wc>
+
+        JobStatus = 2 AND xMD.JobID IS NULL
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmjobs.JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>tmjobs.Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tmjobs.date$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA05__JobID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>machinedelflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_MachineDelReturn>
+  
+  <sr_ReceiptsbalOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        select tmsales.SaleID
+        FROM tmsales
+        LEFT JOIN (select Sum(ReceivedAmount) As TotReceived,InvoiceId
+        From txReceipts group by InvoiceId) Receipts
+        on Receipts.InvoiceId=tmsales.SaleID
+        Inner Join mCustomers
+        on mCustomers.Customerid=tmsales.Customerid
+      </kq>
+      <fq>
+        Select tmsales.SaleID AS IA00__SaleID,
+        '' as [LA01__sno],
+        tmsales.No AS [CA02__BillNO],
+        replace(convert(char(11),tmsales.Date,106),' ','-') as [CA03__Date],
+        dbo.format_num(tmsales.GrandTotalAmount,2) AS  [RR04__BillAmount],
+        dbo.format_num(Isnull(Receipts.TotReceived,0),2) AS [RR05__PrevCollected],
+        dbo.format_num(GrandTotalAmount-Isnull(Receipts.TotReceived,0),2) As [RR06__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA07__Adjustmentdate],
+        mCustomers.Name as [CA08__CustomerName],
+        1 as CurrentAmount
+        FROM tmsales
+        LEFT JOIN (select Sum(ReceivedAmount) As TotReceived,InvoiceId
+        From txReceipts group by InvoiceId) Receipts
+        on Receipts.InvoiceId=tmsales.SaleID
+        Inner Join mCustomers
+        on mCustomers.Customerid=tmsales.Customerid
+      </fq>
+      <wc>SaleType=2 AND (GrandTotalAmount-Isnull(Receipts.TotReceived,0))>0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Invoice Details</Title>
+      <PrimarykeyColumnMain>SaleID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmsales.SaleID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Bill NO,3_DATE,4_BillAmount,5_PrevCollected,6_PrevBalance,7_Adjustmentdate,8_CustomerName</dishead>
+      <SortBy>date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SaleID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Receiptflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_ReceiptsbalOLD>
+
+  <sr_Receiptsbal>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        select tmsales.SaleID
+        FROM tmsales
+        LEFT JOIN (select Sum(ReceivedAmount) As TotReceived,InvoiceId
+        From txReceipts group by InvoiceId) Receipts
+        on Receipts.InvoiceId=tmsales.SaleID
+        Inner Join mCustomers
+        on mCustomers.Customerid=tmsales.Customerid
+      </kq>
+      <fq>
+        Select tmsales.SaleID AS IA00__SaleID,
+        '' as [LA01__sno],
+        tmsales.No AS [CA02__BillNO],
+        replace(convert(char(11),tmsales.Date,106),' ','-') as [CA03__Date],
+        dbo.format_num(tmsales.GrandTotalAmount,2) AS  [RR04__BillAmount],
+        dbo.format_num(Isnull(Receipts.TotReceived,0),2) AS [RR05__PrevCollected],
+        dbo.format_num(GrandTotalAmount-Isnull(Receipts.TotReceived,0),2) As [RR06__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA07__Adjustmentdate],
+        mCustomers.Name as [CA08__CustomerName],
+        1 as CurrentAmount
+        FROM tmsales
+        LEFT JOIN (select Sum(ReceivedAmount) As TotReceived,InvoiceId
+        From txReceipts group by InvoiceId) Receipts
+        on Receipts.InvoiceId=tmsales.SaleID
+        Inner Join mCustomers
+        on mCustomers.Customerid=tmsales.Customerid
+      </fq>
+      <wc>SaleType=2 AND (GrandTotalAmount-Isnull(Receipts.TotReceived,0))>0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Invoice Details</Title>
+      <PrimarykeyColumnMain>SaleID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmsales.SaleID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Bill NO,3_DATE,4_BillAmount,5_PrevCollected,6_PrevBalance,7_Adjustmentdate,8_CustomerName</dishead>
+      <SortBy>date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SaleID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Receiptflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Receiptsbal>
+  
+  <sr_Payment>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        Select	DCPurchaseBillID,Date as CA05__Date
+        FROM tmDCPurchaseBills
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseBillID
+        From txPayments group by PurchaseBillID) Payment
+        on Payment.PurchaseBillID=tmDCPurchaseBills.DCPurchaseBillID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmDCPurchaseBills.SupplierID
+
+        UNION ALL
+
+        Select tmpr.PurchaseReceiptID,Date as CA05__Date
+        FROM tmPurchasereceipts tmpr
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseReceiptID
+        From txPayments group by PurchaseReceiptID) Payment
+        on Payment.PurchaseReceiptID=tmpr.PurchaseReceiptID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmpr.SupplierID
+      </kq>
+      <fq>
+        Select	DCPurchaseBillID AS IA00__BillNo_ID,
+        '' as [LA01__sno],
+        'PurBill' as [CA02__VType],
+        1 as [IA03__VType_id],
+        No as [CA04__BillNO],
+        replace(convert(char(11),Date,106),' ','-') as [CA05__Date],
+        GrandTotalAmount AS  [CA06__BillAmount],
+        Isnull(Payment.TotPaid,0) AS [CA07__PrevPayment],
+        GrandTotalAmount-Isnull(Payment.TotPaid,0) As [CA08__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA09__Adjustmentdate],
+        mSuppliers.Name as [CA010__SupplierName],
+        1 as CurrentAmount
+        FROM tmDCPurchaseBills
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseBillID
+        From txPayments group by PurchaseBillID) Payment
+        on Payment.PurchaseBillID=tmDCPurchaseBills.DCPurchaseBillID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmDCPurchaseBills.SupplierID
+
+        union all
+
+        Select tmpr.PurchaseReceiptID AS IA00__BillNo_ID,
+        '' as [LA01__sno],
+        'PurReceipt' as [CA02__VType],
+        2 as [IA03__VType_id],
+        No as [CA04__BillNO],
+        replace(convert(char(11),Date,106),' ','-') as [CA05__Date],
+        GrandTotalAmount AS  [CA06__BillAmount],
+        Isnull(Payment.TotPaid,0) AS [CA07__PrevPayment],
+        GrandTotalAmount-Isnull(Payment.TotPaid,0) As [CA08__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA09__Adjustmentdate],
+        mSuppliers.Name as [CA010__SupplierName],
+        1 as CurrentAmount
+        FROM tmPurchasereceipts tmpr
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseReceiptID
+        From txPayments group by PurchaseReceiptID) Payment
+        on Payment.PurchaseReceiptID=tmpr.PurchaseReceiptID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmpr.SupplierID
+      </fq>
+      <wc>
+        (GrandTotalAmount-Isnull(Payment.TotPaid,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Payment Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmpr.PurchaseReceiptID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Bill NO,3_DATE,4_BillAmount,5_PrevPayment,6_PrevBalance,7_Adjustmentdate,8_SupplierName</dishead>
+      <SortBy>CA05__Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__BillNo_ID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PaymentRBflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_Payment>
+  <sr_PaymentBill_Old>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        Select	tmdcb.DCPurchaseBillID,Date as CA05__Date
+        FROM tmDCPurchaseBills tmdcb
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseBillID
+        From txPayments group by PurchaseBillID) Payment
+        on Payment.PurchaseBillID=tmdcb.DCPurchaseBillID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmdcb.SupplierID
+      </kq>
+      <fq>
+
+        Select	tmdcb.DCPurchaseBillID AS IA00__BillNo_ID,
+        '' as [LA01__sno],
+        'PurBill' as [CA02__VType],
+        1 as [IA03__VType_id],
+        No as [CA04__BillNO],
+        replace(convert(char(11),Date,106),' ','-') as [CA05__Date],
+        dbo.format_num(GrandTotalAmount,2) AS  [RR06__BillAmount],
+        dbo.format_num(Isnull(Payment.TotPaid,0),2) AS [RR07__PrevPayment],
+        dbo.format_num(GrandTotalAmount-Isnull(Payment.TotPaid,0),2) As [RR08__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA09__Adjustmentdate],
+        mSuppliers.Name as [CA010__SupplierName],
+        1 as [RR011__CurrentAmount]
+        FROM tmDCPurchaseBills tmdcb
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseBillID
+        From txPayments group by PurchaseBillID) Payment
+        on Payment.PurchaseBillID=tmdcb.DCPurchaseBillID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmdcb.SupplierID
+      </fq>
+      <wc>
+        type = 2
+        and (GrandTotalAmount-Isnull(Payment.TotPaid,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Payment Bill Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmdcb.DCPurchaseBillID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Type,3_ID,4_Bill NO,5_DATE,6_BillAmount,7_PrevPayment,8_PrevBalance,9_Adjustmentdate,10_SupplierName</dishead>
+      <SortBy>CA05__Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__BillNo_ID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PaymentBillflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PaymentBill_Old>
+  <sr_PaymentRecepit_Old>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        Select tmpr.PurchaseReceiptID,Date as CA05__Date
+        FROM tmPurchasereceipts tmpr
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseReceiptID
+        From txPayments group by PurchaseReceiptID) Payment
+        on Payment.PurchaseReceiptID=tmpr.PurchaseReceiptID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmpr.SupplierID
+      </kq>
+      <fq>
+        Select tmpr.PurchaseReceiptID AS IA00__BillNo_ID,
+        '' as [LA01__sno],
+        'PurReceipt' as [CA02__VType],
+        2 as [IA03__VType_id],
+        No as [CA04__BillNO],
+        replace(convert(char(11),Date,106),' ','-') as [CA05__Date],
+        dbo.format_num(GrandTotalAmount,2) AS  [RR06__BillAmount],
+        dbo.format_num(Isnull(Payment.TotPaid,0),2) AS [RR07__PrevPayment],
+        dbo.format_num(GrandTotalAmount-Isnull(Payment.TotPaid,0),2) As [RR08__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA09__Adjustmentdate],
+        mSuppliers.Name as [CA010__SupplierName],
+        1 as [RR011__CurrentAmount]
+        FROM tmPurchasereceipts tmpr
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseReceiptID
+        From txPayments group by PurchaseReceiptID) Payment
+        on Payment.PurchaseReceiptID=tmpr.PurchaseReceiptID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmpr.SupplierID
+      </fq>
+      <wc>
+        type = 2
+        and (GrandTotalAmount-Isnull(Payment.TotPaid,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Payment Receipt Details</Title>
+      <PrimarykeyColumnMain>PurchaseReceiptID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmpr.PurchaseReceiptID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Type ,3_ID,4_Receipt NO,5_DATE,6_BillAmount,7_PrevPayment,8_PrevBalance,9_Adjustmentdate,10_SupplierName</dishead>
+      <SortBy>CA05__Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__BillNo_ID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PaymentRecflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PaymentRecepit_Old>
+
+  <sr_PaymentBill>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        Select	tmdcb.DCPurchaseBillID,Date as CA05__Date
+        FROM tmDCPurchaseBills tmdcb
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseBillID
+        From txPayments group by PurchaseBillID) Payment
+        on Payment.PurchaseBillID=tmdcb.DCPurchaseBillID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmdcb.SupplierID
+      </kq>
+      <fq>
+        Select	tmdcb.DCPurchaseBillID AS IA00__BillNo_ID,
+        '' as [LA01__sno],
+        'PurBill' as [CA02__VType],
+        1 as [IA03__VType_id],
+        No as [CA04__BillNO],
+        replace(convert(char(11),Date,106),' ','-') as [CA05__Date],
+        dbo.format_num(GrandTotalAmount,2) AS  [RR06__BillAmount],
+        dbo.format_num(Isnull(Payment.TotPaid,0),2) AS [RR07__PrevPayment],
+        dbo.format_num(GrandTotalAmount-Isnull(Payment.TotPaid,0),2) As [RR08__PrevBalance],
+        replace(convert(char(11),getdate(),106),' ','-') as [CA09__Adjustmentdate],
+        mSuppliers.Name as [CA010__SupplierName],
+        1 as [RR011__CurrentAmount],
+        ISNULL(tmdcb.SupplierInvoiceNo,'') AS [RR012__SupplierBillNo]
+        FROM tmDCPurchaseBills tmdcb
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseBillID
+        From txPayments group by PurchaseBillID) Payment
+        on Payment.PurchaseBillID=tmdcb.DCPurchaseBillID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmdcb.SupplierID
+      </fq>
+      <wc>
+        type = 2
+        and (GrandTotalAmount-Isnull(Payment.TotPaid,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+
+
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Payment Bill Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmdcb.DCPurchaseBillID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Type,3_ID,4_Bill NO,5_DATE,6_BillAmount,7_PrevPayment,8_PrevBalance,9_Adjustmentdate,10_SupplierName</dishead>
+      <SortBy>CA05__Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__BillNo_ID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PaymentBillflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PaymentBill>
+  
+  <sr_PaymentRecepit>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        Select tmpr.PurchaseReceiptID,Date as CA05__Date
+        FROM tmPurchasereceipts tmpr
+        LEFT JOIN (select Sum(PaidAmount) As TotPaid,PurchaseReceiptID
+        From txPayments group by PurchaseReceiptID) Payment
+        on Payment.PurchaseReceiptID=tmpr.PurchaseReceiptID
+        Inner Join mSuppliers
+        on mSuppliers.SupplierID=tmpr.SupplierID
+      </kq>
+      <fq>
+        SELECT tmpr.PurchaseReceiptID AS IA00__BillNo_ID,
+        '' AS [LA01__sno],
+        'PurReceipt' AS [CA02__VType],
+        2 AS [IA03__VType_id],
+        No AS [CA04__BillNO],
+        REPLACE(CONVERT(CHAR(11),DATE,106),' ','-') AS [CA05__Date],
+        dbo.format_num(GrandTotalAmount,2) AS  [RR06__BillAmount],
+        dbo.format_num(ISNULL(Payment.TotPaid,0),2) AS [RR07__PrevPayment],
+        dbo.format_num(GrandTotalAmount-ISNULL(Payment.TotPaid,0),2) AS [RR08__PrevBalance],
+        REPLACE(CONVERT(CHAR(11),GETDATE(),106),' ','-') AS [CA09__Adjustmentdate],
+        mSuppliers.Name AS [CA010__SupplierName],
+        1 AS [RR011__CurrentAmount],
+        ISNULL(tmpr.SupplierInvoiceNo,'') AS [RR012__SupplierBillNo]
+        FROM tmPurchasereceipts tmpr
+        LEFT JOIN (SELECT SUM(PaidAmount) AS TotPaid,PurchaseReceiptID
+        FROM txPayments GROUP BY PurchaseReceiptID) Payment
+        ON Payment.PurchaseReceiptID=tmpr.PurchaseReceiptID
+        INNER JOIN mSuppliers
+        ON mSuppliers.SupplierID=tmpr.SupplierID
+      </fq>
+      <wc>
+        type = 2
+        and (GrandTotalAmount-Isnull(Payment.TotPaid,0)) > 0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Payment Receipt Details</Title>
+      <PrimarykeyColumnMain>PurchaseReceiptID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tmpr.PurchaseReceiptID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_Type ,3_ID,4_Receipt NO,5_DATE,6_BillAmount,7_PrevPayment,8_PrevBalance,9_Adjustmentdate,10_SupplierName</dishead>
+      <SortBy>CA05__Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__BillNo_ID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PaymentRecflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PaymentRecepit>
+  
+  <sr_SalesInvoice_SOOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.SaleOrderDetailID ,Date
+        FROM       tmSaleOrders tm
+        INNER JOIN txSaleOrders tx ON tm.SaleOrderID=tx.SaleOrderID
+        INNER JOIN mItems itms ON  tx.ItemID=itms.ItemID
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </kq>
+      <fq>
+        SELECT    tm.SaleOrderID as IA00__SOID,
+        '' as [LA01__S No],
+        [no] as [CA02__SO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Part Number],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Order Qty] ,
+        isnull(tx.Quantity_Delivered,0) AS [RA07__Delivered Qty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Delivered,0)) as  [RA08__BalQty],
+        tx.SaleOrderDetailID as [IA09__SaleOrderDetailID],
+        itms.uomid as [IA10__uomid],
+        uom.name as [CA11__UOM],
+        scale as [IA12__Scale],
+        mT.TaxID as [IA13__TaxID],
+        mT.Tax as [IA14__TaxPercent],
+        1 as CurrentQty
+        FROM       tmSaleOrders tm
+        INNER JOIN txSaleOrders tx ON tm.SaleOrderID=tx.SaleOrderID
+        INNER JOIN mItems itms ON  tx.Itemid=itms.Itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Delivered,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Order Details</Title>
+      <PrimarykeyColumnMain>SaleOrderDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.SaleOrderDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>SO Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$SO Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>invoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesInvoice_SOOLD>
+    <sr_SalesInvoice_SO>
+      <Filters>
+      </Filters>
+      <Queries>
+        <kq>
+          SELECT     tx.SaleOrderDetailID ,Date
+          FROM       tmSaleOrders tm
+          INNER JOIN txSaleOrders tx ON tm.SaleOrderID=tx.SaleOrderID
+          INNER JOIN mItems itms ON  tx.ItemID=itms.ItemID
+          INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+          LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+          LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+        </kq>
+        <fq>
+          SELECT    tm.SaleOrderID as IA00__SOID,
+          '' as [LA01__S No],
+          LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__SO NO],
+          replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+          tx.itemid as [IA04__Item Id],
+          itemcode as [CA05__Part Number],
+          itms.name as [CA06__Item],
+          isnull(tx.Quantity,0) as [RA07__Order Qty] ,
+          isnull(tx.Quantity_Delivered,0) AS [RA07__Delivered Qty] ,
+          (isnull(tx.Quantity,0)- isnull(tx.Quantity_Delivered,0)) as  [RA08__BalQty],
+          tx.SaleOrderDetailID as [IA09__SaleOrderDetailID],
+          itms.uomid as [IA10__uomid],
+          uom.name as [CA11__UOM],
+          scale as [IA12__Scale],
+          mT.TaxID as [IA13__TaxID],
+          mT.Tax as [IA14__TaxPercent],
+          1 as CurrentQty
+          FROM       tmSaleOrders tm
+          INNER JOIN txSaleOrders tx ON tm.SaleOrderID=tx.SaleOrderID
+          INNER JOIN mItems itms ON  tx.Itemid=itms.Itemid
+          INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+          LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+          LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+        </fq>
+        <wc>
+          (isnull(tx.Quantity,0)- isnull(tx.Quantity_Delivered,0))>0
+        </wc>
+        <gc></gc>
+        <hc></hc>
+        <oc></oc>
+      </Queries>
+      <properties>
+        <DisplayQueryFlag>0</DisplayQueryFlag>
+        <Title>Sales Order Details</Title>
+        <PrimarykeyColumnMain>SaleOrderDetailID</PrimarykeyColumnMain>
+        <PrimarykeyColumnDet>tx.SaleOrderDetailID</PrimarykeyColumnDet>
+        <DefaultSortColumn>SO Date</DefaultSortColumn>
+        <dishead></dishead>
+        <SortBy>date$SO Date</SortBy>
+        <SelectColumn>
+          <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+        </SelectColumn>
+        <SelectData></SelectData>
+        <sessionname>invoiceflag</sessionname>
+        <sessionQuery>1</sessionQuery>
+        <snoIndex>1</snoIndex>
+      </properties>
+    </sr_SalesInvoice_SO>
+    
+  <sr_SalesInvoice_DCOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.DCSaleDetailID ,Date
+        FROM       tmDCSales tm
+        INNER JOIN txDCSales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mItems itms ON  tx.ItemID=itms.ItemID
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </kq>
+      <fq>
+        SELECT    tm.DCSaleID as IA00__DCID,
+        '' as [LA01__S No],
+        [no] as [CA02__DC NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Part Number],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Delivered Qty] ,
+        isnull(tx.Quantity_Billed,0) AS [RA08__Billed Qty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Billed,0)) as  [RA09__BalQty],
+        tx.DCSaleDetailID as [IA10__DCSaleDetailID],
+        itms.uomid as [IA11__uomid],
+        uom.name as [CA12__UOMdesc],
+        scale as [IA13__Scale],
+        mT.TaxID as [IA14__TaxID],
+        mT.Tax as [IA15__TaxPercent],
+        tx.ItemRate as [IA16__ItemRate],
+        tx.ItemDiscount as [IA17__ItemDiscount],
+        tx.CustomerDiscount as [IA18__CustomerDiscount],
+        1 as CurrentQty
+        FROM       tmDCSales tm
+        INNER JOIN txDCSales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mItems itms ON  tx.Itemid=itms.Itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Billed,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Sales Details</Title>
+      <PrimarykeyColumnMain>DCSaleDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCSaleDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>invoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesInvoice_DCOLD>
+
+  <sr_SalesInvoice_DC>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.DCSaleDetailID ,Date
+        FROM       tmDCSales tm
+        INNER JOIN txDCSales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mItems itms ON  tx.ItemID=itms.ItemID
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </kq>
+      <fq>
+        SELECT    tm.DCSaleID as IA00__DCID,
+        '' as [LA01__S No],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DC NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Part Number],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Delivered Qty] ,
+        isnull(tx.Quantity_Billed,0) AS [RA08__Billed Qty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Billed,0)) as  [RA09__BalQty],
+        tx.DCSaleDetailID as [IA10__DCSaleDetailID],
+        itms.uomid as [IA11__uomid],
+        uom.name as [CA12__UOMdesc],
+        scale as [IA13__Scale],
+        mT.TaxID as [IA14__TaxID],
+        mT.Tax as [IA15__TaxPercent],
+        tx.ItemRate as [IA16__ItemRate],
+        tx.ItemDiscount as [IA17__ItemDiscount],
+        tx.CustomerDiscount as [IA18__CustomerDiscount],
+        1 as CurrentQty
+        FROM       tmDCSales tm
+        INNER JOIN txDCSales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mItems itms ON  tx.Itemid=itms.Itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Billed,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Sales Details</Title>
+      <PrimarykeyColumnMain>DCSaleDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCSaleDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>invoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesInvoice_DC>
+  
+  <sr_SalesInvoice_JOBold>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     JobID,Date FROM tmJobs
+        INNER JOIN mMachines ON
+        mMachines.MachineID = tmJobs.MachineID
+      </kq>
+      <fq>
+
+        SELECT     JobID as [IA00__JobID],
+        '' as [LA01__S No],
+        LTRIM(JobNo)+'/'+LTRIM(JobYear) as [CA02__Job NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        mMachines.Name As [CA04__Machine Name],
+        SerialNo AS [CA05__SerialNo],
+        0 AS [IA06__Scale],
+        1 as [Select]
+        FROM tmJobs
+        INNER JOIN mMachines ON
+        mMachines.MachineID = tmJobs.MachineID
+
+      </fq>
+      <wc> tmJobs.JobStatus = 1 AND (tmJobs.Deliverable = 0 OR tmJobs.Deliverable IS NULL) AND tmJobs.TotalAmount > 0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>invoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesInvoice_JOBold>
+
+  <sr_DCPurRetOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.dcpurchasedetailid ,date
+        FROM tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT JOIN (SELECT DCPurchaseDetailID,itemid,
+        SUM(Quantity) AS Quantity FROM txdcpurchasereturns GROUP BY DCPurchaseDetailID,itemid)AS DCPR ON
+        DCPR.DCPurchaseDetailID = tx.DCPurchaseDetailID AND tx.itemid=DCPR.itemid
+      </kq>
+      <fq>
+        SELECT    tm.dcpurchaseid as IA00__DCID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DCPurchaseNo],
+        ISNULL(POR.NO,0) AS [CA03__PORef],
+        replace(convert(char(11),date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        itemcode as [CA06__Item Code],
+        itms.name as [CA07__Item],
+        CASE DCR.Rate WHEN 0 THEN dbo.Format_num(ISNULL(POR.Rate,0),2) ELSE dbo.Format_num(DCR.Rate,2) END AS [RA08__Rate] ,
+        isnull(tx.Quantity,0) as [RA09__DCQty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0))-isnull(tx.Quantity_Billed,0)   as  [RA010__Balance Qty],
+        itms.name as [IA11__dcpurchasedetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        ltrim(tx.dcpurchasedetailid) as  [IA14__dcpurchasedetailid_id],
+        scale as [IA15__Scale],
+        tx.RateType as [IA16__RateType],
+        1 as CurrentQty
+        FROM       tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN
+        (SELECT Rate,DCPurchaseDetailID FROM txDCPurchases) AS DCR
+        ON  DCR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN
+        (SELECT tmpo.NO,txPO.Rate,txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (SELECT DCPurchaseDetailID,itemid,
+        SUM(Quantity) AS Quantity FROM txdcpurchasereturns GROUP BY DCPurchaseDetailID,itemid)AS DCPR ON
+        DCPR.DCPurchaseDetailID = tx.DCPurchaseDetailID AND tx.itemid=DCPR.itemid
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0))-isnull(tx.Quantity_Billed,0)>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>dcpurchasedetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.dcpurchasedetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_DC Purchase No,3_PORef,4_DC Purchase Date,5_Item Id,6_Part Number ,7_Item Code,8_Item,9_Rate,10_DC Purchase Qty,11_Balance Qty,12_DetailID,13_UOMID,14_UOM,15_DetailId,16_Scale,17_Current Qty</dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Dcpurretflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurRetOLD>
+
+  <sr_DCPurchase_PBOLD>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.dcpurchasedetailid ,date
+        FROM       tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        LEFT JOIN (SELECT DCPurchaseDetailID, SUM(Quantity)
+        AS Quantity FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB ON
+        DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </kq>
+      <fq>
+
+        SELECT    tm.dcpurchaseid as IA00__DCID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DC NO],
+        ISNULL(POR.no,0) as [CA03__PORef],
+        replace(convert(char(11),date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        itemcode as [CA06__Item Code],
+        itms.name as [CA07__Item],
+        CASE (CASE DCR.Rate WHEN 0 THEN ISNULL(POR.Rate,0) ELSE ISNULL(DCR.Rate,0) END) WHEN 0 THEN ISNULL(dbo.fn_00523_S_PurchaseItemRates(tx.itemid,getdate(),tm.BranchID),0) ELSE (CASE DCR.Rate WHEN 0 THEN ISNULL(POR.Rate,0) ELSE ISNULL(DCR.Rate,0) END) END AS [RRT08__Rate] ,
+        isnull(tx.Quantity,0) as [RA09__DCQty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0)-isnull(tx.Quantity_Billed,0)) as  [RA010__Balance Qty],
+        CAST(tx.dcpurchasedetailid AS VARCHAR) + ',' + CAST(itms.itemid AS VARCHAR) as [IA11__dcpurchasedetailid],
+        itms.uomid as [IA12__uomid],
+        uom.name as [CA13__UOMdesc],
+        scale as [IA14__Scale],
+        mta.TaxID as [IA15__TaxID],
+        mta.Tax as [IA16__TaxPercent],
+        tx.dcpurchasedetailid as [IA17__dcpurchasedetailid],
+        1 as CurrentQty
+        FROM       tmdcpurchases tm
+        INNER JOIN txdcpurchases tx ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON itms.ItemID=mxi.ItemID
+        and tm.Branchid=mxi.BranchID
+        LEFT JOIN mtaxes  mta ON mxi.TaxID=mta.TaxID
+        LEFT JOIN
+        (SELECT Rate,DCPurchaseDetailID FROM txDCPurchases) AS DCR
+        ON  DCR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN
+        (SELECT tmpo.no,txPO.Rate,txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (SELECT DCPurchaseDetailID, SUM(Quantity)
+        AS Quantity FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB ON
+        DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0)-isnull(tx.Quantity_Billed,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead>1_Sno,2_DC No,3_PORef,4_DC DATE,5_Item Id,6_Part Number,7_Item,8_Rate,9_DCP Qty,10_Balance Qty,11_DetailId ,12_UOMID,13_UOM,14_Scale,15_Taxid,16_Tax Percent,17_detailid,18_Qty</dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurchase_PBOLD>
+
+  <sr_SalesInvoice_JOB>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     JobID,Date FROM tmJobs
+        INNER JOIN mMachines ON
+        mMachines.MachineID = tmJobs.MachineID
+      </kq>
+      <fq>
+
+        SELECT     JobID as [IA00__JobID],
+        '' as [LA01__S No],
+        LTRIM(JobNo)+'/'+LTRIM(jobYear) as [CA02__Job NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        mMachines.Name As [CA04__Machine Name],
+        SerialNo AS [CA05__SerialNo],
+        0 AS [IA06__Scale],
+        1 as [Select]
+        FROM tmJobs
+        INNER JOIN mMachines ON
+        mMachines.MachineID = tmJobs.MachineID
+
+      </fq>
+      <wc> tmJobs.JobStatus = 1 AND (tmJobs.Deliverable = 0 OR tmJobs.Deliverable IS NULL) AND tmJobs.TotalAmount > 0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>invoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_SalesInvoice_JOB>
+
+  <sr_ProformaInvoice_SO>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.SaleOrderDetailID ,Date
+        FROM       tmSaleOrders tm
+        INNER JOIN txSaleOrders tx ON tm.SaleOrderID=tx.SaleOrderID
+        INNER JOIN mItems itms ON  tx.ItemID=itms.ItemID
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </kq>
+      <fq>
+        SELECT    tm.SaleOrderID as IA00__SOID,
+        '' as [LA01__S No],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__SO NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Part Number],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Order Qty] ,
+        isnull(tx.Quantity_Delivered,0) AS [RA07__Delivered Qty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Delivered,0)) as  [RA08__BalQty],
+        tx.SaleOrderDetailID as [IA09__SaleOrderDetailID],
+        itms.uomid as [IA10__uomid],
+        uom.name as [CA11__UOM],
+        scale as [IA12__Scale],
+        mT.TaxID as [IA13__TaxID],
+        mT.Tax as [IA14__TaxPercent],
+        itms.isService as [IA15__isService],
+        1 as CurrentQty
+        FROM       tmSaleOrders tm
+        INNER JOIN txSaleOrders tx ON tm.SaleOrderID=tx.SaleOrderID
+        INNER JOIN mItems itms ON  tx.Itemid=itms.Itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Delivered,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Sales Order Details</Title>
+      <PrimarykeyColumnMain>SaleOrderDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.SaleOrderDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>SO Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$SO Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Proinvoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_ProformaInvoice_SO>
+
+  <sr_ProformaInvoice_JOB>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     JobID,Date FROM tmJobs
+        INNER JOIN mMachines ON
+        mMachines.MachineID = tmJobs.MachineID
+      </kq>
+      <fq>
+
+        SELECT     JobID as [IA00__JobID],
+        '' as [LA01__S No],
+        LTRIM(JobNo)+'/'+LTRIM(jobYear) as [CA02__Job NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        mMachines.Name As [CA04__Machine Name],
+        SerialNo AS [CA05__SerialNo],
+        0 AS [IA06__Scale],
+        1 as [Select]
+        FROM tmJobs
+        INNER JOIN mMachines ON
+        mMachines.MachineID = tmJobs.MachineID
+
+      </fq>
+      <wc> tmJobs.JobStatus = 1 AND (tmJobs.Deliverable = 0 OR tmJobs.Deliverable IS NULL) AND tmJobs.TotalAmount > 0</wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Job Details</Title>
+      <PrimarykeyColumnMain>JobID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>JobID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$Job Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Proinvoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_ProformaInvoice_JOB>
+
+  <sr_ProformaInvoice_DC>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.DCSaleDetailID ,Date
+        FROM       tmDCSales tm
+        INNER JOIN txDCSales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mItems itms ON  tx.ItemID=itms.ItemID
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </kq>
+      <fq>
+        SELECT    tm.DCSaleID as IA00__DCID,
+        '' as [LA01__S No],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DC NO],
+        replace(convert(char(11),date,106),' ','-') as [CA03__Date],
+        tx.itemid as [IA04__Item Id],
+        itemcode as [CA05__Part Number],
+        itms.name as [CA06__Item],
+        isnull(tx.Quantity,0) as [RA07__Delivered Qty] ,
+        isnull(tx.Quantity_Billed,0) AS [RA08__Billed Qty] ,
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Billed,0)) as  [RA09__BalQty],
+        tx.DCSaleDetailID as [IA10__DCSaleDetailID],
+        itms.uomid as [IA11__uomid],
+        uom.name as [CA12__UOMdesc],
+        scale as [IA13__Scale],
+        mT.TaxID as [IA14__TaxID],
+        mT.Tax as [IA15__TaxPercent],
+        tx.ItemRate as [IA16__ItemRate],
+        tx.ItemDiscount as [IA17__ItemDiscount],
+        tx.CustomerDiscount as [IA18__CustomerDiscount],
+        itms.isService as [IA19__isService],
+        1 as CurrentQty
+        FROM       tmDCSales tm
+        INNER JOIN txDCSales tx ON tm.DCSaleID=tx.DCSaleID
+        INNER JOIN mItems itms ON  tx.Itemid=itms.Itemid
+        INNER JOIN MUOMS uom on itms.uomid = uom.uomid
+        LEFT JOIN mxItems mxi ON mxi.ItemID = tx.Itemid AND mxi.BranchID = tm.BranchID
+        LEFT JOIN mTaxes mT ON mT.TaxID = mxi.TaxID
+
+      </fq>
+      <wc>
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Billed,0))>0
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Sales Details</Title>
+      <PrimarykeyColumnMain>DCSaleDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCSaleDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC Date</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__SOID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Proinvoiceflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_ProformaInvoice_DC>
+
+  <sr_DCPurchase_PB1>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.dcpurchasedetailid ,date
+        FROM tmdcpurchases tm
+        INNER JOIN txdcpurchases tx
+        ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        LEFT JOIN mxItems mxi
+        ON itms.ItemID=mxi.ItemID
+        AND tm.Branchid=mxi.BranchID
+        LEFT JOIN mtaxes mta
+        ON mxi.TaxID=mta.TaxID
+        LEFT JOIN (       SELECT tmpo.[no],
+        txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (    SELECT DCPurchaseDetailID,
+        SUM(Quantity) AS Quantity,
+        SUM(Trans_Quantity) AS TransQty
+        FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB
+        ON DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </kq>
+      <fq>
+        SELECT tm.dcpurchaseid as IA00__DCID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DC NO],
+        ISNULL(POR.no,0) as [CA03__PORef],
+        replace(convert(char(11),date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        itemcode as [CA06__Part No],
+        itms.[name] as [CA07__Item],
+        Tuom.uomid as [IA08__uomid],
+        Tuom.[name] as [CA09__UOM],
+        Tuom.scale as [IA10__Uomscale],
+        ISNULL(tx.Trans_Quantity,0) as [RA11__DCQty],
+        tx.Trans_Rate AS [RR12__Rate] ,
+        ISNULL(tx.Quantity,0) as [RA13__DCBaseQty],
+        tx.Rate [RR14__BaseRate] ,
+        uom.uomid as [IA15__BaseUomId],
+        uom.[name] as [CA16__BaseUOM],
+        uom.scale as [IA17__Baseuomscale],
+        ISNULL(tx.TransQty_Billed,0) As [RA18__BilledQty],
+        ISNULL(tx.Quantity_Billed,0) As [RA19__BaseBilledQty],
+        (ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Returned,0)-ISNULL(tx.Quantity_Billed,0)) as  [RA20__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Returned,0)-ISNULL(tx.TransQty_Billed,0)) as  [RA21__BalQty],
+        CAST(tx.dcpurchasedetailid AS VARCHAR) + ',' + CAST(itms.itemid AS VARCHAR) as [IA22__dcpurchasedetailid],
+        mta.TaxID as [IA23__TaxID],
+        mta.Tax as [IA24__TaxPercent],
+        tx.dcpurchasedetailid as [IA25__dcpurchasedetailid],
+        tx.RateType As [IA26_RateType],
+        1 as CurrentQty
+        FROM tmdcpurchases tm
+        INNER JOIN txdcpurchases tx
+        ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        LEFT JOIN mxItems mxi
+        ON itms.ItemID=mxi.ItemID
+        AND tm.Branchid=mxi.BranchID
+        LEFT JOIN mtaxes mta
+        ON mxi.TaxID=mta.TaxID
+        LEFT JOIN (       SELECT tmpo.[no],
+        txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (    SELECT DCPurchaseDetailID,
+        SUM(Quantity) AS Quantity,
+        SUM(Trans_Quantity) AS TransQty
+        FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB
+        ON DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </fq>
+      <wc>
+        ((ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Returned,0)-ISNULL(tx.Quantity_Billed,0)>0)
+        OR (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Returned,0)-ISNULL(tx.TransQty_Billed,0)>0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurchase_PB1>
+
+
+  <sr_DCPurchase_PB>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.dcpurchasedetailid ,date
+        FROM tmdcpurchases tm
+        INNER JOIN txdcpurchases tx
+        ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        LEFT JOIN mxItems mxi
+        ON itms.ItemID=mxi.ItemID
+        AND tm.Branchid=mxi.BranchID
+        LEFT JOIN mtaxes mta
+        ON mxi.TaxID=mta.TaxID
+        LEFT JOIN (       SELECT tmpo.[no],
+        txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (    SELECT DCPurchaseDetailID,
+        SUM(Quantity) AS Quantity,
+        SUM(Trans_Quantity) AS TransQty
+        FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB
+        ON DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </kq>
+      <fq>
+        SELECT tm.dcpurchaseid as IA00__DCID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.Year) as [CA02__DC NO],
+        ISNULL(POR.no,0) as [CA03__PORef],
+        replace(convert(char(11),date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        itemcode as [CA06__Part No],
+        itms.[name] as [CA07__Item],
+        Tuom.uomid as [IA08__uomid],
+        Tuom.[name] as [CA09__UOM],
+        Tuom.scale as [IA10__Uomscale],
+        ISNULL(tx.Trans_Quantity,0) as [RA11__DCQty],
+        tx.Trans_Rate AS [RR12__Rate] ,
+        ISNULL(tx.Quantity,0) as [IA13__DCBaseQty],
+        tx.Rate AS [IR14__BaseRate] ,
+        uom.uomid as [IA15__BaseUomId],
+        uom.[name] as [IA16__BaseUOM],
+        uom.scale as [IA17__Baseuomscale],
+        ISNULL(tx.TransQty_Billed,0) As [RA18__BilledQty],
+        ISNULL(tx.Quantity_Billed,0) As [IA19__BaseBilledQty],
+        (ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Returned,0)-ISNULL(tx.Quantity_Billed,0)) as  [IA20__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Returned,0)-ISNULL(tx.TransQty_Billed,0)) as  [RA21__BalQty],
+        CAST(tx.dcpurchasedetailid AS VARCHAR) + ',' + CAST(itms.itemid AS VARCHAR) as [IA22__dcpurchasedetailid],
+        mta.TaxID as [IA23__TaxID],
+        mta.Tax as [IA24__TaxPercent],
+        tx.dcpurchasedetailid as [IA25__dcpurchasedetailid],
+        tx.RateType As [IA26_RateType],
+        1 as CurrentQty
+        FROM tmdcpurchases tm
+        INNER JOIN txdcpurchases tx
+        ON tm.dcpurchaseid=tx.dcpurchaseid
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        LEFT JOIN mxItems mxi
+        ON itms.ItemID=mxi.ItemID
+        AND tm.Branchid=mxi.BranchID
+        LEFT JOIN mtaxes mta
+        ON mxi.TaxID=mta.TaxID
+        LEFT JOIN (       SELECT tmpo.[no],
+        txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (    SELECT DCPurchaseDetailID,
+        SUM(Quantity) AS Quantity,
+        SUM(Trans_Quantity) AS TransQty
+        FROM txDCPurchaseBills
+        GROUP BY DCPurchaseDetailID)AS DCPB
+        ON DCPB.DCPurchaseDetailID = tx.DCPurchaseDetailID
+      </fq>
+      <wc>
+        ((ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Returned,0)-ISNULL(tx.Quantity_Billed,0)>0)
+        OR (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Returned,0)-ISNULL(tx.TransQty_Billed,0)>0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseDetailID</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseDetailID</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurchase_PB>
+
+  <sr_PurchaseRtnRep>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT DISTINCT tx.PurchaseReceiptDetailid,tm.Date
+        FROM tmPurchASeReceipts tm
+        INNER JOIN txPurchASeReceipts tx
+        ON tm.purchASeReceiptid=tx.purchASeReceiptid
+        LEFT JOIN tmPurchaseOrders tmPO
+        ON tx.PurchaseOrderID = tmPO.PurchaseOrderID
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID
+        AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        PurchaseReceiptDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,PurchaseReceiptDetailID,ItemId) AS PurRep
+        ON  tx.PurchaseReceiptDetailID=PurRep.PurchaseReceiptDetailID
+        AND tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT tm.purchASeReceiptid AS IA00__RepID,
+        '' AS [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) AS [CA02__Rep NO],
+        LTRIM(tmPO.[no])+'/'+LTRIM(tmPO.[Year]) AS [CA03__Ref NO],
+        REPLACE(CONVERT(CHAR(11),tm.date,106),' ','-') AS [CA04__Date],
+        tx.itemid AS [IA05__Item Id],
+        itemcode AS [CA06__Part No],
+        itms.[Name] AS [CA07__Item],
+        mTU.uomid AS [IA08__uomid],
+        mTU.[Name]AS [CA09__UOM],
+        mTU.scale AS [IA10__Uomscale],
+        ISNULL(tx.Trans_Quantity,0) AS [RA11__Qty],
+        ISNULL(tx.Trans_Rate,0) AS  [RA12__Rate],
+        ISNULL(tx.Quantity,0) AS [IA13__BaseQty],
+        ISNULL(tx.Rate,0) AS  [IA14__BaseRate],
+        itms.uomid AS [IA15__BaseUomId],
+        uom.[Name]AS [IA16__BaseUOM],
+        uom.scale AS [IA17__BaseScale],
+        ISNULL(tx.TransQty_Returned,0) AS [RA18__RtnQty],
+        ISNULL(tx.Quantity_Returned,0) AS [IA19__BaseRtnQty],
+        (ISNULL(tx.Quantity,0)-(ISNULL(Quantity_Returned,0))) AS  [IA20__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)-(ISNULL(TransQty_Returned,0))) AS  [RA21__BalQty],
+        LTRIM(tx.purchASeReceiptdetailid) AS [IA22__purchASeReceiptdetailid],
+        MT.Tax AS [IA23__TAx],
+        MT.Taxid AS  [IA24__TAxid],
+        ISNULL(tx.Ratetype,0) AS [IA25__RateType],
+        1 AS CurrentQty
+        FROM tmPurchASeReceipts tm
+        INNER JOIN txPurchASeReceipts tx
+        ON tm.purchASeReceiptid=tx.purchASeReceiptid
+        LEFT JOIN tmPurchaseOrders tmPO
+        ON tx.PurchaseOrderID = tmPO.PurchaseOrderID
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID
+        AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        PurchaseReceiptDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,PurchaseReceiptDetailID,ItemId) AS PurRep
+        ON  tx.PurchaseReceiptDetailID=PurRep.PurchaseReceiptDetailID
+        AND tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        (((ISNULL(tx.Trans_Quantity,0)-ISNULL(tx.TransQty_Returned,0))> 0)
+        OR ((ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0))> 0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Receipt Details</Title>
+      <PrimarykeyColumnMain>purchaseReceiptdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseReceiptdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tm.Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__RepID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseRtnRep>
+
+  <sr_PurchaseRtnRep1>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT DISTINCT tx.PurchaseReceiptDetailid,tm.Date
+        FROM tmPurchASeReceipts tm
+        INNER JOIN txPurchASeReceipts tx
+        ON tm.purchASeReceiptid=tx.purchASeReceiptid
+        LEFT JOIN tmPurchaseOrders tmPO
+        ON tx.PurchaseOrderID = tmPO.PurchaseOrderID
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID
+        AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        PurchaseReceiptDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,PurchaseReceiptDetailID,ItemId) AS PurRep
+        ON  tx.PurchaseReceiptDetailID=PurRep.PurchaseReceiptDetailID
+        AND tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT tm.purchASeReceiptid AS IA00__RepID,
+        '' AS [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) AS [CA02__Rep NO],
+        LTRIM(tmPO.[no])+'/'+LTRIM(tmPO.[Year]) AS [CA03__Ref NO],
+        REPLACE(CONVERT(CHAR(11),tm.date,106),' ','-') AS [CA04__Date],
+        tx.itemid AS [IA05__Item Id],
+        itemcode AS [CA06__Part No],
+        itms.[Name] AS [CA07__Item],
+        mTU.uomid AS [IA08__uomid],
+        mTU.[Name]AS [CA09__UOM],
+        mTU.scale AS [IA10__Uomscale],
+        ISNULL(tx.Trans_Quantity,0) AS [RA11__Qty],
+        ISNULL(tx.Trans_Rate,0) AS  [RA12__Rate],
+        ISNULL(tx.Quantity,0) AS [RA13__BaseQty],
+        ISNULL(tx.Rate,0) AS  [RA14__BaseRate],
+        itms.uomid AS [IA15__BaseUomId],
+        uom.[Name]AS [CA16__BaseUOM],
+        uom.scale AS [IA17__BaseScale],
+        ISNULL(tx.TransQty_Returned,0) AS [RA18__RtnQty],
+        ISNULL(tx.Quantity_Returned,0) AS [RA19__BaseRtnQty],
+        (ISNULL(tx.Quantity,0)-(ISNULL(Quantity_Returned,0))) AS  [RA20__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)-(ISNULL(TransQty_Returned,0))) AS  [RA21__BalQty],
+        LTRIM(tx.purchASeReceiptdetailid) AS [IA22__purchASeReceiptdetailid],
+        MT.Tax AS [IA23__TAx],
+        MT.Taxid AS  [IA24__TAxid],
+        ISNULL(tx.Ratetype,0) AS [IA25__RateType],
+        1 AS CurrentQty
+        FROM tmPurchASeReceipts tm
+        INNER JOIN txPurchASeReceipts tx
+        ON tm.purchASeReceiptid=tx.purchASeReceiptid
+        LEFT JOIN tmPurchaseOrders tmPO
+        ON tx.PurchaseOrderID = tmPO.PurchaseOrderID
+        INNER JOIN mitems itms
+        ON tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID
+        AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        PurchaseReceiptDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,PurchaseReceiptDetailID,ItemId) AS PurRep
+        ON  tx.PurchaseReceiptDetailID=PurRep.PurchaseReceiptDetailID
+        AND tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        (((ISNULL(tx.Trans_Quantity,0)-ISNULL(tx.TransQty_Returned,0))> 0)
+        OR ((ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0))> 0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Receipt Details</Title>
+      <PrimarykeyColumnMain>purchaseReceiptdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseReceiptdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>tm.Date$Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__purchASeReceiptdetailid"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseRtnRep1>
+
+  <sr_PurchaseRtnDcPur1>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT DISTINCT tx.DCPurchaseBillDetailid,tm.Date
+        FROM tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx
+        ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        LEFT JOIN tmDCPurchases tmDC
+        ON tx.DCPurchaseID = tmDC.DCPurchaseID
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        DCPurchaseBillDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,DCPurchaseBillDetailID,ItemId) AS PurRep
+        ON  tx.DCPurchaseBillDetailID=PurRep.DCPurchaseBillDetailID
+        AND tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT tm.DCPurchaseBillid as IA00__RepID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) as [CA02__Rep NO],
+        LTRIM(tmDC.[no])+'/'+LTRIM(tmDC.[Year]) as [CA03__Ref NO],
+        replace(convert(char(11),tm.date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        itemcode as [CA06__Part No],
+        itms.[name] as [CA07__Item],
+        Tuom.[name] as [CA08__UOM],
+        Tuom.uomid as [IA09__uomid],
+        Tuom.scale as [IA10__Uomscale],
+        isnull(tx.Trans_Quantity,0) as [RA11__Qty] ,
+        ISNULL(tx.Trans_Rate,0) as  [RA12__Rate],
+        isnull(tx.Quantity,0) as [RA13__BaseQty] ,
+        ISNULL(tx.Rate,0) as  [RA14__BaseRate],
+        uom.[name] as [CA15__BaseUOM],
+        uom.uomid as [IA16__BaseUomId],
+        uom.scale as [IA17__Baseuomscale],
+        isnull(tx.TransQty_Returned,0) as [RA18__RtnQty],
+        isnull(tx.Quantity_Returned,0) as [RA19__BaseRtnQty],
+        (ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0)) as [RA20__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)-ISNULL(tx.TransQty_Returned,0)) as [RA21__BalQty],
+        ltrim(tx.DCPurchaseBillDetailid) as  [IA22__DCPurchaseBillDetailid],
+        MT.Tax as [IA23__TAx],
+        MT.Taxid as  [IA24__TAxid],
+        Isnull(tx.RateType,0) as [IA25__RateType],
+        1 as CurrentQty
+        FROM tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx
+        ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        LEFT JOIN tmDCPurchases tmDC
+        ON tx.DCPurchaseID = tmDC.DCPurchaseID
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        DCPurchaseBillDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,DCPurchaseBillDetailID,ItemId) AS PurRep
+        ON  tx.DCPurchaseBillDetailID=PurRep.DCPurchaseBillDetailID
+        AND tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        (((ISNULL(tx.Trans_Quantity,0)-ISNULL(tx.TransQty_Returned,0))> 0)
+        OR ((ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0))> 0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Bill Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillDetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseBillDetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>
+        <dishead></dishead>
+      </dishead>
+      <SortBy>tm.date$PB Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseDcPurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseRtnDcPur1>
+
+  <sr_PurchaseRtnDcPur>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT DISTINCT tx.DCPurchaseBillDetailid,tm.Date
+        FROM tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx
+        ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        LEFT JOIN tmDCPurchases tmDC
+        ON tx.DCPurchaseID = tmDC.DCPurchaseID
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        DCPurchaseBillDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,DCPurchaseBillDetailID,ItemId) AS PurRep
+        ON  tx.DCPurchaseBillDetailID=PurRep.DCPurchaseBillDetailID
+        AND tx.itemid=PurRep.itemid
+      </kq>
+      <fq>
+        SELECT tm.DCPurchaseBillid as IA00__RepID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) as [CA02__Rep NO],
+        LTRIM(tmDC.[no])+'/'+LTRIM(tmDC.[Year]) as [CA03__Ref NO],
+        replace(convert(char(11),tm.date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        itemcode as [CA06__Part No],
+        itms.[name] as [CA07__Item],
+        Tuom.[name] as [CA08__UOM],
+        Tuom.uomid as [IA09__uomid],
+        Tuom.scale as [IA10__Uomscale],
+        isnull(tx.Trans_Quantity,0) as [RA11__Qty] ,
+        ISNULL(tx.Trans_Rate,0) as  [RA12__Rate],
+        isnull(tx.Quantity,0) as [IA13__BaseQty] ,
+        ISNULL(tx.Rate,0) as  [IA14__BaseRate],
+        uom.[name] as [IA15__BaseUOM],
+        uom.uomid as [IA16__BaseUomId],
+        uom.scale as [IA17__Baseuomscale],
+        isnull(tx.TransQty_Returned,0) as [RA18__RtnQty],
+        isnull(tx.Quantity_Returned,0) as [IA19__BaseRtnQty],
+        (ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0)) as [IA20__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)-ISNULL(tx.TransQty_Returned,0)) as [RA21__BalQty],
+        ltrim(tx.DCPurchaseBillDetailid) as  [IA22__DCPurchaseBillDetailid],
+        MT.Tax as [IA23__TAx],
+        MT.Taxid as  [IA24__TAxid],
+        Isnull(tx.RateType,0) as [IA25__RateType],
+        1 as CurrentQty
+        FROM tmDCPurchaseBills tm
+        INNER JOIN txDCPurchaseBills tx
+        ON tm.DCPurchaseBillid=tx.DCPurchaseBillid
+        LEFT JOIN tmDCPurchases tmDC
+        ON tx.DCPurchaseID = tmDC.DCPurchaseID
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS Tuom
+        ON tx.Trans_UOMID = Tuom.uomid
+        INNER JOIN mxItems MXI
+        ON MXI.ItemID = tx.ItemID AND MXI.BranchID = tm.BranchID
+        INNER JOIN mTaxes MT
+        ON MT.TaxID = MXI.TaxID
+        LEFT JOIN (  SELECT PurchaseReturnDetailid,
+        DCPurchaseBillDetailID,
+        ItemId,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty,
+        SUM(ISNULL(Quantity, 0))AS Quantity
+        FROM txPurchaseReturns
+        GROUP BY PurchaseReturnDetailid,DCPurchaseBillDetailID,ItemId) AS PurRep
+        ON  tx.DCPurchaseBillDetailID=PurRep.DCPurchaseBillDetailID
+        AND tx.itemid=PurRep.itemid
+      </fq>
+      <wc>
+        (((ISNULL(tx.Trans_Quantity,0)-ISNULL(tx.TransQty_Returned,0))> 0)
+        OR ((ISNULL(tx.Quantity,0)-ISNULL(tx.Quantity_Returned,0))> 0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Bill Details</Title>
+      <PrimarykeyColumnMain>DCPurchaseBillDetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.DCPurchaseBillDetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead>
+        <dishead></dishead>
+      </dishead>
+      <SortBy>tm.date$PB Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseDcPurchaseBillflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseRtnDcPur>
+
+  <sr_DCPurRet1>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT DISTINCT tx.dcpurchasedetailid ,date
+        FROM tmDCPurchases tm
+        INNER JOIN txDCPurchases tx
+        ON tm.DCPurchaseID = tx.DCPurchaseID
+        INNER JOIN mItems mI
+        ON tx.ITEMID=mI.ITEMID
+        INNER JOIN mUOMs
+        ON mUOMs.UOMID= mI.UOMID
+        LEFT JOIN (SELECT DCPurchaseDetailID,
+        ItemId,
+        SUM(ISNULL(Quantity, 0))AS Quantity,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty
+        FROM txdcpurchasereturns
+        GROUP BY DCPurchaseDetailID,ItemId  )AS DCD
+        ON DCD.DCPurchaseDetailID = tx.DCPurchaseDetailID
+        AND tx.itemid=DCD.itemid
+      </kq>
+      <fq>
+        SELECT tm.DCPurchaseID as IA00__DCID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) as [CA02__DCPurchaseNo],
+        ISNULL(POR.[NO],0) AS [CA03__PORef],
+        REPLACE(CONVERT(CHAR(11),date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        mI.itemcode as [CA06__Part No],
+        mI.[name] as [CA07__Item],
+        mTU.uomid as [IA08__uomid],
+        mTU.[name] as [CA09__UOM],
+        mTU.scale as [IA10__Uomscale],
+        isnull(tx.Trans_Quantity,0) as [RA11__DCQty] ,
+        ISNULL(tx.Trans_Rate,0) As [RA12__Rate],
+        isnull(tx.Quantity,0) as [RA13__DCBaseQty] ,
+        ISNULL(tx.Rate,0) As [RA14__BaseRate],
+        mUOMs.uomid as [IA15__BaseUomId],
+        mUOMs.[name] as [CA16__BaseUOM],
+        mUOMs.scale as [IA17__Baseuomscale],
+        isnull(tx.TransQty_Returned,0) as [RA18__RetnQty] ,
+        ISNULL(tx.Quantity_Returned,0) As [RA19__BaseRetnQty],
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0))-isnull(tx.Quantity_Billed,0) as [RA20__BaseBalQty],
+        (isnull(tx.Trans_Quantity,0)- isnull(tx.TransQty_Returned,0))-isnull(tx.TransQty_Billed,0) as [RA21__BalQty],
+        LTRIM(tx.dcpurchasedetailid) as  [IA22__dcpurchasedetailid_id],
+        tx.RateType as [IA23__RateType],
+        1 as CurrentQty
+        FROM tmDCPurchases tm
+        INNER JOIN txDCPurchases tx
+        ON tm.DCPurchaseID = tx.DCPurchaseID
+        INNER JOIN mItems mI
+        ON tx.ITEMID=mI.ITEMID
+        INNER JOIN mUOMs
+        ON mUOMs.UOMID= mI.UOMID
+        INNER JOIN mUOMs mTU
+        ON mTU.UOMID= tx.Trans_UOMID
+        LEFT JOIN (   SELECT tmpo.[NO],
+        txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (SELECT DCPurchaseDetailID,
+        ItemId,
+        SUM(ISNULL(Quantity, 0))AS Quantity,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty
+        FROM txdcpurchasereturns
+        GROUP BY DCPurchaseDetailID,ItemId )AS DCD
+        ON DCD.DCPurchaseDetailID = tx.DCPurchaseDetailID
+        AND tx.itemid=DCD.itemid
+      </fq>
+      <wc>
+        ((((ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Returned,0))-ISNULL(tx.Quantity_Billed,0))>0)
+        OR (((ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Returned,0))-ISNULL(tx.TransQty_Billed,0)>0)))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>dcpurchasedetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.dcpurchasedetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Dcpurretflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurRet1>
+
+  <sr_DCPurRet>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT DISTINCT tx.dcpurchasedetailid ,date
+        FROM tmDCPurchases tm
+        INNER JOIN txDCPurchases tx
+        ON tm.DCPurchaseID = tx.DCPurchaseID
+        INNER JOIN mItems mI
+        ON tx.ITEMID=mI.ITEMID
+        INNER JOIN mUOMs
+        ON mUOMs.UOMID= mI.UOMID
+        LEFT JOIN (SELECT DCPurchaseDetailID,
+        ItemId,
+        SUM(ISNULL(Quantity, 0))AS Quantity,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty
+        FROM txdcpurchasereturns
+        GROUP BY DCPurchaseDetailID,ItemId  )AS DCD
+        ON DCD.DCPurchaseDetailID = tx.DCPurchaseDetailID
+        AND tx.itemid=DCD.itemid
+      </kq>
+      <fq>
+        SELECT tm.DCPurchaseID as IA00__DCID,
+        '' as [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) as [CA02__DCPurchaseNo],
+        ISNULL(POR.[NO],0) AS [CA03__PORef],
+        REPLACE(CONVERT(CHAR(11),date,106),' ','-') as [CA04__Date],
+        tx.itemid as [IA05__Item Id],
+        mI.itemcode as [CA06__Part No],
+        mI.[name] as [CA07__Item],
+        mTU.uomid as [IA08__uomid],
+        mTU.[name] as [CA09__UOM],
+        mTU.scale as [IA10__Uomscale],
+        isnull(tx.Trans_Quantity,0) as [RA11__DCQty] ,
+        ISNULL(tx.Trans_Rate,0) As [RA12__Rate],
+        isnull(tx.Quantity,0) as [IA13__DCBaseQty] ,
+        ISNULL(tx.Rate,0) As [IA14__BaseRate],
+        mUOMs.uomid as [IA15__BaseUomId],
+        mUOMs.[name] as [IA16__BaseUOM],
+        mUOMs.scale as [IA17__Baseuomscale],
+        isnull(tx.TransQty_Returned,0) as [RA18__RetnQty] ,
+        ISNULL(tx.Quantity_Returned,0) As [IA19__BaseRetnQty],
+        (isnull(tx.Quantity,0)- isnull(tx.Quantity_Returned,0))-isnull(tx.Quantity_Billed,0) as [IA20__BaseBalQty],
+        (isnull(tx.Trans_Quantity,0)- isnull(tx.TransQty_Returned,0))-isnull(tx.TransQty_Billed,0) as [RA21__BalQty],
+        LTRIM(tx.dcpurchasedetailid) as  [IA22__dcpurchasedetailid_id],
+        tx.RateType as [IA23__RateType],
+        1 as CurrentQty
+        FROM tmDCPurchases tm
+        INNER JOIN txDCPurchases tx
+        ON tm.DCPurchaseID = tx.DCPurchaseID
+        INNER JOIN mItems mI
+        ON tx.ITEMID=mI.ITEMID
+        INNER JOIN mUOMs
+        ON mUOMs.UOMID= mI.UOMID
+        INNER JOIN mUOMs mTU
+        ON mTU.UOMID= tx.Trans_UOMID
+        LEFT JOIN (   SELECT tmpo.[NO],
+        txDCP.DCPurchaseDetailID
+        FROM txPurchaseOrders txPO
+        INNER JOIN tmPurchaseOrders tmpo
+        ON tmpo.PurchaseOrderID = txPO.PurchaseOrderID
+        LEFT JOIN txDCPurchases txDCP
+        ON txDCP.PurchaseOrderDetailID = txPO.PurchaseOrderDetailID) AS POR
+        ON POR.DCPurchaseDetailID = tx.dcpurchasedetailid
+        LEFT JOIN (SELECT DCPurchaseDetailID,
+        ItemId,
+        SUM(ISNULL(Quantity, 0))AS Quantity,
+        SUM(ISNULL(Trans_Quantity, 0))AS TransQty
+        FROM txdcpurchasereturns
+        GROUP BY DCPurchaseDetailID,ItemId  )AS DCD
+        ON DCD.DCPurchaseDetailID = tx.DCPurchaseDetailID
+        AND tx.itemid=DCD.itemid
+      </fq>
+      <wc>
+        ((((ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Returned,0))-ISNULL(tx.Quantity_Billed,0))>0)
+        OR (((ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Returned,0))-ISNULL(tx.TransQty_Billed,0)>0)))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>DC Purchase Details</Title>
+      <PrimarykeyColumnMain>dcpurchasedetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.dcpurchasedetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>DC DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$DC Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__DCID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>Dcpurretflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_DCPurRet>
+
+  <sr_PurchaseOrder_DC1>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.purchASeorderdetailid ,date
+        FROM tmpurchASeorders tm
+        INNER JOIN txpurchASeorders tx
+        ON tm.purchASeorderid=tx.purchASeorderid
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        LEFT JOIN ( SELECT SUM(txdcPur.quantity) AS Quantity,
+        SUM(txdcPur.Trans_Quantity) AS TransQty,
+        txdcPur.purchASeorderid,
+        txdcPur.itemid,
+        tmdcPur.[Year]
+        FROM tmdcPurchASes tmdcPur
+        INNER JOIN txdcPurchASes txdcPur
+        ON tmdcPur.DCPurchaseID = txdcPur.DCPurchaseID
+        GROUP BY purchASeorderid,itemid,[Year]    ) AS DCPur
+        ON  tm.purchASeorderid=DCPur.purchASeorderid
+        AND tx.itemid=DCPur.itemid
+      </kq>
+      <fq>
+        SELECT tm.purchASeorderid AS IA00__POID,
+        '' AS [LA01__sno],
+        LTRIM([no])+'/'+ LTRIM(tm.Year) as [CA02__PO NO],
+        REPLACE(CONVERT(CHAR(11),tm.date,106),' ','-') AS [CA03__Date],
+        tx.itemid AS [IA04__Item Id],
+        itemcode AS [CA05__Part No],
+        itms.[name] AS [CA06__Item],
+        mTU.uomid AS [IA07__uomid],
+        mTU.[name] AS [CA08__UOM],
+        mTU.scale AS [IA09__uomscale],
+        ISNULL(tx.Trans_Quantity,0) AS [RA10__Qty],
+        dbo.FORMAT_NUM(tx.Trans_Rate,2) AS [RA11__Rate],
+        ISNULL(tx.Quantity,0) AS [RA12__BaseQty],
+        dbo.FORMAT_NUM(tx.Rate,2) AS [RA13__BaseRate],
+        uom.uomid AS [IA14__BaseUomId],
+        uom.[name] AS [CA15__BaseUOM],
+        uom.scale AS [IA16__Baseuomscale],
+        ISNULL(tx.TransQty_Received,0) AS [RA17__RecQty],
+        ISNULL(tx.Quantity_Received,0) AS [RA18__BaseRecQty],
+        ISNULL(DCPur.TransQty,0) AS [IA19__RetQty],
+        ISNULL(DCPur.Quantity,0) AS [IA20__BaseRetQty],
+        CAST(tx.purchASeorderdetailid AS VARCHAR)+ ',' + CAST(tx.itemid AS VARCHAR) AS [IA21__purchASeorderdetailid],
+        (ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Received,0)) AS  [RA22__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Received,0)) AS  [RA23__BalQty],
+        tx.RateType AS [IA24_RateType],
+        1 AS CurrentQty
+        FROM tmpurchASeorders tm
+        INNER JOIN txpurchASeorders tx
+        ON tm.purchASeorderid=tx.purchASeorderid
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        LEFT JOIN (    SELECT SUM(txdcPur.quantity) AS Quantity,
+        SUM(txdcPur.Trans_Quantity) AS TransQty,
+        txdcPur.purchASeorderid,
+        txdcPur.itemid,
+        tmdcPur.[Year]
+        FROM tmdcPurchASes tmdcPur
+        INNER JOIN txdcPurchASes txdcPur
+        ON tmdcPur.DCPurchaseID = txdcPur.DCPurchaseID
+        GROUP BY purchASeorderid,itemid,[Year] ) AS DCPur
+        ON tm.purchASeorderid=DCPur.purchASeorderid
+        AND tx.itemid=DCPur.itemid
+      </fq>
+      <wc>
+        ((ISNULL(tx.Quantity, 0) - (ISNULL(tx.Quantity_Received, 0) -ISNULL(DCPur.Quantity,0))) > 0
+        OR (ISNULL(tx.Trans_Quantity, 0) - (ISNULL(tx.TransQty_Received, 0) -ISNULL(DCPur.TransQty,0))) > 0)
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchASeorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchASeorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>No$Po No$DESC~date$PO Date$DESC</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>dcPurchaseflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder_DC1>
+
+  <sr_PurchaseOrder_DC>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT     tx.purchASeorderdetailid ,date
+        FROM tmpurchASeorders tm
+        INNER JOIN txpurchASeorders tx
+        ON tm.purchASeorderid=tx.purchASeorderid
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        LEFT JOIN ( SELECT SUM(txdcPur.quantity) AS Quantity,
+        SUM(txdcPur.Trans_Quantity) AS TransQty,
+        txdcPur.purchASeorderid,
+        txdcPur.itemid,
+        tmdcPur.[Year]
+        FROM tmdcPurchASes tmdcPur
+        INNER JOIN txdcPurchASes txdcPur
+        ON tmdcPur.DCPurchaseID = txdcPur.DCPurchaseID
+        GROUP BY purchASeorderid,itemid,[Year]   ) AS DCPur
+        ON  tm.purchASeorderid=DCPur.purchASeorderid
+        AND tx.itemid=DCPur.itemid
+      </kq>
+      <fq>
+        SELECT tm.purchASeorderid AS [IA00__POID],
+        '' AS [LA01__sno],
+        LTRIM([no])+'/'+ LTRIM(tm.Year) as [CA02__PO NO],
+        REPLACE(CONVERT(CHAR(11),tm.date,106),' ','-') AS [CA03__Date],
+        tx.itemid AS [IA04__Item Id],
+        itemcode AS [CA05__Part No],
+        itms.[name] AS [CA06__Item],
+        mTU.uomid AS [IA07__uomid],
+        mTU.[name] AS [CA08__UOM],
+        mTU.scale AS [IA09__uomscale],
+        ISNULL(tx.Trans_Quantity,0) AS [RA10__Qty],
+        dbo.FORMAT_NUM(tx.Trans_Rate,2) AS [RA11__Rate],
+        ISNULL(tx.Quantity,0) AS [IA12__BaseQty],
+        dbo.FORMAT_NUM(tx.Rate,2) AS [IA13__BaseRate],
+        uom.uomid AS [IA14__BaseUomId],
+        uom.[name] AS [IA15__BaseUOM],
+        uom.scale AS [IA16__Baseuomscale],
+        ISNULL(tx.TransQty_Received,0) AS [RA17__RecQty],
+        ISNULL(tx.Quantity_Received,0) AS [IA18__BaseRecQty],
+        ISNULL(DCPur.TransQty,0) AS [IA19__RetQty],
+        ISNULL(DCPur.Quantity,0) AS [IA20__BaseRetQty],
+        CAST(tx.purchASeorderdetailid AS VARCHAR)+ ',' + CAST(tx.itemid AS VARCHAR) AS [IA21__purchASeorderdetailid],
+        (ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Received,0)) AS  [IA22__BalBaseQty],
+        (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Received,0)) AS  [RA23__BalQty],
+        tx.RateType AS [IA24_RateType],
+        1 AS CurrentQty
+        FROM tmpurchASeorders tm
+        INNER JOIN txpurchASeorders tx
+        ON tm.purchASeorderid=tx.purchASeorderid
+        INNER JOIN mitems itms
+        ON  tx.itemid=itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTU
+        ON tx.Trans_UOMID = mTU.uomid
+        LEFT JOIN ( SELECT SUM(txdcPur.quantity) AS Quantity,
+        SUM(txdcPur.Trans_Quantity) AS TransQty,
+        txdcPur.purchASeorderid,
+        txdcPur.itemid,
+        tmdcPur.[Year]
+        FROM tmdcPurchASes tmdcPur
+        INNER JOIN txdcPurchASes txdcPur
+        ON tmdcPur.DCPurchaseID = txdcPur.DCPurchaseID
+        GROUP BY purchASeorderid,itemid,[Year]  ) AS DCPur
+        ON  tm.purchASeorderid=DCPur.purchASeorderid
+        AND tx.itemid=DCPur.itemid
+      </fq>
+      <wc>
+        ((ISNULL(tx.Quantity, 0) - (ISNULL(tx.Quantity_Received, 0) -ISNULL(DCPur.Quantity,0))) > 0
+        OR (ISNULL(tx.Trans_Quantity, 0) - (ISNULL(tx.TransQty_Received, 0) -ISNULL(DCPur.TransQty,0))) > 0)
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchASeorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchASeorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>No$Po No$DESC~date$PO Date$DESC</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>dcPurchaseflag</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurchaseOrder_DC>
+
+  <sr_PurReceipt1>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.purchAseorderdetailid ,date
+        FROM tmpurchAseorders tm
+        INNER JOIN txpurchAseorders tx
+        ON tm.purchAseorderid = tx.purchAseorderid
+        INNER JOIN mitems itms
+        ON tx.itemid = itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTu
+        ON tx.Trans_UOMID = mTu.uomid
+        INNER JOIN mxItems mxi
+        ON itms.ItemID = mxi.ItemID
+        AND tm.Branchid = mxi.BranchID
+        INNER JOIN mtaxes mta
+        ON mxi.TaxID = mta.TaxID
+        LEFT JOIN (  SELECT SUM(ISNULL(Quantity,0)) As Quantity,
+        SUM(ISNULL(Trans_Quantity,0)) As TransQty,
+        purchAseorderid,
+        itemid
+        FROM txpurchAsereceipts txPR
+        GROUP BY purchAseorderid,itemid  ) As PurR
+        ON tm.purchAseorderid = PurR.purchAseorderid
+        AND tx.itemid = PurR.itemid
+      </kq>
+      <fq>
+        SELECT tm.PurchAseOrderID As [IA00__POID],
+        '' As [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) As [CA02__PO NO],
+        REPLACE(CONVERT(CHAR(11),tm.date,106),' ','-') As [CA03__Date],
+        tx.ItemID As [IA04__Item Id],
+        itms.ItemCode As [CA05__Part No],
+        itms.[Name] As [CA06__Item],
+        mTu.uomid As [IA07__uomid],
+        mTu.[Name] As [CA08__UOM],
+        mTu.scale As [IA09__Uomscale],
+        ISNULL(tx.Trans_Quantity,0) As [CA10__Qty],
+        dbo.FORMAT_NUM(ISNULL(tx.Trans_Rate,0),2) As [RA11__Rate],
+        ISNULL(tx.Quantity,0) As [CA12__BaseQty],
+        dbo.FORMAT_NUM(ISNULL(tx.Rate,0),2) As [RA13__BaseRate],
+        uom.uomid As [IA14__BaseUomId],
+        uom.[Name] As [CA15__BaseUom],
+        uom.scale As [IA16__BaseUomscale],
+        ISNULL(tx.TransQty_Received,0) As [CA17__RecQty],
+        ISNULL(tx.Quantity_Received,0) As [CA18__BaseRecQty],
+        (ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Received,0)) As  [CA19__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Received,0)) As  [CA20__BalQty],
+        LTRIM(tx.purchAseorderdetailid) As [IA21__purchAseorderdetailid],
+        mta.TaxID As [IA22__TaxID],
+        mta.Tax As [IA23__TaxPre],
+        tx.RateType As [IA24__RateType],
+        1 As CurrentQty
+        FROM tmpurchAseorders tm
+        INNER JOIN txpurchAseorders tx
+        ON tm.purchAseorderid = tx.purchAseorderid
+        INNER JOIN mitems itms
+        ON tx.itemid = itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTu
+        ON tx.Trans_UOMID = mTu.uomid
+        INNER JOIN mxItems mxi
+        ON itms.ItemID = mxi.ItemID
+        AND tm.Branchid = mxi.BranchID
+        INNER JOIN mtaxes mta
+        ON mxi.TaxID = mta.TaxID
+        LEFT JOIN (  SELECT SUM(ISNULL(Quantity,0)) As Quantity,
+        SUM(ISNULL(Trans_Quantity,0)) As TransQty,
+        purchAseorderid,
+        itemid
+        FROM txpurchAsereceipts txPR
+        GROUP BY purchAseorderid,itemid  ) As PurR
+        ON tm.purchAseorderid = PurR.purchAseorderid
+        AND tx.itemid = PurR.itemid
+      </fq>
+      <wc>
+        (((ISNULL(tx.Quantity,0)- (ISNULL(tx.Quantity_Received,0) - ISNULL(purR.Quantity,0))) > 0)
+        OR ((ISNULL(tx.Trans_Quantity,0)- (ISNULL(tx.TransQty_Received,0)- ISNULL(purR.TransQty,0)))>0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchAseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchAseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>No$Po No$DESC~date$PO Date$DESC</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurReceipt1>
+
+  <sr_PurReceipt>
+    <Filters>
+    </Filters>
+    <Queries>
+      <kq>
+        SELECT tx.purchaseorderdetailid ,date
+        FROM tmpurchAseorders tm
+        INNER JOIN txpurchAseorders tx
+        ON tm.purchAseorderid = tx.purchAseorderid
+        INNER JOIN mitems itms
+        ON tx.itemid = itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTu
+        ON tx.Trans_UOMID = mTu.uomid
+        INNER JOIN mxItems mxi
+        ON itms.ItemID = mxi.ItemID
+        AND tm.Branchid = mxi.BranchID
+        INNER JOIN mtaxes mta
+        ON mxi.TaxID = mta.TaxID
+        LEFT JOIN (  SELECT SUM(ISNULL(Quantity,0)) As Quantity,
+        SUM(ISNULL(Trans_Quantity,0)) As TransQty,
+        purchAseorderid,
+        itemid
+        FROM txpurchAsereceipts txPR
+        GROUP BY purchAseorderid,itemid  ) As PurR
+        ON tm.purchAseorderid = PurR.purchAseorderid
+        AND tx.itemid = PurR.itemid
+      </kq>
+      <fq>
+        SELECT tm.PurchAseOrderID As IA00__POID,
+        '' As [LA01__sno],
+        LTRIM(tm.[no])+'/'+LTRIM(tm.[Year]) As [CA02__PO NO],
+        REPLACE(CONVERT(CHAR(11),date,106),' ','-') As [CA03__Date],
+        tx.ItemID As [IA04__Item Id],
+        ItemCode As [CA05__PartNo],
+        itms.[Name] As [CA06__Item],
+        mTu.uomid As [IA07__uomid],
+        mTu.[Name] As [CA08__UOM],
+        mTu.scale As [IA09__Uomscale],
+        ISNULL(tx.Trans_Quantity,0) As [CA10__Qty],
+        ISNULL(tx.Trans_Rate,0) As [RA11__Rate],
+        ISNULL(tx.Quantity,0) As [IA12__BaseQty],
+        ISNULL(tx.Rate,0) As [IA13__BaseRate],
+        uom.uomid As [IA14__BaseUomId],
+        uom.[Name] As [IA15__BaseUom],
+        uom.scale As [IA16__BaseUomscale],
+        ISNULL(tx.TransQty_Received,0) As [CA17__RecQty],
+        ISNULL(tx.Quantity_Received,0) As [IA18__BaseRecQty],
+        (ISNULL(tx.Quantity,0)- ISNULL(tx.Quantity_Received,0)) As  [IA19__BaseBalQty],
+        (ISNULL(tx.Trans_Quantity,0)- ISNULL(tx.TransQty_Received,0)) As  [CA20__BalQty],
+        LTRIM(purchAseorderdetailid) As [IA21__purchAseorderdetailid],
+        mta.TaxID As [IA22__TaxID],
+        mta.Tax As [IA23__TaxPre],
+        tx.RateType As [IA24__RateType],
+        1 As CurrentQty
+        FROM tmpurchAseorders tm
+        INNER JOIN txpurchAseorders tx
+        ON tm.purchAseorderid = tx.purchAseorderid
+        INNER JOIN mitems itms
+        ON tx.itemid = itms.itemid
+        INNER JOIN MUOMS uom
+        ON itms.uomid = uom.uomid
+        INNER JOIN MUOMS mTu
+        ON tx.Trans_UOMID = mTu.uomid
+        INNER JOIN mxItems mxi
+        ON itms.ItemID = mxi.ItemID
+        AND tm.Branchid = mxi.BranchID
+        INNER JOIN mtaxes mta
+        ON mxi.TaxID = mta.TaxID
+        LEFT JOIN (  SELECT SUM(ISNULL(Quantity,0)) As Quantity,
+        SUM(ISNULL(Trans_Quantity,0)) As TransQty,
+        purchAseorderid,
+        itemid
+        FROM txpurchAsereceipts txPR
+        GROUP BY purchAseorderid,itemid  ) As PurR
+        ON tm.purchAseorderid = PurR.purchAseorderid
+        AND tx.itemid = PurR.itemid
+      </fq>
+      <wc>
+        (((ISNULL(tx.Quantity,0)- (ISNULL(tx.Quantity_Received,0) - ISNULL(purR.Quantity,0))) > 0)
+        OR ((ISNULL(tx.Trans_Quantity,0)- (ISNULL(tx.TransQty_Received,0)- ISNULL(purR.TransQty,0)))>0))
+      </wc>
+      <gc></gc>
+      <hc></hc>
+      <oc></oc>
+    </Queries>
+    <properties>
+      <DisplayQueryFlag>0</DisplayQueryFlag>
+      <Title>Purchase Order Details</Title>
+      <PrimarykeyColumnMain>purchaseorderdetailid</PrimarykeyColumnMain>
+      <PrimarykeyColumnDet>tx.purchaseorderdetailid</PrimarykeyColumnDet>
+      <DefaultSortColumn>PO DATE</DefaultSortColumn>
+      <dishead></dishead>
+      <SortBy>date$PO Date</SortBy>
+      <SelectColumn>
+        <sc url="" colindex="2" kf="IA00__POID"  qs="id"></sc>
+      </SelectColumn>
+      <SelectData></SelectData>
+      <sessionname>PurchaseReceiptflag1</sessionname>
+      <sessionQuery>1</sessionQuery>
+      <snoIndex>1</snoIndex>
+    </properties>
+  </sr_PurReceipt>
+  
+</searchcriteria>

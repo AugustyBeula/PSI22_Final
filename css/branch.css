@@ -1,0 +1,157 @@
+/* ============================================================
+   Modern Branch Selection design (GN_Branch.aspx)
+   Matches the login redesign (css/login.css) for consistency.
+   ============================================================ */
+
+:root {
+  --br-accent: #2563eb;
+  --br-accent-2: #4f46e5;
+  --br-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+  --br-text: #1e293b;
+  --br-muted: #64748b;
+  --br-border: #e2e8f0;
+  --br-danger: #dc2626;
+  --br-font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+html, body { height: 100%; margin: 0; }
+body.br-body {
+  font-family: var(--br-font);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #0f172a;
+  background-image:
+    radial-gradient(900px circle at 12% 18%, rgba(79,70,229,.45), transparent 45%),
+    radial-gradient(800px circle at 88% 82%, rgba(37,99,235,.40), transparent 45%),
+    linear-gradient(160deg, #0b1220 0%, #131c33 60%, #0f172a 100%);
+}
+body.br-body form { width: 100%; display: flex; justify-content: center; }
+
+/* ── card ─────────────────────────────────────────────────── */
+.br-card {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(2, 6, 23, .55);
+}
+
+/* ── gradient header ──────────────────────────────────────── */
+.br-head {
+  position: relative;
+  padding: 38px 32px 30px;
+  text-align: center;
+  color: #fff;
+  background: var(--br-grad);
+  overflow: hidden;
+}
+.br-head::before,
+.br-head::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+}
+.br-head::before { width: 180px; height: 180px; top: -70px; right: -50px; }
+.br-head::after  { width: 130px; height: 130px; bottom: -55px; left: -35px; background: rgba(255,255,255,.08); }
+
+.br-logo {
+  position: relative; z-index: 1;
+  width: 70px; height: 70px;
+  border-radius: 16px;
+  padding: 9px;
+  object-fit: contain;
+}
+.br-head h1 {
+  position: relative; z-index: 1;
+  margin: 18px 0 4px;
+  font-size: 23px;
+  font-weight: 800;
+}
+.br-head p {
+  position: relative; z-index: 1;
+  margin: 0;
+  font-size: 13px;
+  opacity: .9;
+}
+
+/* ── body ─────────────────────────────────────────────────── */
+.br-inner { padding: 32px 32px 36px; }
+.br-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--br-text);
+  margin: 0 0 8px;
+  letter-spacing: .2px;
+}
+
+.br-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--br-border);
+  border-radius: 12px;
+  padding: 0 6px 0 14px;
+  background: #f8fafc;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.br-field:focus-within {
+  border-color: var(--br-accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
+}
+.br-field > i { color: var(--br-muted); font-size: 18px; flex: 0 0 auto; }
+.br-field select,
+.br-field select.txtbox {
+  flex: 1 1 auto;
+  border: none !important;
+  outline: none;
+  background: transparent !important;
+  height: 48px;
+  font-size: 15px;
+  font-family: var(--br-font);
+  color: var(--br-text);
+  box-shadow: none !important;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+}
+
+.br-btn {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  border: none;
+  border-radius: 12px;
+  height: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--br-font);
+  color: #fff;
+  background: var(--br-grad);
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, .35);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+.br-btn:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 14px 30px rgba(37,99,235,.45); }
+.br-btn:active { transform: translateY(0); }
+
+.br-err {
+  display: block;
+  color: var(--br-danger);
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+.br-err:not(:empty) {
+  background: rgba(220, 38, 38, .08);
+  border: 1px solid rgba(220, 38, 38, .25);
+  border-radius: 10px;
+  padding: 9px 12px;
+}

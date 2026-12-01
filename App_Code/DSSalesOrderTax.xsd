@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSSalesOrderTax" targetNamespace="http://tempuri.org/DSSalesOrderTax.xsd" xmlns:mstns="http://tempuri.org/DSSalesOrderTax.xsd" xmlns="http://tempuri.org/DSSalesOrderTax.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSSalesOrderTax" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="DSSalesOrderTax" msprop:Generator_UserDSName="DSSalesOrderTax">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SalesOrderTax" msprop:Generator_TableClassName="SalesOrderTaxDataTable" msprop:Generator_TableVarName="tableSalesOrderTax" msprop:Generator_TablePropName="SalesOrderTax" msprop:Generator_RowDeletingName="SalesOrderTaxRowDeleting" msprop:Generator_RowChangingName="SalesOrderTaxRowChanging" msprop:Generator_RowEvHandlerName="SalesOrderTaxRowChangeEventHandler" msprop:Generator_RowDeletedName="SalesOrderTaxRowDeleted" msprop:Generator_UserTableName="SalesOrderTax" msprop:Generator_RowChangedName="SalesOrderTaxRowChanged" msprop:Generator_RowEvArgName="SalesOrderTaxRowChangeEvent" msprop:Generator_RowClassName="SalesOrderTaxRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SaleOrderID" msprop:Generator_ColumnVarNameInTable="columnSaleOrderID" msprop:Generator_ColumnPropNameInRow="SaleOrderID" msprop:Generator_ColumnPropNameInTable="SaleOrderIDColumn" msprop:Generator_UserColumnName="SaleOrderID" type="xs:long" minOccurs="0" />
+              <xs:element name="TaxID" msprop:Generator_ColumnVarNameInTable="columnTaxID" msprop:Generator_ColumnPropNameInRow="TaxID" msprop:Generator_ColumnPropNameInTable="TaxIDColumn" msprop:Generator_UserColumnName="TaxID" type="xs:int" minOccurs="0" />
+              <xs:element name="Percent" msprop:Generator_ColumnVarNameInTable="columnPercent" msprop:Generator_ColumnPropNameInRow="Percent" msprop:Generator_ColumnPropNameInTable="PercentColumn" msprop:Generator_UserColumnName="Percent" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Tax" msprop:Generator_ColumnVarNameInTable="columnTax" msprop:Generator_ColumnPropNameInRow="Tax" msprop:Generator_ColumnPropNameInTable="TaxColumn" msprop:Generator_UserColumnName="Tax" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Value" msprop:Generator_ColumnVarNameInTable="columnValue" msprop:Generator_ColumnPropNameInRow="Value" msprop:Generator_ColumnPropNameInTable="ValueColumn" msprop:Generator_UserColumnName="Value" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" msprop:Generator_UserColumnName="Amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TaxTypeID" msprop:Generator_ColumnVarNameInTable="columnTaxTypeID" msprop:Generator_ColumnPropNameInRow="TaxTypeID" msprop:Generator_ColumnPropNameInTable="TaxTypeIDColumn" msprop:Generator_UserColumnName="TaxTypeID" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

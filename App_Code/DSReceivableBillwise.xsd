@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSReceivableBillwise" targetNamespace="http://tempuri.org/DSReceivableBillwise.xsd" xmlns:mstns="http://tempuri.org/DSReceivableBillwise.xsd" xmlns="http://tempuri.org/DSReceivableBillwise.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="Mehala_TestingConnectionString" IsAppSettingsProperty="true" Modifier="Assembly" Name="Mehala_TestingConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.Mehala_TestingConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSReceivableBillwise" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSReceivableBillwise" msprop:Generator_DataSetName="DSReceivableBillwise">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ReceivableBillwise" msprop:Generator_UserTableName="ReceivableBillwise" msprop:Generator_RowDeletedName="ReceivableBillwiseRowDeleted" msprop:Generator_RowChangedName="ReceivableBillwiseRowChanged" msprop:Generator_RowClassName="ReceivableBillwiseRow" msprop:Generator_RowChangingName="ReceivableBillwiseRowChanging" msprop:Generator_RowEvArgName="ReceivableBillwiseRowChangeEvent" msprop:Generator_RowEvHandlerName="ReceivableBillwiseRowChangeEventHandler" msprop:Generator_TableClassName="ReceivableBillwiseDataTable" msprop:Generator_TableVarName="tableReceivableBillwise" msprop:Generator_RowDeletingName="ReceivableBillwiseRowDeleting" msprop:Generator_TablePropName="ReceivableBillwise">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SNO" msprop:Generator_UserColumnName="SNO" msprop:Generator_ColumnPropNameInRow="SNO" msprop:Generator_ColumnVarNameInTable="columnSNO" msprop:Generator_ColumnPropNameInTable="SNOColumn" type="xs:int" />
+              <xs:element name="TType" msprop:Generator_UserColumnName="TType" msprop:Generator_ColumnPropNameInRow="TType" msprop:Generator_ColumnVarNameInTable="columnTType" msprop:Generator_ColumnPropNameInTable="TTypeColumn" type="xs:string" />
+              <xs:element name="CustomerName" msprop:Generator_UserColumnName="CustomerName" msprop:Generator_ColumnPropNameInRow="CustomerName" msprop:Generator_ColumnVarNameInTable="columnCustomerName" msprop:Generator_ColumnPropNameInTable="CustomerNameColumn" type="xs:string" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="VNo" msprop:Generator_UserColumnName="VNo" msprop:Generator_ColumnPropNameInRow="VNo" msprop:Generator_ColumnVarNameInTable="columnVNo" msprop:Generator_ColumnPropNameInTable="VNoColumn" type="xs:int" />
+              <xs:element name="VoucherID" msprop:Generator_UserColumnName="VoucherID" msprop:Generator_ColumnPropNameInRow="VoucherID" msprop:Generator_ColumnVarNameInTable="columnVoucherID" msprop:Generator_ColumnPropNameInTable="VoucherIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" />
+              <xs:element name="RcvdAmt" msprop:Generator_UserColumnName="RcvdAmt" msprop:Generator_ColumnPropNameInRow="RcvdAmt" msprop:Generator_ColumnVarNameInTable="columnRcvdAmt" msprop:Generator_ColumnPropNameInTable="RcvdAmtColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Balance" msprop:Generator_UserColumnName="Balance" msprop:Generator_ColumnPropNameInRow="Balance" msprop:Generator_ColumnVarNameInTable="columnBalance" msprop:Generator_ColumnPropNameInTable="BalanceColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="OpeningBal" msprop:Generator_UserColumnName="OpeningBal" msprop:Generator_ColumnVarNameInTable="columnOpeningBal" msprop:Generator_ColumnPropNameInRow="OpeningBal" msprop:Generator_ColumnPropNameInTable="OpeningBalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="InvBalTotal" msprop:Generator_UserColumnName="InvBalTotal" msprop:Generator_ColumnPropNameInRow="InvBalTotal" msprop:Generator_ColumnVarNameInTable="columnInvBalTotal" msprop:Generator_ColumnPropNameInTable="InvBalTotalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UnAdjTotal" msprop:Generator_UserColumnName="UnAdjTotal" msprop:Generator_ColumnPropNameInRow="UnAdjTotal" msprop:Generator_ColumnVarNameInTable="columnUnAdjTotal" msprop:Generator_ColumnPropNameInTable="UnAdjTotalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="NetBalance" msprop:Generator_UserColumnName="NetBalance" msprop:Generator_ColumnPropNameInRow="NetBalance" msprop:Generator_ColumnVarNameInTable="columnNetBalance" msprop:Generator_ColumnPropNameInTable="NetBalanceColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Year" msprop:Generator_UserColumnName="Year" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInTable="YearColumn" type="xs:unsignedLong" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

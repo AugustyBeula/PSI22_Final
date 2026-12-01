@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Ds_FA_ComparitiveProfitandLoss" targetNamespace="http://tempuri.org/Ds_FA_ComparitiveProfitandLoss.xsd" xmlns:mstns="http://tempuri.org/Ds_FA_ComparitiveProfitandLoss.xsd" xmlns="http://tempuri.org/Ds_FA_ComparitiveProfitandLoss.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Ds_FA_ComparitiveProfitandLoss" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="Ds_FA_ComparitiveProfitandLoss" msprop:Generator_DataSetName="Ds_FA_ComparitiveProfitandLoss">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="dtProfitnLoss_Compartive" msprop:Generator_UserTableName="dtProfitnLoss_Compartive" msprop:Generator_RowDeletedName="dtProfitnLoss_CompartiveRowDeleted" msprop:Generator_RowChangedName="dtProfitnLoss_CompartiveRowChanged" msprop:Generator_RowClassName="dtProfitnLoss_CompartiveRow" msprop:Generator_RowChangingName="dtProfitnLoss_CompartiveRowChanging" msprop:Generator_RowEvArgName="dtProfitnLoss_CompartiveRowChangeEvent" msprop:Generator_RowEvHandlerName="dtProfitnLoss_CompartiveRowChangeEventHandler" msprop:Generator_TableClassName="dtProfitnLoss_CompartiveDataTable" msprop:Generator_TableVarName="tabledtProfitnLoss_Compartive" msprop:Generator_RowDeletingName="dtProfitnLoss_CompartiveRowDeleting" msprop:Generator_TablePropName="dtProfitnLoss_Compartive">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Sno" msprop:Generator_UserColumnName="Sno" msprop:Generator_ColumnVarNameInTable="columnSno" msprop:Generator_ColumnPropNameInRow="Sno" msprop:Generator_ColumnPropNameInTable="SnoColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="FA_LedgerID" msdata:Caption="FA_LedgerID_L" msprop:Generator_UserColumnName="FA_LedgerID" msprop:Generator_ColumnVarNameInTable="columnFA_LedgerID" msprop:Generator_ColumnPropNameInRow="FA_LedgerID" msprop:Generator_ColumnPropNameInTable="FA_LedgerIDColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="LedgerName_Expenses" msdata:Caption="Liabilities" msprop:Generator_UserColumnName="LedgerName_Expenses" msprop:Generator_ColumnVarNameInTable="columnLedgerName_Expenses" msprop:Generator_ColumnPropNameInRow="LedgerName_Expenses" msprop:Generator_ColumnPropNameInTable="LedgerName_ExpensesColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount_Expenses" msdata:Caption="Amount_L" msprop:Generator_UserColumnName="Amount_Expenses" msprop:Generator_ColumnVarNameInTable="columnAmount_Expenses" msprop:Generator_ColumnPropNameInRow="Amount_Expenses" msprop:Generator_ColumnPropNameInTable="Amount_ExpensesColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Basic_FA_LedgerTypeID_Expenses" msdata:Caption="Basic_FA_LedgerTypeID_E" msprop:Generator_UserColumnName="Basic_FA_LedgerTypeID_Expenses" msprop:Generator_ColumnVarNameInTable="columnBasic_FA_LedgerTypeID_Expenses" msprop:Generator_ColumnPropNameInRow="Basic_FA_LedgerTypeID_Expenses" msprop:Generator_ColumnPropNameInTable="Basic_FA_LedgerTypeID_ExpensesColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="IsGroup_Expenses" msprop:Generator_UserColumnName="IsGroup_Expenses" msprop:Generator_ColumnVarNameInTable="columnIsGroup_Expenses" msprop:Generator_ColumnPropNameInRow="IsGroup_Expenses" msprop:Generator_ColumnPropNameInTable="IsGroup_ExpensesColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="Year" msprop:Generator_UserColumnName="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnPropNameInTable="YearColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="ComapnyID" msprop:Generator_UserColumnName="ComapnyID" msprop:Generator_ColumnPropNameInRow="ComapnyID" msprop:Generator_ColumnVarNameInTable="columnComapnyID" msprop:Generator_ColumnPropNameInTable="ComapnyIDColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="Sort" msprop:Generator_UserColumnName="Sort" msprop:Generator_ColumnVarNameInTable="columnSort" msprop:Generator_ColumnPropNameInRow="Sort" msprop:Generator_ColumnPropNameInTable="SortColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Heading" msprop:Generator_UserColumnName="Heading" msprop:Generator_ColumnVarNameInTable="columnHeading" msprop:Generator_ColumnPropNameInRow="Heading" msprop:Generator_ColumnPropNameInTable="HeadingColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SerialNo" msprop:Generator_UserColumnName="SerialNo" msprop:Generator_ColumnPropNameInRow="SerialNo" msprop:Generator_ColumnVarNameInTable="columnSerialNo" msprop:Generator_ColumnPropNameInTable="SerialNoColumn" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="dtPnLBr" msprop:Generator_UserTableName="dtPnLBr" msprop:Generator_RowDeletedName="dtPnLBrRowDeleted" msprop:Generator_RowChangedName="dtPnLBrRowChanged" msprop:Generator_RowClassName="dtPnLBrRow" msprop:Generator_RowChangingName="dtPnLBrRowChanging" msprop:Generator_RowEvArgName="dtPnLBrRowChangeEvent" msprop:Generator_RowEvHandlerName="dtPnLBrRowChangeEventHandler" msprop:Generator_TableClassName="dtPnLBrDataTable" msprop:Generator_TableVarName="tabledtPnLBr" msprop:Generator_RowDeletingName="dtPnLBrRowDeleting" msprop:Generator_TablePropName="dtPnLBr">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Sno" msprop:Generator_UserColumnName="Sno" msprop:Generator_ColumnVarNameInTable="columnSno" msprop:Generator_ColumnPropNameInRow="Sno" msprop:Generator_ColumnPropNameInTable="SnoColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="FA_LedgerID" msdata:Caption="FA_LedgerID_L" msprop:Generator_UserColumnName="FA_LedgerID" msprop:Generator_ColumnVarNameInTable="columnFA_LedgerID" msprop:Generator_ColumnPropNameInRow="FA_LedgerID" msprop:Generator_ColumnPropNameInTable="FA_LedgerIDColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="LedgerName" msdata:Caption="Liabilities" msprop:Generator_UserColumnName="LedgerName" msprop:Generator_ColumnVarNameInTable="columnLedgerName" msprop:Generator_ColumnPropNameInRow="LedgerName" msprop:Generator_ColumnPropNameInTable="LedgerNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount_Expenses" msdata:Caption="Amount_L" msprop:Generator_UserColumnName="Amount_Expenses" msprop:Generator_ColumnVarNameInTable="columnAmount_Expenses" msprop:Generator_ColumnPropNameInRow="Amount_Expenses" msprop:Generator_ColumnPropNameInTable="Amount_ExpensesColumn" type="xs:double" minOccurs="0" />
+              <xs:element name="Basic_FA_LedgerTypeID_Expenses" msdata:Caption="Basic_FA_LedgerTypeID_E" msprop:Generator_UserColumnName="Basic_FA_LedgerTypeID_Expenses" msprop:Generator_ColumnVarNameInTable="columnBasic_FA_LedgerTypeID_Expenses" msprop:Generator_ColumnPropNameInRow="Basic_FA_LedgerTypeID_Expenses" msprop:Generator_ColumnPropNameInTable="Basic_FA_LedgerTypeID_ExpensesColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="IsGroup_Expenses" msprop:Generator_UserColumnName="IsGroup_Expenses" msprop:Generator_ColumnVarNameInTable="columnIsGroup_Expenses" msprop:Generator_ColumnPropNameInRow="IsGroup_Expenses" msprop:Generator_ColumnPropNameInTable="IsGroup_ExpensesColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="Year" msprop:Generator_UserColumnName="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnPropNameInTable="YearColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="ComapnyID" msprop:Generator_UserColumnName="ComapnyID" msprop:Generator_ColumnVarNameInTable="columnComapnyID" msprop:Generator_ColumnPropNameInRow="ComapnyID" msprop:Generator_ColumnPropNameInTable="ComapnyIDColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="Sort" msprop:Generator_UserColumnName="Sort" msprop:Generator_ColumnVarNameInTable="columnSort" msprop:Generator_ColumnPropNameInRow="Sort" msprop:Generator_ColumnPropNameInTable="SortColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Heading" msprop:Generator_UserColumnName="Heading" msprop:Generator_ColumnVarNameInTable="columnHeading" msprop:Generator_ColumnPropNameInRow="Heading" msprop:Generator_ColumnPropNameInTable="HeadingColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SerialNo" msprop:Generator_UserColumnName="SerialNo" msprop:Generator_ColumnVarNameInTable="columnSerialNo" msprop:Generator_ColumnPropNameInRow="SerialNo" msprop:Generator_ColumnPropNameInTable="SerialNoColumn" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

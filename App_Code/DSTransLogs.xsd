@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSTransLogs" targetNamespace="http://tempuri.org/DSTransLogs.xsd" xmlns:mstns="http://tempuri.org/DSTransLogs.xsd" xmlns="http://tempuri.org/DSTransLogs.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSTransLogs" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSTransLogs" msprop:Generator_DataSetName="DSTransLogs">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="TransactionLog" msprop:Generator_UserTableName="TransactionLog" msprop:Generator_RowDeletedName="TransactionLogRowDeleted" msprop:Generator_RowChangedName="TransactionLogRowChanged" msprop:Generator_RowClassName="TransactionLogRow" msprop:Generator_RowChangingName="TransactionLogRowChanging" msprop:Generator_RowEvArgName="TransactionLogRowChangeEvent" msprop:Generator_RowEvHandlerName="TransactionLogRowChangeEventHandler" msprop:Generator_TableClassName="TransactionLogDataTable" msprop:Generator_TableVarName="tableTransactionLog" msprop:Generator_RowDeletingName="TransactionLogRowDeleting" msprop:Generator_TablePropName="TransactionLog">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TransactionLogID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="TransactionLogID" msprop:Generator_ColumnPropNameInRow="TransactionLogID" msprop:Generator_ColumnVarNameInTable="columnTransactionLogID" msprop:Generator_ColumnPropNameInTable="TransactionLogIDColumn" type="xs:long" />
+              <xs:element name="VNo" msdata:ReadOnly="true" msprop:Generator_UserColumnName="VNo" msprop:Generator_ColumnPropNameInRow="VNo" msprop:Generator_ColumnVarNameInTable="columnVNo" msprop:Generator_ColumnPropNameInTable="VNoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="DateTime" msprop:Generator_UserColumnName="DateTime" msprop:Generator_ColumnPropNameInRow="DateTime" msprop:Generator_ColumnVarNameInTable="columnDateTime" msprop:Generator_ColumnPropNameInTable="DateTimeColumn" type="xs:dateTime" />
+              <xs:element name="BranchName" msprop:Generator_UserColumnName="BranchName" msprop:Generator_ColumnPropNameInRow="BranchName" msprop:Generator_ColumnVarNameInTable="columnBranchName" msprop:Generator_ColumnPropNameInTable="BranchNameColumn" type="xs:string" />
+              <xs:element name="ExecutiveName" msprop:Generator_UserColumnName="ExecutiveName" msprop:Generator_ColumnPropNameInRow="ExecutiveName" msprop:Generator_ColumnVarNameInTable="columnExecutiveName" msprop:Generator_ColumnPropNameInTable="ExecutiveNameColumn" type="xs:string" />
+              <xs:element name="FormName" msprop:Generator_UserColumnName="FormName" msprop:Generator_ColumnPropNameInRow="FormName" msprop:Generator_ColumnVarNameInTable="columnFormName" msprop:Generator_ColumnPropNameInTable="FormNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Activity" msdata:ReadOnly="true" msprop:Generator_UserColumnName="Activity" msprop:Generator_ColumnPropNameInRow="Activity" msprop:Generator_ColumnVarNameInTable="columnActivity" msprop:Generator_ColumnPropNameInTable="ActivityColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

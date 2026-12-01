@@ -1,0 +1,1327 @@
+﻿Imports System.Web
+Imports System.Web.Services
+Imports System.Web.Services.Protocols
+Imports System.Data
+Imports System.IO
+Imports System.Net
+Imports Newtonsoft.Json
+Imports Newtonsoft.Json.Linq
+
+<WebService(Namespace:="http://tempuri.org/")> _
+<WebServiceBinding(ConformsTo:=WsiProfiles.BasicProfile1_1)> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+<System.Web.Script.Services.ScriptService()> _
+Public Class GSTR2BService
+    Inherits System.Web.Services.WebService
+    Dim dbac As New DBAccess.DBAccess
+    Dim ds As New DataSet
+    <WebMethod(EnableSession:=True)> _
+    Public Function getRequestOTP(ByVal strparam As String) As String
+
+        'Dim strparam As String
+        Dim arsql As New ArrayList()
+        Dim ArTblNm As New ArrayList()
+        Dim ArParam As New ArrayList()
+        Dim strEmailID As String = ""
+        Dim strIP As String = ""
+        Dim strClientID As String = ""
+        Dim strClientSecretID As String = ""
+        Dim strGSTUsername As String = ""
+        Dim strGSTIN As String = ""
+        Dim strStateCode As String = ""
+        Dim RtnPrd As String = ""
+
+        Try
+            RtnPrd = strparam
+            ds = dbac.fn_sp_DataSetTblNm("USP_S_50086_GSTR2BAPISettings", "", "API")
+
+            If Not ds Is Nothing Then
+                If ds.Tables("API").Rows.Count > 0 Then
+                    strEmailID = ds.Tables("API").Rows(0)("EMail")
+                    strIP = ds.Tables("API").Rows(0)("IPAddress")
+                    strClientID = ds.Tables("API").Rows(0)("ClientID")
+                    strClientSecretID = ds.Tables("API").Rows(0)("ClientSecret")
+                    strGSTUsername = ds.Tables("API").Rows(0)("GSTUsername")
+                    strGSTIN = ds.Tables("API").Rows(0)("GSTIN")
+                    strStateCode = ds.Tables("API").Rows(0)("StateCode")
+                    ''RtnPrd = ds.Tables("API").Rows(0)("RtnPrd")
+                End If
+            End If
+
+            Dim uriReqOtp As String = "https://api.mastergst.com/authentication/otprequest?email=" & strEmailID
+            Dim ourUriReqOtp As New Uri(uriReqOtp)
+            Dim requestOtp As WebRequest = WebRequest.Create(uriReqOtp)
+            Dim responseOtp As WebResponse
+            requestOtp.Method = "GET"
+
+            requestOtp.Headers.Add("gst_username", strGSTUsername)
+            requestOtp.Headers.Add("state_cd", strStateCode)
+            requestOtp.Headers.Add("ip_address", strIP)
+            requestOtp.Headers.Add("client_id", strClientID)
+            requestOtp.Headers.Add("client_secret", strClientSecretID)
+
+            responseOtp = requestOtp.GetResponse()
+            Dim readerOtp As New StreamReader(responseOtp.GetResponseStream())
+            Dim streamTextOtp As String = readerOtp.ReadToEnd()
+
+            Dim status_cdReqOtp = JsonConvert.DeserializeObject(Of ReqOTPStatusCode)(streamTextOtp)
+            'Dim rawJson = File.ReadAllText("D:\JSon\ReqOTP.txt")
+            'Dim status_cdReqOtp = JsonConvert.DeserializeObject(Of ReqOTPStatusCode)(rawJson)
+
+            If status_cdReqOtp.status_cd = "1" Then
+                Dim txn = JsonConvert.DeserializeObject(Of ReqOTPHeader)(streamTextOtp)
+                'Dim txn = JsonConvert.DeserializeObject(Of ReqOTPHeader)(rawJson)
+                Dim strtxn = txn.Header.txn
+                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 1 : GSTR2B rtnprd - " & RtnPrd & " Req OTP sent at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                Return "1" & ":" & strtxn
+            ElseIf status_cdReqOtp.status_cd = "0" Then
+                Dim message = JsonConvert.DeserializeObject(Of ReqOTPError)(streamTextOtp)
+                'Dim message = JsonConvert.DeserializeObject(Of ReqOTPError)(rawJson)
+                Dim strmessage = message.error.message
+                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 1 : GSTR2B rtnprd - " & RtnPrd & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                Return "0" & ":" & strmessage
+            Else
+                Return ""
+            End If
+
+        Catch ex As Exception
+            System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 1 : GSTR2B rtnprd - " & RtnPrd & ex.Message & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+        End Try
+
+    End Function
+
+    <WebMethod(EnableSession:=True)> _
+    Public Function getAuthToken(ByVal txn As String, ByVal OTP As String, ByVal RtnPrd As String) As String
+
+        'Dim strparam As String
+        Dim arsql As New ArrayList()
+        Dim ArTblNm As New ArrayList()
+        Dim ArParam As New ArrayList()
+        Dim strEmailID As String = ""
+        Dim strIP As String = ""
+        Dim strClientID As String = ""
+        Dim strClientSecretID As String = ""
+        Dim strGSTUsername As String = ""
+        Dim strGSTIN As String = ""
+        Dim strStateCode As String = ""
+        'Dim RtnPrd As String = ""
+
+        Try
+
+            ds = dbac.fn_sp_DataSetTblNm("USP_S_50086_GSTR2BAPISettings", "", "API")
+
+            If Not ds Is Nothing Then
+                If ds.Tables("API").Rows.Count > 0 Then
+                    strEmailID = ds.Tables("API").Rows(0)("EMail")
+                    strIP = ds.Tables("API").Rows(0)("IPAddress")
+                    strClientID = ds.Tables("API").Rows(0)("ClientID")
+                    strClientSecretID = ds.Tables("API").Rows(0)("ClientSecret")
+                    strGSTUsername = ds.Tables("API").Rows(0)("GSTUsername")
+                    strGSTIN = ds.Tables("API").Rows(0)("GSTIN")
+                    strStateCode = ds.Tables("API").Rows(0)("StateCode")
+                    'RtnPrd = ds.Tables("API").Rows(0)("RtnPrd")
+                End If
+            End If
+            
+
+            Dim uriAuthToken As String = "https://api.mastergst.com/authentication/authtoken?email=" & strEmailID & "&otp=" & OTP
+            Dim ourUri1AuthToken As New Uri(uriAuthToken)
+            Dim requestAuthToken As WebRequest = WebRequest.Create(uriAuthToken)
+            Dim responseAuthToken As WebResponse
+            requestAuthToken.Method = "GET"
+
+            requestAuthToken.Headers.Add("gst_username", strGSTUsername)
+            requestAuthToken.Headers.Add("state_cd", strStateCode)
+            requestAuthToken.Headers.Add("ip_address", strIP)
+            requestAuthToken.Headers.Add("txn", txn)
+            requestAuthToken.Headers.Add("client_id", strClientID)
+            requestAuthToken.Headers.Add("client_secret", strClientSecretID)
+
+            responseAuthToken = requestAuthToken.GetResponse()
+            Dim readerAuthToken As New StreamReader(responseAuthToken.GetResponseStream())
+            Dim streamTextAuthToken As String = readerAuthToken.ReadToEnd()
+
+            Dim status_cdAuthToken = JsonConvert.DeserializeObject(Of AuthTokenStatusCode)(streamTextAuthToken)
+
+            'Dim rawJson = File.ReadAllText("D:\JSon\ReqOTP.txt")
+            'Dim status_cdAuthToken = JsonConvert.DeserializeObject(Of AuthTokenStatusCode)(rawJson)
+
+            If status_cdAuthToken.status_cd = "1" Then
+                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 2 : GSTR2B - Authondication suceeds at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                Dim uriAuthTokenGSTR2B As String = "https://api.mastergst.com/gstr2b/all?gstin=" & strGSTIN & "&rtnprd=" & RtnPrd & "&email=" & strEmailID
+                Dim ourUri1GSTR2B As New Uri(uriAuthTokenGSTR2B)
+                Dim requestGSTR2B As WebRequest = WebRequest.Create(uriAuthTokenGSTR2B)
+                Dim responseGSTR2B As WebResponse
+                requestGSTR2B.Method = "GET"
+
+                requestGSTR2B.Headers.Add("gst_username", strGSTUsername)
+                requestGSTR2B.Headers.Add("state_cd", strStateCode)
+                requestGSTR2B.Headers.Add("ip_address", strIP)
+                requestGSTR2B.Headers.Add("txn", txn)
+                requestGSTR2B.Headers.Add("client_id", strClientID)
+                requestGSTR2B.Headers.Add("client_secret", strClientSecretID)
+
+                responseGSTR2B = requestGSTR2B.GetResponse()
+                Dim readerGSTR2B As New StreamReader(responseGSTR2B.GetResponseStream())
+                Dim streamTextGSTR2B As String = readerGSTR2B.ReadToEnd()
+
+                Dim GSTNum As String
+                Dim Tradenm As String
+                Dim Supfildt As String
+                Dim Supprd As String
+                Dim InvNum As String
+                Dim InvType As String
+                Dim NoteType As String
+                Dim InvDate As String
+                Dim InvValue As String
+                Dim PlaceOfSupply As String
+                Dim SuppAttrev As String
+                Dim Itcavl As String
+                Dim Rsn As String
+                Dim diffprcnt As Decimal
+                Dim ItemNum As Integer
+                Dim RatePer As Decimal
+                Dim TaxableValue As Double
+                Dim IGST As Double
+                Dim CGST As Double
+                Dim SGST As Double
+                Dim Cess As Double
+                Dim SourceType As String
+                Dim IRN As String
+                Dim IRNDate As String
+                Dim STRDATA As String = ""
+                Dim B2BID As Integer = 0
+                Dim strResult As String
+                Dim CDNRID As Integer = 0
+
+                dbac.OpenDatabase()
+                dbac.BeginDBTransaction()
+
+                Dim status_cd = JsonConvert.DeserializeObject(Of GSTR2BStatusCode)(streamTextGSTR2B)
+                'Dim rawJson1 = File.ReadAllText("D:\JSon\GSTR2B.txt")
+                'Dim status_cd = JsonConvert.DeserializeObject(Of GSTR2BStatusCode)(rawJson1)
+
+                Dim status_desc = JsonConvert.DeserializeObject(Of GSTR2BStatusDesc)(streamTextGSTR2B)
+                'Dim status_desc = JsonConvert.DeserializeObject(Of GSTR2BStatusDesc)(rawJson1)
+
+                If status_cd.status_cd = "1" Then
+                    Dim GSTR2B = JsonConvert.DeserializeObject(Of B2BDetails)(streamTextGSTR2B)
+                    'Dim GSTR2B = JsonConvert.DeserializeObject(Of B2BDetails)(rawJson1)
+                    Dim B2BDet = GSTR2B.data.data.docdata.b2b
+
+                    If Not B2BDet Is Nothing Then
+                        If B2BDet.Length > 0 Then
+                            For inti As Integer = 0 To B2BDet.Length - 1
+                                GSTNum = B2BDet(inti).ctin
+                                Tradenm = B2BDet(inti).trdnm
+                                Supfildt = B2BDet(inti).supfildt
+                                Supprd = B2BDet(inti).supprd
+
+                                STRDATA = dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                STRDATA &= dbac.fn_concat("DocDataType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "B2B", 1)
+                                STRDATA &= dbac.fn_concat("GSTIN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, GSTNum, 1)
+                                STRDATA &= dbac.fn_concat("TradeLegalName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Tradenm, 1)
+                                STRDATA &= dbac.fn_concat("GSTRFilingRtnPrd", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Supprd, 1)
+                                Dim SupfilDat() As String
+                                Dim StrSupfildt As String
+                                SupfilDat = Supfildt.Split("-")
+                                StrSupfildt = SupfilDat(0) + "-" + MonthName(SupfilDat(1)) + "-" + SupfilDat(2)
+                                STRDATA &= dbac.fn_concat("GSTRFilingDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrSupfildt, 0)
+                                B2BID = dbac.fn_sp_ExecuteScalar("USP_50010_I_tmGSTR2bDetails", STRDATA)
+                                'B2BID = 1
+                                If B2BID > 0 Then
+                                    If Not B2BDet(inti).inv Is Nothing Then
+                                        For intj As Integer = 0 To B2BDet(inti).inv.Length - 1
+                                            If Not B2BDet(inti).inv(intj).inum Is Nothing And Not B2BDet(inti).inv(intj).typ Is Nothing And Not B2BDet(inti).inv(intj).dt Is Nothing And Not B2BDet(inti).inv(intj).val Is Nothing And Not B2BDet(inti).inv(intj).pos Is Nothing And Not B2BDet(inti).inv(intj).rev Is Nothing And Not B2BDet(inti).inv(intj).itcavl Is Nothing And Not B2BDet(inti).inv(intj).rsn Is Nothing And Not B2BDet(inti).inv(intj).txval Is Nothing And Not B2BDet(inti).inv(intj).igst Is Nothing And Not B2BDet(inti).inv(intj).cgst Is Nothing And Not B2BDet(inti).inv(intj).sgst Is Nothing And Not B2BDet(inti).inv(intj).cess Is Nothing Then
+                                                InvNum = B2BDet(inti).inv(intj).inum
+                                                InvType = B2BDet(inti).inv(intj).typ
+                                                InvDate = B2BDet(inti).inv(intj).dt
+                                                InvValue = B2BDet(inti).inv(intj).val
+                                                PlaceOfSupply = B2BDet(inti).inv(intj).pos
+                                                SuppAttrev = B2BDet(inti).inv(intj).rev
+                                                Itcavl = B2BDet(inti).inv(intj).itcavl
+                                                Rsn = B2BDet(inti).inv(intj).rsn
+                                                diffprcnt = B2BDet(inti).inv(intj).diffprcnt
+                                                SourceType = B2BDet(inti).inv(intj).srctyp
+                                                IRN = B2BDet(inti).inv(intj).irn
+                                                IRNDate = B2BDet(inti).inv(intj).irngendate
+
+                                                'ItemNum = B2BDet(inti).inv(intj).items(intk).num
+                                                'RatePer = B2BDet(inti).inv(intj).items(intk).rt
+                                                TaxableValue = B2BDet(inti).inv(intj).txval
+                                                IGST = B2BDet(inti).inv(intj).igst
+                                                CGST = B2BDet(inti).inv(intj).cgst
+                                                SGST = B2BDet(inti).inv(intj).sgst
+                                                Cess = B2BDet(inti).inv(intj).cess
+
+                                                If IGST > 0 Then
+                                                    RatePer = Math.Round(((IGST / TaxableValue) * 100), 0, MidpointRounding.AwayFromZero)
+                                                ElseIf CGST > 0 Then
+                                                    RatePer = Math.Round(((CGST * 2 / TaxableValue) * 100), 0, MidpointRounding.AwayFromZero)
+                                                End If
+
+                                                STRDATA = dbac.fn_concat("GSTR2BDetID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                                STRDATA &= dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, B2BID, 1)
+                                                STRDATA &= dbac.fn_concat("InvoiceNumber", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvNum, 1)
+                                                STRDATA &= dbac.fn_concat("Type", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvType, 1)
+                                                STRDATA &= dbac.fn_concat("NoteType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Dim InvDat() As String
+                                                Dim StrInvDate As String
+                                                InvDat = InvDate.Split("-")
+                                                StrInvDate = InvDat(0) + "-" + MonthName(InvDat(1)) + "-" + InvDat(2)
+                                                STRDATA &= dbac.fn_concat("InvoiceDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrInvDate, 1)
+                                                STRDATA &= dbac.fn_concat("InvoiceValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, InvValue, 1)
+                                                STRDATA &= dbac.fn_concat("PlaceOfSupply", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, PlaceOfSupply, 1)
+                                                STRDATA &= dbac.fn_concat("SupplyAttRevCharge", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SuppAttrev, 1)
+                                                STRDATA &= dbac.fn_concat("ItemNum", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 0, 1)
+                                                STRDATA &= dbac.fn_concat("RatePer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, RatePer, 1)
+                                                STRDATA &= dbac.fn_concat("TaxableValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, TaxableValue, 1)
+                                                STRDATA &= dbac.fn_concat("IGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, IGST, 1)
+                                                STRDATA &= dbac.fn_concat("CGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, CGST, 1)
+                                                STRDATA &= dbac.fn_concat("SGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, SGST, 1)
+                                                STRDATA &= dbac.fn_concat("CESS", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Cess, 1)
+
+                                                STRDATA &= dbac.fn_concat("ITCAvailability", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Itcavl, 1)
+                                                STRDATA &= dbac.fn_concat("Reason", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Rsn, 1)
+                                                STRDATA &= dbac.fn_concat("DiffPer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, diffprcnt, 1)
+                                                If SourceType Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Else
+                                                    STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SourceType, 1)
+                                                End If
+                                                If IRN Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Else
+                                                    STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, IRN, 1)
+                                                End If
+                                                If IRNDate Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, "", 0)
+                                                Else
+                                                    Dim IRNDat() As String
+                                                    Dim StrIRNdt As String
+                                                    IRNDat = IRNDate.Split("-")
+                                                    StrIRNdt = IRNDat(0) + "-" + MonthName(IRNDat(1)) + "-" + IRNDat(2)
+                                                    STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrIRNdt, 0)
+                                                End If
+
+                                                strResult = dbac.fn_sp_ExecuteScalar("USP_50010_I_txGSTR2bDetails", STRDATA)
+                                            Else
+                                                dbac.RollbackDBTransaction()
+                                                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                                                Return "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+                                            End If
+                                        Next
+                                    Else
+                                        dbac.RollbackDBTransaction()
+                                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                                        Return "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+                                    End If
+                                End If
+                            Next
+                        End If
+                    End If
+
+                    Dim CDNRDet = GSTR2B.data.data.docdata.cdnr
+
+                    If Not CDNRDet Is Nothing Then
+                        If CDNRDet.Length > 0 Then
+                            For inti As Integer = 0 To CDNRDet.Length - 1
+                                GSTNum = CDNRDet(inti).ctin
+                                Tradenm = CDNRDet(inti).trdnm
+                                Supfildt = CDNRDet(inti).supfildt
+                                Supprd = CDNRDet(inti).supprd
+
+                                STRDATA = dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                STRDATA &= dbac.fn_concat("DocDataType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "B2B-CDNR", 1)
+                                STRDATA &= dbac.fn_concat("GSTIN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, GSTNum, 1)
+                                STRDATA &= dbac.fn_concat("TradeLegalName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Tradenm, 1)
+                                STRDATA &= dbac.fn_concat("GSTRFilingRtnPrd", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Supprd, 1)
+                                Dim SupfilDat() As String
+                                Dim StrSupfildt As String
+                                SupfilDat = Supfildt.Split("-")
+                                StrSupfildt = SupfilDat(0) + "-" + MonthName(SupfilDat(1)) + "-" + SupfilDat(2)
+                                STRDATA &= dbac.fn_concat("GSTRFilingDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrSupfildt, 0)
+                                CDNRID = dbac.fn_sp_ExecuteScalar("USP_50010_I_tmGSTR2bDetails", STRDATA)
+                                'CDNRID = 1
+                                If CDNRID > 0 Then
+                                    If Not CDNRDet(inti).nt Is Nothing Then
+                                        For intj As Integer = 0 To CDNRDet(inti).nt.Length - 1
+
+                                            InvNum = CDNRDet(inti).nt(intj).ntnum
+                                            InvType = CDNRDet(inti).nt(intj).suptyp
+                                            NoteType = CDNRDet(inti).nt(intj).typ
+                                            InvDate = CDNRDet(inti).nt(intj).dt
+                                            InvValue = CDNRDet(inti).nt(intj).val
+                                            PlaceOfSupply = CDNRDet(inti).nt(intj).pos
+                                            SourceType = CDNRDet(inti).nt(intj).srctyp
+                                            IRN = CDNRDet(inti).nt(intj).irn
+                                            IRNDate = CDNRDet(inti).nt(intj).irngendate
+
+                                            'RatePer = CDNRDet(inti).nt(intj).items(intk).rt
+                                            TaxableValue = CDNRDet(inti).nt(intj).txval
+                                            IGST = CDNRDet(inti).nt(intj).igst
+                                            CGST = CDNRDet(inti).nt(intj).cgst
+                                            SGST = CDNRDet(inti).nt(intj).sgst
+                                            Cess = CDNRDet(inti).nt(intj).cess
+
+                                            If IGST > 0 Then
+                                                RatePer = Math.Round(((IGST / TaxableValue) * 100), 0, MidpointRounding.AwayFromZero)
+                                            ElseIf CGST > 0 Then
+                                                RatePer = Math.Round(((CGST * 2 / TaxableValue) * 100), 0, MidpointRounding.AwayFromZero)
+                                            End If
+
+                                            STRDATA = dbac.fn_concat("GSTR2BDetID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                            STRDATA &= dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, CDNRID, 1)
+                                            STRDATA &= dbac.fn_concat("InvoiceNumber", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvNum, 1)
+                                            STRDATA &= dbac.fn_concat("Type", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvType, 1)
+                                            STRDATA &= dbac.fn_concat("NoteType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, NoteType, 1)
+                                            Dim InvDat() As String
+                                            Dim StrInvDate As String
+                                            InvDat = InvDate.Split("-")
+                                            StrInvDate = InvDat(0) + "-" + MonthName(InvDat(1)) + "-" + InvDat(2)
+                                            STRDATA &= dbac.fn_concat("InvoiceDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrInvDate, 1)
+                                            STRDATA &= dbac.fn_concat("InvoiceValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, InvValue, 1)
+                                            STRDATA &= dbac.fn_concat("PlaceOfSupply", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, PlaceOfSupply, 1)
+                                            STRDATA &= dbac.fn_concat("SupplyAttRevCharge", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SuppAttrev, 1)
+                                            STRDATA &= dbac.fn_concat("ItemNum", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ItemNum, 1)
+                                            STRDATA &= dbac.fn_concat("RatePer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, RatePer, 1)
+                                            STRDATA &= dbac.fn_concat("TaxableValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, TaxableValue, 1)
+                                            STRDATA &= dbac.fn_concat("IGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, IGST, 1)
+                                            STRDATA &= dbac.fn_concat("CGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, CGST, 1)
+                                            STRDATA &= dbac.fn_concat("SGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, SGST, 1)
+                                            STRDATA &= dbac.fn_concat("CESS", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Cess, 1)
+
+                                            STRDATA &= dbac.fn_concat("ITCAvailability", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Itcavl, 1)
+                                            STRDATA &= dbac.fn_concat("Reason", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Rsn, 1)
+                                            STRDATA &= dbac.fn_concat("DiffPer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, diffprcnt, 1)
+                                            If SourceType Is Nothing Then
+                                                STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                            Else
+                                                STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SourceType, 1)
+                                            End If
+                                            If IRN Is Nothing Then
+                                                STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                            Else
+                                                STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, IRN, 1)
+                                            End If
+                                            If IRNDate Is Nothing Then
+                                                STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, "", 0)
+                                            Else
+                                                Dim IRNDat() As String
+                                                Dim StrIRNdt As String
+                                                IRNDat = IRNDate.Split("-")
+                                                StrIRNdt = IRNDat(0) + "-" + MonthName(IRNDat(1)) + "-" + IRNDat(2)
+                                                STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrIRNdt, 0)
+                                            End If
+
+                                            strResult = dbac.fn_sp_ExecuteScalar("USP_50010_I_txGSTR2bDetails", STRDATA)
+                                        Next
+                                    Else
+                                        dbac.RollbackDBTransaction()
+                                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                                        Return "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+                                    End If
+                                End If
+                            Next
+                        End If
+                    End If
+
+                    If B2BID > 0 Or CDNRID > 0 Then
+                        dbac.CommitDBTransaction()
+                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & status_desc.status_desc & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                        Return "1"
+                    Else
+                        dbac.RollbackDBTransaction()
+                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & status_desc.status_desc & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                        Return status_desc.status_desc
+                    End If
+                ElseIf status_cd.status_cd = "0" Then
+                    dbac.RollbackDBTransaction()
+                    Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(streamTextGSTR2B)
+                    'Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(rawJson1)
+                    If Not message Is Nothing Then
+                        Dim strmessage = message.error.message
+                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                        Return strmessage
+                    End If
+                End If
+            ElseIf status_cdAuthToken.status_cd = "0" Then
+                dbac.RollbackDBTransaction()
+                Dim message = JsonConvert.DeserializeObject(Of AuthTokenError)(streamTextAuthToken)
+                'Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(rawJson)
+                If Not message Is Nothing Then
+                    Dim strmessage = message.error.message
+                    System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                    Return strmessage
+                End If
+            Else
+                Return ""
+            End If
+
+        Catch ex As Exception
+            dbac.RollbackDBTransaction()
+            System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), ex.Message & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+            Return ex.Message
+        End Try
+
+    End Function
+
+    <WebMethod(EnableSession:=True)> _
+    Public Function getAuthTokenOld(ByVal txn As String, ByVal OTP As String, ByVal RtnPrd As String) As String
+
+        'Dim strparam As String
+        Dim arsql As New ArrayList()
+        Dim ArTblNm As New ArrayList()
+        Dim ArParam As New ArrayList()
+        Dim strEmailID As String = ""
+        Dim strIP As String = ""
+        Dim strClientID As String = ""
+        Dim strClientSecretID As String = ""
+        Dim strGSTUsername As String = ""
+        Dim strGSTIN As String = ""
+        Dim strStateCode As String = ""
+        'Dim RtnPrd As String = ""
+
+        Try
+
+            ds = dbac.fn_sp_DataSetTblNm("USP_S_50086_GSTR2BAPISettings", "", "API")
+
+            If Not ds Is Nothing Then
+                If ds.Tables("API").Rows.Count > 0 Then
+                    strEmailID = ds.Tables("API").Rows(0)("EMail")
+                    strIP = ds.Tables("API").Rows(0)("IPAddress")
+                    strClientID = ds.Tables("API").Rows(0)("ClientID")
+                    strClientSecretID = ds.Tables("API").Rows(0)("ClientSecret")
+                    strGSTUsername = ds.Tables("API").Rows(0)("GSTUsername")
+                    strGSTIN = ds.Tables("API").Rows(0)("GSTIN")
+                    strStateCode = ds.Tables("API").Rows(0)("StateCode")
+                    'RtnPrd = ds.Tables("API").Rows(0)("RtnPrd")
+                End If
+            End If
+
+            Dim uriAuthToken As String = "https://api.mastergst.com/authentication/authtoken?email=" & strEmailID & "&otp=" & OTP
+            Dim ourUri1AuthToken As New Uri(uriAuthToken)
+            Dim requestAuthToken As WebRequest = WebRequest.Create(uriAuthToken)
+            Dim responseAuthToken As WebResponse
+            requestAuthToken.Method = "GET"
+
+            requestAuthToken.Headers.Add("gst_username", strGSTUsername)
+            requestAuthToken.Headers.Add("state_cd", strStateCode)
+            requestAuthToken.Headers.Add("ip_address", strIP)
+            requestAuthToken.Headers.Add("txn", txn)
+            requestAuthToken.Headers.Add("client_id", strClientID)
+            requestAuthToken.Headers.Add("client_secret", strClientSecretID)
+
+            responseAuthToken = requestAuthToken.GetResponse()
+            Dim readerAuthToken As New StreamReader(responseAuthToken.GetResponseStream())
+            Dim streamTextAuthToken As String = readerAuthToken.ReadToEnd()
+
+            Dim status_cdAuthToken = JsonConvert.DeserializeObject(Of AuthTokenStatusCode)(streamTextAuthToken)
+
+            'Dim rawJson = File.ReadAllText("D:\JSon\ReqOTP.txt")
+            'Dim status_cdAuthToken = JsonConvert.DeserializeObject(Of AuthTokenStatusCode)(rawJson)
+
+            If status_cdAuthToken.status_cd = "1" Then
+                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 2 : GSTR2B - Authondication suceeds at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                Dim uriAuthTokenGSTR2B As String = "https://api.mastergst.com/gstr2b/all?gstin=" & strGSTIN & "&rtnprd=" & RtnPrd & "&email=" & strEmailID
+                Dim ourUri1GSTR2B As New Uri(uriAuthTokenGSTR2B)
+                Dim requestGSTR2B As WebRequest = WebRequest.Create(uriAuthTokenGSTR2B)
+                Dim responseGSTR2B As WebResponse
+                requestGSTR2B.Method = "GET"
+
+                requestGSTR2B.Headers.Add("gst_username", strGSTUsername)
+                requestGSTR2B.Headers.Add("state_cd", strStateCode)
+                requestGSTR2B.Headers.Add("ip_address", strIP)
+                requestGSTR2B.Headers.Add("txn", txn)
+                requestGSTR2B.Headers.Add("client_id", strClientID)
+                requestGSTR2B.Headers.Add("client_secret", strClientSecretID)
+
+                responseGSTR2B = requestGSTR2B.GetResponse()
+                Dim readerGSTR2B As New StreamReader(responseGSTR2B.GetResponseStream())
+                Dim streamTextGSTR2B As String = readerGSTR2B.ReadToEnd()
+
+                Dim GSTNum As String
+                Dim Tradenm As String
+                Dim Supfildt As String
+                Dim Supprd As String
+                Dim InvNum As String
+                Dim InvType As String
+                Dim NoteType As String
+                Dim InvDate As String
+                Dim InvValue As String
+                Dim PlaceOfSupply As String
+                Dim SuppAttrev As String
+                Dim Itcavl As String
+                Dim Rsn As String
+                Dim diffprcnt As Decimal
+                Dim ItemNum As Integer
+                Dim RatePer As Decimal
+                Dim TaxableValue As Double
+                Dim IGST As Double
+                Dim CGST As Double
+                Dim SGST As Double
+                Dim Cess As Double
+                Dim SourceType As String
+                Dim IRN As String
+                Dim IRNDate As String
+                Dim STRDATA As String = ""
+                Dim B2BID As Integer = 0
+                Dim strResult As String
+                Dim CDNRID As Integer = 0
+
+                dbac.OpenDatabase()
+                dbac.BeginDBTransaction()
+
+                Dim status_cd = JsonConvert.DeserializeObject(Of GSTR2BStatusCode)(streamTextGSTR2B)
+                'Dim rawJson1 = File.ReadAllText("D:\JSon\GSTR2B.txt")
+                'Dim status_cd = JsonConvert.DeserializeObject(Of GSTR2BStatusCode)(rawJson1)
+
+                Dim status_desc = JsonConvert.DeserializeObject(Of GSTR2BStatusDesc)(streamTextGSTR2B)
+                'Dim status_desc = JsonConvert.DeserializeObject(Of GSTR2BStatusDesc)(rawJson1)
+
+                If status_cd.status_cd = "1" Then
+                    Dim GSTR2B = JsonConvert.DeserializeObject(Of B2BDetails)(streamTextGSTR2B)
+                    'Dim GSTR2B = JsonConvert.DeserializeObject(Of B2BDetails)(rawJson1)
+                    Dim B2BDet = GSTR2B.data.data.docdata.b2b
+
+                    If Not B2BDet Is Nothing Then
+                        If B2BDet.Length > 0 Then
+                            For inti As Integer = 0 To B2BDet.Length - 1
+                                GSTNum = B2BDet(inti).ctin
+                                Tradenm = B2BDet(inti).trdnm
+                                Supfildt = B2BDet(inti).supfildt
+                                Supprd = B2BDet(inti).supprd
+
+                                STRDATA = dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                STRDATA &= dbac.fn_concat("DocDataType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "B2B", 1)
+                                STRDATA &= dbac.fn_concat("GSTIN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, GSTNum, 1)
+                                STRDATA &= dbac.fn_concat("TradeLegalName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Tradenm, 1)
+                                STRDATA &= dbac.fn_concat("GSTRFilingRtnPrd", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Supprd, 1)
+                                Dim SupfilDat() As String
+                                Dim StrSupfildt As String
+                                SupfilDat = Supfildt.Split("-")
+                                StrSupfildt = SupfilDat(0) + "-" + MonthName(SupfilDat(1)) + "-" + SupfilDat(2)
+                                STRDATA &= dbac.fn_concat("GSTRFilingDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrSupfildt, 0)
+                                B2BID = dbac.fn_sp_ExecuteScalar("USP_50010_I_tmGSTR2bDetails", STRDATA)
+                                'B2BID = 1
+                                If B2BID > 0 Then
+                                    For intj As Integer = 0 To B2BDet(inti).inv.Length - 1
+                                        InvNum = B2BDet(inti).inv(intj).inum
+                                        InvType = B2BDet(inti).inv(intj).typ
+                                        InvDate = B2BDet(inti).inv(intj).dt
+                                        InvValue = B2BDet(inti).inv(intj).val
+                                        PlaceOfSupply = B2BDet(inti).inv(intj).pos
+                                        SuppAttrev = B2BDet(inti).inv(intj).rev
+                                        Itcavl = B2BDet(inti).inv(intj).itcavl
+                                        Rsn = B2BDet(inti).inv(intj).rsn
+                                        diffprcnt = B2BDet(inti).inv(intj).diffprcnt
+                                        SourceType = B2BDet(inti).inv(intj).srctyp
+                                        IRN = B2BDet(inti).inv(intj).irn
+                                        IRNDate = B2BDet(inti).inv(intj).irngendate
+                                        If Not B2BDet(inti).inv(intj).items Is Nothing Then
+                                            For intk As Integer = 0 To B2BDet(inti).inv(intj).items.Length - 1
+                                                ItemNum = B2BDet(inti).inv(intj).items(intk).num
+                                                RatePer = B2BDet(inti).inv(intj).items(intk).rt
+                                                TaxableValue = B2BDet(inti).inv(intj).items(intk).txval
+                                                IGST = B2BDet(inti).inv(intj).items(intk).igst
+                                                CGST = B2BDet(inti).inv(intj).items(intk).cgst
+                                                SGST = B2BDet(inti).inv(intj).items(intk).sgst
+                                                Cess = B2BDet(inti).inv(intj).items(intk).cess
+
+                                                STRDATA = dbac.fn_concat("GSTR2BDetID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                                STRDATA &= dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, B2BID, 1)
+                                                STRDATA &= dbac.fn_concat("InvoiceNumber", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvNum, 1)
+                                                STRDATA &= dbac.fn_concat("Type", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvType, 1)
+                                                STRDATA &= dbac.fn_concat("NoteType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Dim InvDat() As String
+                                                Dim StrInvDate As String
+                                                InvDat = InvDate.Split("-")
+                                                StrInvDate = InvDat(0) + "-" + MonthName(InvDat(1)) + "-" + InvDat(2)
+                                                STRDATA &= dbac.fn_concat("InvoiceDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrInvDate, 1)
+                                                STRDATA &= dbac.fn_concat("InvoiceValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, InvValue, 1)
+                                                STRDATA &= dbac.fn_concat("PlaceOfSupply", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, PlaceOfSupply, 1)
+                                                STRDATA &= dbac.fn_concat("SupplyAttRevCharge", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SuppAttrev, 1)
+                                                STRDATA &= dbac.fn_concat("ItemNum", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ItemNum, 1)
+                                                STRDATA &= dbac.fn_concat("RatePer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, RatePer, 1)
+                                                STRDATA &= dbac.fn_concat("TaxableValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, TaxableValue, 1)
+                                                STRDATA &= dbac.fn_concat("IGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, IGST, 1)
+                                                STRDATA &= dbac.fn_concat("CGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, CGST, 1)
+                                                STRDATA &= dbac.fn_concat("SGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, SGST, 1)
+                                                STRDATA &= dbac.fn_concat("CESS", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Cess, 1)
+
+                                                STRDATA &= dbac.fn_concat("ITCAvailability", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Itcavl, 1)
+                                                STRDATA &= dbac.fn_concat("Reason", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Rsn, 1)
+                                                STRDATA &= dbac.fn_concat("DiffPer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, diffprcnt, 1)
+                                                If SourceType Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Else
+                                                    STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SourceType, 1)
+                                                End If
+                                                If IRN Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Else
+                                                    STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, IRN, 1)
+                                                End If
+                                                If IRNDate Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, "", 0)
+                                                Else
+                                                    Dim IRNDat() As String
+                                                    Dim StrIRNdt As String
+                                                    IRNDat = IRNDate.Split("-")
+                                                    StrIRNdt = IRNDat(0) + "-" + MonthName(IRNDat(1)) + "-" + IRNDat(2)
+                                                    STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrIRNdt, 0)
+                                                End If
+
+                                                strResult = dbac.fn_sp_ExecuteScalar("USP_50010_I_txGSTR2bDetails", STRDATA)
+                                            Next
+                                        Else
+                                            dbac.RollbackDBTransaction()
+                                            System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                                            Return "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+                                        End If
+                                    Next
+                                End If
+                            Next
+                        End If
+                    End If
+
+                    Dim CDNRDet = GSTR2B.data.data.docdata.cdnr
+
+                    If Not CDNRDet Is Nothing Then
+                        If CDNRDet.Length > 0 Then
+                            For inti As Integer = 0 To CDNRDet.Length - 1
+                                GSTNum = CDNRDet(inti).ctin
+                                Tradenm = CDNRDet(inti).trdnm
+                                Supfildt = CDNRDet(inti).supfildt
+                                Supprd = CDNRDet(inti).supprd
+
+                                STRDATA = dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                STRDATA &= dbac.fn_concat("DocDataType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "B2B-CDNR", 1)
+                                STRDATA &= dbac.fn_concat("GSTIN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, GSTNum, 1)
+                                STRDATA &= dbac.fn_concat("TradeLegalName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Tradenm, 1)
+                                STRDATA &= dbac.fn_concat("GSTRFilingRtnPrd", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Supprd, 1)
+                                Dim SupfilDat() As String
+                                Dim StrSupfildt As String
+                                SupfilDat = Supfildt.Split("-")
+                                StrSupfildt = SupfilDat(0) + "-" + MonthName(SupfilDat(1)) + "-" + SupfilDat(2)
+                                STRDATA &= dbac.fn_concat("GSTRFilingDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrSupfildt, 0)
+                                CDNRID = dbac.fn_sp_ExecuteScalar("USP_50010_I_tmGSTR2bDetails", STRDATA)
+                                'CDNRID = 1
+                                If CDNRID > 0 Then
+                                    For intj As Integer = 0 To CDNRDet(inti).nt.Length - 1
+                                        InvNum = CDNRDet(inti).nt(intj).ntnum
+                                        InvType = CDNRDet(inti).nt(intj).suptyp
+                                        NoteType = CDNRDet(inti).nt(intj).typ
+                                        InvDate = CDNRDet(inti).nt(intj).dt
+                                        InvValue = CDNRDet(inti).nt(intj).val
+                                        PlaceOfSupply = CDNRDet(inti).nt(intj).pos
+                                        SourceType = CDNRDet(inti).nt(intj).srctyp
+                                        IRN = CDNRDet(inti).nt(intj).irn
+                                        IRNDate = CDNRDet(inti).nt(intj).irngendate
+                                        If Not CDNRDet(inti).nt(intj).items Is Nothing Then
+                                            For intk As Integer = 0 To CDNRDet(inti).nt(intj).items.Length - 1
+                                                RatePer = CDNRDet(inti).nt(intj).items(intk).rt
+                                                TaxableValue = CDNRDet(inti).nt(intj).items(intk).txval
+                                                IGST = CDNRDet(inti).nt(intj).items(intk).igst
+                                                CGST = CDNRDet(inti).nt(intj).items(intk).cgst
+                                                SGST = CDNRDet(inti).nt(intj).items(intk).sgst
+                                                Cess = CDNRDet(inti).nt(intj).items(intk).cess
+
+                                                STRDATA = dbac.fn_concat("GSTR2BDetID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+                                                STRDATA &= dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, CDNRID, 1)
+                                                STRDATA &= dbac.fn_concat("InvoiceNumber", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvNum, 1)
+                                                STRDATA &= dbac.fn_concat("Type", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvType, 1)
+                                                STRDATA &= dbac.fn_concat("NoteType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, NoteType, 1)
+                                                Dim InvDat() As String
+                                                Dim StrInvDate As String
+                                                InvDat = InvDate.Split("-")
+                                                StrInvDate = InvDat(0) + "-" + MonthName(InvDat(1)) + "-" + InvDat(2)
+                                                STRDATA &= dbac.fn_concat("InvoiceDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrInvDate, 1)
+                                                STRDATA &= dbac.fn_concat("InvoiceValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, InvValue, 1)
+                                                STRDATA &= dbac.fn_concat("PlaceOfSupply", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, PlaceOfSupply, 1)
+                                                STRDATA &= dbac.fn_concat("SupplyAttRevCharge", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SuppAttrev, 1)
+                                                STRDATA &= dbac.fn_concat("ItemNum", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ItemNum, 1)
+                                                STRDATA &= dbac.fn_concat("RatePer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, RatePer, 1)
+                                                STRDATA &= dbac.fn_concat("TaxableValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, TaxableValue, 1)
+                                                STRDATA &= dbac.fn_concat("IGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, IGST, 1)
+                                                STRDATA &= dbac.fn_concat("CGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, CGST, 1)
+                                                STRDATA &= dbac.fn_concat("SGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, SGST, 1)
+                                                STRDATA &= dbac.fn_concat("CESS", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Cess, 1)
+
+                                                STRDATA &= dbac.fn_concat("ITCAvailability", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Itcavl, 1)
+                                                STRDATA &= dbac.fn_concat("Reason", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Rsn, 1)
+                                                STRDATA &= dbac.fn_concat("DiffPer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, diffprcnt, 1)
+                                                If SourceType Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Else
+                                                    STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SourceType, 1)
+                                                End If
+                                                If IRN Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+                                                Else
+                                                    STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, IRN, 1)
+                                                End If
+                                                If IRNDate Is Nothing Then
+                                                    STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, "", 0)
+                                                Else
+                                                    Dim IRNDat() As String
+                                                    Dim StrIRNdt As String
+                                                    IRNDat = IRNDate.Split("-")
+                                                    StrIRNdt = IRNDat(0) + "-" + MonthName(IRNDat(1)) + "-" + IRNDat(2)
+                                                    STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrIRNdt, 0)
+                                                End If
+
+                                                strResult = dbac.fn_sp_ExecuteScalar("USP_50010_I_txGSTR2bDetails", STRDATA)
+                                            Next
+                                        Else
+                                            dbac.RollbackDBTransaction()
+                                            System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                                            Return "JSON Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+                                        End If
+                                    Next
+                                End If
+                            Next
+                        End If
+                    End If
+
+                    If B2BID > 0 Or CDNRID > 0 Then
+                        dbac.CommitDBTransaction()
+                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & status_desc.status_desc & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                        Return "1"
+                    Else
+                        dbac.RollbackDBTransaction()
+                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & status_desc.status_desc & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                        Return status_desc.status_desc
+                    End If
+                   
+                ElseIf status_cd.status_cd = "0" Then
+                    dbac.RollbackDBTransaction()
+                    Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(streamTextGSTR2B)
+                    'Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(rawJson1)
+                    If Not message Is Nothing Then
+                        Dim strmessage = message.error.message
+                        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                        Return strmessage
+                    End If
+                End If
+            ElseIf status_cdAuthToken.status_cd = "0" Then
+                dbac.RollbackDBTransaction()
+                Dim message = JsonConvert.DeserializeObject(Of AuthTokenError)(streamTextAuthToken)
+                'Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(rawJson)
+                If Not message Is Nothing Then
+                    Dim strmessage = message.error.message
+                    System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+                    Return strmessage
+                End If
+            Else
+                Return ""
+            End If
+
+        Catch ex As Exception
+            dbac.RollbackDBTransaction()
+            System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), ex.Message & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+            Return ex.Message
+        End Try
+
+    End Function
+
+    '<WebMethod(EnableSession:=True)> _
+    'Public Function getAuthToken1(ByVal txn As String, ByVal OTP As String, ByVal RtnPrd As String) As String
+
+    '    'Dim strparam As String
+    '    Dim arsql As New ArrayList()
+    '    Dim ArTblNm As New ArrayList()
+    '    Dim ArParam As New ArrayList()
+    '    Dim strEmailID As String = ""
+    '    Dim strIP As String = ""
+    '    Dim strClientID As String = ""
+    '    Dim strClientSecretID As String = ""
+    '    Dim strGSTUsername As String = ""
+    '    Dim strGSTIN As String = ""
+    '    Dim strStateCode As String = ""
+    '    'Dim RtnPrd As String = ""
+
+    '    Try
+
+    '        ds = dbac.fn_sp_DataSetTblNm("USP_S_50086_GSTR2BAPISettings", "", "API")
+
+    '        If Not ds Is Nothing Then
+    '            If ds.Tables("API").Rows.Count > 0 Then
+    '                strEmailID = ds.Tables("API").Rows(0)("EMail")
+    '                strIP = ds.Tables("API").Rows(0)("IPAddress")
+    '                strClientID = ds.Tables("API").Rows(0)("ClientID")
+    '                strClientSecretID = ds.Tables("API").Rows(0)("ClientSecret")
+    '                strGSTUsername = ds.Tables("API").Rows(0)("GSTUsername")
+    '                strGSTIN = ds.Tables("API").Rows(0)("GSTIN")
+    '                strStateCode = ds.Tables("API").Rows(0)("StateCode")
+    '                ''RtnPrd = ds.Tables("API").Rows(0)("RtnPrd")
+    '            End If
+    '        End If
+
+    '        'Dim uriAuthToken As String = "https://api.mastergst.com/authentication/authtoken?email=" & strEmailID & "&otp=" & OTP
+    '        'Dim ourUri1AuthToken As New Uri(uriAuthToken)
+    '        'Dim requestAuthToken As WebRequest = WebRequest.Create(uriAuthToken)
+    '        'Dim responseAuthToken As WebResponse
+    '        'requestAuthToken.Method = "GET"
+
+    '        'requestAuthToken.Headers.Add("gst_username", strGSTUsername)
+    '        'requestAuthToken.Headers.Add("state_cd", strStateCode)
+    '        'requestAuthToken.Headers.Add("ip_address", strIP)
+    '        'requestAuthToken.Headers.Add("txn", txn)
+    '        'requestAuthToken.Headers.Add("client_id", strClientID)
+    '        'requestAuthToken.Headers.Add("client_secret", strClientSecretID)
+
+    '        'responseAuthToken = requestAuthToken.GetResponse()
+    '        'Dim readerAuthToken As New StreamReader(responseAuthToken.GetResponseStream())
+    '        'Dim streamTextAuthToken As String = readerAuthToken.ReadToEnd()
+
+    '        'Dim status_cdAuthToken = JsonConvert.DeserializeObject(Of AuthTokenStatusCode)(streamTextAuthToken)
+
+    '        Dim rawJson = File.ReadAllText("D:\JSon\ReqOTP.txt")
+    '        Dim status_cdAuthToken = JsonConvert.DeserializeObject(Of AuthTokenStatusCode)(rawJson)
+
+    '        If status_cdAuthToken.status_cd = "1" Then
+    '            System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 2 : GSTR2B - Authondication suceeds at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '            'Dim uriAuthTokenGSTR2B As String = "https://api.mastergst.com/gstr2b/all?gstin=" & strGSTIN & "&rtnprd=" & RtnPrd & "&email=" & strEmailID
+    '            'Dim ourUri1GSTR2B As New Uri(uriAuthTokenGSTR2B)
+    '            'Dim requestGSTR2B As WebRequest = WebRequest.Create(uriAuthTokenGSTR2B)
+    '            'Dim responseGSTR2B As WebResponse
+    '            'requestGSTR2B.Method = "GET"
+
+    '            'requestGSTR2B.Headers.Add("gst_username", strGSTUsername)
+    '            'requestGSTR2B.Headers.Add("state_cd", strStateCode)
+    '            'requestGSTR2B.Headers.Add("ip_address", strIP)
+    '            'requestGSTR2B.Headers.Add("txn", txn)
+    '            'requestGSTR2B.Headers.Add("client_id", strClientID)
+    '            'requestGSTR2B.Headers.Add("client_secret", strClientSecretID)
+
+    '            'responseGSTR2B = requestGSTR2B.GetResponse()
+    '            'Dim readerGSTR2B As New StreamReader(responseGSTR2B.GetResponseStream())
+    '            'Dim streamTextGSTR2B As String = readerGSTR2B.ReadToEnd()
+
+    '            Dim GSTNum As String
+    '            Dim Tradenm As String
+    '            Dim Supfildt As String
+    '            Dim Supprd As String
+    '            Dim InvNum As String
+    '            Dim InvType As String
+    '            Dim NoteType As String
+    '            Dim InvDate As String
+    '            Dim InvValue As String
+    '            Dim PlaceOfSupply As String
+    '            Dim SuppAttrev As String
+    '            Dim Itcavl As String
+    '            Dim Rsn As String
+    '            Dim diffprcnt As Decimal
+    '            Dim ItemNum As Integer
+    '            Dim RatePer As Decimal
+    '            Dim TaxableValue As Double
+    '            Dim IGST As Double
+    '            Dim CGST As Double
+    '            Dim SGST As Double
+    '            Dim Cess As Double
+    '            Dim SourceType As String
+    '            Dim IRN As String
+    '            Dim IRNDate As String
+    '            Dim STRDATA As String = ""
+    '            Dim B2BID As Integer = 0
+    '            Dim strResult As String
+    '            Dim CDNRID As Integer = 0
+
+    '            dbac.OpenDatabase()
+    '            dbac.BeginDBTransaction()
+
+    '            'Dim status_cd = JsonConvert.DeserializeObject(Of GSTR2BStatusCode)(streamTextGSTR2B)
+    '            Dim rawJson1 = File.ReadAllText("D:\JSon\GSTR2B.txt")
+    '            'Dim status_cd = JsonConvert.DeserializeObject(Of GSTR2BStatusCode)(rawJson1)
+    '            Dim jObject As JObject = jObject.Parse(rawJson1)
+    '            Dim status_cd As String = jObject("status_cd")
+    '            'Dim status_desc = JsonConvert.DeserializeObject(Of GSTR2BStatusDesc)(streamTextGSTR2B)
+    '            Dim status_desc As String = jObject("status_desc")
+
+    '            If status_cd = "1" Then
+    '                'Dim GSTR2B = JsonConvert.DeserializeObject(Of B2BDetails)(streamTextGSTR2B)
+    '                Dim B2BDet = jObject("data")("docdata")("b2b")
+    '                'Dim B2BDet = GSTR2B.data.data.docdata.b2b
+
+    '                If Not B2BDet Is Nothing Then
+    '                    If B2BDet.ToString.Length > 0 Then
+    '                        For inti As Integer = 0 To B2BDet.ToString.Length - 1
+    '                            GSTNum = B2BDet(inti)("ctin")
+    '                            Tradenm = B2BDet(inti)("trdnm")
+    '                            Supfildt = B2BDet(inti)("supfildt")
+    '                            Supprd = B2BDet(inti)("supprd")
+
+    '                            STRDATA = dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+    '                            STRDATA &= dbac.fn_concat("DocDataType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "B2B", 1)
+    '                            STRDATA &= dbac.fn_concat("GSTIN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, GSTNum, 1)
+    '                            STRDATA &= dbac.fn_concat("TradeLegalName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Tradenm, 1)
+    '                            STRDATA &= dbac.fn_concat("GSTRFilingRtnPrd", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Supprd, 1)
+    '                            Dim SupfilDat() As String
+    '                            Dim StrSupfildt As String
+    '                            SupfilDat = Supfildt.Split("-")
+    '                            StrSupfildt = SupfilDat(0) + "-" + MonthName(SupfilDat(1)) + "-" + SupfilDat(2)
+    '                            STRDATA &= dbac.fn_concat("GSTRFilingDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrSupfildt, 0)
+    '                            'B2BID = dbac.fn_sp_ExecuteScalar("USP_50010_I_tmGSTR2bDetails", STRDATA)
+    '                            B2BID = 1
+    '                            If B2BID > 0 Then
+    '                                If Not B2BDet(inti)("inv") Is Nothing Then
+    '                                    For intj As Integer = 0 To B2BDet(inti)("inv").ToString.Length - 1
+    '                                        InvNum = B2BDet(inti)("inv")(intj)("inum")
+    '                                        InvType = B2BDet(inti)("inv")(intj)("typ")
+    '                                        InvDate = B2BDet(inti)("inv")(intj)("dt")
+    '                                        InvValue = B2BDet(inti)("inv")(intj)("val")
+    '                                        PlaceOfSupply = B2BDet(inti)("inv")(intj)("pos")
+    '                                        SuppAttrev = B2BDet(inti)("inv")(intj)("rev")
+    '                                        Itcavl = B2BDet(inti)("inv")(intj)("itcavl")
+    '                                        Rsn = B2BDet(inti)("inv")(intj)("rsn")
+    '                                        diffprcnt = B2BDet(inti)("inv")(intj)("diffprcnt")
+    '                                        SourceType = B2BDet(inti)("inv")(intj)("srctyp")
+    '                                        IRN = B2BDet(inti)("inv")(intj)("irn")
+    '                                        IRNDate = B2BDet(inti)("inv")(intj)("irngendate")
+    '                                        'ItemNum = B2BDet(inti).inv(intj).items(intk).num
+    '                                        'RatePer = B2BDet(inti).inv(intj).items(intk).rt
+    '                                        TaxableValue = B2BDet(inti)("inv")(intj)("txval")
+    '                                        IGST = B2BDet(inti)("inv")(intj)("igst")
+    '                                        CGST = B2BDet(inti)("inv")(intj)("cgst")
+    '                                        SGST = B2BDet(inti)("inv")(intj)("sgst")
+    '                                        Cess = B2BDet(inti)("inv")(intj)("cess")
+
+    '                                        If IGST > 0 Then
+    '                                            RatePer = Format(((IGST / TaxableValue) * 100), "F")
+    '                                        ElseIf CGST > 0 And SGST > 0 Then
+    '                                            RatePer = Format(((CGST + SGST / TaxableValue) * 100), "F")
+    '                                        End If
+
+    '                                        STRDATA = dbac.fn_concat("GSTR2BDetID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+    '                                        STRDATA &= dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, B2BID, 1)
+    '                                        STRDATA &= dbac.fn_concat("InvoiceNumber", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvNum, 1)
+    '                                        STRDATA &= dbac.fn_concat("Type", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvType, 1)
+    '                                        STRDATA &= dbac.fn_concat("NoteType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+    '                                        Dim InvDat() As String
+    '                                        Dim StrInvDate As String
+    '                                        InvDat = InvDate.Split("-")
+    '                                        StrInvDate = InvDat(0) + "-" + MonthName(InvDat(1)) + "-" + InvDat(2)
+    '                                        STRDATA &= dbac.fn_concat("InvoiceDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrInvDate, 1)
+    '                                        STRDATA &= dbac.fn_concat("InvoiceValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, InvValue, 1)
+    '                                        STRDATA &= dbac.fn_concat("PlaceOfSupply", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, PlaceOfSupply, 1)
+    '                                        STRDATA &= dbac.fn_concat("SupplyAttRevCharge", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SuppAttrev, 1)
+    '                                        STRDATA &= dbac.fn_concat("ItemNum", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 0, 1)
+    '                                        STRDATA &= dbac.fn_concat("RatePer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, RatePer, 1)
+    '                                        STRDATA &= dbac.fn_concat("TaxableValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, TaxableValue, 1)
+    '                                        STRDATA &= dbac.fn_concat("IGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, IGST, 1)
+    '                                        STRDATA &= dbac.fn_concat("CGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, CGST, 1)
+    '                                        STRDATA &= dbac.fn_concat("SGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, SGST, 1)
+    '                                        STRDATA &= dbac.fn_concat("CESS", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Cess, 1)
+
+    '                                        STRDATA &= dbac.fn_concat("ITCAvailability", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Itcavl, 1)
+    '                                        STRDATA &= dbac.fn_concat("Reason", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Rsn, 1)
+    '                                        STRDATA &= dbac.fn_concat("DiffPer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, 1, 1)
+    '                                        If SourceType Is Nothing Then
+    '                                            STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+    '                                        Else
+    '                                            STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SourceType, 1)
+    '                                        End If
+    '                                        If IRN Is Nothing Then
+    '                                            STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+    '                                        Else
+    '                                            STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, IRN, 1)
+    '                                        End If
+    '                                        If IRNDate Is Nothing Then
+    '                                            STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, "", 0)
+    '                                        Else
+    '                                            Dim IRNDat() As String
+    '                                            Dim StrIRNdt As String
+    '                                            IRNDat = IRNDate.Split("-")
+    '                                            StrIRNdt = IRNDat(0) + "-" + MonthName(IRNDat(1)) + "-" + IRNDat(2)
+    '                                            STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrIRNdt, 0)
+    '                                        End If
+
+    '                                        'strResult = dbac.fn_sp_ExecuteScalar("USP_50010_I_txGSTR2bDetails", STRDATA)
+    '                                    Next
+    '                                Else
+    '                                    System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & "JSON File Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '                                    Return "JSON File Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+    '                                End If
+    '                            End If
+    '                        Next
+    '                    End If
+    '                End If
+
+    '                'Dim CDNRDet = GSTR2B.data.data.docdata.cdnr
+    '                Dim CDNRDet = jObject("docdata")("cdnr")
+
+    '                If Not CDNRDet Is Nothing Then
+    '                    If CDNRDet.ToString.Length > 0 Then
+    '                        For inti As Integer = 0 To CDNRDet.ToString.Length - 1
+    '                            GSTNum = CDNRDet(inti)("ctin")
+    '                            Tradenm = CDNRDet(inti)("trdnm")
+    '                            Supfildt = CDNRDet(inti)("supfildt")
+    '                            Supprd = CDNRDet(inti)("supprd")
+
+    '                            STRDATA = dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+    '                            STRDATA &= dbac.fn_concat("DocDataType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "B2B-CDNR", 1)
+    '                            STRDATA &= dbac.fn_concat("GSTIN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, GSTNum, 1)
+    '                            STRDATA &= dbac.fn_concat("TradeLegalName", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Tradenm, 1)
+    '                            STRDATA &= dbac.fn_concat("GSTRFilingRtnPrd", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Supprd, 1)
+    '                            Dim SupfilDat() As String
+    '                            Dim StrSupfildt As String
+    '                            SupfilDat = Supfildt.Split("-")
+    '                            StrSupfildt = SupfilDat(0) + "-" + MonthName(SupfilDat(1)) + "-" + SupfilDat(2)
+    '                            STRDATA &= dbac.fn_concat("GSTRFilingDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrSupfildt, 0)
+    '                            'CDNRID = dbac.fn_sp_ExecuteScalar("USP_50010_I_tmGSTR2bDetails", STRDATA)
+    '                            CDNRID = 1
+    '                            If CDNRID > 0 Then
+    '                                If Not CDNRDet(inti)("nt") Is Nothing Then
+    '                                    For intj As Integer = 0 To CDNRDet(inti)("nt").ToString.Length - 1
+    '                                        InvNum = CDNRDet(inti)("nt")(intj)("ntnum")
+    '                                        InvType = CDNRDet(inti)("nt")(intj)("suptyp")
+    '                                        NoteType = CDNRDet(inti)("nt")(intj)("typ")
+    '                                        InvDate = CDNRDet(inti)("nt")(intj)("dt")
+    '                                        InvValue = CDNRDet(inti)("nt")(intj)("val")
+    '                                        PlaceOfSupply = CDNRDet(inti)("nt")(intj)("pos")
+    '                                        SourceType = CDNRDet(inti)("nt")(intj)("srctyp")
+    '                                        IRN = CDNRDet(inti)("nt")(intj)("irn")
+    '                                        IRNDate = CDNRDet(inti)("nt")(intj)("irngendate")
+    '                                        'RatePer = CDNRDet(inti)("nt")(intj).items(intk).rt
+    '                                        TaxableValue = CDNRDet(inti)("nt")(intj)("txval")
+    '                                        IGST = CDNRDet(inti)("nt")(intj)("igst")
+    '                                        CGST = CDNRDet(inti)("nt")(intj)("cgst")
+    '                                        SGST = CDNRDet(inti)("nt")(intj)("sgst")
+    '                                        Cess = CDNRDet(inti)("nt")(intj)("cess")
+
+    '                                        If IGST > 0 Then
+    '                                            RatePer = Format(((IGST / TaxableValue) * 100), "F")
+    '                                        ElseIf CGST > 0 And SGST > 0 Then
+    '                                            RatePer = Format(((CGST + SGST / TaxableValue) * 100), "F")
+    '                                        End If
+
+    '                                        STRDATA = dbac.fn_concat("GSTR2BDetID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 1)
+    '                                        STRDATA &= dbac.fn_concat("GSTR2BID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, CDNRID, 1)
+    '                                        STRDATA &= dbac.fn_concat("InvoiceNumber", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvNum, 1)
+    '                                        STRDATA &= dbac.fn_concat("Type", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, InvType, 1)
+    '                                        STRDATA &= dbac.fn_concat("NoteType", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, NoteType, 1)
+    '                                        Dim InvDat() As String
+    '                                        Dim StrInvDate As String
+    '                                        InvDat = InvDate.Split("-")
+    '                                        StrInvDate = InvDat(0) + "-" + MonthName(InvDat(1)) + "-" + InvDat(2)
+    '                                        STRDATA &= dbac.fn_concat("InvoiceDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrInvDate, 1)
+    '                                        STRDATA &= dbac.fn_concat("InvoiceValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, InvValue, 1)
+    '                                        STRDATA &= dbac.fn_concat("PlaceOfSupply", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, PlaceOfSupply, 1)
+    '                                        STRDATA &= dbac.fn_concat("SupplyAttRevCharge", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SuppAttrev, 1)
+    '                                        STRDATA &= dbac.fn_concat("ItemNum", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ItemNum, 1)
+    '                                        STRDATA &= dbac.fn_concat("RatePer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, RatePer, 1)
+    '                                        STRDATA &= dbac.fn_concat("TaxableValue", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, TaxableValue, 1)
+    '                                        STRDATA &= dbac.fn_concat("IGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, IGST, 1)
+    '                                        STRDATA &= dbac.fn_concat("CGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, CGST, 1)
+    '                                        STRDATA &= dbac.fn_concat("SGST", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, SGST, 1)
+    '                                        STRDATA &= dbac.fn_concat("CESS", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Cess, 1)
+
+    '                                        STRDATA &= dbac.fn_concat("ITCAvailability", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Itcavl, 1)
+    '                                        STRDATA &= dbac.fn_concat("Reason", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, Rsn, 1)
+    '                                        STRDATA &= dbac.fn_concat("DiffPer", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, diffprcnt, 1)
+    '                                        If SourceType Is Nothing Then
+    '                                            STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+    '                                        Else
+    '                                            STRDATA &= dbac.fn_concat("Source", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, SourceType, 1)
+    '                                        End If
+    '                                        If IRN Is Nothing Then
+    '                                            STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, "", 1)
+    '                                        Else
+    '                                            STRDATA &= dbac.fn_concat("IRN", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, IRN, 1)
+    '                                        End If
+    '                                        If IRNDate Is Nothing Then
+    '                                            STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, "", 0)
+    '                                        Else
+    '                                            Dim IRNDat() As String
+    '                                            Dim StrIRNdt As String
+    '                                            IRNDat = IRNDate.Split("-")
+    '                                            StrIRNdt = IRNDat(0) + "-" + MonthName(IRNDat(1)) + "-" + IRNDat(2)
+    '                                            STRDATA &= dbac.fn_concat("IRNDate", DBAccess.DBAccess.EnumDbtype.DbTypeVarChar, StrIRNdt, 0)
+    '                                        End If
+
+    '                                        'strResult = dbac.fn_sp_ExecuteScalar("USP_50010_I_txGSTR2bDetails", STRDATA)
+    '                                    Next
+    '                                Else
+    '                                    System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & "JSON File Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd." & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '                                    Return "JSON File Format Changed!.. Please Contact Ideatec Softwares (India) Pvt. Ltd."
+    '                                End If
+    '                            End If
+    '                        Next
+    '                    End If
+    '                End If
+
+    '                If B2BID > 0 Or CDNRID > 0 Then
+    '                    dbac.CommitDBTransaction()
+    '                Else
+    '                    dbac.RollbackDBTransaction()
+    '                End If
+    '                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & status_desc & " at " & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '                Return status_desc
+    '            ElseIf status_cd = "0" Then
+    '                'Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(streamTextGSTR2B)
+    '                Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(rawJson1)
+    '                If Not message Is Nothing Then
+    '                    Dim strmessage = message.error.message
+    '                    System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '                    Return strmessage
+    '                End If
+    '            End If
+    '        ElseIf status_cdAuthToken.status_cd = "0" Then
+    '            'Dim message = JsonConvert.DeserializeObject(Of AuthTokenError)(streamTextAuthToken)
+    '            Dim message = JsonConvert.DeserializeObject(Of GSTR2BError)(rawJson)
+    '            If Not message Is Nothing Then
+    '                Dim strmessage = message.error.message
+    '                System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), "Step 3 : " & strmessage & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '                Return strmessage
+    '            End If
+    '        Else
+    '            Return ""
+    '        End If
+
+    '    Catch ex As Exception
+    '        dbac.RollbackDBTransaction()
+    '        System.IO.File.AppendAllText(ConfigurationManager.AppSettings("LogFilePath"), ex.Message & DateAdd(DateInterval.Minute, 30, DateAdd(DateInterval.Hour, 5, Now.ToUniversalTime())) & vbCrLf)
+    '        Return ex.Message
+    '    End Try
+
+    'End Function
+
+End Class
+
+Public Class ReqOTPStatusCode
+    Public Property status_cd As String
+End Class
+
+Public Class ReqOTPHeader
+    Public Property Header As ReqOTPHeader1
+End Class
+
+Public Class ReqOTPHeader1
+    Public Property txn As String
+End Class
+
+Public Class ReqOTPError
+    Public Property [error] As ReqOTPError1
+End Class
+
+Public Class ReqOTPError1
+    Public Property message As String
+End Class
+
+Public Class AuthTokenStatusCode
+    Public Property status_cd As String
+End Class
+
+Public Class GSTR2BStatusCode
+    Public Property status_cd As String
+End Class
+
+Public Class GSTR2BStatusDesc
+    Public Property status_desc As String
+End Class
+
+Public Class GSTR2BError
+    Public Property [error] As GSTR2BError1
+End Class
+
+Public Class GSTR2BError1
+    Public Property message As String
+End Class
+Public Class AuthTokenError
+    Public Property [error] As AuthTokenError1
+End Class
+
+Public Class AuthTokenError1
+    Public Property message As String
+End Class
+
+Public Class B2BDetails
+    Public Property data As Data1
+End Class
+Public Class Data1
+    Public Property data As Data2
+End Class
+Public Class Data2
+    Public Property docdata As DocData
+End Class
+Public Class DocData
+    Public Property b2b As B2B()
+    Public Property cdnr As CDNR()
+End Class
+Public Class B2B
+    Public Property ctin As String
+    Public Property trdnm As String
+    Public Property supfildt As String
+    Public Property supprd As String
+    Public Property inv As B2BInv()
+End Class
+Public Class B2BInv
+    Public Property inum As String
+    Public Property typ As String
+    Public Property dt As String
+    Public Property val As String
+    Public Property rev As String
+    Public Property itcavl As String
+    Public Property rsn As String
+    Public Property pos As String
+    Public Property diffprcnt As String
+    Public Property srctyp As String
+    Public Property irn As String
+    Public Property irngendate As String
+
+    ' Return Period After 092024
+    Public Property txval As String
+    Public Property igst As String
+    Public Property cgst As String
+    Public Property sgst As String
+    Public Property cess As String
+    ' Return Period After 092024
+
+    Public Property items As B2BItems()
+End Class
+Public Class B2BItems
+    Public Property num As Integer
+    Public Property rt As String
+    Public Property txval As String
+    Public Property igst As String
+    Public Property cgst As String
+    Public Property sgst As String
+    Public Property cess As String
+End Class
+Public Class CDNR
+    Public Property ctin As String
+    Public Property trdnm As String
+    Public Property supfildt As String
+    Public Property supprd As String
+    Public Property nt As CDNRnt()
+End Class
+Public Class CDNRnt
+    Public Property dt As String
+    Public Property ntnum As String
+    Public Property val As String
+    Public Property suptyp As String
+    Public Property typ As String
+    Public Property pos As String
+    Public Property srctyp As String
+    Public Property irn As String
+    Public Property irngendate As String
+
+    ' Return Period After 092024
+    Public Property txval As String
+    Public Property igst As String
+    Public Property cgst As String
+    Public Property sgst As String
+    Public Property cess As String
+    ' Return Period After 092024
+
+    Public Property items As CDNRItems()
+End Class
+Public Class CDNRItems
+    Public Property rt As String
+    Public Property txval As String
+    Public Property igst As String
+    Public Property cgst As String
+    Public Property sgst As String
+    Public Property cess As String
+End Class

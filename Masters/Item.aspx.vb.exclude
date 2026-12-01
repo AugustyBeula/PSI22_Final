@@ -1,0 +1,586 @@
+Imports System
+Imports System.Data
+Imports System.Configuration
+Imports System.Collections
+Imports System.Web
+Imports System.Web.Security
+Imports System.Web.UI
+Imports System.Web.UI.WebControls
+Imports System.Web.UI.WebControls.WebParts
+Imports System.Web.UI.HtmlControls
+Partial Class Masters_Item
+    Inherits System.Web.UI.Page
+    Dim dbac As New DBAccess.DBAccess
+    Dim ds As New System.Data.DataSet
+    Dim modRights As New ModuleRights
+    Dim dtBranch As New DataTable()
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As EventArgs) Handles Me.Load
+        Try
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+            sb_ModuleDet()
+            'txtcode.Enabled = False
+            txtcode.Focus()
+            'cboAlternativeUOM.Enabled = False
+            If Not Page.IsPostBack Then
+
+                Dim Branch_Id As New DataColumn("Branch_Id")
+                Dim TaxArea_ID As New DataColumn("TaxArea_ID")
+                Dim Tax_ID As New DataColumn("Tax_ID")
+                Dim ItemDetailsID As New DataColumn("ItemDetailsID")
+                Dim ItemID As New DataColumn("ItemID")
+                Dim Branch As New DataColumn("Branch")
+                Dim Dis As New DataColumn("Dis")
+                Dim Rack As New DataColumn("Rack")
+                Dim Row As New DataColumn("Row")
+                Dim Col As New DataColumn("Col")
+                Dim MinSL As New DataColumn("MinSL")
+                Dim MaxSL As New DataColumn("MaxSL")
+                Dim ROL As New DataColumn("ROL")
+                Dim MinPurQty As New DataColumn("MinPurQty")
+                Dim ICURRENT_AMD As New DataColumn("ICURRENT_AMD")
+                dtBranch.Columns.Add(Branch)
+                dtBranch.Columns.Add(Branch_Id)
+                dtBranch.Columns.Add(TaxArea_ID)
+                dtBranch.Columns.Add(Tax_ID)
+                dtBranch.Columns.Add(ItemDetailsID)
+                dtBranch.Columns.Add(ItemID)
+                dtBranch.Columns.Add(Dis)
+                dtBranch.Columns.Add(Rack)
+                dtBranch.Columns.Add(Row)
+                dtBranch.Columns.Add(Col)
+                dtBranch.Columns.Add(MinSL)
+                dtBranch.Columns.Add(MaxSL)
+                dtBranch.Columns.Add(ROL)
+                dtBranch.Columns.Add(MinPurQty)
+                dtBranch.Columns.Add(ICURRENT_AMD)
+                Session("BranchDetails") = dtBranch
+            End If
+            hid_valuechanged.Value = 0
+            hid_msg.Value = 0
+
+            If Page.IsPostBack Then Exit Sub
+            If Not Page.IsPostBack Then
+                If Not Request.QueryString("id") Is Nothing Then
+                    h_PropIds.Value = Request.QueryString("id")
+                    h_PropIds2.Value = Request.QueryString("id")
+                Else
+                    h_PropIds2.Value = "0"
+                End If
+                'IdeaTec Nathan 9-May-2008
+                If (Not Request.QueryString("popup") Is Nothing) Then
+                    hidpopup.Value = Request.QueryString("popup").ToString()
+                Else
+                    hidpopup.Value = 0
+                End If
+                'IdeaTec Nathan 9-May-2008
+                'IdeaTec Nathan 15-Dec-2009
+                If (Not Request.QueryString("PopID") Is Nothing) Then
+                    Session("itemflag") = Request.QueryString("PopID")
+                    Request.QueryString("PopID").Remove(0, 1)
+                End If
+                'IdeaTec Nathan 15-Dec-2009
+                Dim hidmode As HiddenField = CType(AMDVC.FindControl("ctrlmode"), HiddenField)
+                If (Session("itemflag") <> Nothing And h_PropIds2.Value <> "0") Then
+                    hidmode.Value = Session("itemflag")
+                    Session("itemflag") = Nothing
+                Else
+                    hidmode.Value = "0"
+                End If
+                Me.RegisterStartupScript("close1sdfdsf", "<script language='javascript'>fnload(1);</script>")
+
+                Dim strparam As String = dbac.fn_concat("ID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 0, 0)
+                Dim arSql As New ArrayList
+                Dim arData As New ArrayList
+                Dim ArTblNm As New ArrayList
+
+
+                'User Rights
+                modRights.sb_RightsProc(arSql, ArTblNm, arData, dbac.ModuleId, Session("empid"))
+                'User Rights
+
+                'Default Value
+                modRights.sb_aDefaultvalues(arSql, ArTblNm, arData, dbac.ModuleId)
+                'Default Value
+
+                arSql.Add("SP_00227_S_PropertyGroup_Property") : arData.Add(strparam)
+                ArTblNm.Add("Property")
+                arSql.Add("SP_00228_S_PropertyGroup_Attribute") : arData.Add(strparam)
+                ArTblNm.Add("Attribute")
+                arSql.Add("SP_00230_S_UOM") : arData.Add(strparam)
+                ArTblNm.Add("UOM")
+                arSql.Add("SP_00231_S_VAT") : arData.Add(strparam)
+                ArTblNm.Add("VAT")
+                'UMA-10-7-09
+                arSql.Add("SP_02009_S_Branch") : arData.Add(strparam)
+                ArTblNm.Add("Branch")
+
+                If Session("itemflag") <> "0" And h_PropIds2.Value <> "0" Then
+                    strparam = dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, h_PropIds.Value, 0)
+                    arData.Add(strparam)
+                    arSql.Add("SP_00236_S_mItems")
+                    ArTblNm.Add("mItems")
+                    arData.Add(strparam)
+                    arSql.Add("SP_00237_S_mxItem_Attributes_2")
+                    ArTblNm.Add("mxItemAttributes")
+                    arData.Add(strparam)
+                    arSql.Add("SP_00238_S_mxItem_Properties_2")
+                    ArTblNm.Add("mxItemProperties")
+                    arData.Add(strparam)
+
+                    'UMA-10-7-09
+                    arSql.Add("SP_02010_S_mxItems")
+                    ArTblNm.Add("mxItems")
+
+                    'P.Panneer On 5-May-2009
+                    arSql.Add("SP_01308_S_TaxAreaVAT") : arData.Add(strparam)
+                    ArTblNm.Add("TAVAT")
+                Else
+                    'P.Panneer On 5-May-2009
+                    arSql.Add("SP_01308_S_TaxAreaVAT") : arData.Add(strparam)
+                    ArTblNm.Add("TAVAT")
+                End If
+
+
+                ds = dbac.fn_sp_DataSetTblNm(arSql, arData, ArTblNm)
+
+
+                If Not ds Is Nothing Then
+                    sb_Rights()
+                    dbac.sb_SelectInAssign_SI(cboPropertyGroup, "PropertyGroup", "PropertyGroup", ds.Tables("Property"))
+
+                    dbac.sb_SelectInAssign_SI(cboAttributeGroup, "PropertyGroup", "PropertyGroup", ds.Tables("Attribute"))
+
+                    dbac.sb_SelectInAssign_SI(cboUOM, "Name", "UOMID", ds.Tables("UOM"))
+                    dbac.sb_SelectInAssign_SI(cboAlternativeUOM, "Name", "UOMID", ds.Tables("UOM"))                    '  dbac.sb_SelectInList(cboUOM, "-1")
+
+                   
+                    'Panneer On 05-May-2009
+                    Session("dtVAT") = ds.Tables("VAT")
+                    Session("dtVatDetails") = ds.Tables("TAVAT")
+                    gvwVAT.DataSource = ds.Tables("TAVAT")
+                    gvwVAT.DataBind()
+
+                    If cboAttributeGroup.Items.Count >= 2 Then
+                    Else
+                        cboAttributeGroup.Style.Add("display", "none")
+                        pnlAttrMain.Style.Add("display", "none")
+                    End If
+                    
+                    If h_PropIds2.Value <> "0" Then
+                        cboUOM.Enabled = False
+                        txtcode.Text = ds.Tables("mItems").Rows(0)("ItemCode")
+                        txtDisplayName.Text = ds.Tables("mItems").Rows(0)("Name")
+                        cboUOM.SelectedValue = ds.Tables("mItems").Rows(0)("UOMID")
+                        cboAlternativeUOM.SelectedValue = ds.Tables("mItems").Rows(0)("AlternativeUOMID")
+                        cboPropertyGroup.SelectedValue = ds.Tables("mItems").Rows(0)("PropertyGroup")
+                        cboSerialNoType.SelectedValue = ds.Tables("mItems").Rows(0)("SerialNo_Type")
+                        If ds.Tables("mItems").Rows(0)("SerialNo_Type") >= 0 Then
+                            cboSerialNoType.Enabled = False
+                        Else
+                            cboSerialNoType.Enabled = True
+                        End If
+
+                        If CInt(ds.Tables("mItems").Rows(0)("AlternativeUOMID")) >= 1 Then
+                            cboAlternativeUOM.Enabled = False
+                        End If
+                        If (Not IsDBNull(ds.Tables("mItems").Rows(0)("AttributeGroup"))) Then
+                            cboAttributeGroup.SelectedValue = ds.Tables("mItems").Rows(0)("AttributeGroup")
+                        End If
+                        If cboAttributeGroup.SelectedValue <> "-1" Then
+                            cboAttributeGroup.Enabled = False
+                        End If
+
+                        cboPropertyGroup.Enabled = False
+                        chkActive.Visible = True
+
+                        If ds.Tables("mItems").Rows(0)("IsActive") = 0 Then
+                            chkActive.Checked = False
+                        Else
+                            chkActive.Checked = True
+                        End If
+
+                        Dim dr As Data.DataRow
+
+                        For Each dr In ds.Tables("mxItemAttributes").Rows
+                            hid_attributeData.Value &= "`" & dr("ItemAttributeID")
+                            hid_attributeData.Value &= "~" & dr("AttributeID")
+                            hid_attributeData.Value &= "~" & dr("Value")
+                        Next
+
+                        If ds.Tables("mxItemAttributes").Rows.Count > 0 Then
+                            hid_attributeData.Value = Right(hid_attributeData.Value, Len(hid_attributeData.Value) - 1)
+                        End If
+
+                        For Each dr In ds.Tables("mxItemProperties").Rows
+                            hid_propertyData.Value &= "`" & dr("ItemPropertyID")
+                            hid_propertyData.Value &= "~" & dr("PropertyID")
+                            hid_propertyData.Value &= "~" & dr("Value")
+                        Next
+                        If ds.Tables("mxItemProperties").Rows.Count > 0 Then
+                            hid_propertyData.Value = Right(hid_propertyData.Value, Len(hid_propertyData.Value) - 1)
+                        End If
+                    End If
+
+                    Dim tblrow As New HtmlTableRow
+                    Dim intcount As Integer
+                    'UMA-10-7-09
+                    If Session("itemflag") <> "0" And h_PropIds2.Value <> "0" Then
+                        If ds.Tables("mxItems").Rows.Count > 0 Then
+                            Dim dtBr As New DataTable
+                            dtBr = CType(Session("BranchDetails"), DataTable)
+                            dtBr = ds.Tables("mxItems")
+                            Session("BranchDetails") = dtBr
+                            If dtBr.Rows.Count > 0 Then
+                                gvwBranch.DataSource = dtBr
+                                gvwBranch.DataBind()
+                                For intcount = 0 To gvwBranch.Rows.Count - 1
+                                    Dim txtDiscount As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtDiscount"), TextBox)
+                                    Dim txtRack As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtRack"), TextBox)
+                                    Dim txtRow As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtRow"), TextBox)
+                                    Dim txtCol As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtCol"), TextBox)
+                                    Dim txtMinStockLevel As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMinStockLevel"), TextBox)
+                                    Dim txtMaxStockLevel As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMaxStockLevel"), TextBox)
+                                    Dim txtROL As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtROL"), TextBox)
+                                    Dim txtMinPurQty As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMinPurQty"), TextBox)
+                                    txtDiscount.Text = ds.Tables("mxItems").Rows(intcount)("Dis")
+                                    txtRack.Text = ds.Tables("mxItems").Rows(intcount)("Rack")
+                                    txtRow.Text = ds.Tables("mxItems").Rows(intcount)("Row")
+                                    txtCol.Text = ds.Tables("mxItems").Rows(intcount)("Col")
+                                    If ds.Tables("mxItems").Rows(intcount)("MinSL") <> 0 Then
+                                        txtMinStockLevel.Text = Math.Round(ds.Tables("mxItems").Rows(intcount)("MinSL"), 0)
+                                    Else
+                                        txtMinStockLevel.Text = ""
+                                    End If
+                                    If ds.Tables("mxItems").Rows(intcount)("MaxSL") <> 0 Then
+                                        txtMaxStockLevel.Text = Math.Round(ds.Tables("mxItems").Rows(intcount)("MaxSL"), 0)
+                                    Else
+                                        txtMaxStockLevel.Text = ""
+                                    End If
+                                    If ds.Tables("mxItems").Rows(intcount)("ROL") <> 0 Then
+                                        txtROL.Text = Math.Round(ds.Tables("mxItems").Rows(intcount)("ROL"), 0)
+                                    Else
+                                        txtROL.Text = ""
+                                    End If
+                                    If ds.Tables("mxItems").Rows(intcount)("MinPurQty") <> 0 Then
+                                        txtMinPurQty.Text = Math.Round(ds.Tables("mxItems").Rows(intcount)("MinPurQty"), 0)
+                                    Else
+                                        txtMinPurQty.Text = ""
+                                    End If
+
+                                Next
+                            End If
+                        End If
+                    Else
+                        If ds.Tables("Branch").Rows.Count > 0 Then
+                            Dim dtBr As New DataTable
+                            dtBr = CType(Session("BranchDetails"), DataTable)
+                            dtBr = ds.Tables("Branch")
+                            Session("BranchDetails") = dtBr
+                            If dtBr.Rows.Count > 0 Then
+                                gvwBranch.DataSource = dtBr
+                                gvwBranch.DataBind()
+
+                                For intcount = 0 To gvwBranch.Rows.Count - 1
+                                    Dim txtDiscount As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtDiscount"), TextBox)
+                                    Dim txtRack As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtRack"), TextBox)
+                                    Dim txtRow As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtRow"), TextBox)
+                                    Dim txtCol As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtCol"), TextBox)
+                                    Dim txtMinStockLevel As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMinStockLevel"), TextBox)
+                                    Dim txtMaxStockLevel As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMaxStockLevel"), TextBox)
+                                    Dim txtROL As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtROL"), TextBox)
+                                    Dim txtMinPurQty As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMinPurQty"), TextBox)
+                                    txtDiscount.Text = ds.Tables("Branch").Rows(intcount)("Dis")
+                                    txtRack.Text = ds.Tables("Branch").Rows(intcount)("Rack")
+                                    txtRow.Text = ds.Tables("Branch").Rows(intcount)("Row")
+                                    txtCol.Text = ds.Tables("Branch").Rows(intcount)("Col")
+                                    txtMinStockLevel.Text = ds.Tables("Branch").Rows(intcount)("MinSL")
+                                    txtMaxStockLevel.Text = ds.Tables("Branch").Rows(intcount)("MaxSL")
+                                    txtROL.Text = ds.Tables("Branch").Rows(intcount)("ROL")
+                                    txtMinPurQty.Text = ds.Tables("Branch").Rows(intcount)("MinPurQty")
+                                Next
+                            End If
+                        End If
+                    End If
+                    Me.RegisterStartupScript("ed1", "<SCRIPT type='text/javascript'>LoadAttributes(); </SCRIPT>")
+                    Me.RegisterStartupScript("ed2", "<SCRIPT type='text/javascript'>LoadProperties(); </SCRIPT>")
+
+                End If
+                Me.RegisterStartupScript("close2", "<script language='javascript'>fnTabColor(0," & ds.Tables("Branch").Rows.Count - 1 & ",0,0);LoadProperties()</script>")
+
+            End If
+
+            If Not Page.IsPostBack Then
+                If Request.QueryString("DtNmID") = 1 Then
+                    hid_PostBackParent.Value = Request.QueryString("DtNmID")
+                    his_SDtNmID.Value = Request.QueryString("DtNmID")
+                    his_SProprtyID.Value = Request.QueryString("Propertyid")
+                    If Request.QueryString("Propertyid") = "POLYBAG" Then
+                        his_S1.Value = Request.QueryString("PorPItemNameID")
+                        his_S2.Value = Request.QueryString("PorPWidthID")
+                        his_S3.Value = Request.QueryString("PorPLengthID")
+                        his_S4.Value = Request.QueryString("PorPGGMicID")
+                        his_S5.Value = Request.QueryString("PorPSplOptionID")
+                        Dim strS1() As String = his_S1.Value.Split("~")
+                        Dim strS2() As String = his_S2.Value.Split("~")
+                        Dim strS3() As String = his_S3.Value.Split("~")
+                        Dim strS4() As String = his_S4.Value.Split("~")
+                        Dim strS5() As String = his_S5.Value.Split("~")
+                        ' txtDisplayName.Text = strS1(1) & "_" & strS2(1) & "_" & strS3(1) & "_" & strS4(1) & "_" & strS5(1)
+                        If (strS3(1) <> "-" And strS5(1) <> "-") Then
+                            txtDisplayName.Text = strS1(1) & "(" & strS2(1) & "''" & " x" & strS3(1) & "''" & " x" & strS4(1) & ")" & strS5(1)
+                        ElseIf (strS3(1) = "-" And strS5(1) = "-") Then
+                            txtDisplayName.Text = strS1(1) & "(" & strS2(1) & "''" & " x" & strS4(1) & ")"
+                        ElseIf strS3(1) = "-" Then
+                            txtDisplayName.Text = strS1(1) & "(" & strS2(1) & "''" & " x" & strS4(1) & ")" & strS5(1)
+                        ElseIf strS5(1) = "-" Then
+                            txtDisplayName.Text = strS1(1) & "(" & strS2(1) & "''" & " x" & strS3(1) & "''" & " x" & strS4(1) & ")"
+                        End If
+                    ElseIf Request.QueryString("Propertyid") = "RawMaterial" Then
+                        his_S1.Value = Request.QueryString("PorRNameID")
+                        txtDisplayName.Text = his_S1.Value
+                    ElseIf Request.QueryString("Propertyid") = "HANGER" Then
+                        his_S1.Value = Request.QueryString("PorHModuleID")
+                        his_S2.Value = Request.QueryString("PorHSizeID")
+                        his_S3.Value = Request.QueryString("PorHColorID")
+                        his_S4.Value = Request.QueryString("PorHHookID")
+                        his_S5.Value = Request.QueryString("PorHSplOptionID")
+                        Dim strS1() As String = his_S1.Value.Split("~")
+                        Dim strS2() As String = his_S2.Value.Split("~")
+                        Dim strS3() As String = his_S3.Value.Split("~")
+                        Dim strS4() As String = his_S4.Value.Split("~")
+                        Dim strS5() As String = his_S5.Value.Split("~")
+
+                        If (strS2(1) <> "-" And strS5(1) <> "-") Then
+                            txtDisplayName.Text = "Hangers " & strS1(1) & "-" & strS2(1) & "-" & strS3(1) & "-" & strS4(1) & "-" & strS5(1)
+                        ElseIf (strS2(1) = "-" And strS5(1) = "-") Then
+                            txtDisplayName.Text = "Hangers " & strS1(1) & "-" & strS3(1) & "-" & strS4(1)
+                        ElseIf strS2(1) = "-" Then
+                            txtDisplayName.Text = "Hangers " & strS1(1) & "-" & strS3(1) & "-" & strS4(1) & "-" & strS5(1)
+                        ElseIf strS5(1) = "-" Then
+                            txtDisplayName.Text = "Hangers " & strS1(1) & "-" & strS2(1) & "-" & strS3(1) & "-" & strS4(1)
+                        End If
+
+                    End If
+                    cboPropertyGroup.SelectedValue = Request.QueryString("Propertyid")
+                    txtcode.Text = Request.QueryString("PartNumber")
+                End If
+            End If
+
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+
+    End Sub
+    Sub sb_Rights()
+        Try
+            If (ds.Tables("ModulesUserRights").Rows.Count > 0) Then
+                dbac.ModuleName = ds.Tables("ModulesUserRights").Rows(0)("Name")
+                Me.Title = ds.Tables("ModulesUserRights").Rows(0)("PageTitle")
+            End If
+            If (Session("isSupervisor") = False) Then
+                If (ds.Tables("ModulesUserRights1").Rows.Count = 0 And ds.Tables("ModulesUserRights2").Rows.Count = 0) Then
+                    Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+                End If
+            End If
+
+            Dim HidRights As HiddenField = CType(AMDVC.FindControl("hid_Rights"), HiddenField)
+            HidRights.Value = dbac.fn_Get2DTString(ds.Tables("ModulesUserRights"), ds.Tables("ModulesUserRights1"), ds.Tables("ModulesUserRights2"), Session("isSupervisor"))
+
+            If (HidRights.Value.Trim = "" Or HidRights.Value.ToUpper = ConfigurationManager.AppSettings("ErrorString")) Then
+                Response.Redirect(ConfigurationManager.AppSettings("SessRightserr"))
+            End If
+            sb_OptionalChanges(True)
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+    End Sub
+    Sub sb_ModuleDet()
+        dbac.ModuleId = ModuleRights.ModuleEnumtype.ITEM
+        Dim strpath As String = Request.CurrentExecutionFilePath.ToString
+        dbac.ModuleURL = strpath.Substring(strpath.LastIndexOf("/") + 1)
+    End Sub
+
+    Sub sb_OptionalChanges(ByVal flag)
+        Try
+
+            If (flag = True) Then
+                If (ds.Tables("aOptionsMACGRP").Rows.Count > 0) Then
+
+                    Dim dr() As DataRow = ds.Tables("aOptionsMACGRP").Select("FieldName='UOM'")
+                    If (dr.Length = 1) Then
+                        cboUOM.SelectedValue = dr(0)("DefaultValue")
+                    End If
+
+                    dr = ds.Tables("aOptionsMACGRP").Select("FieldName='PropertyGroup'")
+                    If (dr.Length = 1) Then
+                        cboPropertyGroup.SelectedValue = dr(0)("DefaultValue")
+                        hid_PropertyDft.Value = dr(0)("DefaultValue")
+                    End If
+
+                End If
+            End If
+
+
+        Catch ex As Exception
+            CType(Me.AMDVC.FindControl("lblctrlerrmsg"), HtmlGenericControl).InnerText = ex.Message
+        End Try
+
+    End Sub
+
+    Sub sb_ADefault(ByVal sender As Object, ByVal e As EventArgs) Handles hid_DefaultValue.ValueChanged
+        Dim ArSQL As ArrayList = New ArrayList()
+        Dim ArParam As ArrayList = New ArrayList()
+        Dim ArTblNm As ArrayList = New ArrayList()
+        Dim strparam As String = ""
+        modRights.sb_aDefaultvalues(ArSQL, ArTblNm, ArParam, ModuleRights.ModuleEnumtype.ITEM)
+        ds = dbac.fn_sp_DataSetTblNm(ArSQL, ArParam, ArTblNm)
+
+        sb_OptionalChanges(True)
+        cboPropertyGroup.Enabled = True
+        'If cboPropertyGroup.Items.Count = 2 Then
+        '    cboPropertyGroup.SelectedIndex = 1
+        'Else
+        '    cboPropertyGroup.SelectedValue = "-1"
+        'End If
+
+        If cboAttributeGroup.Items.Count >= 2 Then
+            cboAttributeGroup.Enabled = True
+            If cboAttributeGroup.Items.Count = 2 Then
+                cboAttributeGroup.SelectedIndex = 1
+            Else
+                cboAttributeGroup.SelectedValue = "-1"
+            End If
+        Else
+            cboAttributeGroup.Style.Add("display", "none")
+            pnlAttrMain.Style.Add("display", "none")
+        End If
+        chkActive.Visible = False
+
+        ScriptManager1.SetFocus(txtcode)
+    End Sub
+
+    ' ''P.Panneer On 7-May-2009
+    'Protected Sub gvwVAT_RowCreated(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.GridViewRowEventArgs) Handles gvwVAT.RowCreated
+    '    Dim strTemp As String
+    '    e.Row.Cells(0).Visible = False
+    '    e.Row.Cells(2).Visible = = False
+    '    If e.Row.RowType = DataControlRowType.DataRow Then
+    '        '"<input  runat=server type =hidden value=""" & dr("TaxAreaID") & """ id=hid_TaxAreaID" & inti & ">"
+    '        e.Row.Cells(1).Text = ""
+    '        e.Row.Cells(2).Text = 0
+    '    End If
+    'End Sub
+
+    Protected Sub gvwVAT_RowDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.GridViewRowEventArgs) Handles gvwVAT.RowDataBound
+        Dim dt As DataTable
+        Dim TaxID As Integer
+
+        If Not Session("dtVAT") Is Nothing Then
+            dt = CType(Session("dtVAT"), DataTable)
+            If dt Is Nothing Then Exit Sub
+
+            If e.Row.RowType = DataControlRowType.DataRow Then
+                Dim cbo As DropDownList = CType(e.Row.FindControl("cboVAT"), DropDownList)
+                dbac.sb_SelectInAssign_SI(cbo, "Name", "TaxID", dt)
+
+                If IsNumeric(IISDBNull(e.Row.Cells(2).Text)) Then
+                    TaxID = Int32.Parse(e.Row.Cells(2).Text)
+                    cbo.SelectedValue = TaxID
+                End If
+            End If
+        End If
+    End Sub
+
+    Private Function IISDBNull(ByVal objValue As Object, Optional ByVal objDefault As Object = "") As Object
+        If IsDBNull(objValue) Then
+            Return objDefault
+        Else
+            Return objValue
+        End If
+
+    End Function
+
+    Protected Sub gvwBranch_RowDataBound(ByVal sender As Object, ByVal e As System.Web.UI.WebControls.GridViewRowEventArgs) Handles gvwBranch.RowDataBound
+        'Dim dt As DataTable
+        'Dim inti As Integer
+
+        'If Not Session("BranchDetails") Is Nothing Then
+        '    dt = CType(Session("BranchDetails"), DataTable)
+        '    If dt Is Nothing Then Exit Sub
+
+        '    If e.Row.RowType = DataControlRowType.DataRow Then
+        '        For inti = 0 To dt.Rows.Count - 1
+        '            Dim txtDiscount As TextBox = CType(e.Row.FindControl("txtDiscount"), TextBox)
+        '            Dim txtRack As TextBox = CType(e.Row.FindControl("txtRack"), TextBox)
+        '            Dim txtRow As TextBox = CType(e.Row.FindControl("txtRow"), TextBox)
+        '            Dim txtCol As TextBox = CType(e.Row.FindControl("txtCol"), TextBox)
+        '            Dim txtMinStockLevel As TextBox = CType(e.Row.FindControl("txtMinStockLevel"), TextBox)
+        '            Dim txtMaxStockLevel As TextBox = CType(e.Row.FindControl("txtMaxStockLevel"), TextBox)
+        '            Dim txtROL As TextBox = CType(e.Row.FindControl("txtROL"), TextBox)
+        '            Dim txtMinPurQty As TextBox = CType(e.Row.FindControl("txtMinPurQty"), TextBox)
+
+        '            txtDiscount.Text = dt.Rows(inti)("Dis")
+        '            txtRack.Text = dt.Rows(inti)("Rack")
+        '            txtRow.Text = dt.Rows(inti)("Row")
+        '            txtCol.Text = dt.Rows(inti)("Col")
+        '            txtMinStockLevel.Text = dt.Rows(inti)("MinSL")
+        '            txtMaxStockLevel.Text = dt.Rows(inti)("MaxSL")
+        '            txtROL.Text = dt.Rows(inti)("ROL")
+        '            txtMinPurQty.Text = dt.Rows(inti)("MinPurQty")
+        '        Next
+        '    End If
+        'End If
+    End Sub
+
+    Protected Sub hid_valuechanged_ValueChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles hid_valuechanged.ValueChanged
+        'Dim intcount As Integer
+        'dtBranch = Session("BranchDetails")
+        'If gvwBranch.Rows.Count > 0 Then
+
+        '    For intcount = 0 To gvwBranch.Rows.Count - 1
+
+        '        Dim txtDiscount As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtDiscount"), TextBox)
+        '        Dim txtRack As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtRack"), TextBox)
+        '        Dim txtRow As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtRow"), TextBox)
+        '        Dim txtCol As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtCol"), TextBox)
+        '        Dim txtMinStockLevel As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMinStockLevel"), TextBox)
+        '        Dim txtMaxStockLevel As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMaxStockLevel"), TextBox)
+        '        Dim txtROL As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtROL"), TextBox)
+        '        Dim txtMinPurQty As TextBox = CType(gvwBranch.Rows(intcount).FindControl("txtMinPurQty"), TextBox)
+
+        '        dtBranch.Rows(intcount)("Dis") = txtDiscount.Text
+        '        dtBranch.Rows(intcount)("Rack") = txtRack.Text
+        '        dtBranch.Rows(intcount)("Row") = txtRow.Text
+        '        dtBranch.Rows(intcount)("Col") = txtCol.Text
+        '        dtBranch.Rows(intcount)("MinSL") = txtMinStockLevel.Text
+        '        dtBranch.Rows(intcount)("MaxSL") = txtMaxStockLevel.Text
+        '        dtBranch.Rows(intcount)("ROL") = txtROL.Text
+        '        dtBranch.Rows(intcount)("MinPurQty") = txtMinPurQty.Text
+
+        '    Next
+        '    
+        'End If
+       
+    End Sub
+
+    Protected Sub hid_vat_ValueChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles hid_vat.ValueChanged
+        Dim intcount As Integer
+        Dim dtvat As New DataTable
+        dtvat = CType(Session("dtVatDetails"), DataTable)
+        ' Dim TaxAreaID As HiddenField = CType(gvwVAT.FindControl("TaxAreaID"), HiddenField)
+        If Not dtvat Is Nothing Then
+            If dtvat.Rows.Count > 0 Then
+                For intcount = 0 To dtvat.Rows.Count - 1
+                    Dim cbo As DropDownList = CType(gvwVAT.Rows(intcount).FindControl("cboVAT"), DropDownList)
+                    dtvat.Rows(intcount)("TaxID") = cbo.SelectedValue
+                    dtvat.Rows(intcount)("TaxAreaID") = gvwVAT.Rows(intcount).Cells(0).Text
+                Next
+            End If
+            Session("dtVatDetails") = dtvat
+        End If
+
+    End Sub
+End Class

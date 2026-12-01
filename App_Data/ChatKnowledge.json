@@ -1,0 +1,109 @@
+{
+  "faqs": [
+    {
+      "id": "faq_quotation",
+      "keywords": ["quotation", "quote", "create quotation", "new quote", "make quotation"],
+      "title": "Quotation",
+      "answer": "Open Sales → Quotation, select the customer, add items in the grid with rate and quantity, then click Save. You can print or email it as a PDF.",
+      "url": "Sales/TN_Quotation.aspx",
+      "linkText": "Open Quotation screen"
+    },
+    {
+      "id": "faq_invoice",
+      "keywords": ["invoice", "tax invoice", "create invoice", "raise invoice", "bill", "billing"],
+      "title": "Sales Invoice",
+      "answer": "Open Sales → Invoice, pick the customer (or convert from an order/delivery), add the items, verify the GST, then Save. The invoice can be printed or emailed as PDF.",
+      "url": "Sales/TN_InvoiceV1.aspx",
+      "linkText": "Open Invoice screen"
+    },
+    {
+      "id": "faq_proforma",
+      "keywords": ["proforma invoice", "proforma", "proforma invoice process", "pi", "advance invoice"],
+      "title": "Proforma Invoice",
+      "answer": "A proforma invoice is a preliminary bill sent before the actual tax invoice (often for advance/approval). Process: 1) Open Sales → Proforma Invoice. 2) Select the customer (or convert from a quotation/order). 3) Add the items with quantity, rate and GST. 4) Save. 5) Print or email it as PDF. When the deal is confirmed, convert it into a Tax Invoice.",
+      "url": "Sales/TN_Proforma_Invoice.aspx",
+      "linkText": "Open Proforma Invoice"
+    },
+    {
+      "id": "faq_salesorder",
+      "keywords": ["sales order", "so", "customer order", "book order", "new sales order"],
+      "title": " Sales Order",
+      "answer": "Open Sales → Sales Order, choose the customer, add ordered items with quantity and rate, then Save. The order can later be converted to a delivery or invoice.",
+      "url": "Sales/TN_Sales_Order.aspx",
+      "linkText": "Open Sales Order screen"
+    },
+    {
+      "id": "faq_receipt",
+      "keywords": ["receipt", "receive payment", "collection", "money received", "customer payment"],
+      "title": "Receipt",
+      "answer": "Open Sales → Receipts, select the customer, enter the amount received and the mode (cash/cheque/bank), adjust against pending bills, then Save.",
+      "url": "Sales/TN_Receipts.aspx",
+      "linkText": "Open Receipts screen"
+    },
+    {
+      "id": "faq_po",
+      "keywords": ["purchase order", "po", "raise po", "order to supplier", "new purchase order"],
+      "title": " Purchase Order",
+      "answer": "Open Purchase → Purchase Order, select the supplier, add the items you want to order with quantity and rate, then Save. Print or email the PO to the supplier.",
+      "url": "Purchase/TN_Purchase_Order.aspx",
+      "linkText": "Open Purchase Order screen"
+    },
+    {
+      "id": "faq_purchasereceipt",
+      "keywords": ["purchase receipt", "goods received", "receive goods", "grn", "material inward"],
+      "title": " Purchase Receipt",
+      "answer": "Open Purchase → Purchase Receipt, select the supplier/PO, confirm the received quantities, then Save. This adds the goods into stock.",
+      "url": "Purchase/TN_Purchase_Receipt.aspx",
+      "linkText": "Open Purchase Receipt screen"
+    },
+    {
+      "id": "faq_payment",
+      "keywords": ["payment voucher", "pay supplier", "make payment", "supplier payment"],
+      "title": "Payment Voucher",
+      "answer": "Open Purchase → Payment Voucher, select the supplier, enter the amount and mode, adjust against pending bills, then Save.",
+      "url": "Purchase/TN_Payment_Voucher.aspx",
+      "linkText": "Open Payment Voucher screen"
+    },
+    {
+      "id": "faq_gstr2b",
+      "keywords": ["gstr2b", "gstr 2b", "gst reconciliation", "reconcile gst", "2b reconcile"],
+      "title": "Reconcile GSTR-2B",
+      "answer": "Open Purchase → GSTR-2B Reconciliation. Download/import the GSTR-2B data, then match it against your purchase bills to find mismatches before filing.",
+      "url": "Purchase/TN_GSTR2B_Reconciliation.aspx",
+      "linkText": "Open GSTR-2B Reconciliation"
+    },
+    {
+      "id": "faq_stocktransfer",
+      "keywords": [ "stock transfer", "transfer stock", "branch transfer", "move stock", "stock inward branch" ],
+      "title": "StockIn Branch\",",
+      "answer": "Use Stock → Stock Inward/Outward Branch to move stock between branches. Enter the from/to branch and the items, then Save.",
+      "url": "Stock/TN_Stock_Inward_Branch.aspx",
+      "linkText": "Open Stock Inward (Branch)"
+    },
+    {
+      "id": "faq_newcustomer",
+      "keywords": ["new customer", "add customer", "create customer", "customer master"],
+      "title": "Customer Master",
+      "answer": "Open Masters → Customer, fill in the customer name, address, GST number and other details, then Save.",
+      "url": "Masters/Customer.aspx",
+      "linkText": "Open Customer master"
+    },
+    {
+      "id": "faq_newitem",
+      "keywords": ["new item", "add item", "create item", "item master", "product master"],
+      "title": "Item Master",
+      "answer": "Open Masters → Item, enter the item name, group, unit, HSN and tax details, then Save.",
+      "url": "Masters/Item.aspx",
+      "linkText": "Open Item master"
+    },
+    {
+      "id": "faq_changepwd",
+      "keywords": ["change password", "reset password", "password", "new password"],
+      "title": "Change Your Password",
+      "answer": "Open Admin → Change Password, enter your current password and the new password twice, then Save.",
+      "url": "Admin/AM_Change_Pwd.aspx",
+      "linkText": "Open Change Password"
+    }
+  ],
+  "reports": []
+}

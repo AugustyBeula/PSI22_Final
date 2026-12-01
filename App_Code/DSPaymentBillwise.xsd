@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSPaymentBillwise" targetNamespace="http://tempuri.org/DSPaymentBillwise.xsd" xmlns:mstns="http://tempuri.org/DSPaymentBillwise.xsd" xmlns="http://tempuri.org/DSPaymentBillwise.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="True" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient">
+          </Connection>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSPaymentBillwise" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSPaymentBillwise" msprop:Generator_DataSetName="DSPaymentBillwise">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PayableBillwise" msprop:Generator_UserTableName="PayableBillwise" msprop:Generator_RowDeletedName="PayableBillwiseRowDeleted" msprop:Generator_RowChangedName="PayableBillwiseRowChanged" msprop:Generator_RowClassName="PayableBillwiseRow" msprop:Generator_RowChangingName="PayableBillwiseRowChanging" msprop:Generator_RowEvArgName="PayableBillwiseRowChangeEvent" msprop:Generator_RowEvHandlerName="PayableBillwiseRowChangeEventHandler" msprop:Generator_TableClassName="PayableBillwiseDataTable" msprop:Generator_TableVarName="tablePayableBillwise" msprop:Generator_RowDeletingName="PayableBillwiseRowDeleting" msprop:Generator_TablePropName="PayableBillwise">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SNO" msprop:Generator_UserColumnName="SNO" msprop:Generator_ColumnVarNameInTable="columnSNO" msprop:Generator_ColumnPropNameInRow="SNO" msprop:Generator_ColumnPropNameInTable="SNOColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="TType" msprop:Generator_UserColumnName="TType" msprop:Generator_ColumnVarNameInTable="columnTType" msprop:Generator_ColumnPropNameInRow="TType" msprop:Generator_ColumnPropNameInTable="TTypeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="SupplierName" msprop:Generator_UserColumnName="SupplierName" msprop:Generator_ColumnVarNameInTable="columnSupplierName" msprop:Generator_ColumnPropNameInRow="SupplierName" msprop:Generator_ColumnPropNameInTable="SupplierNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="No" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:long" minOccurs="0" />
+              <xs:element name="VoucherID" msprop:Generator_UserColumnName="VoucherID" msprop:Generator_ColumnPropNameInRow="VoucherID" msprop:Generator_ColumnVarNameInTable="columnVoucherID" msprop:Generator_ColumnPropNameInTable="VoucherIDColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_UserColumnName="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PaidAmt" msprop:Generator_UserColumnName="PaidAmt" msprop:Generator_ColumnVarNameInTable="columnPaidAmt" msprop:Generator_ColumnPropNameInRow="PaidAmt" msprop:Generator_ColumnPropNameInTable="PaidAmtColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Balance" msprop:Generator_UserColumnName="Balance" msprop:Generator_ColumnVarNameInTable="columnBalance" msprop:Generator_ColumnPropNameInRow="Balance" msprop:Generator_ColumnPropNameInTable="BalanceColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="OpeningBal" msprop:Generator_UserColumnName="OpeningBal" msprop:Generator_ColumnVarNameInTable="columnOpeningBal" msprop:Generator_ColumnPropNameInRow="OpeningBal" msprop:Generator_ColumnPropNameInTable="OpeningBalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PurchaseBalTotal" msprop:Generator_UserColumnName="PurchaseBalTotal" msprop:Generator_ColumnVarNameInTable="columnPurchaseBalTotal" msprop:Generator_ColumnPropNameInRow="PurchaseBalTotal" msprop:Generator_ColumnPropNameInTable="PurchaseBalTotalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UnAdjTotal" msprop:Generator_UserColumnName="UnAdjTotal" msprop:Generator_ColumnVarNameInTable="columnUnAdjTotal" msprop:Generator_ColumnPropNameInRow="UnAdjTotal" msprop:Generator_ColumnPropNameInTable="UnAdjTotalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="NetBalance" msprop:Generator_UserColumnName="NetBalance" msprop:Generator_ColumnVarNameInTable="columnNetBalance" msprop:Generator_ColumnPropNameInRow="NetBalance" msprop:Generator_ColumnPropNameInTable="NetBalanceColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Year" msprop:Generator_UserColumnName="Year" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInTable="YearColumn" type="xs:long" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

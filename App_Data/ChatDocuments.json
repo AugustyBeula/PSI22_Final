@@ -1,0 +1,32 @@
+{
+  "_comment": "Document registry for Mr.Perfect live-data features (count / last-voucher / open-by-no / action menu). Add a document = add one object here; no code change. 'aliases' are the words users type; aliases[0] is the canonical term used in follow-up queries. 'form' + 'idParam' are how a specific voucher is opened (form.aspx?<idParam>=<id>) - these paths come straight from the app's forms. 'docType' is the code passed to SP_ChatDocCount / SP_ChatLastVoucher / SP_ChatVoucherByNo.",
+  "documents": [
+    {
+      "docType": "INVOICE",
+      "label": "Sales",
+      "aliases": ["sales", "invoice"],
+      "form": "Sales/TN_InvoiceV1.aspx",
+      "idParam": "id",
+      "flag": "invoiceflag",
+      "report": "Reports/RP_SalesInvoiceRegisterNew.aspx"
+    },
+    {
+      "docType": "PURRECEIPT",
+      "label": "Purchase",
+      "aliases": [ "purchase receipt", "purchase" ],
+      "form": "Purchase/TN_Purchase_Receipt.aspx",
+      "idParam": "id",
+      "flag": "purreceipttflag",
+      "report": "Reports/RP_PurchaseReceiptReg_Devexp.aspx"
+    },
+    {
+      "docType": "VOUCHER",
+      "label": "Voucher",
+      "aliases": ["voucher"],
+      "form": "FA/TN_Voucher.aspx",
+      "idParam": "id",
+      "flag": "Voucherflag",
+      "report": ""
+    }
+  ]
+}

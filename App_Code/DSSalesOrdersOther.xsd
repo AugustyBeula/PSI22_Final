@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSSalesOrdersOther" targetNamespace="http://tempuri.org/DSSalesOrdersOther.xsd" xmlns:mstns="http://tempuri.org/DSSalesOrdersOther.xsd" xmlns="http://tempuri.org/DSSalesOrdersOther.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSSalesOrdersOther" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSSalesOrdersOther" msprop:Generator_DataSetName="DSSalesOrdersOther">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SalesOrdersOthers" msprop:Generator_TableClassName="SalesOrdersOthersDataTable" msprop:Generator_TableVarName="tableSalesOrdersOthers" msprop:Generator_TablePropName="SalesOrdersOthers" msprop:Generator_RowDeletingName="SalesOrdersOthersRowDeleting" msprop:Generator_RowChangingName="SalesOrdersOthersRowChanging" msprop:Generator_RowEvHandlerName="SalesOrdersOthersRowChangeEventHandler" msprop:Generator_RowDeletedName="SalesOrdersOthersRowDeleted" msprop:Generator_UserTableName="SalesOrdersOthers" msprop:Generator_RowChangedName="SalesOrdersOthersRowChanged" msprop:Generator_RowEvArgName="SalesOrdersOthersRowChangeEvent" msprop:Generator_RowClassName="SalesOrdersOthersRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SaleOrderID" msprop:Generator_ColumnVarNameInTable="columnSaleOrderID" msprop:Generator_ColumnPropNameInRow="SaleOrderID" msprop:Generator_ColumnPropNameInTable="SaleOrderIDColumn" msprop:Generator_UserColumnName="SaleOrderID" type="xs:long" minOccurs="0" />
+              <xs:element name="OthersName" msprop:Generator_ColumnVarNameInTable="columnOthersName" msprop:Generator_ColumnPropNameInRow="OthersName" msprop:Generator_ColumnPropNameInTable="OthersNameColumn" msprop:Generator_UserColumnName="OthersName" type="xs:string" minOccurs="0" />
+              <xs:element name="Amount" msprop:Generator_ColumnVarNameInTable="columnAmount" msprop:Generator_ColumnPropNameInRow="Amount" msprop:Generator_ColumnPropNameInTable="AmountColumn" msprop:Generator_UserColumnName="Amount" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSReceivableSimple" targetNamespace="http://tempuri.org/DSReceivableSimple.xsd" xmlns:mstns="http://tempuri.org/DSReceivableSimple.xsd" xmlns="http://tempuri.org/DSReceivableSimple.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="1" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="Mehala_TestingConnectionString" IsAppSettingsProperty="true" Modifier="Assembly" Name="Mehala_TestingConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.Mehala_TestingConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSReceivableSimple" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSReceivableSimple" msprop:Generator_DataSetName="DSReceivableSimple">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ReceivableSimple" msprop:Generator_UserTableName="ReceivableSimple" msprop:Generator_RowDeletedName="ReceivableSimpleRowDeleted" msprop:Generator_RowChangedName="ReceivableSimpleRowChanged" msprop:Generator_RowClassName="ReceivableSimpleRow" msprop:Generator_RowChangingName="ReceivableSimpleRowChanging" msprop:Generator_RowEvArgName="ReceivableSimpleRowChangeEvent" msprop:Generator_RowEvHandlerName="ReceivableSimpleRowChangeEventHandler" msprop:Generator_TableClassName="ReceivableSimpleDataTable" msprop:Generator_TableVarName="tableReceivableSimple" msprop:Generator_RowDeletingName="ReceivableSimpleRowDeleting" msprop:Generator_TablePropName="ReceivableSimple">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CustomerName" msprop:Generator_UserColumnName="CustomerName" msprop:Generator_ColumnVarNameInTable="columnCustomerName" msprop:Generator_ColumnPropNameInRow="CustomerName" msprop:Generator_ColumnPropNameInTable="CustomerNameColumn" type="xs:string" />
+              <xs:element name="InvAmount" msdata:ReadOnly="true" msprop:Generator_UserColumnName="InvAmount" msprop:Generator_ColumnVarNameInTable="columnInvAmount" msprop:Generator_ColumnPropNameInRow="InvAmount" msprop:Generator_ColumnPropNameInTable="InvAmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UnAdjustedAmount" msdata:ReadOnly="true" msprop:Generator_UserColumnName="UnAdjustedAmount" msprop:Generator_ColumnVarNameInTable="columnUnAdjustedAmount" msprop:Generator_ColumnPropNameInRow="UnAdjustedAmount" msprop:Generator_ColumnPropNameInTable="UnAdjustedAmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="OpeningBal" msdata:ReadOnly="true" msprop:Generator_UserColumnName="OpeningBal" msprop:Generator_ColumnVarNameInTable="columnOpeningBal" msprop:Generator_ColumnPropNameInRow="OpeningBal" msprop:Generator_ColumnPropNameInTable="OpeningBalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="CustomerId" msprop:Generator_UserColumnName="CustomerId" msprop:Generator_ColumnPropNameInRow="CustomerID" msprop:Generator_ColumnVarNameInTable="columnCustomerID" msprop:Generator_ColumnPropNameInTable="CustomerIDColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

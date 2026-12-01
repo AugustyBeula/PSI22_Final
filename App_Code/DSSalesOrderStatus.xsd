@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSSalesOrderStatus" targetNamespace="http://tempuri.org/DSSalesOrderStatus.xsd" xmlns:mstns="http://tempuri.org/DSSalesOrderStatus.xsd" xmlns="http://tempuri.org/DSSalesOrderStatus.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="1" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="ITEMA_DevelopConnectionString" IsAppSettingsProperty="true" Modifier="Assembly" Name="ITEMA_DevelopConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.ITEMA_DevelopConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSSalesOrderStatus" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSSalesOrderStatus" msprop:Generator_DataSetName="DSSalesOrderStatus">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SalesOrderStatus" msprop:Generator_UserTableName="SalesOrderStatus" msprop:Generator_RowDeletedName="SalesOrderStatusRowDeleted" msprop:Generator_RowChangedName="SalesOrderStatusRowChanged" msprop:Generator_RowClassName="SalesOrderStatusRow" msprop:Generator_RowChangingName="SalesOrderStatusRowChanging" msprop:Generator_RowEvArgName="SalesOrderStatusRowChangeEvent" msprop:Generator_RowEvHandlerName="SalesOrderStatusRowChangeEventHandler" msprop:Generator_TableClassName="SalesOrderStatusDataTable" msprop:Generator_TableVarName="tableSalesOrderStatus" msprop:Generator_RowDeletingName="SalesOrderStatusRowDeleting" msprop:Generator_TablePropName="SalesOrderStatus">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Year" msprop:Generator_UserColumnName="Year" msprop:Generator_ColumnPropNameInRow="Year" msprop:Generator_ColumnVarNameInTable="columnYear" msprop:Generator_ColumnPropNameInTable="YearColumn" type="xs:short" />
+              <xs:element name="No" msprop:Generator_UserColumnName="No" msprop:Generator_ColumnPropNameInRow="No" msprop:Generator_ColumnVarNameInTable="columnNo" msprop:Generator_ColumnPropNameInTable="NoColumn" type="xs:int" />
+              <xs:element name="SaleOrderID" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:Generator_UserColumnName="SaleOrderID" msprop:Generator_ColumnPropNameInRow="SaleOrderID" msprop:Generator_ColumnVarNameInTable="columnSaleOrderID" msprop:Generator_ColumnPropNameInTable="SaleOrderIDColumn" type="xs:long" />
+              <xs:element name="SONo" msdata:ReadOnly="true" msprop:Generator_UserColumnName="SONo" msprop:Generator_ColumnPropNameInRow="SONo" msprop:Generator_ColumnVarNameInTable="columnSONo" msprop:Generator_ColumnPropNameInTable="SONoColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="Customer" msprop:Generator_UserColumnName="Customer" msprop:Generator_ColumnPropNameInRow="Customer" msprop:Generator_ColumnVarNameInTable="columnCustomer" msprop:Generator_ColumnPropNameInTable="CustomerColumn" type="xs:string" />
+              <xs:element name="Reference" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PartNumber" msprop:Generator_UserColumnName="PartNumber" msprop:Generator_ColumnPropNameInRow="PartNumber" msprop:Generator_ColumnVarNameInTable="columnPartNumber" msprop:Generator_ColumnPropNameInTable="PartNumberColumn" type="xs:string" />
+              <xs:element name="ItemName" msprop:Generator_UserColumnName="ItemName" msprop:Generator_ColumnPropNameInRow="ItemName" msprop:Generator_ColumnVarNameInTable="columnItemName" msprop:Generator_ColumnPropNameInTable="ItemNameColumn" type="xs:string" />
+              <xs:element name="SOQty" msprop:Generator_UserColumnName="SOQty" msprop:Generator_ColumnPropNameInRow="SOQty" msprop:Generator_ColumnVarNameInTable="columnSOQty" msprop:Generator_ColumnPropNameInTable="SOQtyColumn" type="xs:decimal" />
+              <xs:element name="DlvdQty" msprop:Generator_UserColumnName="DlvdQty" msprop:Generator_ColumnVarNameInTable="columnDlvdQty" msprop:Generator_ColumnPropNameInRow="DlvdQty" msprop:Generator_ColumnPropNameInTable="DlvdQtyColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="BalQty" msdata:ReadOnly="true" msprop:Generator_UserColumnName="BalQty" msprop:Generator_ColumnPropNameInRow="BalQty" msprop:Generator_ColumnVarNameInTable="columnBalQty" msprop:Generator_ColumnPropNameInTable="BalQtyColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Status" msdata:ReadOnly="true" msprop:Generator_UserColumnName="Status" msprop:Generator_ColumnPropNameInRow="Status" msprop:Generator_ColumnVarNameInTable="columnStatus" msprop:Generator_ColumnPropNameInTable="StatusColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

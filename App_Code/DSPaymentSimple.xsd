@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSPaymentSimple" targetNamespace="http://tempuri.org/DSPaymentSimple.xsd" xmlns:mstns="http://tempuri.org/DSPaymentSimple.xsd" xmlns="http://tempuri.org/DSPaymentSimple.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="MSCConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="MSCConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.MSCConnectionString.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSPaymentSimple" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSPaymentSimple" msprop:Generator_DataSetName="DSPaymentSimple">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PayableSimple" msprop:Generator_UserTableName="PayableSimple" msprop:Generator_RowDeletedName="PayableSimpleRowDeleted" msprop:Generator_RowChangedName="PayableSimpleRowChanged" msprop:Generator_RowClassName="PayableSimpleRow" msprop:Generator_RowChangingName="PayableSimpleRowChanging" msprop:Generator_RowEvArgName="PayableSimpleRowChangeEvent" msprop:Generator_RowEvHandlerName="PayableSimpleRowChangeEventHandler" msprop:Generator_TableClassName="PayableSimpleDataTable" msprop:Generator_TableVarName="tablePayableSimple" msprop:Generator_RowDeletingName="PayableSimpleRowDeleting" msprop:Generator_TablePropName="PayableSimple">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplierName" msprop:Generator_UserColumnName="SupplierName" msprop:Generator_ColumnVarNameInTable="columnSupplierName" msprop:Generator_ColumnPropNameInRow="SupplierName" msprop:Generator_ColumnPropNameInTable="SupplierNameColumn" type="xs:string" />
+              <xs:element name="PurchaseBal" msdata:ReadOnly="true" msprop:Generator_UserColumnName="PurchaseBal" msprop:Generator_ColumnVarNameInTable="columnPurchaseBal" msprop:Generator_ColumnPropNameInRow="PurchaseBal" msprop:Generator_ColumnPropNameInTable="PurchaseBalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UnAdjustedAmount" msdata:ReadOnly="true" msprop:Generator_UserColumnName="UnAdjustedAmount" msprop:Generator_ColumnVarNameInTable="columnUnAdjustedAmount" msprop:Generator_ColumnPropNameInRow="UnAdjustedAmount" msprop:Generator_ColumnPropNameInTable="UnAdjustedAmountColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="OpeningBalance" msdata:ReadOnly="true" msprop:Generator_UserColumnName="OpeningBalance" msprop:Generator_ColumnVarNameInTable="columnOpeningBalance" msprop:Generator_ColumnPropNameInRow="OpeningBalance" msprop:Generator_ColumnPropNameInTable="OpeningBalanceColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="NetBal" msdata:ReadOnly="true" msprop:Generator_UserColumnName="NetBal" msprop:Generator_ColumnVarNameInTable="columnNetBal" msprop:Generator_ColumnPropNameInRow="NetBal" msprop:Generator_ColumnPropNameInTable="NetBalColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SupplierID" msprop:Generator_UserColumnName="SupplierID" msprop:Generator_ColumnPropNameInRow="SupplierID" msprop:Generator_ColumnVarNameInTable="columnSupplierID" msprop:Generator_ColumnPropNameInTable="SupplierIDColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSDaySummary" targetNamespace="http://tempuri.org/DSDaySummary.xsd" xmlns:mstns="http://tempuri.org/DSDaySummary.xsd" xmlns="http://tempuri.org/DSDaySummary.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSDaySummary" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSDaySummary" msprop:Generator_DataSetName="DSDaySummary">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DaySummary" msprop:Generator_UserTableName="DaySummary" msprop:Generator_RowDeletedName="DaySummaryRowDeleted" msprop:Generator_RowChangedName="DaySummaryRowChanged" msprop:Generator_RowClassName="DaySummaryRow" msprop:Generator_RowChangingName="DaySummaryRowChanging" msprop:Generator_RowEvArgName="DaySummaryRowChangeEvent" msprop:Generator_RowEvHandlerName="DaySummaryRowChangeEventHandler" msprop:Generator_TableClassName="DaySummaryDataTable" msprop:Generator_TableVarName="tableDaySummary" msprop:Generator_RowDeletingName="DaySummaryRowDeleting" msprop:Generator_TablePropName="DaySummary">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Date" msprop:Generator_UserColumnName="Date" msprop:Generator_ColumnPropNameInRow="_Date" msprop:Generator_ColumnVarNameInTable="columnDate" msprop:Generator_ColumnPropNameInTable="DateColumn" type="xs:dateTime" />
+              <xs:element name="Branch" msprop:Generator_UserColumnName="Branch" msprop:Generator_ColumnPropNameInRow="Branch" msprop:Generator_ColumnVarNameInTable="columnBranch" msprop:Generator_ColumnPropNameInTable="BranchColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Purchase_Cash" msdata:Caption="Column1" msprop:Generator_UserColumnName="Purchase_Cash" msprop:Generator_ColumnPropNameInRow="Purchase_Cash" msprop:Generator_ColumnVarNameInTable="columnPurchase_Cash" msprop:Generator_ColumnPropNameInTable="Purchase_CashColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Purchase_Credit" msdata:Caption="Column1" msprop:Generator_UserColumnName="Purchase_Credit" msprop:Generator_ColumnPropNameInRow="Purchase_Credit" msprop:Generator_ColumnVarNameInTable="columnPurchase_Credit" msprop:Generator_ColumnPropNameInTable="Purchase_CreditColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Payable" msdata:Caption="Column1" msprop:Generator_UserColumnName="Payable" msprop:Generator_ColumnPropNameInRow="Payable" msprop:Generator_ColumnVarNameInTable="columnPayable" msprop:Generator_ColumnPropNameInTable="PayableColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Payment_Cash" msdata:Caption="Column1" msprop:Generator_UserColumnName="Payment_Cash" msprop:Generator_ColumnPropNameInRow="Payment_Cash" msprop:Generator_ColumnVarNameInTable="columnPayment_Cash" msprop:Generator_ColumnPropNameInTable="Payment_CashColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Payment_Cheque" msdata:Caption="Column1" msprop:Generator_UserColumnName="Payment_Cheque" msprop:Generator_ColumnPropNameInRow="Payment_Cheque" msprop:Generator_ColumnVarNameInTable="columnPayment_Cheque" msprop:Generator_ColumnPropNameInTable="Payment_ChequeColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DailyExpenses" msdata:Caption="Column1" msprop:Generator_UserColumnName="DailyExpenses" msprop:Generator_ColumnPropNameInRow="DailyExpenses" msprop:Generator_ColumnVarNameInTable="columnDailyExpenses" msprop:Generator_ColumnPropNameInTable="DailyExpensesColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Sales_Cash" msdata:Caption="Column1" msprop:Generator_UserColumnName="Sales_Cash" msprop:Generator_ColumnPropNameInRow="Sales_Cash" msprop:Generator_ColumnVarNameInTable="columnSales_Cash" msprop:Generator_ColumnPropNameInTable="Sales_CashColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Sales_Credit" msdata:Caption="Column1" msprop:Generator_UserColumnName="Sales_Credit" msprop:Generator_ColumnPropNameInRow="Sales_Credit" msprop:Generator_ColumnVarNameInTable="columnSales_Credit" msprop:Generator_ColumnPropNameInTable="Sales_CreditColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Sales_Card" msdata:Caption="Column1" msprop:Generator_UserColumnName="Sales_Card" msprop:Generator_ColumnPropNameInRow="Sales_Card" msprop:Generator_ColumnVarNameInTable="columnSales_Card" msprop:Generator_ColumnPropNameInTable="Sales_CardColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotalSales" msdata:Caption="Column1" msprop:Generator_UserColumnName="TotalSales" msprop:Generator_ColumnPropNameInRow="TotalSales" msprop:Generator_ColumnVarNameInTable="columnTotalSales" msprop:Generator_ColumnPropNameInTable="TotalSalesColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Collection_Cash" msdata:Caption="Column1" msprop:Generator_UserColumnName="Collection_Cash" msprop:Generator_ColumnPropNameInRow="Collection_Cash" msprop:Generator_ColumnVarNameInTable="columnCollection_Cash" msprop:Generator_ColumnPropNameInTable="Collection_CashColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Collection_Cheque" msdata:Caption="Column1" msprop:Generator_UserColumnName="Collection_Cheque" msprop:Generator_ColumnPropNameInRow="Collection_Cheque" msprop:Generator_ColumnVarNameInTable="columnCollection_Cheque" msprop:Generator_ColumnPropNameInTable="Collection_ChequeColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TotalCollection" msdata:Caption="Column1" msprop:Generator_UserColumnName="TotalCollection" msprop:Generator_ColumnPropNameInRow="TotalCollection" msprop:Generator_ColumnVarNameInTable="columnTotalCollection" msprop:Generator_ColumnPropNameInTable="TotalCollectionColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Receivable" msdata:Caption="Column1" msprop:Generator_UserColumnName="Receivable" msprop:Generator_ColumnPropNameInRow="Receivable" msprop:Generator_ColumnVarNameInTable="columnReceivable" msprop:Generator_ColumnPropNameInTable="ReceivableColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="StockValue_Purchase" msdata:Caption="Column1" msprop:Generator_UserColumnName="StockValue_Purchase" msprop:Generator_ColumnPropNameInRow="StockValue_Purchase" msprop:Generator_ColumnVarNameInTable="columnStockValue_Purchase" msprop:Generator_ColumnPropNameInTable="StockValue_PurchaseColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="StockValue_Sales" msdata:Caption="Column1" msprop:Generator_UserColumnName="StockValue_Sales" msprop:Generator_ColumnPropNameInRow="StockValue_Sales" msprop:Generator_ColumnVarNameInTable="columnStockValue_Sales" msprop:Generator_ColumnPropNameInTable="StockValue_SalesColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PaidToHO" msdata:Caption="Column1" msprop:Generator_UserColumnName="PaidToHO" msprop:Generator_ColumnPropNameInRow="PaidToHO" msprop:Generator_ColumnVarNameInTable="columnPaidToHO" msprop:Generator_ColumnPropNameInTable="PaidToHOColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PaidBank_Cash" msdata:Caption="Column1" msprop:Generator_UserColumnName="PaidBank_Cash" msprop:Generator_ColumnPropNameInRow="PaidBank_Cash" msprop:Generator_ColumnVarNameInTable="columnPaidBank_Cash" msprop:Generator_ColumnPropNameInTable="PaidBank_CashColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PaidBank_Cheque" msdata:Caption="Column1" msprop:Generator_UserColumnName="PaidBank_Cheque" msprop:Generator_ColumnPropNameInRow="PaidBank_Cheque" msprop:Generator_ColumnVarNameInTable="columnPaidBank_Cheque" msprop:Generator_ColumnPropNameInTable="PaidBank_ChequeColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="BankBalance" msdata:Caption="Column1" msprop:Generator_UserColumnName="BankBalance" msprop:Generator_ColumnPropNameInRow="BankBalance" msprop:Generator_ColumnVarNameInTable="columnBankBalance" msprop:Generator_ColumnPropNameInTable="BankBalanceColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="STC_In_Value" msprop:Generator_UserColumnName="STC_In_Value" msprop:Generator_ColumnPropNameInRow="STC_In_Value" msprop:Generator_ColumnVarNameInTable="columnSTC_In_Value" msprop:Generator_ColumnPropNameInTable="STC_In_ValueColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="STC_Out_Value" msprop:Generator_UserColumnName="STC_Out_Value" msprop:Generator_ColumnPropNameInRow="STC_Out_Value" msprop:Generator_ColumnVarNameInTable="columnSTC_Out_Value" msprop:Generator_ColumnPropNameInTable="STC_Out_ValueColumn" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

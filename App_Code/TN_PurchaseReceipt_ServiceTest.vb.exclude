@@ -1,0 +1,692 @@
+Imports System.Web
+Imports System.Web.Services
+Imports System.Web.Services.Protocols
+Imports System.Data
+<WebService(Namespace:="http://tempuri.org/")> _
+<WebServiceBinding(ConformsTo:=WsiProfiles.BasicProfile1_1)> _
+<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+    <System.Web.Script.Services.ScriptService()> _
+Public Class TN_PurchaseReceipt_Service
+    Inherits System.Web.Services.WebService
+    Implements ITDBCall
+    Dim dbac As New DBAccess.DBAccess
+    Dim inti As Int16
+    Dim intj As Integer
+    Dim ds As New DataSet
+    Dim strResult As String = ""
+    Dim dt, dtother, dttax As System.Data.DataTable
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnAdd(ByVal strparam As String) As String Implements ITDBCall.fnAdd
+        Dim STRDATA As String, ardata As New ArrayList
+        Dim arsql As New ArrayList
+        Dim intVat As Boolean
+        Dim qtysplit() As String = strparam.Split("^")
+        'strparam = dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("BranchID"), 1)
+        strparam = qtysplit(0)
+        Dim stocksplit() As String = strparam.Split("~")
+        Dim strstockparam As String
+        strstockparam = dbac.fn_concat("Branchid", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("BranchID"), 1)
+        strstockparam &= stocksplit(7) '& "~" & stocksplit(2) & "~" & stocksplit(1)
+
+        Dim astrVat() As String = strparam.Split("~")
+        Dim astrVat2() As String = astrVat(15).Split("$")
+        intVat = astrVat2(2) 
+        Try
+            dt = CType(HttpContext.Current.Session("SessPurReceipt"), System.Data.DataTable)
+            dtother = CType(HttpContext.Current.Session("DT_OthCharge"), System.Data.DataTable)
+            dttax = CType(HttpContext.Current.Session("purRectax"), System.Data.DataTable)
+
+            If (Not HttpContext.Current.Session("SessPurReceipt") Is Nothing) Then
+
+                Dim totalqty As Decimal = 0
+                Dim dbltotalamt As Double = 0
+                Dim dbltotothamt As Double = 0
+                Dim dbltotgrandamt As Double = 0
+                Dim dblamtother As Double = 0
+                Dim dblamtitem As Double = 0
+                Dim dblamttax As Double = 0
+                Dim dbltottaxamt As Double = 0
+
+                For intj = 0 To dt.Rows.Count - 1
+                    totalqty += CDec(dt.Rows(intj)("Qty"))
+                    dbltotalamt += CDec(dt.Rows(intj)("Qty")) * CDbl(dt.Rows(intj)("Rate"))
+                Next
+
+                If (Not HttpContext.Current.Session("DT_OthCharge") Is Nothing) Then
+                    For intj = 0 To dtother.Rows.Count - 1
+                        dbltotothamt += CDbl(dtother.Rows(intj)("OtherAmount"))
+                    Next
+                End If
+
+
+                If (Not HttpContext.Current.Session("purRectax") Is Nothing) Then
+                    For intj = 0 To dttax.Rows.Count - 1
+                        dbltottaxamt += (dttax.Rows(intj)("Ass.Value") / 100) * dttax.Rows(intj)("%")
+                    Next
+                End If
+
+                dbltotgrandamt = dbltotalamt + dbltotothamt + dbltottaxamt
+                strparam = dbac.fn_StrReplace(strparam, "BranchID", HttpContext.Current.Session("BranchID"))
+                strparam = dbac.fn_StrReplace(strparam, "TotalQuantity", totalqty)
+                strparam = dbac.fn_StrReplace(strparam, "TotalAmount", dbltotalamt)
+                strparam = dbac.fn_StrReplace(strparam, "TotalTaxAmount", dbltottaxamt)
+                strparam = dbac.fn_StrReplace(strparam, "TotalOtherAmount", dbltotothamt)
+                strparam = dbac.fn_StrReplace(strparam, "GrandTotalAmount", dbltotgrandamt)
+
+                'strparam = strparam.Replace("BID", HttpContext.Current.Session("BranchID"))
+                'strparam = strparam.Replace("totqty", totalqty)
+                'strparam = strparam.Replace("totamt", dbltotalamt)
+                'strparam = strparam.Replace("tottaxamt", dbltottaxamt)
+                'strparam = strparam.Replace("totothamt", dbltotothamt)
+                'strparam = strparam.Replace("grandamt", dbltotgrandamt)
+                strparam &= dbac.fn_concat("CreatedExecutiveID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("empid"), 0)
+                ardata.Add(strparam)
+                arsql.Add("SP_00392_I_MasPurReceipt")
+
+
+
+                For intj = 0 To dtother.Rows.Count - 1
+                    STRDATA = dbac.fn_concat("PurchaseReceiptOtherID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 0, 1)
+                    STRDATA &= dbac.fn_concat("PurchaseReceiptID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, "autonumid", 1)
+                    STRDATA &= dbac.fn_concat("OtherID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, dtother.Rows(intj)("OtherChargesId"), 1)
+                    STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dtother.Rows(intj)("OtherAmount"), 0)
+                    ardata.Add(STRDATA)
+                    arsql.Add("SP_00403_IU_PurRecOtherCharge")
+                Next
+
+                For inti = 0 To dttax.Rows.Count - 1
+                    STRDATA = dbac.fn_concat("PurchaseReceiptTaxID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, 0, 1)
+                    STRDATA &= dbac.fn_concat("PurchaseReceiptID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, "autonumid", 1)
+                    STRDATA &= dbac.fn_concat("TaxID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, dttax.Rows(inti)("TaxID"), 1)
+                    STRDATA &= dbac.fn_concat("Percent", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, dttax.Rows(inti)("%"), 1)
+                    STRDATA &= dbac.fn_concat("Value", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dttax.Rows(inti)("Ass.Value"), 1)
+                    STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, (dttax.Rows(inti)("Ass.Value") / 100) * dttax.Rows(inti)("%"), 0)
+
+                    ardata.Add(STRDATA)
+                    arsql.Add("SP_00404_IU_txPurReceipt_Tax")
+                Next
+
+                'Dim Dv As New Data.DataView
+                'Dv = dt.DefaultView
+                'Dv.RowFilter = "ICURRENT_AMD<>'D'"
+
+                For inti = 0 To dt.Rows.Count - 1
+
+                    Dim strID As String, strDetID As String
+
+                    If IsDBNull(dt.Rows(inti)("POID")) Then
+                        strID = ""
+                    ElseIf CStr(dt.Rows(inti)("POID")) = "0" Or CStr(dt.Rows(inti)("POID")) = "" Then
+                        strID = ""
+                    Else
+                        strID = dt.Rows(inti)("POID")
+                    End If
+
+                    If IsDBNull(dt.Rows(inti)("POItem_PODetailId_id")) Then
+                        strDetID = ""
+                    ElseIf CStr(dt.Rows(inti)("POItem_PODetailId_id")) = "-1" Or CStr(dt.Rows(inti)("POItem_PODetailId_id")) = "0" Then
+                        strDetID = ""
+                    Else
+                        Dim strparamdata As String
+                        Dim strsplit() As String
+                        strparamdata = dt.Rows(inti)("POItem_PODetailId_id")
+                        strsplit = strparamdata.Split(":")
+                        strDetID = strsplit(1)
+                    End If
+
+
+                    dblamtother = ((dt.Rows(inti)("Amount") * dbltotothamt) / dbltotalamt)
+                    dblamtitem = ((dt.Rows(inti)("Amount") + dblamtother) + dblamttax)
+
+                    STRDATA = dbac.fn_concat("PurchaseReceiptDetailID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, dt.Rows(inti)("PurReceiptDetailid"), 1)
+                    STRDATA &= dbac.fn_concat("PurchaseReceiptID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, "autonumid", 1)
+                    STRDATA &= dbac.fn_concat("PurchaseOrderID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strID, 1)
+                    STRDATA &= dbac.fn_concat("PurchaseOrderDetailID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strDetID, 1)
+                    STRDATA &= dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, dt.Rows(inti)("ItemId"), 1)
+                    STRDATA &= dbac.fn_concat("Rate", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dt.Rows(inti)("Rate"), 1)
+                    STRDATA &= dbac.fn_concat("Quantity", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, dt.Rows(inti)("Qty"), 1)
+                    STRDATA &= dbac.fn_concat("Amount_Item", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dblamtitem, 1)
+
+                    If intVat = True Then
+                        STRDATA &= dbac.fn_concat("Amount_Tax", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, ((dt.Rows(inti)("Rate") * dt.Rows(inti)("Qty")) / 100) * dt.Rows(inti)("TaxPre"), 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("Amount_Tax", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, ((dt.Rows(inti)("Rate") * dt.Rows(inti)("Qty")) / 100) * dttax.Rows(0)("%"), 1)
+                    End If
+
+
+                    'STRDATA &= dbac.fn_concat("Amount_Tax", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, ((dt.Rows(inti)("Rate") * dt.Rows(inti)("Qty")) / 100) * dt.Rows(inti)("TaxPre"), 1)
+                    STRDATA &= dbac.fn_concat("Amount_Other", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dblamtother, 1)
+                    STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dt.Rows(inti)("Amount"), 1)
+                    STRDATA &= dbac.fn_concat("Quantity_Returned", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, 0, 0)
+                    ardata.Add(STRDATA)
+                    arsql.Add("SP_00393_IU_TraPurReceipt")
+                Next
+            End If
+
+            Dim intAgainst As Integer
+
+            Dim astrAgainst() As String = strparam.Split("~")
+            Dim astrAgainst2() As String = astrAgainst(16).Split("$")
+            intAgainst = CInt(astrAgainst2(2))
+            Dim strPurRecId As String = dbac.fn_concat("PurchaseReceiptID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, 0, 0)
+            Dim ChkResult As String = CheckQtyBeforeInsertUpdate(strPurRecId, strstockparam, intAgainst, qtysplit(1), "I", stocksplit(7) & "~")
+            If ChkResult <> "" Then
+                Return ChkResult
+            End If
+
+            strResult = dbac.fn_InsMasDet_RetAutos(arsql, ardata)
+            If strResult <> "-1" Then sb_SessClear()
+
+            If strResult = "-1" Then
+                Return strResult
+            Else
+                Return strResult
+            End If
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnClear(ByVal strparam As String) As String Implements ITDBCall.fnClear
+        Try
+            sb_SessClear()
+            If Not (Session("Bankflag") Is Nothing) Then
+                Session("Bankflag") = Nothing
+            End If
+            Return "1"
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnDelete(ByVal strparam As String) As String Implements ITDBCall.fnDelete
+        Try
+            Return (dbac.fn_sp_Execute("sp_00399_D_PurchaseReceipt", strparam))
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnUpdate(ByVal strparam As String) As String Implements ITDBCall.fnUpdate
+        Dim intVat As Boolean
+        Dim dtother As System.Data.DataTable
+        Dim STRDATA As String, ardata As New ArrayList
+        Dim arsql As New ArrayList
+        Dim strparamdel As String
+        Dim strsplit() As String
+        Dim qtysplit() As String = strparam.Split("^")
+        strparam = qtysplit(0)
+
+        Dim RightsSP() As String = qtysplit(1).Split("#")
+
+        Dim stocksplit() As String = strparam.Split("~")
+        Dim strstockparam As String
+        ' strstockparam = dbac.fn_concat("Branchid", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("BranchID"), 1)
+        strstockparam = stocksplit(7) '& "~" & stocksplit(2) & "~" & stocksplit(1)
+
+        Dim astrVat() As String = strparam.Split("~")
+        Dim astrVat2() As String = astrVat(15).Split("$")
+        intVat = astrVat2(2)
+
+        Dim stragains() As String = astrVat(16).Split("$")
+        Dim strdataagains = stragains(2)
+
+            Try
+            Dim arstrparam As String() = strparam.Split("~")
+            If (Not HttpContext.Current.Session("SessPurReceiptID") Is Nothing) Then
+                strparamdel = CType(HttpContext.Current.Session("SessPurReceiptID"), String)
+                If strparamdel.Trim <> "" Then
+                    strsplit = strparamdel.Split(",")
+                    For inti = 0 To UBound(strsplit)
+                        strparamdel = dbac.fn_concat("PurchaseReceiptOtherID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strsplit(inti), 0)
+                        ardata.Add(strparamdel)
+                        arsql.Add("SP_00398_D_TraPurreceipt")
+                    Next
+                End If
+            End If
+
+            If (Not HttpContext.Current.Session("DT_OthDelete") Is Nothing) Then
+                strparamdel = CType(HttpContext.Current.Session("DT_OthDelete"), String)
+                If strparamdel.Trim <> "" Then
+                    strsplit = strparamdel.Split(",")
+                    For inti = 0 To UBound(strsplit)
+                        strparamdel = dbac.fn_concat("PurchaseReceiptDetailID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, strsplit(inti), 0)
+                        ardata.Add(strparamdel)
+                        arsql.Add("SP_00406_D_purrecothcharge")
+                    Next
+                End If
+            End If
+
+
+            dt = CType(HttpContext.Current.Session("SessPurReceipt"), System.Data.DataTable)
+            dtother = CType(HttpContext.Current.Session("DT_OthCharge"), System.Data.DataTable)
+
+            If (Not HttpContext.Current.Session("SessPurReceipt") Is Nothing) Then
+                Dim totalqty As Decimal = 0
+                Dim dbltotalamt As Double = 0
+                Dim dbltotothamt As Double = 0
+                Dim dbltotgrandamt As Double = 0
+                Dim dblamtother As Double = 0
+                Dim dblamtitem As Double = 0
+                Dim dblamttax As Double = 0
+                Dim dbltottaxamt As Double = 0
+                strsplit = strparam.Split("~")
+
+                For intj = 0 To dt.Rows.Count - 1
+                    totalqty += CDec(dt.Rows(intj)("Qty"))
+                    dbltotalamt += CDec(dt.Rows(intj)("Qty")) * CDbl(dt.Rows(intj)("Rate"))
+                Next
+
+                If (Not HttpContext.Current.Session("DT_OthCharge") Is Nothing) Then
+                    For intj = 0 To dtother.Rows.Count - 1
+                        dbltotothamt += CDbl(dtother.Rows(intj)("OtherAmount"))
+                    Next
+                End If
+
+                Dim dttax As Data.DataTable = CType(HttpContext.Current.Session("purRectax"), System.Data.DataTable)
+
+                Dim DvTax() As Data.DataRow
+
+                'DvTax = dttax.DefaultView
+                DvTax = dttax.Select("ICURRENT_AMD='D'")
+
+
+                If DvTax.Length > 0 Then
+                    For inti = 0 To DvTax.Length - 1
+                        STRDATA = dbac.fn_concat("PurchaseReceiptTaxID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, DvTax(inti)("PurchaseReceiptTaxID"), 0)
+                        ardata.Add(STRDATA)
+                        arsql.Add("SP_00405_D_txPurReceipt_Tax")
+                    Next
+                End If
+
+                If (Not HttpContext.Current.Session("purRectax") Is Nothing) Then
+                    DvTax = dbac.fn_UpdateDetail_Dt_NDX(dttax)
+                    For intj = 0 To DvTax.Length - 1
+                        'dbltottaxamt += dt.Rows(intj)("Amount")
+                        dbltottaxamt += (DvTax(intj)("Ass.Value") / 100) * DvTax(intj)("%")
+                    Next
+                End If
+
+                'dbltotgrandamt = dbltotalamt + dbltotothamt + dbltotalamt
+                dbltotgrandamt = dbltotalamt + dbltotothamt + dbltottaxamt
+
+                'strparam = strparam.Replace("totqty", totalqty)
+                'strparam = strparam.Replace("totamt", dbltotalamt)
+                'strparam = strparam.Replace("tottaxamt", dbltottaxamt)
+                'strparam = strparam.Replace("totothamt", dbltotothamt)
+                'strparam = strparam.Replace("grandamt", dbltotgrandamt)
+                'strparam = strparam.Replace("FAVNo", 0)
+                strparam = dbac.fn_StrReplace(strparam, "TotalQuantity", totalqty)
+                strparam = dbac.fn_StrReplace(strparam, "TotalAmount", dbltotalamt)
+                strparam = dbac.fn_StrReplace(strparam, "TotalTaxAmount", dbltottaxamt)
+                strparam = dbac.fn_StrReplace(strparam, "TotalOtherAmount", dbltotothamt)
+                strparam = dbac.fn_StrReplace(strparam, "GrandTotalAmount", dbltotgrandamt)
+                strparam &= dbac.fn_concat("UpdatedOn", DBAccess.DBAccess.EnumDbtype.DbTypeDBDate, dbac.fn_LocalDtTime(Session("offset")), 1)
+                strparam &= dbac.fn_concat("Updated_ExecutiveID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("empid"), 0)
+
+                'strparam = strparam.Replace("dbdt", dbac.fn_LocalDtTime(Session("offset")))
+                'strparam = strparam.Replace("EXID", HttpContext.Current.Session("empid"))
+                ardata.Add(strparam)
+                'arsql.Add("SP_00392_IU_MasPurReceipt")
+                arsql.Add("SP_00397_U_MasPurreceipt")
+
+
+                Dim Dvother As New Data.DataView
+                Dvother = dtother.DefaultView
+                Dvother = dbac.fn_UpdateDetail(dtother)
+
+                If Dvother.Count > 0 Then
+                    For inti = 0 To Dvother.Count - 1
+                        STRDATA = dbac.fn_concat("PurchaseReceiptOtherID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Dvother(inti)("PurchaseReceiptOtherID"), 1)
+                        STRDATA &= strsplit(0) & "~"
+                        STRDATA &= dbac.fn_concat("OtherID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Dvother(inti)("OtherChargesId"), 1)
+                        STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Dvother(inti)("OtherAmount"), 0)
+                        ardata.Add(STRDATA)
+                        arsql.Add("SP_00403_IU_PurRecOtherCharge")
+                    Next
+                End If
+
+                'DvTax.RowFilter = "ICURRENT_AMD='I' OR ICURRENT_AMD='U'"
+                DvTax = dbac.fn_UpdateDetail_Dt_NDX(dttax)
+                If DvTax.Length > 0 Then
+                    For inti = 0 To DvTax.Length - 1
+                        STRDATA = dbac.fn_concat("PurchaseReceiptTaxID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, DvTax(inti)("PurchaseReceiptTaxID"), 1)
+                        STRDATA &= strsplit(0) & "~"
+                        STRDATA &= dbac.fn_concat("TaxID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, DvTax(inti)("TaxID"), 1)
+                        STRDATA &= dbac.fn_concat("Percent", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, DvTax(inti)("%"), 1)
+                        STRDATA &= dbac.fn_concat("Value", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, DvTax(inti)("Ass.Value"), 1)
+                        STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, DvTax(inti)("Amount"), 0)
+                        ardata.Add(STRDATA)
+                        arsql.Add("SP_00404_IU_txPurReceipt_Tax")
+                    Next
+                End If
+
+                'Dim Dv As New Data.DataView
+                'Dv = dt.DefaultView
+                'Dv = dbac.fn_UpdateDetail(dt)
+
+                Dim Dv() As Data.DataRow
+                Dv = dbac.fn_UpdateDetail_Dt_NDX(dt)
+
+                For inti = 0 To Dv.Length - 1
+                    Dim strID As String, strDetID As String
+                    If strdataagains = 2 Then
+
+                        If IsDBNull(Dv(inti)("POID")) Then
+                            strID = ""
+                        ElseIf CStr(Dv(inti)("POID")) = "0" Or CStr(Dv(inti)("POID")) = "" Then
+                            strID = ""
+                        Else
+                            strID = Dv(inti)("POID")
+                        End If
+
+                        If IsDBNull(Dv(inti)("POItem_PODetailId_id")) Then
+                            strDetID = ""
+                        ElseIf CStr(Dv(inti)("POItem_PODetailId_id")) = "-1" Or CStr(Dv(inti)("POItem_PODetailId_id")) = "" Then
+                            strDetID = ""
+                        Else
+                            Dim strparamdata As String
+                            Dim strparamsplit() As String
+                            strparamdata = Dv(inti)("POItem_PODetailId_id")
+                            strparamsplit = strparamdata.Split(":")
+                            strDetID = strparamsplit(1)
+                        End If
+                    Else
+                        strDetID = Dv(inti)("POItem_PODetailId_id")
+                    End If
+
+
+                    STRDATA = dbac.fn_concat("PurchaseReceiptDetailID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, Dv(inti)("PurReceiptDetailid"), 1)
+                    STRDATA &= arstrparam(0) & "~"
+                    STRDATA &= dbac.fn_concat("PurchaseOrderID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strID, 1)
+                    STRDATA &= dbac.fn_concat("PurchaseOrderDetailID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strDetID, 1)
+                    STRDATA &= dbac.fn_concat("ItemID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Dv(inti)("ItemId"), 1)
+                    STRDATA &= dbac.fn_concat("Rate", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, Dv(inti)("Rate"), 1)
+                    STRDATA &= dbac.fn_concat("Quantity", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, Dv(inti)("Qty"), 1)
+                    STRDATA &= dbac.fn_concat("Amount_Item", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dblamtitem, 1)
+                    If intVat = True Then
+                        STRDATA &= dbac.fn_concat("Amount_Tax", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, ((dt.Rows(inti)("Rate") * dt.Rows(inti)("Qty")) / 100) * dt.Rows(inti)("TaxPre"), 1)
+                    Else
+                        STRDATA &= dbac.fn_concat("Amount_Tax", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, ((dt.Rows(inti)("Rate") * dt.Rows(inti)("Qty")) / 100) * dttax.Rows(0)("%"), 1)
+                    End If
+
+                    STRDATA &= dbac.fn_concat("Amount_Other", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, dblamtother, 1)
+                    STRDATA &= dbac.fn_concat("Amount", DBAccess.DBAccess.EnumDbtype.DbTypeCurrency, Dv(inti)("Amount"), 1)
+                    STRDATA &= dbac.fn_concat("Quantity_Returned", DBAccess.DBAccess.EnumDbtype.DbTypeNumeric, 0, 0)
+                    ardata.Add(STRDATA)
+                    arsql.Add("SP_00393_IU_TraPurReceipt")
+                Next
+            End If
+
+            Dim intAgainst As Int16
+            Dim astrAgainst() As String = strparam.Split("~")
+            Dim astrAgainst2() As String = astrAgainst(16).Split("$")
+            intAgainst = CInt(astrAgainst2(2))
+
+
+
+            Dim strStockPoint As String = dbac.fn_concat("StockPointID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, RightsSP(1), 1)
+            ' Dim strDCPSplit() As String = arstrparam(0).Split("$")
+
+            Dim ChkResult As String = CheckQtyBeforeInsertUpdate(arstrparam(0), strstockparam, intAgainst, RightsSP(0), "U", strStockPoint)
+            '  Dim ChkResult As String = CheckQtyBeforeInsertUpdate(strDCPSplit(2), strstockparam, intAgainst, RightsSP(0), "U", strStockPoint)
+            If ChkResult <> "" Then
+                Return ChkResult
+            End If
+            strResult = dbac.fn_sp_Execute(arsql, ardata)
+
+            If strResult <> "-1" Then sb_SessClear()
+
+            Return strResult
+        Catch ex As Exception
+            Return "-1"
+        End Try
+    End Function
+    <WebMethod(EnableSession:=True)> _
+    Public Function fnView(ByVal strparam As String) As String Implements ITDBCall.fnView
+        Return "-1"
+    End Function
+    Sub sb_SessClear()
+        Dim dt As DataTable
+        HttpContext.Current.Session("SessPurReceiptID") = Nothing
+        HttpContext.Current.Session("purreceipttflag") = Nothing
+        If Not (Session("SessPurReceipt") Is Nothing) Then
+            dt = CType(Session("SessPurReceipt"), DataTable)
+            dt.Rows.Clear()
+            dt.AcceptChanges()
+            Session("SessPurReceipt") = dt
+        End If
+        If Not (Session("DT_OthCharge") Is Nothing) Then
+            dt = CType(Session("DT_OthCharge"), DataTable)
+            dt.Rows.Clear()
+            dt.AcceptChanges()
+            Session("DT_OthCharge") = dt
+        End If
+        If Not (Session("purRectax") Is Nothing) Then
+            dt = CType(Session("purRectax"), DataTable)
+            dt.Rows.Clear()
+            dt.AcceptChanges()
+            Session("purRectax") = dt
+        End If
+
+      
+    End Sub
+    Private Function CheckQtyBeforeInsertUpdate(ByVal strDCPurReturnID As String, ByVal stockparam As String, ByVal intAgainst As Int16, ByVal qtysplit As String, ByVal strmode As String, ByVal strstockpoint As String) As String
+        Try
+            Dim ds As New System.Data.DataSet
+            Dim astrData As New ArrayList
+            Dim astrSql As New ArrayList
+            Dim astrNme As New ArrayList
+            Dim strparam As String = ""
+            Dim strdata As String
+
+            Dim strNewSP As String = ""
+            Dim strOldSP As String = ""
+            Dim strOld(), strOldData(), strNew(), strNewData() As String
+
+   
+
+            strDCPurReturnID = strDCPurReturnID & "~"
+            ' Checking for Deleted Items in Session
+            Dim dsDelItems As New System.Data.DataSet
+            Dim dsStock As New System.Data.DataSet
+            Dim intCnt As Int16
+
+            Dim Dvaq() As Data.DataRow
+            Dvaq = dbac.fn_UpdateDetail_Dt_X(dt)
+
+            Dim strMessage As String = ""
+
+            If (strmode.ToLower = "u") Then
+
+                strOldData = strstockpoint.Split("~")
+                strNewData = stockparam.Split("~")
+
+                strOld = strOldData(0).Split("$")
+                strNew = strNewData(0).Split("$")
+
+                strNewSP = strNew(2)
+                strOldSP = strOld(2)
+
+                Dim strparamdel As String
+                Dim StrPurRecDelID() As String
+                Dim intIndex As Int16
+                If (Not HttpContext.Current.Session("SessPurReceiptID") Is Nothing) Then
+                    strparamdel = CType(HttpContext.Current.Session("SessPurReceiptID"), String)
+                    If strparamdel.Trim <> "" Then
+                        StrPurRecDelID = strparamdel.Split(",")
+                        For intIndex = 0 To UBound(StrPurRecDelID)
+                            astrSql.Add("SP_00532_S_ItemDet")
+                            strdata = dbac.fn_concat("PurRecDetId", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, StrPurRecDelID(intIndex), 0)
+                            astrData.Add(strdata)
+                            astrNme.Add("ItemDet" & intIndex)
+                        Next
+                        If (astrSql.Count > 0) Then
+                            dsDelItems = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
+
+                            astrSql.Clear()
+                            astrData.Clear()
+                            astrNme.Clear()
+
+                            For intIndex = 0 To UBound(StrPurRecDelID)
+                                If (dsDelItems.Tables("ItemDet" & intIndex).Rows.Count > 0) Then
+                                    strdata = dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("branchid"), 1)
+                                    strdata &= strstockpoint   'dbac.fn_concat("StockPoint", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, stockpointid, 1)
+                                    strdata &= dbac.fn_concat("AsOnDate", DBAccess.DBAccess.EnumDbtype.DbTypeDate, dbac.fn_LocalDt(HttpContext.Current.Session("offset")), 1)
+                                    strdata &= dbac.fn_concat("FYear", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("FinYear"), 1)
+                                    strdata &= dbac.fn_concat("PropertyGroup", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, "", 1)
+                                    strdata &= dbac.fn_concat("Itemid", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, dsDelItems.Tables("ItemDet" & intIndex).Rows(0)("ItemId"), 1)
+                                    strdata &= strDCPurReturnID
+                                    'strdata &= dbac.fn_concat("IgnoreVoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, strDCPurchaseID, 1)
+                                    strdata &= dbac.fn_concat("IgnoreModuleID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ModuleRights.ModuleEnumtype.PURCHASERECEIPT, 0)
+                                    astrData.Add(strdata)
+                                    'astrSql.Add("SP_S_stock")
+                                    astrSql.Add("sp_00841_S_Stock")
+                                    astrNme.Add("stock" & CStr(intIndex))
+                                End If
+                            Next
+                            If (astrSql.Count > 0) Then
+                                dsStock = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
+                                astrSql.Clear()
+                                astrData.Clear()
+                                astrNme.Clear()
+                                If Not dsStock Is Nothing Then
+                                    strMessage = ""
+                                    For intIndex = 0 To UBound(StrPurRecDelID)
+                                        If dsStock.Tables("stock" & CStr(intIndex)).Rows.Count > 0 And dsDelItems.Tables("ItemDet" & intIndex).Rows.Count > 0 Then
+                                            If dsStock.Tables("stock" & CStr(intIndex)).Rows(0)("stock") < 0 Then
+                                                strMessage &= " Stock for " & dsDelItems.Tables("ItemDet" & intIndex).Rows(0)("POItem_PODetailId") & " (deleted) must be > " & dsDelItems.Tables("ItemDet" & intIndex).Rows(0)("Quantity") & Chr(13)
+                                            End If
+                                        End If
+                                    Next
+                                    If (strMessage.Trim <> "") Then
+                                        HttpContext.Current.Session("SessPurReceiptID") = Nothing
+                                        Return ModuleEnum.ModuleError.RELOAD & ",Reload the Voucher and Try Again " & Chr(13) & strMessage
+                                    End If
+                                Else
+                                    HttpContext.Current.Session("SessPurReceiptID") = Nothing
+                                    Return ModuleEnum.ModuleError.RELOAD & ",Reload the Voucher and Try Again"
+                                End If
+                            End If
+                        End If
+                    End If
+                End If
+            End If
+            'Checking for Deleted Items in Session
+
+            Dvaq = dbac.fn_UpdateDetail_Dt_X(dt)
+            'Stock  Checking for Items in Interface in Update Mode
+            For intCnt = 0 To Dvaq.Length - 1
+                strdata = dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("branchid"), 1)
+                strdata &= strstockpoint
+                strdata &= dbac.fn_concat("AsOnDate", DBAccess.DBAccess.EnumDbtype.DbTypeDate, dbac.fn_LocalDt(HttpContext.Current.Session("offset")), 1)
+                strdata &= dbac.fn_concat("FYear", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("FinYear"), 1)
+                strdata &= dbac.fn_concat("PropertyGroup", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, "", 1)
+                strdata &= dbac.fn_concat("Itemid", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Dvaq(intCnt)("ItemId"), 1)
+                strdata &= strDCPurReturnID
+                strdata &= dbac.fn_concat("IgnoreModuleID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ModuleRights.ModuleEnumtype.PURCHASERECEIPT, 0)
+                astrData.Add(strdata)
+                'astrSql.Add("SP_S_stock")
+                astrSql.Add("sp_00841_S_Stock")
+                astrNme.Add("stock" & CStr(intCnt))
+            Next
+            ds = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
+            If Not ds Is Nothing Then
+                strMessage = ""
+                For intCnt = 0 To Dvaq.Length - 1
+                    If ds.Tables("stock" & CStr(intCnt)).Rows.Count > 0 Then
+                        If (strOldSP = strNewSP) Then
+                            If Dvaq(intCnt)("Qty") + ds.Tables("stock" & CStr(intCnt)).Rows(0)("stock") < 0 Then
+                                strMessage &= " Stock for " & Dvaq(intCnt)("POItem_PODetailId") & " should be Greater than " & Dvaq(intCnt)("Qty") & Chr(13) ' " Current Stock -> " & ds.Tables("stock " & CStr(intCnt)).Rows(0)("stock") & Chr(13)
+                            End If
+                        Else
+                            If ds.Tables("stock" & CStr(intCnt)).Rows(0)("stock") < 0 Then
+                                strMessage &= " Stock for " & Dvaq(intCnt)("POItem_PODetailId") & " should be Greater than " & Dvaq(intCnt)("Qty") & Chr(13) ' " Current Stock -> " & ds.Tables("stock " & CStr(intCnt)).Rows(0)("stock") & Chr(13)
+                            End If
+                        End If
+                    End If
+                Next
+                If (strMessage.Length > 0) Then
+                    Return strMessage
+                End If
+            End If
+
+
+
+            strdata = ""
+
+            Dvaq = dbac.fn_UpdateDetail_Dt_X(dt)
+
+            If intAgainst = 2 Then
+                If qtysplit = "0" Then
+                    strDCPurReturnID = strDCPurReturnID.Substring(0, strDCPurReturnID.Length - 1)
+                    For intCnt = 0 To Dvaq.Length - 1
+                        'Dim strDCPSplit() As String = strDCPurReturnID.Split("~")
+                        Dim strit() As String = Dvaq(intCnt)("POItem_PODetailId_id").ToString.Split(":")
+                        strparam = dbac.fn_concat("PurchaseOrderDetailID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strit(1), 1)
+                        strparam &= strDCPurReturnID 'dbac.fn_concat("PurchaseReceiptID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, strDCPurReturnID, 0)
+                        astrData.Add(strparam)
+                        astrSql.Add("SP_00531_S_PurReceiptQtynew")
+                        astrNme.Add(CStr(intCnt))
+                    Next
+                End If
+            End If
+            'If (strmode.ToLower = "u") Then
+            '    For intCnt = 0 To Dvaq.Length - 1
+            '        strdata = dbac.fn_concat("BranchID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("branchid"), 1)
+            '        strdata &= strstockpoint   'dbac.fn_concat("StockPoint", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, stockpointid, 1)
+            '        strdata &= dbac.fn_concat("AsOnDate", DBAccess.DBAccess.EnumDbtype.DbTypeDate, dbac.fn_LocalDt(HttpContext.Current.Session("offset")), 1)
+            '        strdata &= dbac.fn_concat("FYear", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, HttpContext.Current.Session("FinYear"), 1)
+            '        strdata &= dbac.fn_concat("PropertyGroup", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, "", 1)
+            '        strdata &= dbac.fn_concat("Itemid", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, Dvaq(intCnt)("ItemId"), 1)
+            '        strdata &= strDCPurReturnID
+            '        'strdata &= dbac.fn_concat("IgnoreVoucherID", DBAccess.DBAccess.EnumDbtype.DbTypeBigInt, strDCPurchaseID, 1)
+            '        strdata &= dbac.fn_concat("IgnoreModuleID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, ModuleRights.ModuleEnumtype.PURCHASERECEIPT, 0)
+
+            '        astrData.Add(strdata)
+            '        astrSql.Add("SP_S_stock")
+            '        astrNme.Add("stock" & CStr(intCnt))
+            '    Next
+            'End If
+            ds = dbac.fn_sp_DataSetTblNm(astrSql, astrData, astrNme)
+            'If (strmode.ToLower = "u") Then
+            '    If Not ds Is Nothing Then
+            '        strMessage = ""
+            '        For intCnt = 0 To Dvaq.Length - 1
+            '            If ds.Tables("stock" & CStr(intCnt)).Rows.Count > 0 Then
+            '                If Dvaq(intCnt)("Qty") + ds.Tables("stock" & CStr(intCnt)).Rows(0)("stock") < 0 Then
+            '                    strMessage &= " Stock for " & Dvaq(intCnt)("PartNumber") & " should be Greater than " & Dvaq(intCnt)("Qty") & Chr(13)
+            '                End If
+            '            End If
+            '        Next
+            '        If (strMessage.Length > 0) Then
+            '            Return strMessage
+            '        End If
+            '    End If
+            'End If
+            If Not ds Is Nothing Then
+                strMessage = ""
+                If intAgainst = 2 Then
+                    If qtysplit = "0" Then
+                        For intCnt = 0 To Dvaq.Length - 1
+                            If ds.Tables(CStr(intCnt)).Rows.Count > 0 Then
+                                If Dvaq(intCnt)("Qty") > ds.Tables(CStr(intCnt)).Rows(0)("MaxQty") Or Dvaq(intCnt)("Qty") < ds.Tables(CStr(intCnt)).Rows(0)("MinQty") Then
+                                    strMessage &= " Qty for " & Dvaq(intCnt)("POItem_PODetailId") & " and PONO  " & Dvaq(intCnt)("PONo") & " should be between " & ds.Tables(CStr(intCnt)).Rows(0)("MinQty") & " and " & ds.Tables(CStr(intCnt)).Rows(0)("MaxQty") & Chr(13)
+                                End If
+                            End If
+                        Next
+                    End If
+                End If
+                If (strMessage.Length > 0) Then
+                    Return strMessage
+                End If
+            Else
+                Return "Error! Qty Checking - Data Doesnt Exists in DataBase"
+            End If
+            Return strMessage
+        Catch ex As Exception
+            Return ex.Message
+        End Try
+    End Function
+ 
+End Class

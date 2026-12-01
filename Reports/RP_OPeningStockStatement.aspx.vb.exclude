@@ -1,0 +1,608 @@
+Imports System.Data.SqlClient
+Imports CrystalDecisions.CrystalReports.Engine
+Imports System.Data
+Imports System.Data.OleDb
+Imports DBAccess.DBAccess
+
+Partial Class Reports_RP_OPeningStock
+    Inherits System.Web.UI.Page
+    Dim dbac As New DBAccess.DBAccess
+    Dim strparam As String
+    Dim strSQL As String
+    Dim ostrdateTime As String
+    Dim DSOP As New DSOpeningStock
+    Dim crReportDocument As New CrystalDecisions.CrystalReports.Engine.ReportDocument()
+    Dim strItemName As String
+    Dim strPGroup As String
+    Dim strPartNo As String
+    Dim strBranch As String
+    Dim strStockPoint As String
+    Dim ostrTitle As String
+
+    Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+        Try
+
+            If (Session("empid") Is Nothing) Then
+                Response.Redirect(ConfigurationManager.AppSettings("Sesserr"))
+            End If
+
+            Dim hid_PartNumber As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlPartNumber"), HiddenField)
+            Dim hid_ItemId As HiddenField = CType(Me.GRID.FindControl("hidItemID"), HiddenField)
+
+            If hid_PartNumber.Value = "" Then
+                hid_ItemId.Value = ""
+            End If
+
+            lblerrmsg.Text = ""
+
+            If Not Page.IsPostBack Then
+                Session("RepType") = Request.QueryString("RepType")
+            End If
+            If Session("RepType") = "STOCKSTATEMENT" Then
+                divDate.Visible = True
+                Me.RegisterStartupScript("txtDtAson", "<SCRIPT type=text/javascript>Calendar.setup({inputField:'IdeatecTransaction_ContentPlaceHolder1_txtDtAson',ifFormat:'dd-M-y',button:'btnDtAsOn',singleClick:false});</SCRIPT>")
+            Else
+                divDate.Visible = False
+            End If
+
+            If Session("RepType") = "OPSTOCK" Then
+                Page.Title = "Opening Stock Report"
+                lblTitle.Text = "Opening Stock Report"
+            Else
+                Page.Title = "Stock Statement Report"
+                lblTitle.Text = "Stock Statement Report"
+            End If
+
+            cboBranch.Attributes.Add("onchange", "return fnbranch();")
+            DSOP = New DSOpeningStock
+            ostrdateTime = dbac.fn_LocalDt(Session("offset"))
+
+            If Not Page.IsPostBack Then
+                Call db_loaddropdown()
+                Call EnableControls()
+                cboBranch.SelectedValue = Session("branchid")
+                db_LoadStockPoints()
+                optConsolidated.Checked = True
+                SetDefaultDate()
+            Else
+                sb_Assignvalues()
+                FillDataSet()
+                sb_LoadReport()
+            End If
+
+            EnableControls()
+
+            If optPartNumber.Checked = False And optName.Checked = False Then
+                optPartNumber.Checked = True
+            End If
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+    Private Sub sb_LoadReport()
+        Try
+            If Stock.Visible = False Then
+                Stock.Visible = True
+            End If
+            Dim strCriterias As String = ""
+            Dim GVProperties As DataList
+            Dim txtpropval As TextBox
+
+            'Nathan
+            'Dim txt_ItemCode As TextBox
+            'Dim txt_ItemName As TextBox
+            Dim txt_PartNumber As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlPartNumber"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemCode As TextBox = CType(txt_PartNumber.FindControl("txtsearch"), TextBox)
+            Dim txt_Item As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlItemName"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemName As TextBox = CType(txt_Item.FindControl("txtsearch"), TextBox)
+
+            'Nathan
+            Dim cbo_PropertyGroup As DropDownList
+            Dim strPropSQL As String = ""
+            Dim gvPIndex As Integer
+            Dim ReportFileName As String
+
+            Dim intStockPointID As Integer = 0
+            Dim intBranchID As Integer = 0
+            Dim bolConsolidatedRep As Boolean = False
+
+
+            If cboBranch.SelectedItem.Text <> "" Then
+                strCriterias &= "; Branch: " & cboBranch.SelectedItem.Text
+                strBranch = cboBranch.SelectedItem.Text
+                If cboBranch.SelectedItem.Value = "-1" Then
+                    If optConsolidated.Checked = True Then
+                        strCriterias &= " - Consolidated "
+                    Else
+                        strCriterias &= " - Detailed "
+                    End If
+                End If
+            Else
+                strBranch = "All"
+            End If
+
+            If Not cboStockPoint.SelectedItem Is Nothing Then
+                If cboStockPoint.Text <> "" Then
+                    strCriterias &= "; StockPoint: " & cboStockPoint.SelectedItem.Text
+                    strStockPoint = cboStockPoint.SelectedItem.Text
+                Else
+                    strStockPoint = "All"
+                End If
+                If optConsolidated.Checked = True Then
+                    strCriterias &= " - Consolidated "
+                Else
+                    strCriterias &= " - Detailed "
+                End If
+            Else
+                strStockPoint = "All"
+            End If
+
+            If Session("RepType") = "STOCKSTATEMENT" Then
+                strCriterias &= " AS On " & txtDtAsOn.Value
+            End If
+
+            GVProperties = CType(Me.GRID.FindControl("GVProperties"), DataList)
+            'Nathan
+            'txt_ItemCode = CType(Me.GRID.FindControl("txtCode"), TextBox)
+            'txt_ItemName = CType(Me.GRID.FindControl("txtName"), TextBox)
+            'Nathan
+            cbo_PropertyGroup = CType(Me.GRID.FindControl("cboPropertyGroup"), DropDownList)
+
+
+            If txt_ItemCode.Text <> "" Then
+                strCriterias = strCriterias & "; Part Number: " & txt_ItemCode.Text
+                strPartNo = txt_ItemCode.Text
+            Else
+                strPartNo = "All"
+            End If
+
+            If txt_ItemName.Text <> "" Then
+                strCriterias = strCriterias & "; Item Name: " & txt_ItemName.Text
+                strItemName = txt_ItemName.Text
+            Else
+                strItemName = "All"
+            End If
+
+            If Not cbo_PropertyGroup.SelectedItem Is Nothing Then
+                If cbo_PropertyGroup.SelectedItem.Text <> "Select" Then
+                    strCriterias = strCriterias & "; Property Group: " & cbo_PropertyGroup.SelectedItem.Text
+                    strPGroup = cbo_PropertyGroup.SelectedItem.Text
+                Else
+                    strPGroup = "All"
+                End If
+            Else
+                strPGroup = "All"
+            End If
+            strCriterias = ""
+            For gvPIndex = 0 To GVProperties.Items.Count - 1
+                txtpropval = GVProperties.Items(gvPIndex).FindControl("propertyvalue")
+
+                Dim lbl_Propertyid As HtmlGenericControl = CType(GVProperties.Items(gvPIndex).FindControl("lblpropertyid"), HtmlGenericControl)
+                Dim lbl_name As HtmlGenericControl = CType(GVProperties.Items(gvPIndex).FindControl("lblname"), HtmlGenericControl)
+
+                If (txtpropval.Text.Trim <> "") Then
+                    strCriterias &= "; " & lbl_name.InnerText & " : " & txtpropval.Text & "%' "
+                End If
+            Next
+
+            strCriterias = Mid(strCriterias, 3)
+
+            ReportFileName = ""
+
+            If cboBranch.SelectedItem.Value = "-1" Then
+                If optConsolidated.Checked = True Then
+                    ReportFileName = Server.MapPath(".") & "\OpStockBRConsolidated.rpt"
+                    bolConsolidatedRep = True
+                Else
+                    ReportFileName = Server.MapPath(".") & "\OpStockBRDetailed.rpt"
+                End If
+            Else
+                If cboStockPoint.SelectedValue = "-1" Or cboStockPoint.SelectedValue = "" Then
+                    If optConsolidated.Checked = True Then
+                        ReportFileName = Server.MapPath(".") & "\OpStockBRConsolidated.rpt"
+                        bolConsolidatedRep = True
+                    Else
+                        ReportFileName = Server.MapPath(".") & "\OpStockSPDetailed.rpt"
+                    End If
+                Else
+                    intStockPointID = cboStockPoint.SelectedValue
+                    intBranchID = cboBranch.SelectedValue
+                    ReportFileName = Server.MapPath(".") & "\OpStockBRConsolidated.rpt"
+                    bolConsolidatedRep = True
+                End If
+            End If
+
+            crReportDocument.Load(ReportFileName)
+
+            DSOP = Session("dsOpStock")
+            crReportDocument.SetDataSource(DSOP.Tables("OpeningStock"))
+            crReportDocument.SetParameterValue("CompName", Session("companynm"))
+            crReportDocument.SetParameterValue("RepCriterias", strCriterias)
+            crReportDocument.SetParameterValue("RepDateTime", ostrdateTime)
+            If Session("RepType") = "OPSTOCK" Then
+                ostrTitle = "Opening Stock Report"
+            Else
+                ostrTitle = "Stock Statement Report"
+            End If
+
+            crReportDocument.SetParameterValue("RepTitle", ostrTitle)
+            crReportDocument.SetParameterValue("RepItemCode", strPartNo)
+            crReportDocument.SetParameterValue("RepItemName", strItemName)
+            crReportDocument.SetParameterValue("RepPGroup", strPGroup)
+            crReportDocument.SetParameterValue("RepDate", txtDtAsOn.Value)
+            crReportDocument.SetParameterValue("RepBranch", strBranch)
+            crReportDocument.SetParameterValue("RepStockpoint", strStockPoint)
+            crReportDocument.SetParameterValue("RepQty", cboQty.SelectedItem.Text)
+            crReportDocument.SetParameterValue("RepType", IIf(Session("RepType") = "OPSTOCK", 1, 2))
+
+            If bolConsolidatedRep Then
+                crReportDocument.SetParameterValue("RepBranchID", intBranchID)
+                crReportDocument.SetParameterValue("RepStockpointID", intStockPointID)
+            End If
+
+            If optName.Checked = True Then
+                crReportDocument.DataDefinition.FormulaFields("SortField").Text = "{OpeningStock.Item}"
+            Else
+                crReportDocument.DataDefinition.FormulaFields("SortField").Text = "{OpeningStock.ItemCode}"
+            End If
+            Stock.ReportSource = crReportDocument
+            Stock.DataBind()
+            Stock.HyperlinkTarget = "_new"
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Private Sub db_loaddropdown()
+        Try
+            Dim ds As DataSet
+            Dim stringparam = ""
+            ds = dbac.fn_sp_DataSet("SP_00050_S_Branches", stringparam)
+            If Not ds Is Nothing Then
+                dbac.sb_SelectInAssign_SI(cboBranch, "name", "BranchID", ds.Tables(0))
+                'dbac.sb_SelectInList(cboBranch, -1)
+                cboBranch.Items(0).Text = "All"
+            End If
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Private Sub EnableControls()
+        optConsolidated.Enabled = True
+        optDetailed.Enabled = True
+        If optConsolidated.Checked = False And optDetailed.Checked = False Then
+            optConsolidated.Checked = True
+        End If
+
+        If cboBranch.SelectedItem.Value = -1 Then
+            cboStockPoint.Enabled = False
+            cboStockPoint.Items.Clear()
+        Else
+            'If cboStockPoint.Items.Count < 3 Then
+            '    If cboStockPoint.Items.Count = 2 Then
+            '        cboStockPoint.SelectedIndex = 1
+            '    End If
+            '    cboStockPoint.Enabled = False
+            '    optConsolidated.Enabled = False
+            '    optDetailed.Enabled = False
+            'Else
+            '    cboStockPoint.Enabled = True
+            'End If
+            If cboStockPoint.Items.Count > 2 Then
+                cboStockPoint.Enabled = True
+            Else
+                cboStockPoint.Enabled = False
+                optConsolidated.Enabled = False
+                optDetailed.Enabled = False
+            End If
+
+            If Not cboStockPoint.SelectedItem Is Nothing Then
+                If cboStockPoint.SelectedItem.Value <> -1 Then
+                    optConsolidated.Enabled = False
+                    optDetailed.Enabled = False
+                End If
+            End If
+        End If
+    End Sub
+
+    Private Sub db_LoadStockPoints()
+        Try
+            Dim stringparam As String
+            Dim ds As New DataSet
+            cboStockPoint.Items.Clear()
+            If cboBranch.SelectedItem.Value > 0 Then
+                stringparam = "Branch$200$" & cboBranch.SelectedValue
+                ds = dbac.fn_sp_DataSet("sp_00891_s_StockPoint", stringparam)
+                If Not ds Is Nothing Then
+                    dbac.sb_SelectInAssign_SI(cboStockPoint, "Name", "StockPointID", ds.Tables(0))
+                    'dbac.sb_SelectInList(cboStockPoint, -1)
+                    cboStockPoint.Items(0).Text = "All"
+                End If
+            End If
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    Public Sub sesspost(ByVal sender As Object, ByVal e As EventArgs) Handles Hid_postback.ValueChanged
+        Call EnableControls()
+        db_LoadStockPoints()
+        Call EnableControls()
+        sb_HiddeReport()
+        'sb_LoadReport()
+        Stock.ReportSource = Nothing
+        Stock.DataBind()
+    End Sub
+    Private Sub sb_HiddeReport()
+        Stock.Visible = False
+    End Sub
+    Private Sub FillDataSet()
+        Try
+            Dim ReportFileName As String
+            Dim hidQuery As New HiddenField
+            Dim gvPIndex As Integer
+            Dim GVProperties As DataList
+            Dim txtpropval As TextBox
+
+            'Dim txt_ItemCode As TextBox
+            'Dim txt_ItemName As TextBox
+
+            Dim txt_PartNumber As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlPartNumber"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemCode As TextBox = CType(txt_PartNumber.FindControl("txtsearch"), TextBox)
+            'Dim txt_ItemCodeID As TextBox = CType(txt_PartNumber.FindControl("id"), TextBox)
+            Dim txt_Item As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlItemName"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemName As TextBox = CType(txt_Item.FindControl("txtsearch"), TextBox)
+
+            Dim cbo_PropertyGroup As DropDownList
+            Dim strPropSQL As String = ""
+
+            'Nathan
+            Dim hid_PartNumber As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlPartNumber"), HiddenField)
+            Dim hid_ItemName As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlItemName"), HiddenField)
+            Dim hid_ItemId As HiddenField = CType(Me.GRID.FindControl("hidItemID"), HiddenField)
+
+            txt_ItemCode.Text = hid_PartNumber.Value
+            txt_ItemName.Text = hid_ItemName.Value
+
+            'Nathan
+            GVProperties = CType(Me.GRID.FindControl("GVProperties"), DataList)
+            'txt_ItemCode = CType(Me.GRID.FindControl("txtCode"), TextBox)
+            'txt_ItemName = CType(Me.GRID.FindControl("txtName"), TextBox)
+            cbo_PropertyGroup = CType(Me.GRID.FindControl("cboPropertyGroup"), DropDownList)
+
+            For gvPIndex = 0 To GVProperties.Items.Count - 1
+                txtpropval = GVProperties.Items(gvPIndex).FindControl("propertyvalue")
+
+                Dim lbl_Propertyid As HtmlGenericControl = CType(GVProperties.Items(gvPIndex).FindControl("lblpropertyid"), HtmlGenericControl)
+
+                If (txtpropval.Text.Trim <> "") Then
+                    If strPropSQL.Trim <> "" Then
+                        strPropSQL = strPropSQL & " AND "
+                    End If
+                    strPropSQL &= " mIP.property" & lbl_Propertyid.InnerText & " like '" & txtpropval.Text & "%' "
+                End If
+            Next
+
+            strparam = ""
+            ReportFileName = ""
+
+            strparam &= dbac.fn_concat("FYear", CType(EnumDbtype.DbTypeInteger, Integer), Session("FinYear"), 1)
+
+            If Session("RepType") = "OPSTOCK" Then
+                strSQL = "RP_00079_S_OpeningStock"
+            Else
+                strSQL = "RP_00105_S_StockStatement"
+                If IsDate(txtDtAsOn.Value) Then
+                    strparam &= dbac.fn_concat("AsOnDate", EnumDbtype.DbTypeDBDate, Format("dd-MMM-yyyy", txtDtAsOn.Value), 1)
+                Else
+                    strparam &= dbac.fn_concat("AsOnDate", EnumDbtype.DbTypeDBDate, Date.Today.ToString("dd-MMM-yyyy"), 1)
+                End If
+            End If
+
+            If cboBranch.SelectedItem.Value <> -1 Then
+                strparam &= dbac.fn_concat("BranchID", CType(EnumDbtype.DbTypeInteger, Integer), cboBranch.SelectedItem.Value, 1)
+            Else
+                strparam &= dbac.fn_concat("BranchID", CType(EnumDbtype.DbTypeInteger, Integer), "", 1)
+            End If
+
+            If cboStockPoint.Items.Count > 0 Then
+                If cboStockPoint.SelectedItem.Value <> -1 Then
+                    strparam &= dbac.fn_concat("StockPointID", CType(EnumDbtype.DbTypeInteger, Integer), cboStockPoint.SelectedItem.Value, 1)
+                Else
+                    strparam &= dbac.fn_concat("StockPointID", CType(EnumDbtype.DbTypeInteger, Integer), "", 1)
+                End If
+            Else
+                strparam &= dbac.fn_concat("StockPointID", CType(EnumDbtype.DbTypeVarChar, Integer), "", 1)
+            End If
+
+            If txt_ItemName.Text.Trim <> "" Then
+                strparam &= dbac.fn_concat("ItemName", CType(EnumDbtype.DbTypeVarChar, String), txt_ItemName.Text.Trim, 1)
+            Else
+                strparam &= dbac.fn_concat("ItemName", CType(EnumDbtype.DbTypeVarChar, String), "", 1)
+            End If
+
+            If txt_ItemCode.Text.Trim <> "" Then
+                strparam &= dbac.fn_concat("ItemCode", CType(EnumDbtype.DbTypeVarChar, String), txt_ItemCode.Text.Trim, 1)
+            Else
+                strparam &= dbac.fn_concat("ItemCode", CType(EnumDbtype.DbTypeVarChar, String), "", 1)
+            End If
+
+            If optName.Checked = True Then
+                strparam &= dbac.fn_concat("SortBY", CType(EnumDbtype.DbTypeVarChar, String), "ITEMNAME", 1)
+            Else
+                strparam &= dbac.fn_concat("SortBY", CType(EnumDbtype.DbTypeVarChar, String), "ITEMCODE", 1)
+            End If
+
+            If strPropSQL.Trim <> "" Then
+                strparam &= dbac.fn_concat("strWHProp", CType(EnumDbtype.DbTypeVarChar, String), strPropSQL, 1)
+            Else
+                strparam &= dbac.fn_concat("strWHProp", CType(EnumDbtype.DbTypeVarChar, String), "", 1)
+            End If
+
+            Dim strTemp As String = ""
+
+            If Not cbo_PropertyGroup.SelectedItem Is Nothing Then
+                If cbo_PropertyGroup.SelectedItem.Text <> "Select" Then
+                    strTemp = cbo_PropertyGroup.SelectedItem.Text
+                End If
+            End If
+            strparam &= dbac.fn_concat("PropertyGroup", CType(EnumDbtype.DbTypeVarChar, String), strTemp, 1)
+            strparam &= dbac.fn_concat("RepType", CType(EnumDbtype.DbTypeVarChar, Integer), IIf(optConsolidated.Checked, 1, 2), 1)
+
+            If cboQty.SelectedValue = "-1" Then
+                strparam &= dbac.fn_concat("WHQty", CType(EnumDbtype.DbTypeVarChar, String), "", 1)
+            Else
+                strparam &= dbac.fn_concat("WHQty", CType(EnumDbtype.DbTypeVarChar, String), cboQty.SelectedItem.Text, 1)
+            End If
+
+            If hid_ItemId.Value = "" Or hid_ItemId.Value = "0" Then
+                strparam &= dbac.fn_concat("ItemID", EnumDbtype.DbTypeInteger, "", 0)
+            Else
+                strparam &= dbac.fn_concat("ItemID", EnumDbtype.DbTypeInteger, hid_ItemId.Value, 0)
+            End If
+
+            DSOP.Clear()
+            dbac.fn_ReportDataSet(strSQL, strparam, DSOP, "OpeningStock")
+            Session("dsOpStock") = DSOP
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Sub fnSelectData()
+        Try
+            Call FillDataSet()
+            sb_LoadReport()
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+    Protected Sub btnClear_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnClear.Click
+        Try
+            cboBranch.SelectedValue = Session("BranchId")
+            db_LoadStockPoints()
+
+            Dim GVProperties As DataList
+            'Nathan
+            'Dim txt_ItemCode As TextBox
+            'Dim txt_ItemName As TextBox
+            Dim txt_PartNumber As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlPartNumber"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemCode As TextBox = CType(txt_PartNumber.FindControl("txtsearch"), TextBox)
+            Dim txt_Item As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlItemName"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemName As TextBox = CType(txt_Item.FindControl("txtsearch"), TextBox)
+            'Nathan
+            Dim cbo_PropertyGroup As DropDownList
+
+            'Nathan
+            Dim hid_PartNumber As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlPartNumber"), HiddenField)
+            Dim hid_ItemName As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlItemName"), HiddenField)
+            Dim hid_ItemId As HiddenField = CType(Me.GRID.FindControl("hidItemID"), HiddenField)
+            hid_PartNumber.Value = ""
+            hid_ItemName.Value = ""
+            hid_ItemId.Value = ""
+
+            'Nathan
+            GVProperties = CType(Me.GRID.FindControl("GVProperties"), DataList)
+            GVProperties.DataSource = Nothing
+            GVProperties.DataBind()
+
+            'Nathan
+            'txt_ItemCode = CType(Me.GRID.FindControl("txtCode"), TextBox)
+            'txt_ItemName = CType(Me.GRID.FindControl("txtName"), TextBox)
+            'Nathan
+
+            cbo_PropertyGroup = CType(Me.GRID.FindControl("cboPropertyGroup"), DropDownList)
+            cbo_PropertyGroup.SelectedValue = "-1"
+
+            txt_ItemCode.Text = ""
+            txt_ItemName.Text = ""
+            optPartNumber.Checked = True
+            optConsolidated.Checked = True
+            optDetailed.Checked = False
+            cboQty.SelectedValue = "-1"
+
+            'If Session("RepType") = "STOCKSTATEMENT" Then
+            '    txtDtAsOn.Value = ostrdateTime
+            'Else
+            '    txtDtAsOn.Value = "1-Apr-" & Session("FinYear")
+            'End If
+
+            SetDefaultDate()
+
+            'Call FillDataSet()
+            'sb_LoadReport()
+            Stock.ReportSource = Nothing
+            Stock.DataBind()
+
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Protected Sub btnSearch_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles btnSearch.Click
+        Try
+            Call FillDataSet()
+            sb_LoadReport()
+
+            'Nathan
+            Dim txt_PartNumber As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlPartNumber"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemCode As TextBox = CType(txt_PartNumber.FindControl("txtsearch"), TextBox)
+            Dim hid_ItemId As HiddenField = CType(Me.GRID.FindControl("hidItemID"), HiddenField)
+            Dim txt_Name As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlItemName"), Usr_Ctrl_SearchListVer2)
+            Dim txt_ItemName As TextBox = CType(txt_Name.FindControl("txtsearch"), TextBox)
+            Dim hid_PartNumber As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlPartNumber"), HiddenField)
+            Dim hid_ItemName As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlItemName"), HiddenField)
+            txt_ItemCode.Text = hid_PartNumber.Value
+            txt_ItemName.Text = hid_ItemName.Value
+
+            If hid_PartNumber.Value <> "" Then
+                txt_ItemName.Enabled = False
+            End If
+
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Protected Sub Page_Unload(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Unload
+        Try
+            crReportDocument.Close()
+            crReportDocument.Dispose()
+
+            GC.Collect()
+        Catch ex As Exception
+            lblerrmsg.Text = ex.Message
+        End Try
+    End Sub
+
+    Sub sb_Assignvalues()
+        Dim txt_PartNumber As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlPartNumber"), Usr_Ctrl_SearchListVer2)
+        Dim txt_ItemCode As TextBox = CType(txt_PartNumber.FindControl("txtsearch"), TextBox)
+        Dim txt_Item As Usr_Ctrl_SearchListVer2 = CType(Me.GRID.FindControl("usrctrlItemName"), Usr_Ctrl_SearchListVer2)
+        Dim txt_ItemName As TextBox = CType(txt_Item.FindControl("txtsearch"), TextBox)
+        Dim hid_PartNumber As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlPartNumber"), HiddenField)
+        Dim hid_ItemName As HiddenField = CType(Me.GRID.FindControl("hid_usrctrlItemName"), HiddenField)
+        txt_PartNumber.UsrCtrlText = hid_PartNumber.Value
+        txt_PartNumber.UsrCtrl_AcceptChanges()
+        txt_Item.UsrCtrlText = hid_ItemName.Value
+        txt_Item.UsrCtrl_AcceptChanges()
+        If hid_PartNumber.Value <> "" Then
+            txt_ItemCode.Text = False
+        End If
+    End Sub
+
+    Private Sub SetDefaultDate()
+        Dim dteTo As Date
+        If Session("RepType") = "STOCKSTATEMENT" Then
+            If Year(CDate(ostrdateTime)) <> Session("FinYear") Then
+                dteTo = "31-Mar-" & Session("FinYear") + 1
+            Else
+                dteTo = ostrdateTime
+            End If
+        Else
+            txtDtAsOn.Value = "1-Apr-" & Session("FinYear")
+        End If
+        txtDtAsOn.Value = dteTo.ToString("dd-MMM-yyyy")
+    End Sub
+End Class

@@ -1,0 +1,87 @@
+﻿body {
+}
+    .tabs
+
+    {
+    position:relative;
+         top:1px;       
+ z-index    :2px;    
+}
+      .tab
+
+    {
+  border-radius: 25px;
+    border: 2px solid #73AD21;
+    padding: 3px; 
+    width: 50px;
+    height: 20px;  
+        border:1px solid black;
+         
+        background-image:url(images/navigation.jpg);
+
+        background-repeat:repeat-x;
+
+        font-family  :Verdana, Arial, Helvetica, sans-serif;
+        font-size:12px;
+        font-weight:bold;
+        color:Black;
+
+    }
+     .selectedtab
+
+    {
+
+    background:none;
+
+    background-repeat:repeat-x;
+
+    color:White; 
+
+   }
+
+.tabcontents
+
+    {
+
+    border:1px solid black;
+
+    padding:10px;
+
+    width:900px;
+
+    height:600px;  
+
+    background-color:white;        
+
+   
+
+    }
+      .dxwgvFocusedRow
+        {
+            background: transparent none;
+            color: black;
+        }
+        .dxwgvCommandColumn a
+        {
+            color: #1b3f91 !important;
+        }
+        .modalBackground
+        {
+            z-index: 6000 !important;
+            top: 0px;
+            left: 0px;
+            background-color: #000;
+            filter: alpha(opacity=60);
+            -moz-opacity: 0.6;
+            opacity: 0.6;
+        }
+           .modalPopup
+        {
+            background-color: #ffffdd;
+            border-width: 3px;
+            border-style: solid;
+            border-color: Gray;
+            padding: 5px;
+            width: 300px;
+            height: 300px;
+        }

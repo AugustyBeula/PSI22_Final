@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSpurchasereceiptOCharge" targetNamespace="http://tempuri.org/DSpurchasereceiptOCharge.xsd" xmlns:mstns="http://tempuri.org/DSpurchasereceiptOCharge.xsd" xmlns="http://tempuri.org/DSpurchasereceiptOCharge.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSpurchasereceiptOCharge" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSpurchasereceiptOCharge" msprop:Generator_DataSetName="DSpurchasereceiptOCharge">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PURReceiptOCharges" msprop:Generator_UserTableName="PURReceiptOCharges" msprop:Generator_RowDeletedName="PURReceiptOChargesRowDeleted" msprop:Generator_RowChangedName="PURReceiptOChargesRowChanged" msprop:Generator_RowClassName="PURReceiptOChargesRow" msprop:Generator_RowChangingName="PURReceiptOChargesRowChanging" msprop:Generator_RowEvArgName="PURReceiptOChargesRowChangeEvent" msprop:Generator_RowEvHandlerName="PURReceiptOChargesRowChangeEventHandler" msprop:Generator_TableClassName="PURReceiptOChargesDataTable" msprop:Generator_TableVarName="tablePURReceiptOCharges" msprop:Generator_RowDeletingName="PURReceiptOChargesRowDeleting" msprop:Generator_TablePropName="PURReceiptOCharges">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TotalOtherAmount" msprop:Generator_UserColumnName="TotalOtherAmount" msprop:Generator_ColumnVarNameInTable="columnTotalOtherAmount" msprop:Generator_ColumnPropNameInRow="TotalOtherAmount" msprop:Generator_ColumnPropNameInTable="TotalOtherAmountColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="PurchaseReceiptID" msprop:Generator_UserColumnName="PurchaseReceiptID" msprop:Generator_ColumnVarNameInTable="columnPurchaseReceiptID" msprop:Generator_ColumnPropNameInRow="PurchaseReceiptID" msprop:Generator_ColumnPropNameInTable="PurchaseReceiptIDColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

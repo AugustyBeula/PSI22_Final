@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSPurchaseOrderRegOC" targetNamespace="http://tempuri.org/DSPurchaseOrderRegOC.xsd" xmlns:mstns="http://tempuri.org/DSPurchaseOrderRegOC.xsd" xmlns="http://tempuri.org/DSPurchaseOrderRegOC.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSPurchaseOrderRegOC" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DSPurchaseOrderRegOC" msprop:Generator_DataSetName="DSPurchaseOrderRegOC">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PurchaseOrderRegOC" msprop:Generator_UserTableName="PurchaseOrderRegOC" msprop:Generator_RowDeletedName="PurchaseOrderRegOCRowDeleted" msprop:Generator_TableClassName="PurchaseOrderRegOCDataTable" msprop:Generator_RowChangedName="PurchaseOrderRegOCRowChanged" msprop:Generator_RowClassName="PurchaseOrderRegOCRow" msprop:Generator_RowChangingName="PurchaseOrderRegOCRowChanging" msprop:Generator_RowEvArgName="PurchaseOrderRegOCRowChangeEvent" msprop:Generator_RowEvHandlerName="PurchaseOrderRegOCRowChangeEventHandler" msprop:Generator_TablePropName="PurchaseOrderRegOC" msprop:Generator_TableVarName="tablePurchaseOrderRegOC" msprop:Generator_RowDeletingName="PurchaseOrderRegOCRowDeleting">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PurchaseOrderID" msprop:Generator_UserColumnName="PurchaseOrderID" msprop:Generator_ColumnPropNameInRow="PurchaseOrderID" msprop:Generator_ColumnVarNameInTable="columnPurchaseOrderID" msprop:Generator_ColumnPropNameInTable="PurchaseOrderIDColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="OCName" msprop:Generator_UserColumnName="OCName" msprop:Generator_ColumnPropNameInRow="OCName" msprop:Generator_ColumnVarNameInTable="columnOCName" msprop:Generator_ColumnPropNameInTable="OCNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="OCAmount" msprop:Generator_UserColumnName="OCAmount" msprop:Generator_ColumnPropNameInRow="OCAmount" msprop:Generator_ColumnVarNameInTable="columnOCAmount" msprop:Generator_ColumnPropNameInTable="OCAmountColumn" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

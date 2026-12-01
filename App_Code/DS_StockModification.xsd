@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DS_StockModification" targetNamespace="http://tempuri.org/DS_StockModification.xsd" xmlns:mstns="http://tempuri.org/DS_StockModification.xsd" xmlns="http://tempuri.org/DS_StockModification.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+        </Connections>
+        <Tables>
+        </Tables>
+        <Sources>
+        </Sources>
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DS_StockModification" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DS_StockModification" msprop:Generator_DataSetName="DS_StockModification">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DT_StockModification" msprop:Generator_UserTableName="DT_StockModification" msprop:Generator_RowDeletedName="DT_StockModificationRowDeleted" msprop:Generator_RowChangedName="DT_StockModificationRowChanged" msprop:Generator_RowClassName="DT_StockModificationRow" msprop:Generator_RowChangingName="DT_StockModificationRowChanging" msprop:Generator_RowEvArgName="DT_StockModificationRowChangeEvent" msprop:Generator_RowEvHandlerName="DT_StockModificationRowChangeEventHandler" msprop:Generator_TableClassName="DT_StockModificationDataTable" msprop:Generator_TableVarName="tableDT_StockModification" msprop:Generator_RowDeletingName="DT_StockModificationRowDeleting" msprop:Generator_TablePropName="DT_StockModification">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ExecutiveName" msdata:Caption="Column1" msprop:Generator_UserColumnName="ExecutiveName" msprop:Generator_ColumnPropNameInRow="ExecutiveName" msprop:Generator_ColumnVarNameInTable="columnExecutiveName" msprop:Generator_ColumnPropNameInTable="ExecutiveNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="StockPointName" msdata:Caption="Column1" msprop:Generator_UserColumnName="StockPointName" msprop:Generator_ColumnPropNameInRow="StockPointName" msprop:Generator_ColumnVarNameInTable="columnStockPointName" msprop:Generator_ColumnPropNameInTable="StockPointNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="VoucherDate" msdata:Caption="Column1" msprop:Generator_UserColumnName="VoucherDate" msprop:Generator_ColumnPropNameInRow="VoucherDate" msprop:Generator_ColumnVarNameInTable="columnVoucherDate" msprop:Generator_ColumnPropNameInTable="VoucherDateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="AsOnDate" msdata:Caption="Column1" msprop:Generator_UserColumnName="AsOnDate" msprop:Generator_ColumnPropNameInRow="AsOnDate" msprop:Generator_ColumnVarNameInTable="columnAsOnDate" msprop:Generator_ColumnPropNameInTable="AsOnDateColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Reference" msdata:Caption="Column1" msprop:Generator_UserColumnName="Reference" msprop:Generator_ColumnPropNameInRow="Reference" msprop:Generator_ColumnVarNameInTable="columnReference" msprop:Generator_ColumnPropNameInTable="ReferenceColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Narration" msdata:Caption="Column1" msprop:Generator_UserColumnName="Narration" msprop:Generator_ColumnPropNameInRow="Narration" msprop:Generator_ColumnVarNameInTable="columnNarration" msprop:Generator_ColumnPropNameInTable="NarrationColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Purpose" msdata:Caption="Column1" msprop:Generator_UserColumnName="Purpose" msprop:Generator_ColumnPropNameInRow="Purpose" msprop:Generator_ColumnVarNameInTable="columnPurpose" msprop:Generator_ColumnPropNameInTable="PurposeColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="PartNumber" msdata:Caption="Column1" msprop:Generator_UserColumnName="PartNumber" msprop:Generator_ColumnPropNameInRow="PartNumber" msprop:Generator_ColumnVarNameInTable="columnPartNumber" msprop:Generator_ColumnPropNameInTable="PartNumberColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ItemName" msdata:Caption="Column1" msprop:Generator_UserColumnName="ItemName" msprop:Generator_ColumnPropNameInRow="ItemName" msprop:Generator_ColumnVarNameInTable="columnItemName" msprop:Generator_ColumnPropNameInTable="ItemNameColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CurrentStock" msdata:Caption="Column1" msprop:Generator_UserColumnName="CurrentStock" msprop:Generator_ColumnPropNameInRow="CurrentStock" msprop:Generator_ColumnVarNameInTable="columnCurrentStock" msprop:Generator_ColumnPropNameInTable="CurrentStockColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ModifiedStock" msdata:Caption="Column1" msprop:Generator_UserColumnName="ModifiedStock" msprop:Generator_ColumnPropNameInRow="ModifiedStock" msprop:Generator_ColumnVarNameInTable="columnModifiedStock" msprop:Generator_ColumnPropNameInTable="ModifiedStockColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ModifiedQuantity" msdata:Caption="Column1" msprop:Generator_UserColumnName="ModifiedQuantity" msprop:Generator_ColumnPropNameInRow="ModifiedQuantity" msprop:Generator_ColumnVarNameInTable="columnModifiedQuantity" msprop:Generator_ColumnPropNameInTable="ModifiedQuantityColumn" type="xs:decimal" minOccurs="0" />
+              <xs:element name="UOM" msdata:Caption="Column1" msprop:Generator_UserColumnName="UOM" msprop:Generator_ColumnPropNameInRow="UOM" msprop:Generator_ColumnVarNameInTable="columnUOM" msprop:Generator_ColumnPropNameInTable="UOMColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="StockModificationiD" msprop:Generator_UserColumnName="StockModificationiD" msprop:Generator_ColumnVarNameInTable="columnStockModificationiD" msprop:Generator_ColumnPropNameInRow="StockModificationiD" msprop:Generator_ColumnPropNameInTable="StockModificationiDColumn" type="xs:int" minOccurs="0" />
+              <xs:element name="Address1" msdata:Caption="Column1" msprop:Generator_UserColumnName="Address1" msprop:Generator_ColumnVarNameInTable="columnAddress1" msprop:Generator_ColumnPropNameInRow="Address1" msprop:Generator_ColumnPropNameInTable="Address1Column" type="xs:string" minOccurs="0" />
+              <xs:element name="Address2" msdata:Caption="Column1" msprop:Generator_UserColumnName="Address2" msprop:Generator_ColumnVarNameInTable="columnAddress2" msprop:Generator_ColumnPropNameInRow="Address2" msprop:Generator_ColumnPropNameInTable="Address2Column" type="xs:string" minOccurs="0" />
+              <xs:element name="City" msdata:Caption="Column1" msprop:Generator_UserColumnName="City" msprop:Generator_ColumnVarNameInTable="columnCity" msprop:Generator_ColumnPropNameInRow="City" msprop:Generator_ColumnPropNameInTable="CityColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Phone1" msdata:Caption="Column1" msprop:Generator_UserColumnName="Phone1" msprop:Generator_ColumnVarNameInTable="columnPhone1" msprop:Generator_ColumnPropNameInRow="Phone1" msprop:Generator_ColumnPropNameInTable="Phone1Column" type="xs:string" minOccurs="0" />
+              <xs:element name="Phone2" msdata:Caption="Column1" msprop:Generator_UserColumnName="Phone2" msprop:Generator_ColumnVarNameInTable="columnPhone2" msprop:Generator_ColumnPropNameInRow="Phone2" msprop:Generator_ColumnPropNameInTable="Phone2Column" type="xs:string" minOccurs="0" />
+              <xs:element name="TIN" msdata:Caption="Column1" msprop:Generator_UserColumnName="TIN" msprop:Generator_ColumnVarNameInTable="columnTIN" msprop:Generator_ColumnPropNameInRow="TIN" msprop:Generator_ColumnPropNameInTable="TINColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CST" msprop:Generator_UserColumnName="CST" msprop:Generator_ColumnVarNameInTable="columnCST" msprop:Generator_ColumnPropNameInRow="CST" msprop:Generator_ColumnPropNameInTable="CSTColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="Scale" msprop:Generator_UserColumnName="Scale" msprop:Generator_ColumnPropNameInRow="Scale" msprop:Generator_ColumnVarNameInTable="columnScale" msprop:Generator_ColumnPropNameInTable="ScaleColumn" type="xs:short" minOccurs="0" />
+              <xs:element name="QtyLt" msprop:Generator_UserColumnName="QtyLt" msprop:Generator_ColumnVarNameInTable="columnQtyLt" msprop:Generator_ColumnPropNameInRow="QtyLt" msprop:Generator_ColumnPropNameInTable="QtyLtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="QtyRt" msprop:Generator_UserColumnName="QtyRt" msprop:Generator_ColumnVarNameInTable="columnQtyRt" msprop:Generator_ColumnPropNameInRow="QtyRt" msprop:Generator_ColumnPropNameInTable="QtyRtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CurStQtyLt" msprop:Generator_UserColumnName="CurStQtyLt" msprop:Generator_ColumnPropNameInRow="CurStQtyLt" msprop:Generator_ColumnVarNameInTable="columnCurStQtyLt" msprop:Generator_ColumnPropNameInTable="CurStQtyLtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="CurStQtyRt" msprop:Generator_UserColumnName="CurStQtyRt" msprop:Generator_ColumnPropNameInRow="CurStQtyRt" msprop:Generator_ColumnVarNameInTable="columnCurStQtyRt" msprop:Generator_ColumnPropNameInTable="CurStQtyRtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ModStQtyLt" msprop:Generator_UserColumnName="ModStQtyLt" msprop:Generator_ColumnPropNameInRow="ModStQtyLt" msprop:Generator_ColumnVarNameInTable="columnModStQtyLt" msprop:Generator_ColumnPropNameInTable="ModStQtyLtColumn" type="xs:string" minOccurs="0" />
+              <xs:element name="ModStQtyRt" msprop:Generator_UserColumnName="ModStQtyRt" msprop:Generator_ColumnPropNameInRow="ModStQtyRt" msprop:Generator_ColumnVarNameInTable="columnModStQtyRt" msprop:Generator_ColumnPropNameInTable="ModStQtyRtColumn" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="DSPRTax" targetNamespace="http://tempuri.org/DSPRTax.xsd" xmlns:mstns="http://tempuri.org/DSPRTax.xsd" xmlns="http://tempuri.org/DSPRTax.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="TestVer1" IsAppSettingsProperty="true" Modifier="Assembly" Name="TestVer1 (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.TestVer1.ConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="DSPRTax" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="DSPRTax" msprop:Generator_UserDSName="DSPRTax">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="RP_00029_s_PurchaseReturntax" msprop:Generator_UserTableName="RP_00029_s_PurchaseReturntax" msprop:Generator_RowEvArgName="RP_00029_s_PurchaseReturntaxRowChangeEvent" msprop:Generator_TableVarName="tableRP_00029_s_PurchaseReturntax" msprop:Generator_TablePropName="RP_00029_s_PurchaseReturntax" msprop:Generator_RowDeletingName="RP_00029_s_PurchaseReturntaxRowDeleting" msprop:Generator_RowChangingName="RP_00029_s_PurchaseReturntaxRowChanging" msprop:Generator_RowDeletedName="RP_00029_s_PurchaseReturntaxRowDeleted" msprop:Generator_RowEvHandlerName="RP_00029_s_PurchaseReturntaxRowChangeEventHandler" msprop:Generator_TableClassName="RP_00029_s_PurchaseReturntaxDataTable" msprop:Generator_RowChangedName="RP_00029_s_PurchaseReturntaxRowChanged" msprop:Generator_RowClassName="RP_00029_s_PurchaseReturntaxRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TotalTaxAmount" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnTotalTaxAmount" msprop:Generator_ColumnPropNameInRow="TotalTaxAmount" msprop:Generator_ColumnPropNameInTable="TotalTaxAmountColumn" msprop:Generator_UserColumnName="TotalTaxAmount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AssValue" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnAssValue" msprop:Generator_ColumnPropNameInRow="AssValue" msprop:Generator_ColumnPropNameInTable="AssValueColumn" msprop:Generator_UserColumnName="AssValue" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PurchaseReturnID" msprop:Generator_ColumnVarNameInTable="columnPurchaseReturnID" msprop:Generator_ColumnPropNameInRow="PurchaseReturnID" msprop:Generator_ColumnPropNameInTable="PurchaseReturnIDColumn" msprop:Generator_UserColumnName="PurchaseReturnID" type="xs:long" />
+              <xs:element name="Vat" msprop:Generator_ColumnVarNameInTable="columnVat" msprop:Generator_ColumnPropNameInRow="Vat" msprop:Generator_ColumnPropNameInTable="VatColumn" msprop:Generator_UserColumnName="Vat" type="xs:decimal" />
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" />
+              <xs:element name="IsVat" msprop:Generator_ColumnVarNameInTable="columnIsVat" msprop:Generator_ColumnPropNameInRow="IsVat" msprop:Generator_ColumnPropNameInTable="IsVatColumn" msprop:Generator_UserColumnName="IsVat" type="xs:unsignedByte" />
+              <xs:element name="TaxTypeID" msprop:Generator_ColumnVarNameInTable="columnTaxTypeID" msprop:Generator_ColumnPropNameInRow="TaxTypeID" msprop:Generator_ColumnPropNameInTable="TaxTypeIDColumn" msprop:Generator_UserColumnName="TaxTypeID" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
