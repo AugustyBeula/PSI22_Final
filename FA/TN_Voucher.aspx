@@ -164,6 +164,104 @@
             color: #fff !important; font-weight: 600; font-size: 15px;
             padding: 13px 20px !important; border: none !important; border-radius: 14px 14px 0 0;
         }
+
+        /* ── Alignment (same rules as Purchase Bill) ───────────────────────── */
+        /* Empty status label no longer pushes the right column down a line. */
+        .qtn-app .qsx-headcard .qsx-col > .status_lbl:empty { display: none; }
+        .qtn-app .qsx-headcard .qsx-col > .status_lbl:not(:empty) { display: block; padding: 4px 0; }
+
+        /* Both columns start at the top of the card. */
+        .qtn-app .qsx-headcard .qsx-head-grid { align-items: start; }
+
+        /* Every row the same height with the same divider, so V.No|Ref,
+           Voucher Type|BillVouching No (and Narration|GSTIN) sit level. */
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row:not(.qs-form-row--top) {
+            min-height: 42px;
+            align-items: center;
+        }
+        .qtn-app .qsx-headcard .qsx-head-grid .qsx-topgrid { padding-bottom: 0; margin-bottom: 0; }
+
+        /* All fields end at the same point: 450px after the label column. */
+        .qtn-app .qsx-headcard .qsx-col .qsx-topgrid {
+            max-width: calc(var(--qs-col-label) + 8px + 450px);
+            border-bottom: none;
+        }
+        .qtn-app .qsx-headcard .qsx-col .qsx-topgrid + .qs-form-row,
+        .qtn-app .qsx-headcard .qsx-col .qs-form-row + .qsx-topgrid {
+            border-top: 1px solid var(--qs-border-soft);
+        }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > select,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > input.txtbox,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > textarea,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > div > input.txtbox {
+            width: 100% !important;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > select { height: 26px; }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > textarea { min-height: 44px; resize: vertical; }
+
+        /* V.No box fills its half; Date label + box + calendar sit at the right
+           end of the row (label hugs the box). Same for Cheq.No / Dated. */
+        .qtn-app .qsx-headcard .qsx-topgrid > .qs-form-row + .qs-form-row {
+            justify-self: end;
+            grid-template-columns: auto auto;
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid > .qs-form-row + .qs-form-row .qsx-igrp { width: auto; }
+        .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDate"],
+        .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDated"] {
+            flex: 0 0 150px;
+            width: 150px !important;
+        }
+        .qtn-app .qsx-headcard input.txtbox_disable {
+            height: 26px;
+            padding: 0 8px;
+            box-sizing: border-box;
+        }
+        .qtn-app .qsx-headcard .qsx-igrp .btn { height: 26px; min-width: 36px; }
+
+        /* "Image Not Required": box and label centred, one space apart. */
+        .qtn-app .qsx-headcard .lbl_chk { display: inline-flex; align-items: center; vertical-align: middle; }
+        .qtn-app .qsx-headcard .lbl_chk > input[type="checkbox"] { margin: 0 0.4em 0 0; }
+        .qtn-app .qsx-headcard .lbl_chk > label { display: inline-flex; align-items: center; line-height: 1; }
+
+        /* Grid Add / Clear: same look as Sales Return (green Add, blue Clear,
+           rounded, side by side). Styled by id so the legacy focus class the grid
+           swaps in after Add / Reset doesn't change them. */
+        .qtn-app #qsxLineBody input[id$="GridView_btnAdd"],
+        .qtn-app #qsxLineBody input[id$="GridView_btnUpdate"],
+        .qtn-app #qsxLineBody input[id$="SECONDLEVEL_btnClear"] {
+            height: 22px !important;
+            width: auto !important;
+            min-width: 50px;
+            padding: 0 12px !important;
+            font-family: var(--qs-font) !important;
+            font-size: var(--qs-fs-sm) !important;
+            font-weight: 600 !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: var(--qs-r-sm) !important;
+            background: var(--qs-grad-primary) !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .15) !important;
+        }
+        .qtn-app #qsxLineBody input[id$="GridView_btnAdd"],
+        .qtn-app #qsxLineBody input[id$="GridView_btnUpdate"] {
+            background: linear-gradient(135deg, #15803d 0%, #16a34a 100%) !important;
+        }
+        /* Keep the two buttons next to each other with a small gap. */
+        .qtn-app #qsxLineBody td:has(> input[id$="GridView_btnAdd"]),
+        .qtn-app #qsxLineBody td:has(> input[id$="GridView_btnUpdate"]) {
+            text-align: right; padding-right: 3px !important;
+        }
+        .qtn-app #qsxLineBody td:has(> input[id$="SECONDLEVEL_btnClear"]) {
+            text-align: left; padding-left: 3px !important;
+        }
+
+        /* Ledger Details grid (title, Add / Clear and the grid) centred in its card. */
+        .qtn-app #qsxLineBody [id$="THIRDLEVEL_UpdatePanelSecond"] > table {
+            margin-left: auto;
+            margin-right: auto;
+        }
     </style>
 
     <br />

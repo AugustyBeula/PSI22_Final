@@ -35,19 +35,12 @@ function fnSearchList_HideLstBox()
 </head>
 <body onmouseup="return ItemSelectedMouse(this);">
     <form id="Mst_Frm" autocomplete="off"  onmouseup="return ItemSelectedMouse(this);" runat="server">
-    <div> 
-    <table cellpadding=0 cellspacing=0 border=0 width=100%>
-        <!--header-->
-        <asp:HiddenField ID="hidToggleCheck" runat="server" />
-        <asp:HiddenField ID="hidListDark" runat="server" />
-        <tr>
-            <td valign=top>
-                <usrctrl:Header id="usrctrlHeader" runat="server"></usrctrl:Header>
-            </td>
-        </tr>
-		
-       </table>
-      </div>
+    <!--header (rendered directly in the form, as in Transaction.master, so the modern
+        app bar's sticky containing block is the full-height page, not a short table:
+        the app bar then stays pinned on scroll instead of scrolling away) -->
+    <asp:HiddenField ID="hidToggleCheck" runat="server" />
+    <asp:HiddenField ID="hidListDark" runat="server" />
+    <usrctrl:Header id="usrctrlHeader" runat="server"></usrctrl:Header>
        <!--Body-->
         <div id="qsxContent">
             <asp:contentplaceholder id="ContentPlaceHolder1" runat="server">

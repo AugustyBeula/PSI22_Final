@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="TN_DigitalBillVouching.aspx.vb" Inherits="FA_TN_DigitalBillVouching" %>
+﻿<%@ Page Title="Digital Bill Vouching" Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false" CodeFile="TN_DigitalBillVouching.aspx.vb" Inherits="FA_TN_DigitalBillVouching" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
     <%-- stylz.css is already loaded (versioned) by the master; a second un-versioned

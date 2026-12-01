@@ -27,10 +27,13 @@ EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Release|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

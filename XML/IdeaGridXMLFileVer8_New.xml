@@ -4720,8 +4720,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>0</FooterRequired>
-      <SessionDtName>SessVOCType_bf401968-a77e-4705-aeb0-697083d37b3d</SessionDtName>
-      <SessionDelIdName>SessVOCTypeID_bf401968-a77e-4705-aeb0-697083d37b3d</SessionDelIdName>
+      <SessionDtName>SessVOCType</SessionDtName>
+      <SessionDelIdName>SessVOCTypeID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>FA_VoucherDetailsID</KeyColumn>
       <DisHead>
@@ -5850,8 +5850,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessDCSales</SessionDtName>
-      <SessionDelIdName>SessDCSalesID</SessionDelIdName>
+      <SessionDtName>SessDCSales_a5d33fd5-3f16-4efe-859e-b9246b9d1051</SessionDtName>
+      <SessionDelIdName>SessDCSalesID_a5d33fd5-3f16-4efe-859e-b9246b9d1051</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>DCSalesDetailId</KeyColumn>
       <DisHead>0_SO ID,1_Item,2_SODetailId,3_PartNumber,4_ItemId,5_DCSalesDetailId,6_Rate,7_DisPer,8_SaleRate,9_Qty,10_UOM,11_UOMID,12_Amount</DisHead>

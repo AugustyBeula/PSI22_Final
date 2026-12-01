@@ -32,11 +32,140 @@
 
     <script language='javascript' src="../js/Rp_Quotation.js" type="text/javascript"></script>
 
+    <!-- Redesign: page chrome as the other redesigned forms (qsx header + cards),
+         grid skin as Reports/RP_Quotation_FollowUp_InHand.aspx.
+         Original markup: Rp_Quotation_Register.aspx.bak_predesign -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
     <style type="text/css">
         .wraptext{
             width:50px;
                 word-break:break-all;
         }
+
+        /* Reports get a horizontally scrolling content region (html.qsx-report
+           #qsxContent). That makes #qsxContent the sticky header's scroll box, so
+           the header was pushed down by the app-bar height (the big gap above it).
+           This grid scrolls inside its own card, so the region can stay visible
+           and the header freezes under the menu exactly as on Quotation. */
+        html.qsx-report #qsxContent { overflow: visible; }
+        .qtn-app #qsxRepBody .qfu-grid { max-width: 100%; }
+
+        /* Neutralize the legacy frame of the main layout table. */
+        .qtn-app table.qsx-maintable {
+            table-layout: fixed;
+            width: 100% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+
+        /* ── Header: Export Option / Export Type / Export (as on Quotation Followup) ── */
+        .qtn-app .qsx-header__right { flex-wrap: wrap; }
+        .qtn-app .qrg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .qtn-app .qrg-tools .lbl, .qtn-app .qrg-tools span {
+            color: #e6f0fa !important; font-size: 12px !important; font-weight: 500;
+            background: none !important; padding: 0 !important;
+        }
+        .qtn-app .qrg-tools select {
+            height: 26px !important; min-width: 120px; padding: 0 8px; border: 0 !important;
+            border-radius: 6px; background: #fff; color: #1d3b5a; font-size: 13px; width: auto !important;
+        }
+        .qtn-app .qrg-tools input[id$="btn_export"] {
+            height: 26px; padding: 0 16px; border: 0 !important; border-radius: 13px;
+            background: #ffb547 !important; background-image: none !important; color: #2a1a00 !important;
+            font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); width: auto !important;
+        }
+        .qtn-app .qrg-tools input[id$="btn_export"]:hover { background: #ffc66e !important; }
+
+        /* ── Filter strip: Date From / To, Customer, Search / Clear on one line ── */
+        .qtn-app .qrg-filter {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 10px 22px; padding: 4px 0;
+        }
+        .qtn-app .qrg-f { display: inline-flex; align-items: center; gap: 8px; }
+        .qtn-app .qrg-f .qs-label { white-space: nowrap; }
+        .qtn-app .qrg-filter input.txtbox_date {
+            width: 130px !important; height: 26px; padding: 0 8px; box-sizing: border-box;
+        }
+        .qtn-app .qrg-filter button.btn { height: 26px; min-width: 36px; padding: 0 8px; }
+        .qtn-app .qrg-filter .qrg-cust { width: 320px; max-width: 100%; }
+        .qtn-app .qrg-filter .qrg-cust table { width: 100% !important; }
+        .qtn-app .qrg-filter .qrg-cust input[id*="txtsearch"] { width: 100% !important; box-sizing: border-box; height: 26px; }
+        .qtn-app .qrg-filter input[id$="btnSearch"],
+        .qtn-app .qrg-filter input[id$="btnClear"] {
+            height: 26px; min-width: 64px; width: auto !important; padding: 0 14px;
+            font-weight: 600; color: #fff !important; border: none !important; border-radius: var(--qs-r-sm, 6px);
+            background: var(--qs-grad-primary, #2563eb) !important;
+        }
+        .qtn-app .qrg-filter input[id$="btnClear"] {
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important;
+        }
+        .qtn-app .qrg-err { text-align: center; }
+        .qtn-app .qrg-err span:empty { display: none; }
+
+        /* ── Grid card: grid fills the card and scrolls sideways inside it ── */
+        .qtn-app #qsxRepBody { padding: 8px 10px 10px; min-width: 0; overflow: hidden; }
+
+        /* ===== Grid skin: same as Quotation Followup (qfu-grid) ===== */
+        .qfu-grid { border: 1px solid #d6e2ee !important; border-radius: 8px; overflow: hidden; font-size: 13px; }
+        /* Web.config sets DevExpress theme "PlasticBlue", so class names carry a
+           suffix (dxgvHeader_PlasticBlue …). Use [class*=] selectors. */
+        .qfu-grid td[class*="dxgvHeader"] { background: #24598c !important; background-image: none !important; color: #fff !important;
+                                   font-weight: 600; border-color: #3a6d9e !important; padding: 5px 6px !important; white-space: nowrap; }
+        .qfu-grid td[class*="dxgvHeader"] a, .qfu-grid td[class*="dxgvHeader"] td { color: #fff !important; }
+        .qfu-grid tr[class*="dxgvDataRow"] > td { padding: 3px 8px !important; line-height: 18px; border-color: #e3ebf3 !important; vertical-align: middle; }
+        .qfu-grid tr[class*="dxgvDataRow"], .qfu-grid tr[class*="dxgvDataRow"] > td { background-color: #ffffff !important; }
+        .qfu-grid tr[class*="dxgvDataRowAlt"], .qfu-grid tr[class*="dxgvDataRowAlt"] > td { background-color: #e8f1fb !important; }
+        .qfu-grid tr[class*="dxgvFocusedRow"], .qfu-grid tr[class*="dxgvFocusedRow"] > td { background-color: #d3e5f8 !important; color: #10324f !important; }
+        .qfu-grid tr[class*="dxgvDataRow"]:hover > td, .qfu-grid tr[class*="dxgvDataRowHover"] > td { background-color: #fff2d6 !important; }
+        .qfu-grid tr[class*="dxgvFilterRow"] > td { background: #eef4fa !important; padding: 2px 4px !important; }
+        .qfu-grid tr[class*="dxgvFilterRow"] input { border: 1px solid #c9d7e5 !important; border-radius: 4px; height: 22px !important; }
+        .qfu-grid [class*="dxgvGroupPanel"] { background: #f7fafd !important; color: #6b819a !important; font-style: italic; font-size: 12px;
+                                   padding: 4px 10px !important; border-bottom: 1px solid #e1eaf3 !important; }
+        .qfu-grid tr[class*="dxgvFooter"], .qfu-grid tr[class*="dxgvFooter"] > td { background: #1d4e7e !important; background-image: none !important; color: #fff !important;
+                                   font-weight: 700; padding: 4px 8px !important; white-space: nowrap; }
+        .qfu-grid [class*="dxgvPagerBottomPanel"], .qfu-grid [class*="dxgvPagerTopPanel"] { background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; padding: 2px 8px !important; }
+        .qfu-grid [class*="dxgvFilterBar"] { background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; }
+        .qfu-grid td[class*="dxgvDetailCell"] { background: #f9fbfe !important; padding: 10px !important; }
+        /* Detail-row tabs (Item Details / Tax / Other Charges): same blues as the
+           grid — inactive light blue pill, active dark blue, no dark strip line. */
+        .qfu-grid [class*="dxtc-strip"],
+        .qfu-grid [class*="dxtc-strip"] > li { background: transparent !important; border: none !important; }
+        .qfu-grid [class*="dxtc-tab"]:not([class*="dxtc-tabs"]),
+        .qfu-grid [class*="dxtcTab"] {
+            background: #e8f1fb !important; background-image: none !important;
+            border: 1px solid #c9dcf0 !important; border-bottom: none !important;
+            border-radius: 6px 6px 0 0 !important;
+            margin-right: 4px !important;
+        }
+        .qfu-grid [class*="dxtc-tab"]:not([class*="dxtc-tabs"]) a,
+        .qfu-grid [class*="dxtc-tab"]:not([class*="dxtc-tabs"]) span,
+        .qfu-grid [class*="dxtcTab"] a, .qfu-grid [class*="dxtcTab"] span {
+            color: #1d4e7e !important; font-weight: 600; text-decoration: none !important;
+        }
+        .qfu-grid [class*="dxtc-tabHover"], .qfu-grid [class*="dxtcTabHover"] {
+            background: #d3e5f8 !important;
+        }
+        .qfu-grid [class*="dxtc-activeTab"][class][class], .qfu-grid [class*="dxtcActiveTab"][class][class] {
+            background: #24598c !important; background-image: none !important;
+            border-color: #24598c !important;
+        }
+        .qfu-grid [class*="dxtc-activeTab"][class][class] a, .qfu-grid [class*="dxtc-activeTab"][class][class] span,
+        .qfu-grid [class*="dxtcActiveTab"][class][class] a, .qfu-grid [class*="dxtcActiveTab"][class][class] span { color: #fff !important; }
+        .qfu-grid [class*="dxtc-content"], .qfu-grid [class*="dxtcContent"] {
+            background: #fff !important; background-image: none !important;
+            border: 1px solid #d6e2ee !important; border-top: 2px solid #24598c !important;
+            border-radius: 0 8px 8px 8px !important;
+        }
+        .qfu-grid [class*="dxtc-leftIndent"], .qfu-grid [class*="dxtc-rightIndent"],
+        .qfu-grid [class*="dxtc-spacer"] { background: transparent !important; border: none !important; }
+
+        .qfu-grid ::-webkit-scrollbar { width: 11px; height: 11px; }
+        .qfu-grid ::-webkit-scrollbar-thumb { background: #9bb7d3; border-radius: 6px; border: 2px solid #f2f6fa; }
+        .qfu-grid ::-webkit-scrollbar-thumb:hover { background: #6f97bf; }
+        .qfu-grid ::-webkit-scrollbar-track { background: #f2f6fa; }
     </style>
     <asp:ScriptManager runat="server">
         <Services>
@@ -44,12 +173,43 @@
         </Services>
     </asp:ScriptManager>
 
-    <table border="0" cellpadding="0" cellspacing="0" width="900" align="center" class="bor_table">
-        <tr>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128203;</div>
+                <div>
+                    <div class="qs-title">Quotation Register</div>
+                    <div class="qs-subtitle">Sales / Reports</div>
+                </div>
+            </div>
+            <div class="qsx-header__right">
+                <div class="qrg-tools">
+                    <asp:Label ID="lblEMode" runat="server" Text="Export Option"></asp:Label>
+                    <asp:DropDownList ID="cboEMode" runat="server" Width="120" CssClass="txtbox" TabIndex="8">
+                        <asp:ListItem Value="0">Master</asp:ListItem>
+                        <asp:ListItem Value="1">Master &amp; Detail</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" Width="85" TabIndex="9">
+                        <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                        <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
+                        <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
+                        <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
+                        <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button ID="btn_export" runat="server" Text="Export" CssClass="btn" TabIndex="10"
+                        OnClientClick="return fnExport();" />
+                </div>
+            </div>
+        </div>
+
+    <table border="0" cellpadding="0" cellspacing="0" width="900" align="center" class="bor_table qsx-maintable">
+        <tr style="display: none;">
             <td class="head">Quotation Report</td>
         </tr>
         <tr>
-            <td height="20">
+            <td>
                 <asp:HiddenField ID="hidFinStartDate" runat="server" />
                 <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
                 <asp:HiddenField ID="hidFinEndDate" runat="server" />
@@ -63,68 +223,54 @@
         <!--Top-->
         <tr>
             <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="450" align="center">
-                    <tr>
-                        <td class="lbl" width="100">Date From</td>
-                        <td width="150">
-                            <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="81px"
-                                maxlength="50" borderwidth="1px" type="text" readonly="readOnly" tabindex="1" />&nbsp;
-                            <button id="btndtfrm" value="..." type="reset" causesvalidation="false" class="btn"
-                                tabindex="2">
-                                ...</button>
-                        </td>
-                        <td class="lbl" width="30">To</td>
-                        <td width="190">
-                            <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" width="81px"
-                                enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3">&nbsp;
-                            <button class="btn" id="btnreqdt" type="reset" value="..." causesvalidation="false"
-                                tabindex="4">
-                                ...</button></td>
-                    </tr>
-                    <tr>
-                        <td height="3" colspan="4"></td>
-                    </tr>
-                    <tr>
-                        <td class="lbl">Customer</td>
-                        <td colspan="3">
-                            <usrctrl:SearchList ID="usrctrlCustomer" runat="server" MaxLength="50" UsrCtrlWidth="264"
-                                ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnCustomerSelected();" ValidateJsFn="ValidateCustomer();" WebServiceName="SearchList"
-                                WebFunctionName="GetCustNewData" UsrCtrlListWidth="450" TabIndex="5"></usrctrl:SearchList>
-                        </td>
-                    </tr>
-                </table>
+                <div class="qs-card qs-gap">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                    <div class="qs-card__body">
+                        <div class="qrg-filter">
+                            <div class="qrg-f">
+                                <span class="qs-label">Date From</span>
+                                <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="81px"
+                                    maxlength="50" borderwidth="1px" type="text" readonly="readOnly" tabindex="1" />
+                                <button id="btndtfrm" value="..." type="reset" causesvalidation="false" class="btn"
+                                    tabindex="2" title="Pick date">&#128197;</button>
+                            </div>
+                            <div class="qrg-f">
+                                <span class="qs-label">To</span>
+                                <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" width="81px"
+                                    enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3" />
+                                <button class="btn" id="btnreqdt" type="reset" value="..." causesvalidation="false"
+                                    tabindex="4" title="Pick date">&#128197;</button>
+                            </div>
+                            <div class="qrg-f">
+                                <span class="qs-label">Customer</span>
+                                <div class="qrg-cust">
+                                    <usrctrl:SearchList ID="usrctrlCustomer" runat="server" MaxLength="50" UsrCtrlWidth="264"
+                                        ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnCustomerSelected();" ValidateJsFn="ValidateCustomer();" WebServiceName="SearchList"
+                                        WebFunctionName="GetCustNewData" UsrCtrlListWidth="450" TabIndex="5"></usrctrl:SearchList>
+                                </div>
+                            </div>
+                            <div class="qrg-f">
+                                <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search" Width="55"
+                                    TabIndex="6" OnClientClick="return fnDatevalidate();"></asp:Button>
+                                <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" Width="55" TabIndex="7" OnClick="btnClear_Click" OnClientClick="clearAll();"></asp:Button>
+                            </div>
+                        </div>
+                        <div class="qrg-err">
+                            <asp:Label ID="lblErrMsg" runat="server"></asp:Label>
+                        </div>
+                    </div>
+                </div>
             </td>
-        </tr>
-        <tr>
-            <td height="15">
-                <asp:Label ID="lblErrMsg" runat="server"></asp:Label>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="120" align="center">
-                    <tr>
-                        <td>
-                            <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search" Width="55"
-                                TabIndex="6" OnClientClick="return fnDatevalidate();"></asp:Button></td>
-                        <td>
-                            <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" Width="55" TabIndex="7" OnClick="btnClear_Click" OnClientClick="clearAll();"></asp:Button></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20"></td>
         </tr>
         <!--End Top-->
         <!--Report-->
         <tr>
             <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="900">
-                    <tr>
-                        <td>
+                <div class="qs-card qs-gap">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Quotations</div>
+                    <div class="qs-card__body" id="qsxRepBody">
                             <dxwgv:ASPxGridView ID="gv_Quotation" AutoGenerateColumns="false" runat="server"
-                                KeyFieldName="QuotationID" DataSourceID="SqlDS_Quotation" Width="2200px">
+                                KeyFieldName="QuotationID" DataSourceID="SqlDS_Quotation" Width="100%" CssClass="qfu-grid">
                                 <Columns>
                                     <dxwgv:GridViewDataColumn Caption="S.No" Width="35Px" VisibleIndex="1">
                                         <HeaderStyle HorizontalAlign="Center" />
@@ -329,59 +475,28 @@
                                     </DetailRow>
                                 </Templates>
                                 <Settings ShowFilterRow="true" ShowGroupPanel="true" ShowFilterRowMenu="true" ShowFooter="true"
-                                    ShowFilterBar="Visible" ShowHeaderFilterButton="true" />
-                                <SettingsBehavior ColumnResizeMode="Control" />
+                                    ShowFilterBar="Visible" ShowHeaderFilterButton="true" HorizontalScrollBarMode="Auto" />
+                                <SettingsBehavior ColumnResizeMode="Control" EnableRowHotTrack="true" />
+                                <SettingsPager AllButton-Visible="true" PrevPageButton-Visible="true" PageSize="20" NextPageButton-Visible="true">
+                                    <PageSizeItemSettings Visible="true" Items="10, 20, 50, 100" ShowAllItem="true" />
+                                </SettingsPager>
+                                <Styles>
+                                    <Header Font-Bold="True" ForeColor="White" Wrap="False"></Header>
+                                    <AlternatingRow Enabled="True"></AlternatingRow>
+                                    <Footer ForeColor="White" HorizontalAlign="Right" Font-Bold="true"></Footer>
+                                </Styles>
                                 <SettingsDetail ShowDetailRow="True" AllowOnlyOneMasterRowExpanded="True" ExportMode="All" />
                             </dxwgv:ASPxGridView>
-                        </td>
-                    </tr>
-                </table>
+                    </div>
+                </div>
             </td>
         </tr>
         <!--End Report-->
         <!--Bottom-->
         <tr>
-            <td height="20"></td>
-        </tr>
-        <tr>
             <td>
-                <table cellspacing="0" cellpadding="0" align="center" width="500">
-                    <tr>
-                        <td colspan="6">
-                            <dxwgv:ASPxGridViewExporter ID="gvExp_Quotation" GridViewID="gv_Quotation" runat="server">
-                            </dxwgv:ASPxGridViewExporter>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td width="100" height="38" class="lbl">
-                            <asp:Label ID="lblEMode" runat="server" Text="Export Option"></asp:Label></td>
-                        <td width="130">
-                            <asp:DropDownList ID="cboEMode" runat="server" Width="120" CssClass="txtbox" TabIndex="8"
-                                Height="20">
-                                <asp:ListItem Value="0">Master</asp:ListItem>
-                                <asp:ListItem Value="1">Master &amp; Detail</asp:ListItem>
-                            </asp:DropDownList>
-                        </td>
-                        <td width="100" class="lbl">
-                            <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label></td>
-                        <td width="90">
-                            <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" Width="85" TabIndex="9"
-                                Height="20">
-                                <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
-                                <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
-                                <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
-                                <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
-                            </asp:DropDownList></td>
-                        <td width="80">
-                            <asp:Button ID="btn_export" runat="server" Text="Export" CssClass="btn" TabIndex="10"
-                                OnClientClick="return fnExport();" /></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20">
+                <dxwgv:ASPxGridViewExporter ID="gvExp_Quotation" GridViewID="gv_Quotation" runat="server">
+                </dxwgv:ASPxGridViewExporter>
                 <asp:SqlDataSource ID="SqlDS_Quotation" runat="server" SelectCommand="RP_10499_S_Quotation"
                     SelectCommandType="StoredProcedure" ProviderName="System.Data.OleDb" ConnectionString="<%$ appSettings:ConnectionInfo %>"
                     CancelSelectOnNullParameter="false">
@@ -417,5 +532,6 @@
         </tr>
         <!--End Bottom-->
     </table>
+    </div></div><%-- /qsx-page /qsxFitRoot --%>
     <br />
 </asp:Content>

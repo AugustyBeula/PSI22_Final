@@ -49,4 +49,39 @@ Total 2307.77|
 Total 2307.77
 
 
-<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf<br/>Output Folder : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf" "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : D:\CLAUDEAI\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf<br/>Output Folder : C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\upload.pdf" "C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages\page"<br/>WorkingDirectory = D:\CLAUDEAI\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sakthi.IDEATECCBE\AppData\Local\Temp\88595a7c-0b60-46f0-b42e-bf2ab679a843\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = C:\Augusty\.Net Project - Work\PSI22\OCRTemp\63700877-4162-47f5-9e81-cae6d6129f4c<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : C:\Augusty\.Net Project - Work\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdf<br/>Output Folder : C:\Augusty\.Net Project - Work\PSI22\OCRTemp\63700877-4162-47f5-9e81-cae6d6129f4c<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdf" "C:\Augusty\.Net Project - Work\PSI22\OCRTemp\63700877-4162-47f5-9e81-cae6d6129f4c\page"<br/>WorkingDirectory = C:\Augusty\.Net Project - Work\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Augusty\.Net Project - Work\PSI22\OCRTemp\63700877-4162-47f5-9e81-cae6d6129f4c\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = C:\Augusty\.Net Project - Work\PSI22\OCRTemp\63700877-4162-47f5-9e81-cae6d6129f4c\page-1.png<br/>Tesseract Arguments = "C:\Augusty\.Net Project - Work\PSI22\OCRTemp\63700877-4162-47f5-9e81-cae6d6129f4c\page-1.png" "C:\Augusty\.Net Project - Work\PSI22\OCRTemp\3beade3e-3d75-4c42-8d8e-59b2eb4d1f67" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>MASSPRO PRINTERS
+
+S.F.No. 392/5B, D.No.2/377E,Lakshmi Garden, Veerapandi
+Tirupur - 641605, Cell : 9865433664 HSN/SAC:998821
+
+GST : 33CPWPV2658J12Z, Email : @gmail.com
+
+To:
+21/10/2026
+AARCAA
+
+Invoice No : MASSPRO PRINTERS
+Date : 79
+
+MASSPRO PRINTERS1 2000.00 FLOWER 2.00
+2 ‘5000. 00ONKEY-1 5.00
+3 ‘5000. OO|ONKEY-2 5.00
+4 ‘5000. OO}ONKEY-3 5.00
+5 8000.00 BEER 8.00
+6 7000. 0OAILEMUR 7.00
+7 ‘7000. OOLEMUR-2 7.00
+8 7000. 0OLEMUR-3 7.00
+
+12:14:56 PM
+46,000.00
+
+Grand Total
+
+48,300.00
+Remarks Rupees Fourty Eight Thousands Three Hundreds Only
+
+Checked By Prepared By For MASSPRO PRINTERS
+
+Authorized Signatory
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : C:\Augusty\.Net Project - Work\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdf<br/>Output Folder : C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdf" "C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\pages\page"<br/>WorkingDirectory = C:\Augusty\.Net Project - Work\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>

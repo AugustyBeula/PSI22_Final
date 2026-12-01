@@ -20,6 +20,12 @@ Public NotInheritable Class PSIRedesign
         "~/FA/TN_Opening_Ledger.aspx",
         "~/FA/TN_TransactionReconciliation.aspx",
         "~/FA/BankStatementUpload.aspx",
+        "~/admin/AM_AuditingFacility.aspx",
+        "~/admin/AM_AuditingDetails.aspx",
+        "~/Admin/AM_UploadedFilesaspx.aspx",
+        "~/Admin/A_DuplicationCheck.aspx",
+        "~/GeneralInOut/General_Inward.aspx",
+        "~/GeneralInOut/General_Delivery.aspx",
         "~/Manufacture/TN_Production_Issues.aspx",
         "~/Manufacture/TN_GoodsReceivedNote.aspx",
         "~/Manufacture/TN_JobCard.aspx",
@@ -41,7 +47,10 @@ Public NotInheritable Class PSIRedesign
         "~/FA/TN_DigitalBillVouching.aspx",
         "~/General/DB_CollectionCommandCenter.aspx",
          "~/Masters/ChatKeywords.aspx",
-        "~/Reports/RP_ChatKeywords.aspx"
+        "~/Reports/RP_ChatKeywords.aspx",
+        "~/Reports/Rp_Quotation_Register.aspx",
+        "~/Reports/RP_SalesOrderReg_DevEx.aspx",
+        "~/Reports/RP_SalesDeliveryReg_DevEx.aspx"
     }
 
     Private Sub New()

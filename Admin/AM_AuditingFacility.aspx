@@ -218,6 +218,235 @@
     <script language='javascript' src="../js/AuditingFacility.js?v=2.3" type="text/javascript"></script>
     <link href="../css/stylz.css" rel="stylesheet" type="text/css" />
 
+    <!-- Redesign (matches FA/TN_TransactionReconciliation.aspx). Global redesign CSS is
+         css/psi-redesign.css, loaded by the master because this page is listed in
+         App_Code/PSIRedesign.vb. Original markup: AM_AuditingFacility.aspx.bak_predesign -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        /* Neutralize the legacy frame of the layout tables. */
+        .qtn-app table.qsx-maintable {
+            table-layout: fixed;
+            width: 100% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+
+        /* Filter strip: Branch, V.Type, Date From / To, Status and Generate on one
+           line, as on the original form; wraps on narrow screens. */
+        .qtn-app .qsx-filterbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 24px;
+            padding: 6px 0;
+        }
+
+            .qtn-app .qsx-filterbar .qsx-filter {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .qtn-app .qsx-filterbar select.txtbox { height: 28px; }
+
+            /* Date boxes: 150px, 26px high, calendar button right after. */
+            .qtn-app .qsx-filterbar input.txtbox_date {
+                width: 150px !important;
+                height: 26px;
+                padding: 0 8px;
+                box-sizing: border-box;
+            }
+
+            /* Calendar and Generate buttons: same height as Reset (26px). */
+            .qtn-app .qsx-filterbar .btn {
+                height: 26px !important;
+                padding: 0 14px !important;
+                box-sizing: border-box;
+                border-radius: var(--qs-r-sm) !important;
+            }
+
+            .qtn-app .qsx-filterbar button[id$="btndtfrm"],
+            .qtn-app .qsx-filterbar button[id$="btndtto"] {
+                width: 36px !important;
+                min-width: 36px;
+                padding: 0 !important;
+                font-size: 14px;
+            }
+
+            .qtn-app .qsx-filterbar input[id$="btnGenerate"] {
+                width: auto !important;
+                min-width: 60px;
+                font-size: var(--qs-fs-sm) !important;
+            }
+
+        .qtn-app .qsx-msg { text-align: center; }
+        .qtn-app .qsx-msg span:empty { display: none; }
+
+        /* Update Status / Reset rows above and below the grid. */
+        .qtn-app .qsx-btnrow {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px 0 10px;
+        }
+
+            .qtn-app .qsx-btnrow .btn {
+                height: 26px;
+                width: auto !important;
+                min-width: 60px;
+                padding: 0 14px;
+            }
+
+            .qtn-app .qsx-btnrow input[id$="btnSaveUp"],
+            .qtn-app .qsx-btnrow input[id$="btnSave"] {
+                background: linear-gradient(135deg, #15803d 0%, #16a34a 100%) !important;
+            }
+
+        /* Header buttons: Update Status solid, Reset white outline (as on
+           Transaction Reconciliation's Update / Reset). */
+        .qtn-app .qsx-header__actions { display: flex; align-items: center; gap: 6px; }
+        .qtn-app .qsx-header__actions .btn {
+            height: 26px !important;
+            width: auto !important;
+            min-width: 60px;
+            padding: 0 12px !important;
+            font-size: var(--qs-fs-sm) !important;
+            border-radius: var(--qs-r-sm) !important;
+        }
+
+            .qtn-app .qsx-header__actions input[id$="btnSaveUp"] {
+                background: #1e40af !important;
+                border: 1px solid rgba(255, 255, 255, .35) !important;
+                color: #ffffff !important;
+            }
+
+        /* Export strip */
+        .qtn-app .qsx-exportbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+            .qtn-app .qsx-exportbar select.txtbox { height: 28px; }
+            .qtn-app .qsx-exportbar .btn { height: 26px; min-width: 60px; padding: 0 14px; }
+
+        /* Audit grid scrolls sideways inside its card. */
+        .qtn-app [id$="grdpanel"] { width: 100% !important; overflow-x: auto; }
+
+        /* ── Grid colour theme → match the redesign (same as Bank Reconciliation;
+           replaces the PlasticBlue look). DevExpress adds a theme suffix to its
+           classes, hence [class*=…]. ── */
+        .qtn-app [id$="grd_AuditingFacility"] {
+            border: 1px solid rgba(37, 99, 235, .18) !important;
+            border-radius: 10px !important;
+            overflow: hidden;
+            background: #ffffff !important;
+            font-family: var(--qs-font) !important;
+        }
+
+            .qtn-app [id$="grd_AuditingFacility"] td { border-color: rgba(37, 99, 235, .12) !important; }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvGroupPanel"] {
+                background: #eff6ff !important;
+                background-image: none !important;
+                color: #1e40af !important;
+                border-color: rgba(37, 99, 235, .18) !important;
+            }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvHeader"] {
+                background: #2563eb !important;
+                background-image: none !important;
+                color: #ffffff !important;
+                border-color: rgba(255, 255, 255, .25) !important;
+                font-weight: 600 !important;
+            }
+
+                .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvHeader"] td,
+                .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvHeader"] a {
+                    color: #ffffff !important;
+                    border-color: transparent !important;
+                }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvGroupPanel"] [class*="dxgvHeader"] {
+                border-radius: 6px !important;
+                box-shadow: 0 1px 3px rgba(37, 99, 235, .25);
+            }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFilterRow"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvDataRow"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvEmptyDataRow"] {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: var(--qs-text) !important;
+            }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvEmptyDataRow"] td { color: #64748b !important; }
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvDataRowAlt"] { background: #f8fafc !important; }
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvDataRowHover"] { background: #eff6ff !important; }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFocusedRow"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvSelectedRow"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFocusedRow"] td,
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvSelectedRow"] td,
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFocusedRow"] a,
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvSelectedRow"] a {
+                background: #dbeafe !important;
+                background-image: none !important;
+                color: #1e3a8a !important;
+            }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvGroupRow"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvGroupRow"] td {
+                background: #eff6ff !important;
+                background-image: none !important;
+                color: #1e40af !important;
+                font-weight: 600 !important;
+            }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFocusedGroupRow"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFocusedGroupRow"] td {
+                background: #dbeafe !important;
+                background-image: none !important;
+                color: #1e3a8a !important;
+            }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvIndentCell"] {
+                background: #ffffff !important;
+                background-image: none !important;
+            }
+
+            /* Footer strip: solid blue like the header */
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFooter"],
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFooter"] td {
+                background: #2563eb !important;
+                background-image: none !important;
+                color: #ffffff !important;
+                border-color: rgba(255, 255, 255, .25) !important;
+            }
+
+            /* Filter bar ("Create Filter") */
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFilterBar"] {
+                background: #eff6ff !important;
+                background-image: none !important;
+                color: #1e40af !important;
+                border-color: rgba(37, 99, 235, .18) !important;
+            }
+
+                .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFilterBar"] a { color: #2563eb !important; }
+
+            .qtn-app [id$="grd_AuditingFacility"] [class*="dxgvFilterRow"] input[type="text"] {
+                border: 1.5px solid var(--qs-border) !important;
+                border-radius: 6px !important;
+                height: 24px;
+                box-sizing: border-box;
+            }
+    </style>
+
 
 
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server"
@@ -240,13 +469,37 @@
     <asp:Timer ID="Timer1" runat="server" OnTick="Timer1_Tick" Interval="20000">
     </asp:Timer>--%>
 
-    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table">
+    <div id="qsxFitRoot">
+        <div class="qsx-page qtn-app">
+            <%-- Blue page-header card (matches Transaction Reconciliation). --%>
+            <div class="qsx-header">
+                <div class="qsx-header__left">
+                    <div class="qsx-header__icon">&#128269;</div>
+                    <div>
+                        <div class="qs-title">Audit</div>
+                        <div class="qs-subtitle">Admin / Auditing Facility</div>
+                    </div>
+                </div>
+                <div class="qsx-header__right">
+                    <%-- Update Status / Reset moved up here from above and below the grid
+                         (like Update / Reset on Transaction Reconciliation). They are
+                         outside the grid's UpdatePanel, so Udpgvw lists them as async
+                         triggers - same partial postback as before. --%>
+                    <div class="qsx-header__actions">
+                        <asp:Button ID="btnSaveUp" runat="server" CssClass="btn" Text="Update Status" Width="100"
+                            OnClientClick="return fnRowValidate();" TabIndex="9"></asp:Button>
+                        <asp:Button ID="btnResetUp" runat="server" OnClientClick="fnClear();" CssClass="btn" Text="Reset" Width="60"
+                            TabIndex="10"></asp:Button>
+                    </div>
+                </div>
+            </div>
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table qsx-maintable">
         <tr>
             <td>
                 <asp:UpdatePanel ID="uplMain" runat="server" ChildrenAsTriggers="false" UpdateMode="Conditional">
                     <ContentTemplate>
-                        <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center">
-                            <tr>
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="qsx-maintable">
+                            <tr style="display: none;">
                                 <td class="head">Audit
                                 </td>
                             </tr>
@@ -288,120 +541,76 @@
                                 </td>
 
                             </tr>
+                            <!--filter-->
                             <tr>
-                                <td align="center">
-                                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                                        <tr>
-                                            <!--left-->
-                                            <td valign="top">
-                                                <div>
-                                                    <table border="0" cellpadding="0" cellspacing="0" width="1200">
-                                                        <tr>
-                                                            <td width="150"></td>
-                                                            <td class="lbl">Branch
-                                                            </td>
-                                                            <td>
-                                                                <asp:DropDownList ID="cboBranch" AutoPostBack="true" TabIndex="1" runat="server"
-                                                                    CssClass="txtbox" Width="180">
-                                                                </asp:DropDownList>
-                                                            </td>
-                                                            <td width="20"></td>
-                                                            <td class="lbl">V.Type
-                                                            </td>
-                                                            <td width="150">
-                                                                <asp:DropDownList ID="cboVType" AutoPostBack="false" TabIndex="2" runat="server"
-                                                                    CssClass="txtbox" Width="150">
-                                                                </asp:DropDownList>
-                                                            </td>
-                                                            <td class="lbl" style="width: 110px">
-                                                                <asp:Label ID="lblDateFrom" BorderStyle="none" runat="server">Date From</asp:Label>
-                                                            </td>
-                                                            <td style="width: 200px">
-                                                                <input id="txtDateFrom" runat="server" width="80px" enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3" />
-                                                                <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="4">...</button>
-                                                            </td>
-
-                                                            <td class="lbl" width="110">
-                                                                <asp:Label ID="lblDateTo" BorderStyle="none" runat="server">Date To</asp:Label></td>
-                                                            <td style="width: 200px">
-                                                                <input id="txtDateTo" class="txtbox_date" type="text" runat="server" enabled="false" readonly="readOnly" width="80px" tabindex="5" />
-                                                                <button id="btndtto" class="btn" type="reset" causesvalidation="false" tabindex="6">...</button>
-
-                                                            </td>
-                                                            <td class="lbl">Status
-                                                            </td>
-                                                            <td>
-                                                                <asp:DropDownList ID="cboStatus" AutoPostBack="false" runat="server" Style="width: auto" CssClass="txtbox" TabIndex="7">
-                                                                    <asp:ListItem Text="All" Value="-1"></asp:ListItem>
-                                                                    <asp:ListItem Text="Audited" Value="1"></asp:ListItem>
-                                                                    <asp:ListItem Text="Audited (With Remarks)" Value="2"></asp:ListItem>
-                                                                    <asp:ListItem Text="Not Audited" Value="0" Selected="True"></asp:ListItem>
-                                                                    <asp:ListItem Text="Review" Value="3"></asp:ListItem>
-                                                                </asp:DropDownList>
-                                                            </td>
-                                                            <td width="2px"></td>
-                                                            <td align="center">
-                                                                <asp:Button ID="btnGenerate" AutoPostBack="true" runat="server" CssClass="btn" Text="Generate" Width="60"
-                                                                    TabIndex="8" OnClientClick="return fnDatevalidate();"></asp:Button>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
+                                <td>
+                                    <div class="qs-card qs-gap qsx-headcard">
+                                        <div class="qs-section-hd">
+                                            <div class="qs-section-hd__dot"></div>
+                                            Filter</div>
+                                        <div class="qs-card__body">
+                                            <div class="qsx-filterbar">
+                                                <div class="qsx-filter">
+                                                    <span class="qs-label">Branch</span>
+                                                    <asp:DropDownList ID="cboBranch" AutoPostBack="true" TabIndex="1" runat="server"
+                                                        CssClass="txtbox" Width="180">
+                                                    </asp:DropDownList>
                                                 </div>
-
-                                            </td>
-                                            <!--end left-->
-                                            <!--right-->
-                                            <!--end right-->
-                                        </tr>
-                                    </table>
+                                                <div class="qsx-filter">
+                                                    <span class="qs-label">V.Type</span>
+                                                    <asp:DropDownList ID="cboVType" AutoPostBack="false" TabIndex="2" runat="server"
+                                                        CssClass="txtbox" Width="150">
+                                                    </asp:DropDownList>
+                                                </div>
+                                                <div class="qsx-filter">
+                                                    <asp:Label ID="lblDateFrom" BorderStyle="none" runat="server" CssClass="qs-label">Date From</asp:Label>
+                                                    <input id="txtDateFrom" runat="server" width="80px" enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3" />
+                                                    <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="4" title="Pick date">&#128197;</button>
+                                                </div>
+                                                <div class="qsx-filter">
+                                                    <asp:Label ID="lblDateTo" BorderStyle="none" runat="server" CssClass="qs-label">Date To</asp:Label>
+                                                    <input id="txtDateTo" class="txtbox_date" type="text" runat="server" enabled="false" readonly="readOnly" width="80px" tabindex="5" />
+                                                    <button id="btndtto" class="btn" type="reset" causesvalidation="false" tabindex="6" title="Pick date">&#128197;</button>
+                                                </div>
+                                                <div class="qsx-filter">
+                                                    <span class="qs-label">Status</span>
+                                                    <asp:DropDownList ID="cboStatus" AutoPostBack="false" runat="server" Style="width: auto" CssClass="txtbox" TabIndex="7">
+                                                        <asp:ListItem Text="All" Value="-1"></asp:ListItem>
+                                                        <asp:ListItem Text="Audited" Value="1"></asp:ListItem>
+                                                        <asp:ListItem Text="Audited (With Remarks)" Value="2"></asp:ListItem>
+                                                        <asp:ListItem Text="Not Audited" Value="0" Selected="True"></asp:ListItem>
+                                                        <asp:ListItem Text="Review" Value="3"></asp:ListItem>
+                                                    </asp:DropDownList>
+                                                </div>
+                                                <asp:Button ID="btnGenerate" AutoPostBack="true" runat="server" CssClass="btn" Text="Generate" Width="80"
+                                                    TabIndex="8" OnClientClick="return fnDatevalidate();"></asp:Button>
+                                            </div>
+                                            <div class="qsx-msg">
+                                                <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
+                            <!--end filter-->
+                            <!--grid-->
                             <tr>
-                                <td height="5"></td>
-                            </tr>
-                            <tr>
-                                <td align="center">
-                                    <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td height="5"></td>
-                            </tr>
-                            <tr>
-                                <td style="padding-left: 10px; padding-right: 10px;">
+                                <td>
+                                    <div class="qs-card qs-gap qsx-gridcard">
+                                        <div class="qs-section-hd">
+                                            <div class="qs-section-hd__dot"></div>
+                                            Audit Details</div>
+                                        <div class="qs-card__body" style="padding: 10px 12px;">
                                     <asp:UpdatePanel ID="Udpgvw" runat="server" UpdateMode="conditional">
                                         <ContentTemplate>
 
-                                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="100%" class="qsx-maintable">
                                                 <tr>
-                                                    <td colspan="2" align="center">
-                                                        <table border="0" cellpadding="0" cellspacing="0" width="170" align="center">
-                                                            <tr>
-                                                                <td>
-                                                                    <asp:Button ID="btnSaveUp" runat="server" CssClass="btn" Text="Update Status" Width="100"
-                                                                        OnClientClick="return fnRowValidate();" TabIndex="9"></asp:Button>
-                                                                </td>
-                                                                <td>
-                                                                    <asp:Button ID="btnResetUp" runat="server" OnClientClick="fnClear();" CssClass="btn" Text="Reset" Width="60"
-                                                                        TabIndex="10"></asp:Button>
-                                                                </td>
-                                                            </tr>
-                                                        </table>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td height="10"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td align="center" colspan="2">
+                                                    <td align="center">
                                                         <asp:Label ID="lblmsgup" runat="server" CssClass="error_msg" Visible="false"></asp:Label>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td height="10"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td width="100"></td>
                                                     <td>
                                                         <asp:Panel ID="grdpanel" runat="server" ScrollBars="Horizontal" Width="100%">
                                                             <%--<dx:ASPxHiddenField runat="server" ID="grdhiddenField" ClientInstanceName="grdhiddenField"></dx:ASPxHiddenField>--%>
@@ -681,33 +890,33 @@
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colspan="2" align="center">
-                                                        <table border="0" cellpadding="0" cellspacing="0" width="170" align="center">
-                                                            <tr>
-                                                                <td>
-                                                                    <asp:Button ID="btnSave" runat="server" CssClass="btn" Text="Update Status" Width="100"
-                                                                        OnClientClick="return fnRowValidate();" TabIndex="12"></asp:Button>
-                                                                </td>
-                                                                <td>
-                                                                    <asp:Button ID="btnReset" runat="server" OnClientClick="fnClear();" CssClass="btn" Text="Reset" Width="60" TabIndex="13"></asp:Button>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td height="10"></td>
-                                                            </tr>
-                                                        </table>
+                                                    <td>
+                                                        <%-- Bottom pair kept (hidden): the code-behind handles their
+                                                             Click events. The header pair is the one used now. --%>
+                                                        <div class="qsx-btnrow" style="display: none;">
+                                                            <asp:Button ID="btnSave" runat="server" CssClass="btn" Text="Update Status" Width="100"
+                                                                OnClientClick="return fnRowValidate();" TabIndex="12"></asp:Button>
+                                                            <asp:Button ID="btnReset" runat="server" OnClientClick="fnClear();" CssClass="btn" Text="Reset" Width="60" TabIndex="13"></asp:Button>
+                                                        </div>
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td align="center" colspan="2">
+                                                    <td align="center">
                                                         <asp:Label ID="lblmsg" runat="server" CssClass="error_msg" Visible="false"></asp:Label>
                                                     </td>
                                                 </tr>
                                             </table>
                                         </ContentTemplate>
+                                        <Triggers>
+                                            <asp:AsyncPostBackTrigger ControlID="btnSaveUp" EventName="Click" />
+                                            <asp:AsyncPostBackTrigger ControlID="btnResetUp" EventName="Click" />
+                                        </Triggers>
                                     </asp:UpdatePanel>
+                                        </div>
+                                    </div>
                                 </td>
                             </tr>
+                            <!--end grid-->
                             <tr>
                                 <td height="10"></td>
                             </tr>
@@ -747,43 +956,39 @@
             </td>
         </tr>
 
+        <!--export-->
         <tr>
-            <td align="center">
+            <td>
                 <div id="div1" runat="server">
                     <asp:Panel ID="pnlExport" runat="server" Style="display: block;">
-                        <table border="0" cellpadding="0" cellspacing="0" width="width=500" align="center">
-                            <tr>
-                                <td width="5px"></td>
-                                <td>
-                                    <asp:Label ID="lblExpType" runat="server" Text="Export Type" CssClass="lbl"></asp:Label>
-                                </td>
-                                <td width="5px"></td>
-                                <td>
-
+                        <div class="qs-card qs-gap qsx-headcard">
+                            <div class="qs-section-hd">
+                                <div class="qs-section-hd__dot"></div>
+                                Export</div>
+                            <div class="qs-card__body">
+                                <div class="qsx-exportbar">
+                                    <asp:Label ID="lblExpType" runat="server" Text="Export Type" CssClass="qs-label"></asp:Label>
                                     <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="14">
                                         <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
                                         <asp:ListItem Text="Xls" Value="1" Selected="True"></asp:ListItem>
                                     </asp:DropDownList>
-
                                     <asp:Button ID="btn_Export" TabIndex="15" runat="server" CssClass="btn" Text="Export"
                                         OnClientClick="return fnvalidate();" />
-                                </td>
-
-                            </tr>
-                            <tr>
-                                <td>
-                                    <dx:ASPxGridViewExporter ID="gvexport_AuditingFacility" GridViewID="grd_AuditingFacility"
-                                        FileName="Audit" runat="server">
-                                    </dx:ASPxGridViewExporter>
-                                </td>
-                            </tr>
-                        </table>
+                                </div>
+                                <dx:ASPxGridViewExporter ID="gvexport_AuditingFacility" GridViewID="grd_AuditingFacility"
+                                    FileName="Audit" runat="server">
+                                </dx:ASPxGridViewExporter>
+                            </div>
+                        </div>
                     </asp:Panel>
                 </div>
-                <br />
             </td>
         </tr>
+        <!--end export-->
     </table>
+        </div>
+    </div>
+    <%-- /qsx-page /qsxFitRoot --%>
     <br />
 
 </asp:Content>
