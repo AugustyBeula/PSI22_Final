@@ -212,6 +212,36 @@
                 else { window.addEventListener('load', function () { setTimeout(apply, 300); }); }
             } catch (e) { }
         })();
+
+        // Voucher Approval list (?tgnm=sr_VoucherTransfer): browser tab titled
+        // "Voucher Approval", and the Voucher No link (Digital Bill Voucher Data
+        // Entry, FA/PDFViewer.aspx) opens in a new tab. The code-behind is
+        // precompiled, so this is done client-side; re-applied after every
+        // search / page change (async postback re-renders the grid).
+        (function () {
+            try {
+                if (!/[?&]tgnm=sr_VoucherTransfer(&|$)/i.test(window.location.search || '')) return;
+                document.title = 'Voucher Approval';
+                var newTab = function () {
+                    var wrap = document.getElementById('srchGridWrap');
+                    if (!wrap) return;
+                    var links = wrap.querySelectorAll('a[href]');
+                    for (var i = 0; i < links.length; i++) {
+                        var h = links[i].getAttribute('href') || '';
+                        if (h.toLowerCase().indexOf('javascript:') === 0) continue;
+                        links[i].setAttribute('target', '_blank');
+                        links[i].setAttribute('rel', 'noopener');
+                    }
+                };
+                newTab();
+                if (window.Sys && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+                    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function () {
+                        document.title = 'Voucher Approval';
+                        newTab();
+                    });
+                }
+            } catch (e) { }
+        })();
     </script>
 </body>
 </html>

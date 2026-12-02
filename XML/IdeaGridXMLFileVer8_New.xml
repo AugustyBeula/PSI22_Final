@@ -4628,8 +4628,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessPayment</SessionDtName>
-      <SessionDelIdName>SessPaymentID</SessionDelIdName>
+      <SessionDtName>SessPayment_9a58fd1d-8031-48cd-a8a9-48b20dc48ece</SessionDtName>
+      <SessionDelIdName>SessPaymentID_9a58fd1d-8031-48cd-a8a9-48b20dc48ece</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>PaymentDetailID</KeyColumn>
       <DisHead>0_V.Type,1_BillNo,2_BillId,3_BillAmount,4_PrevPayment,5_PrevBalance,6_CurrPayment,7_NewBalance,8_AllowDeletion</DisHead>
@@ -5850,8 +5850,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessDCSales_a5d33fd5-3f16-4efe-859e-b9246b9d1051</SessionDtName>
-      <SessionDelIdName>SessDCSalesID_a5d33fd5-3f16-4efe-859e-b9246b9d1051</SessionDelIdName>
+      <SessionDtName>SessDCSales</SessionDtName>
+      <SessionDelIdName>SessDCSalesID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>DCSalesDetailId</KeyColumn>
       <DisHead>0_SO ID,1_Item,2_SODetailId,3_PartNumber,4_ItemId,5_DCSalesDetailId,6_Rate,7_DisPer,8_SaleRate,9_Qty,10_UOM,11_UOMID,12_Amount</DisHead>

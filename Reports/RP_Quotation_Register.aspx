@@ -47,7 +47,7 @@
            the header was pushed down by the app-bar height (the big gap above it).
            This grid scrolls inside its own card, so the region can stay visible
            and the header freezes under the menu exactly as on Quotation. */
-        html.qsx-report #qsxContent { overflow: visible; }
+        html.qsx-report body #qsxContent { overflow: visible !important; }
         .qtn-app #qsxRepBody .qfu-grid { max-width: 100%; }
 
         /* Neutralize the legacy frame of the main layout table. */

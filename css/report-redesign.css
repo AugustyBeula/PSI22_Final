@@ -1,0 +1,239 @@
+/* ==========================================================================
+   PSI Enterprise Redesign - shared look for converted report pages
+   (Reports/*_DevEx.aspx and similar register pages).
+
+   Used by:  Reports/RP_SalesOrderReg_DevEx.aspx
+             Reports/RP_SalesDeliveryReg_DevEx.aspx
+   Template: App_Data/ReportTemplates/Report_Redesign_Template.txt
+
+   A page using it must:
+     1. link ../css/quotation-page.css and then this file;
+     2. be listed in App_Code/PSIRedesign.vb (adds the modern app bar);
+     3. wrap its content in  div#qsxFitRoot > div.qsx-page.qtn-app.
+
+   Filter grid size per page (optional, set on the .qrg-fgrid element):
+     style="--qrg-cols:5; --qrg-fw:200px;"
+     --qrg-cols = label/field pairs per row (default 4)
+     --qrg-fw   = max width of one field (default 220px)
+   ========================================================================== */
+
+/* Reports get a horizontally scrolling content region (psi-redesign.css), which
+   makes it the sticky header's scroll box and pushes the header down by the
+   app-bar offset (the empty band above the blue header). The grids scroll inside
+   their own card instead. Higher specificity + !important so it always wins. */
+html.qsx-report body #qsxContent { overflow: visible !important; }
+
+/* Neutralize the legacy frame of the main layout table. */
+.qtn-app table.qsx-maintable {
+    table-layout: fixed;
+    width: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* ── Header: Filter toggle + Export ── */
+.qtn-app .qsx-header__right { flex-wrap: wrap; }
+.qtn-app .qrg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qtn-app .qrg-tools .lbl, .qtn-app .qrg-tools span {
+    color: #e6f0fa !important; font-size: 12px !important; font-weight: 500;
+    background: none !important; padding: 0 !important;
+    width: auto !important; height: auto !important;
+}
+.qtn-app .qrg-tools select {
+    height: 26px !important; min-width: 100px; padding: 0 8px; border: 0 !important;
+    border-radius: 6px; background: #fff; color: #1d3b5a; font-size: 13px; width: auto !important;
+}
+.qtn-app .qrg-tools input[id$="btn_Export"] {
+    height: 26px; padding: 0 16px; border: 0 !important; border-radius: 13px;
+    background: #ffb547 !important; background-image: none !important; color: #2a1a00 !important;
+    font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); width: auto !important;
+}
+.qtn-app .qrg-tools input[id$="btn_Export"]:hover { background: #ffc66e !important; }
+/* Filter on/off: plain checkbox + label */
+.qtn-app .qrg-filtertoggle {
+    display: inline-flex; align-items: center; height: 26px;
+    border: none !important; background: none !important; box-shadow: none !important;
+    margin-right: 14px;
+}
+.qtn-app .qrg-filtertoggle span { display: inline-flex; align-items: center; gap: .4em; }
+.qtn-app .qrg-filtertoggle input[type="checkbox"] { margin: 0; accent-color: #ffb547; }
+.qtn-app .qrg-filtertoggle label { color: #fff !important; font-weight: 600; font-size: 12px; cursor: pointer; }
+
+/* ── Filter card. The report scripts toggle these panels with display:table-cell,
+   which would shrink them; show them as full-width blocks instead. ── */
+.qtn-app [id$="PnlDateFilter"]:not([style*="none"]),
+.qtn-app [id$="ItemGridPanel"]:not([style*="none"]),
+.qtn-app [id$="PnlMaster"]:not([style*="none"]),
+.qtn-app [id$="pnlDetailed"]:not([style*="none"]) { display: block !important; width: 100% !important; }
+.qtn-app .qsx-filtercard:not(:has([id$="PnlDateFilter"]:not([style*="none"]))) { display: none; }
+
+.qtn-app .qrg-fgrid {
+    display: grid;
+    grid-template-columns: repeat(var(--qrg-cols, 4), max-content minmax(0, var(--qrg-fw, 220px)));
+    justify-content: center;
+    align-items: center;
+    gap: 10px 10px;
+    padding: 4px 0;
+}
+.qtn-app .qrg-fgrid > .qs-label { text-align: right; padding-left: 14px; white-space: nowrap; }
+.qtn-app .qrg-fgrid table { border-collapse: collapse; }
+.qtn-app .qrg-fgrid table td { padding: 0; }
+.qtn-app .qrg-fgrid input.txtbox,
+.qtn-app .qrg-fgrid select { width: 100% !important; height: 26px; box-sizing: border-box; }
+.qtn-app .qrg-fgrid [id$="UpdatePanel"],
+.qtn-app .qrg-fgrid div[id*="Upl_lbl_Prefix"] { width: 100%; }
+.qtn-app .qrg-fgrid div[id*="Upl_lbl_Prefix"] table { width: 100%; }
+.qtn-app .qrg-date { display: flex; align-items: center; gap: 6px; }
+.qtn-app .qrg-date input.txtbox_date { flex: 1 1 auto; min-width: 0; width: 100% !important; height: 26px; padding: 0 8px; box-sizing: border-box; }
+.qtn-app .qrg-date button.btn { flex: 0 0 auto; width: 36px !important; height: 26px !important; padding: 0; }
+.qtn-app .qrg-cust table { width: 100% !important; }
+.qtn-app .qrg-cust input[id*="txtsearch"] { width: 100% !important; box-sizing: border-box; height: 26px; }
+.qtn-app .qrg-fgrid .lbl_chk { display: inline-flex; align-items: center; width: auto !important; }
+.qtn-app .qrg-fgrid .lbl_chk input { margin: 0 .4em 0 0; }
+.qtn-app .qrg-property { margin-top: 10px; }
+.qtn-app .qrg-property table.bor_table { max-width: 100%; }
+.qtn-app .qrg-actions { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.qtn-app .qrg-actions input[id$="btnSearch"],
+.qtn-app .qrg-actions input[id$="btnClear"] {
+    height: 26px; min-width: 64px; width: auto !important; padding: 0 14px;
+    font-weight: 600; color: #fff !important; border: none !important; border-radius: var(--qs-r-sm, 6px);
+    background: var(--qs-grad-primary, #2563eb) !important;
+}
+.qtn-app .qrg-actions input[id$="btnClear"] {
+    background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important;
+}
+.qtn-app .qrg-err { text-align: center; }
+.qtn-app .qrg-err span:empty { display: none; }
+
+/* ── Grid card ── */
+.qtn-app #qsxRepBody { padding: 8px 10px 10px; min-width: 0; overflow: hidden; }
+.qtn-app #qsxRepBody .qfu-grid { max-width: 100%; }
+.qtn-app .qrg-gridtools { margin-bottom: 8px; }
+.qtn-app .qrg-gridtools [class*="dxbButton"] {
+    border: 1.5px solid #bfd3f6 !important; border-radius: 6px !important;
+    background: #fff !important; background-image: none !important; color: #2563eb !important;
+    font-weight: 600; font-size: 12px;
+}
+.qtn-app .qrg-gridtools [class*="dxbButton"] * { color: #2563eb !important; }
+
+/* ===== DevExpress grid skin: same as Quotation Followup / Quotation Register.
+   Give the ASPxGridView CssClass="qfu-grid". ===== */
+.qfu-grid { border: 1px solid #d6e2ee !important; border-radius: 8px; overflow: hidden; font-size: 13px; }
+.qfu-grid td[class*="dxgvHeader"] { background: #24598c !important; background-image: none !important; color: #fff !important;
+                           font-weight: 600; border-color: #3a6d9e !important; padding: 5px 6px !important; white-space: nowrap; }
+.qfu-grid td[class*="dxgvHeader"] a, .qfu-grid td[class*="dxgvHeader"] td { color: #fff !important; }
+.qfu-grid tr[class*="dxgvDataRow"] > td { padding: 3px 8px !important; line-height: 18px; border-color: #e3ebf3 !important; vertical-align: middle; }
+.qfu-grid tr[class*="dxgvDataRow"], .qfu-grid tr[class*="dxgvDataRow"] > td { background-color: #ffffff !important; }
+.qfu-grid tr[class*="dxgvDataRowAlt"], .qfu-grid tr[class*="dxgvDataRowAlt"] > td { background-color: #e8f1fb !important; }
+.qfu-grid tr[class*="dxgvFocusedRow"], .qfu-grid tr[class*="dxgvFocusedRow"] > td { background-color: #d3e5f8 !important; color: #10324f !important; }
+.qfu-grid tr[class*="dxgvDataRow"]:hover > td, .qfu-grid tr[class*="dxgvDataRowHover"] > td { background-color: #fff2d6 !important; }
+.qfu-grid tr[class*="dxgvDataRow"] a { color: #1d5fa0 !important; font-weight: 600; }
+.qfu-grid tr[class*="dxgvFilterRow"] > td { background: #eef4fa !important; padding: 2px 4px !important; }
+.qfu-grid tr[class*="dxgvFilterRow"] input { border: 1px solid #c9d7e5 !important; border-radius: 4px; height: 22px !important; }
+.qfu-grid [class*="dxgvGroupPanel"] { background: #f7fafd !important; color: #6b819a !important; font-style: italic; font-size: 12px;
+                           padding: 4px 10px !important; border-bottom: 1px solid #e1eaf3 !important; }
+.qfu-grid tr[class*="dxgvFooter"], .qfu-grid tr[class*="dxgvFooter"] > td { background: #1d4e7e !important; background-image: none !important; color: #fff !important;
+                           font-weight: 700; padding: 4px 8px !important; white-space: nowrap; }
+.qfu-grid [class*="dxgvPagerBottomPanel"], .qfu-grid [class*="dxgvPagerTopPanel"] { background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; padding: 2px 8px !important; }
+.qfu-grid [class*="dxgvFilterBar"] { background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; }
+.qfu-grid [class*="dxgvEmptyDataRow"] > td { background: #fff !important; color: #6b819a !important; }
+.qfu-grid ::-webkit-scrollbar { width: 11px; height: 11px; }
+.qfu-grid ::-webkit-scrollbar-thumb { background: #9bb7d3; border-radius: 6px; border: 2px solid #f2f6fa; }
+.qfu-grid ::-webkit-scrollbar-thumb:hover { background: #6f97bf; }
+.qfu-grid ::-webkit-scrollbar-track { background: #f2f6fa; }
+
+/* ===== Column Chooser (grid customization window) in the same theme =====
+   DevExpress renders it as a PlasticBlue popup (.dxpcLite_PlasticBlue) whose
+   element id is "<grid>_custwindow_PW-1"; hence [id*="_custwindow" i]. */
+[id*="_custwindow" i].dxpcLite_PlasticBlue, [id*="_custwindow" i].dxpclW {
+    border: 1px solid #d6e2ee !important; border-radius: 8px !important; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(16,50,79,.18) !important; background: #f7fafd !important;
+}
+[id*="_custwindow" i] .dxpc-mainDiv { background: #f7fafd !important; border: none !important; }
+/* Title bar: compact, title centred, close button on the right */
+[id*="_custwindow" i] .dxpc-header {
+    position: relative; background: #24598c !important; background-image: none !important;
+    border: none !important; padding: 4px 26px !important; min-height: 0 !important; height: auto !important;
+}
+[id*="_custwindow" i] .dxpc-headerContent {
+    margin: 0 !important; height: auto !important; line-height: 18px !important; text-align: center; float: none !important;
+}
+[id*="_custwindow" i] .dxpc-headerText {
+    color: #fff !important; font-weight: 600; font-size: 12px; display: inline !important;
+}
+[id*="_custwindow" i] .dxpc-closeBtn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); margin: 0 !important; float: none !important;
+    background: rgba(255,255,255,.15) !important; border: none !important; border-radius: 4px; padding: 2px !important; line-height: 0;
+}
+[id*="_custwindow" i] .dxpc-closeBtn:hover { background: rgba(255,255,255,.3) !important; }
+[id*="_custwindow" i] .dxpc-content, [id*="_custwindow" i] .dxpc-contentWrapper {
+    background: #f7fafd !important; background-image: none !important; padding: 6px !important;
+}
+/* Hidden columns listed in the chooser: steel blue like the grid headings */
+[id*="_custwindow" i] td[class*="dxgvHeader"] {
+    background: #24598c !important; background-image: none !important; color: #fff !important;
+    border: 1px solid #3a6d9e !important; border-radius: 6px; padding: 5px 8px !important;
+    font-weight: 600; font-size: 12px; cursor: move;
+}
+[id*="_custwindow" i] td[class*="dxgvHeader"] * { color: #fff !important; }
+[id*="_custwindow" i] td[class*="dxgvHeader"]:hover { background: #1d4e7e !important; }
+[id*="_custwindow" i] table[class*="dxgvCustomization"] {
+    border-collapse: separate !important; border-spacing: 0 4px !important; width: 100%;
+}
+
+/* ===== Filter Builder (opened by "Create Filter") in the same theme =====
+   Popup id "<grid>_DXPFCForm_PW-1". */
+[id*="_DXPFCForm_PW"].dxpcLite_PlasticBlue, [id*="_DXPFCForm_PW"].dxpclW {
+    border: 1px solid #d6e2ee !important; border-radius: 8px !important; overflow: hidden;
+    box-shadow: 0 12px 32px rgba(16,50,79,.25) !important; background: #fff !important;
+}
+[id*="_DXPFCForm_PW"] .dxpc-mainDiv { background: #fff !important; border: none !important; }
+[id*="_DXPFCForm_PW"] .dxpc-header {
+    position: relative; background: #24598c !important; background-image: none !important;
+    border: none !important; padding: 5px 30px !important; min-height: 0 !important; height: auto !important;
+}
+[id*="_DXPFCForm_PW"] .dxpc-headerContent {
+    margin: 0 !important; height: auto !important; line-height: 20px !important; text-align: center; float: none !important;
+}
+[id*="_DXPFCForm_PW"] .dxpc-headerText { color: #fff !important; font-weight: 600; font-size: 13px; display: inline !important; }
+[id*="_DXPFCForm_PW"] .dxpc-closeBtn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); margin: 0 !important; float: none !important;
+    background: rgba(255,255,255,.15) !important; border: none !important; border-radius: 4px; padding: 2px !important; line-height: 0;
+}
+[id*="_DXPFCForm_PW"] .dxpc-closeBtn:hover { background: rgba(255,255,255,.3) !important; }
+/* condition area */
+[id*="_DXPFCForm_PW"] [class*="dxgvFilterBuilderMainArea"] {
+    background: #fff !important; padding: 10px 12px !important; font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 12px;
+}
+[id*="_DXPFCForm_PW"] [class*="dxfcGroupType"] {
+    display: inline-block; padding: 1px 10px; border-radius: 10px; background: #24598c; color: #fff !important;
+    font-weight: 600; text-decoration: none !important;
+}
+[id*="_DXPFCForm_PW"] [class*="dxfcGroupType"]:hover { background: #1d4e7e; }
+[id*="_DXPFCForm_PW"] .dxfc-tree a:not([class*="dxfcGroupType"]) { color: #1d5fa0 !important; font-weight: 600; margin-right: 6px; padding: 0 2px; }
+[id*="_DXPFCForm_PW"] .dxfc-tree a:not([class*="dxfcGroupType"]):hover { background: #fff2d6; border-radius: 3px; }
+[id*="_DXPFCForm_PW"] .dxfc-tree input[type="text"] {
+    border: 1px solid #c9d7e5 !important; border-radius: 4px; height: 22px; padding: 0 6px; box-sizing: border-box;
+}
+/* OK / Cancel bar */
+[id*="_DXPFCForm_PW"] [class*="dxgvFilterBuilderButtonArea"] {
+    background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; padding: 8px 10px !important;
+}
+[id*="_DXPFCForm_PW"] [class*="dxbButton"] {
+    min-width: 64px; border-radius: 6px !important; background-image: none !important;
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+[id*="_DXPFCForm_PW"] [class*="dxbButton"] .dxb { padding: 4px 12px !important; }
+[id*="_DXPFCForm_PW"] [id$="FCOKBTN"] { background: #24598c !important; border: 1px solid #1d4e7e !important; color: #fff !important; }
+[id*="_DXPFCForm_PW"] [id$="FCOKBTN"] * { color: #fff !important; }
+[id*="_DXPFCForm_PW"] [id$="FCOKBTN"]:hover { background: #1d4e7e !important; }
+[id*="_DXPFCForm_PW"] [id$="FCCANCELBTN"] { background: #fff !important; border: 1.5px solid #bfd3f6 !important; color: #24598c !important; }
+[id*="_DXPFCForm_PW"] [id$="FCCANCELBTN"] * { color: #24598c !important; }
+[id*="_DXPFCForm_PW"] [id$="FCCANCELBTN"]:hover { background: #eff6ff !important; }
+/* field / operator pick lists */
+[id*="_DXPFCForm_DXPFC_"] .dxm-popup { border: 1px solid #d6e2ee !important; border-radius: 6px; background: #fff !important; overflow: hidden; }
+[id*="_DXPFCForm_DXPFC_"] .dxm-item.dxm-hovered, [id*="_DXPFCForm_DXPFC_"] .dxm-hovered { background: #fff2d6 !important; border-color: transparent !important; }
+

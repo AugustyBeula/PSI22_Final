@@ -89,6 +89,204 @@
             transform-origin: top left; /* 🔥 prevents drifting */
         }
     </style>
+
+    <%-- ═══ Redesign (current PSI theme, as Bill Vouching). Page-scoped under
+         body.pdfv — this page has no master, so psi-redesign.css is not loaded.
+         Original markup: PDFViewer.aspx.bak_predesign ═══ --%>
+    <style>
+        body.pdfv {
+            margin: 0; background: #f1f5fb !important;
+            font-family: 'Segoe UI', system-ui, Arial, Helvetica, sans-serif;
+            color: #1e293b;
+        }
+
+        /* Page header (same blue bar as the redesigned forms) */
+        .pdfv-header {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; align-items: center; gap: 10px;
+            margin: 12px 16px 12px; padding: 14px 20px 12px;
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+            border-radius: 14px; box-shadow: 0 6px 18px rgba(29, 78, 216, .22);
+        }
+        .pdfv-header__icon {
+            width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,.18);
+            display: flex; align-items: center; justify-content: center; font-size: 16px;
+        }
+        .pdfv-title { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -.02em; text-shadow: 0 2px 6px rgba(0,0,0,.18); }
+        .pdfv-subtitle { font-size: 11px; color: rgba(255,255,255,.78); }
+
+        /* Two-column layout: PDF card | form card */
+        .pdfv table.pdfv-layout {
+            border: none !important; background: transparent !important;
+            border-collapse: separate; border-spacing: 16px 0; margin: 0 auto;
+        }
+        .pdfv table.pdfv-layout > tbody > tr > td { border: none !important; }
+
+        /* PDF preview card */
+        .pdfv .pdfv-pdfcell {
+            background: #fff; border-radius: 14px; padding: 10px !important;
+            box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.08);
+            border: 1px solid #e2e8f0 !important;
+        }
+        .pdfv .pdfv-zoom { display: flex; gap: 6px; margin-bottom: 8px; }
+        .pdfv .pdfv-zoom button {
+            width: 32px; height: 28px; border: 1.5px solid #bfd3f6; border-radius: 6px;
+            background: #fff; color: #1d4ed8; font-size: 16px; font-weight: 700; cursor: pointer; line-height: 1;
+        }
+        .pdfv .pdfv-zoom button:hover { background: #eff6ff; border-color: #2563eb; }
+        .pdfv #pdfContainer { border: 1px solid #e2e8f0 !important; border-radius: 10px; background: #f8fafc; }
+
+        /* Form card */
+        .pdfv .pdfv-formcell {
+            vertical-align: top; background: #fff !important; border-radius: 14px !important;
+            padding: 0 !important; overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.08);
+            border: 1px solid #e2e8f0 !important;
+        }
+        .pdfv .pdfv-sechd {
+            display: flex; align-items: center; gap: 8px;
+            padding: 9px 16px; color: #fff; font-size: 12px; font-weight: 700;
+            letter-spacing: .06em; text-transform: uppercase;
+            background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+        }
+        .pdfv .pdfv-sechd__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.85); }
+        .pdfv .pdfv-formbody { padding: 18px 16px 16px; }
+        .pdfv .pdfv-formbody > table { padding-left: 0 !important; }
+
+        /* Labels */
+        .pdfv .auto-style1, .pdfv .auto-style1 span {
+            font-family: 'Segoe UI', system-ui, Arial, sans-serif !important;
+            font-size: 12px !important; font-weight: 600 !important; color: #334155 !important;
+            text-align: right; padding-right: 14px; white-space: nowrap; width: 150px;
+            vertical-align: middle;
+        }
+        .pdfv .pdfv-formbody td { padding-top: 3px; padding-bottom: 3px; }
+
+        /* Inputs / selects / textareas */
+        .pdfv .pdfv-formbody select,
+        .pdfv .pdfv-formbody input[type="text"],
+        .pdfv .pdfv-formbody textarea {
+            font-family: 'Segoe UI', system-ui, Arial, sans-serif !important; font-size: 12px !important;
+            border: 1px solid #c7d7f2 !important; border-radius: 6px !important;
+            background-color: #fff; color: #1e293b; box-sizing: border-box; outline: none;
+        }
+        .pdfv .pdfv-formbody select,
+        .pdfv .pdfv-formbody input[type="text"] { height: 26px !important; padding: 0 8px !important; }
+        .pdfv .pdfv-formbody textarea { padding: 6px 8px !important; min-height: 44px; }
+        .pdfv .pdfv-formbody select:focus,
+        .pdfv .pdfv-formbody input[type="text"]:focus,
+        .pdfv .pdfv-formbody textarea:focus { border-color: #2563eb !important; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+        .pdfv .pdfv-formbody input[disabled], .pdfv .pdfv-formbody input[readonly],
+        .pdfv .pdfv-formbody .txtbox_disable { background: #eef6ee !important; color: #334155; }
+        .pdfv .pdfv-formbody input[id$="txtDate"] { width: 150px !important; font-weight: 700; }
+
+        /* Buttons: blue by default (…, New, calendar) */
+        .pdfv .pdfv-formbody .btn, .pdfv .pdfv-formbody input.btn, .pdfv .pdfv-formbody button.btn {
+            height: 26px; min-width: 36px; padding: 0 12px !important;
+            font-family: 'Segoe UI', system-ui, Arial, sans-serif !important; font-size: 12px !important; font-weight: 600 !important;
+            color: #fff !important; border: none !important; border-radius: 6px !important;
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important; cursor: pointer;
+        }
+        .pdfv .pdfv-formbody [id$="divdt"] { position: relative !important; display: inline-block; margin-left: 6px; }
+        .pdfv .pdfv-formbody [id$="UpdatePaneldate"] td { padding: 0 !important; vertical-align: middle; }
+        .pdfv .pdfv-formbody [id$="UpdatePaneldate"] td[style*="padding-bottom"] { padding-bottom: 0 !important; }
+
+        /* Bottom actions: Add / Update green, Delete red, List / Reset / Report / Back outlined */
+        .pdfv .pdfv-formbody input[id$="btnAdd"], .pdfv .pdfv-formbody input[id$="Btnupdate"] {
+            background: linear-gradient(135deg, #15803d 0%, #16a34a 100%) !important; min-width: 64px;
+        }
+        .pdfv .pdfv-formbody input[id$="btnDelete"] { background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%) !important; min-width: 64px; }
+        .pdfv .pdfv-formbody input[id$="btnList"], .pdfv .pdfv-formbody input[id$="btnreset"],
+        .pdfv .pdfv-formbody input[id$="btnReport"], .pdfv .pdfv-formbody input[id$="btnback"] {
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important; min-width: 64px;
+        }
+        .pdfv .pdfv-formbody input[id$="btnList"]:hover, .pdfv .pdfv-formbody input[id$="btnreset"]:hover,
+        .pdfv .pdfv-formbody input[id$="btnReport"]:hover, .pdfv .pdfv-formbody input[id$="btnback"]:hover { background: #eff6ff !important; border-color: #2563eb !important; }
+        .pdfv .pdfv-actions { padding-left: 0 !important; padding-top: 10px !important; border-top: 1px solid #e2e8f0; }
+        .pdfv .pdfv-actions input { margin-right: 6px; }
+
+        /* Ledger grids (Credit / Debit, PV, TDS) */
+        .pdfv .pdfv-formbody table[id*="gvw"], .pdfv .pdfv-formbody table[id*="gvPV"] {
+            border-collapse: separate !important; border-spacing: 0; border: 1px solid #d6e2ee !important;
+            border-radius: 8px; overflow: hidden; background: #fff;
+        }
+        /* Grid theme: same as the report grids (Quotation Followup / Sales Order
+           Register): header #24598c, alternate rows #e8f1fb, hover #fff2d6,
+           totals footer #1d4e7e. */
+        .pdfv .pdfv-formbody .grd_head, .pdfv .pdfv-formbody .grd_head th, .pdfv .pdfv-formbody th {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            font-family: 'Segoe UI', system-ui, Arial, sans-serif !important; font-size: 13px !important; font-weight: 600 !important;
+            border: none !important; border-right: 1px solid #3a6d9e !important; padding: 5px 8px !important; white-space: nowrap;
+        }
+        .pdfv .pdfv-formbody .grd_head > th:last-child { border-right: none !important; }
+        .pdfv .pdfv-formbody .grd_content > td, .pdfv .pdfv-formbody .grd_altcolrs > td {
+            background: #fff !important; border: none !important; border-bottom: 1px solid #e3ebf3 !important;
+            padding: 3px 8px !important; line-height: 18px; vertical-align: middle;
+        }
+        .pdfv .pdfv-formbody .grd_altcolrs > td { background: #e8f1fb !important; }
+        .pdfv .pdfv-formbody .grd_content:hover > td, .pdfv .pdfv-formbody .grd_altcolrs:hover > td { background: #fff2d6 !important; }
+        /* Totals footer (inline #3c4f8f blocks) → theme footer blue */
+        .pdfv .pdfv-formbody [style*="#3c4f8f"], .pdfv .pdfv-formbody [style*="#3C4F8F"] {
+            background-color: #1d4e7e !important; color: #fff !important;
+        }
+        .pdfv .pdfv-formbody tr:last-child > td[style*="3c4f8f" i] { border: none !important; }
+        .pdfv .pdfv-formbody table[id*="gvw"] tr:last-child > td,
+        .pdfv .pdfv-formbody table[id*="gvPV"] tr:last-child > td { padding: 0 !important; background: #1d4e7e !important; border: none !important; }
+        /* New button inside the grids: same steel blue as the grid heading */
+        .pdfv .pdfv-formbody table[id*="gv"] input.btn {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            border: 1px solid #1d4e7e !important; border-radius: 6px !important;
+            box-shadow: 0 1px 2px rgba(29,78,126,.25);
+        }
+        .pdfv .pdfv-formbody table[id*="gv"] input.btn:hover { background: #1d4e7e !important; }
+        .pdfv .pdfv-formbody table[id*="gvw"] a, .pdfv .pdfv-formbody table[id*="gvPV"] a {
+            color: #dc2626 !important; font-weight: 600; font-size: 12px; text-decoration: none;
+        }
+        .pdfv .pdfv-formbody table[id*="gvw"] a:hover, .pdfv .pdfv-formbody table[id*="gvPV"] a:hover { text-decoration: underline; }
+
+        /* Section titles inside the form (Payment Voucher, TDS Payable) */
+        .pdfv .pdfv-formbody b {
+            display: inline-block; margin-top: 6px; padding: 5px 14px; border-radius: 999px;
+            background: #eff6ff; color: #1d4ed8; font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+        }
+        /* ── One straight label column / control column from top to bottom ──
+           The form is several nested tables (Supplier, Voucher Type…, Payment
+           Voucher, TDS). Every label cell gets the same fixed width and no table
+           adds its own spacing or indent, so all controls start at one x. */
+        .pdfv .pdfv-formbody table:not([id*="gvw"]):not([id*="gvPV"]) { border-collapse: collapse; border-spacing: 0; }
+        .pdfv .pdfv-formbody td { padding-left: 0 !important; padding-right: 0 !important; }
+        .pdfv .pdfv-formbody td[style*="padding-left"] { padding-left: 0 !important; }
+        /* Labels: right-aligned in a narrow column, wrapping when long
+           (e.g. "Voucher Classification"); fields start right after. */
+        .pdfv .pdfv-formbody td.auto-style1 {
+            width: 120px !important; min-width: 120px !important; max-width: 120px !important;
+            box-sizing: border-box; padding: 2px 12px 2px 8px !important;
+            text-align: right !important; white-space: normal !important; line-height: 1.25;
+        }
+        .pdfv .pdfv-formbody td.auto-style1 .auto-style1 { width: auto !important; padding: 0 !important; }
+        .pdfv .pdfv-formbody > table { width: 700px; margin: 0 auto; }
+        .pdfv .pdfv-formbody table table:not([id*="gvw"]):not([id*="gvPV"]) { width: auto !important; }
+        /* Same width for every field */
+        .pdfv .pdfv-formbody select,
+        .pdfv .pdfv-formbody input[id$="txtRef"],
+        .pdfv .pdfv-formbody input[id$="txtGSTNO"],
+        .pdfv .pdfv-formbody textarea { width: 320px !important; }
+        .pdfv .pdfv-formbody [id*="usrctrlSupplier"] input[id*="txtsearch"] { width: 320px !important; }
+        /* Read-only grids hide New / Delete only in the header and footer; the
+           row cells stayed and left an empty strip on the right. Hide any grid
+           cell whose only content is a hidden control. */
+        .pdfv .pdfv-formbody table[id*="gv"] td:has(> .hiddencol):not(:has(> :not(.hiddencol))) { display: none !important; }
+        .pdfv .pdfv-formbody [id$="pnlsupplier"] td { vertical-align: middle; }
+        .pdfv .pdfv-formbody [id$="pnlsupplier"] input.btn { margin-left: 6px; }
+        /* Grids start at the control column and line up with the fields */
+        .pdfv .pdfv-formbody table[id*="gvw"], .pdfv .pdfv-formbody table[id*="gvPV"] { margin-left: 0 !important; }
+        /* Approved + action buttons */
+        .pdfv .pdfv-formbody td.pdfv-actions { text-align: center !important; padding-top: 12px !important; }
+        .pdfv .pdfv-actions input { margin: 0 3px !important; }
+
+        .pdfv .pdfv-formbody input[type="checkbox"] { accent-color: #2563eb; margin-right: .4em; vertical-align: middle; }
+        .pdfv .pdfv-formbody label { font-size: 12px; font-weight: 600; color: #334155; }
+    </style>
     
     <%--   <script type="text/javascript">
        function closeTemplatePopupReq() {
@@ -106,7 +304,7 @@
     }
 </script>--%>
 </head>
-<body>
+<body class="pdfv">
     <script type="text/javascript" language="javascript" src="../js/datetimepicker.js"></script>
     <script language='javascript' src="../js/calendar.js" type="text/javascript"></script>
     <script language='javascript' src="../js/calendar-en.js" type="text/javascript"></script>
@@ -205,6 +403,13 @@
 
 
         <%-- TDS--%>
+        <div class="pdfv-header">
+            <div class="pdfv-header__icon">&#129534;</div>
+            <div>
+                <div class="pdfv-title">Digital Bill Voucher Data Entry</div>
+                <div class="pdfv-subtitle">Finance / Bill Vouching</div>
+            </div>
+        </div>
         <div>
             <script type="text/javascript">
 
@@ -218,7 +423,7 @@
             <asp:UpdatePanel ID="UpdatePanel2" runat="server" ChildrenAsTriggers="False"
                 UpdateMode="Conditional">
                 <ContentTemplate>
-                    <table align="center" border="1" style="background-color: Scrollbar">
+                    <table align="center" border="0" class="pdfv-layout">
                         <%-- <tr>
                 <td>
                  <button type="button" id="btnct" runat="server" class="btn hiddencol" onclick="openTemplateWindow()">Choose templates</button>
@@ -231,9 +436,11 @@
                         </tr>
                         <tr>
                             <asp:Panel ID="pnlpdfprev" runat="server">
-                                <td style="vertical-align: top;">
-                                    <button onclick="zoomIn()">+</button>
-                                    <button onclick="zoomOut()">−</button>
+                                <td style="vertical-align: top;" class="pdfv-pdfcell">
+                                    <div class="pdfv-zoom">
+                                    <button onclick="zoomIn()" title="Zoom in">+</button>
+                                    <button onclick="zoomOut()" title="Zoom out">&#8722;</button>
+                                    </div>
 
                                     <div id="pdfContainer">
                                         <div id="pdfWrapper">
@@ -257,7 +464,9 @@
 
                                 </td>
                             </asp:Panel>
-                            <td style="vertical-align: top; background: #d3eff5; background: linear-gradient(90deg,rgba(215, 243, 250, 1) 100%, rgba(39, 43, 43, 0.61) 86%, rgba(0, 212, 255, 1) 50%); border-bottom-color: aliceblue; border-radius: 5px; padding-top: 25px">
+                            <td class="pdfv-formcell">
+                                <div class="pdfv-sechd"><div class="pdfv-sechd__dot"></div>Voucher Details</div>
+                                <div class="pdfv-formbody">
                                 <asp:UpdatePanel ID="UpdatePanel1" runat="server" ChildrenAsTriggers="False"
                                     UpdateMode="Conditional">
                                     <ContentTemplate>
@@ -1031,6 +1240,7 @@
                                                 <td height="10"></td>
                                             </tr>
                                             <tr>
+                                                <td class="auto-style1"></td>
                                                 <td>
                                                     <asp:CheckBox ID="chkapproved" runat="server" Text="Approved" TabIndex="51" />
                                                 </td>
@@ -1040,8 +1250,7 @@
                                             </tr>
 
                                             <tr>
-                                                <td></td>
-                                                <td align="left" style="padding-left: 100px">
+                                                <td colspan="4" align="center" class="pdfv-actions">
                                                     <asp:Button ID="btnAdd" Text="Add" CssClass="btn" BorderColor="Black" OnClientClick="return fnAddValidate();" ForeColor="White" runat="server" TabIndex="52" />
                                                     <asp:Button ID="Btnupdate" Text="Update" CssClass="btn" BorderColor="Black" OnClientClick="return fnAddValidate();" ForeColor="White" Visible="false" runat="server" TabIndex="53" />
                                                     <asp:Button ID="btnDelete" runat="server" Text="Delete" CssClass="btn" OnClientClick="return fndelete(this);" OnClick="btnDelete_Click" TabIndex="54" Visible="false" />
@@ -1072,6 +1281,7 @@
                                         <asp:AsyncPostBackTrigger ControlID="gvwDebit" EventName="RowCommand" />
                                     </Triggers>
                                 </asp:UpdatePanel>
+                                </div>
                             </td>
                         </tr>
                         <tr>

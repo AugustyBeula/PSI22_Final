@@ -41,132 +41,7 @@
          cards, Quotation Followup grid skin).
          Original markup: RP_SalesDeliveryReg_DevEx.aspx.bak_predesign -->
     <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
-    <style type="text/css">
-        /* Reports get a horizontally scrolling content region, which pushes the
-           sticky header down; the grids scroll inside their own card instead. */
-        html.qsx-report #qsxContent { overflow: visible; }
-
-        /* Neutralize the legacy frame of the main layout table. */
-        .qtn-app table.qsx-maintable {
-            table-layout: fixed;
-            width: 100% !important;
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            -webkit-backdrop-filter: none !important;
-            backdrop-filter: none !important;
-        }
-
-        /* ── Header: Filter toggle + Export (as Quotation Register) ── */
-        .qtn-app .qsx-header__right { flex-wrap: wrap; }
-        .qtn-app .qrg-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-        .qtn-app .qrg-tools .lbl, .qtn-app .qrg-tools span {
-            color: #e6f0fa !important; font-size: 12px !important; font-weight: 500;
-            background: none !important; padding: 0 !important;
-            width: auto !important; height: auto !important;
-        }
-        .qtn-app .qrg-tools select {
-            height: 26px !important; min-width: 100px; padding: 0 8px; border: 0 !important;
-            border-radius: 6px; background: #fff; color: #1d3b5a; font-size: 13px; width: auto !important;
-        }
-        .qtn-app .qrg-tools input[id$="btn_Export"] {
-            height: 26px; padding: 0 16px; border: 0 !important; border-radius: 13px;
-            background: #ffb547 !important; background-image: none !important; color: #2a1a00 !important;
-            font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); width: auto !important;
-        }
-        .qtn-app .qrg-tools input[id$="btn_Export"]:hover { background: #ffc66e !important; }
-        /* Filter on/off: plain checkbox + label */
-        .qtn-app .qrg-filtertoggle {
-            display: inline-flex; align-items: center; height: 26px;
-            border: none !important; background: none !important; box-shadow: none !important;
-            margin-right: 14px;
-        }
-        .qtn-app .qrg-filtertoggle span { display: inline-flex; align-items: center; gap: .4em; }
-        .qtn-app .qrg-filtertoggle input[type="checkbox"] { margin: 0; accent-color: #ffb547; }
-        .qtn-app .qrg-filtertoggle label { color: #fff !important; font-weight: 600; font-size: 12px; cursor: pointer; }
-
-        /* ── Filter card. The script toggles these panels with display:table-cell,
-           which would shrink them; show them as full-width blocks instead. ── */
-        .qtn-app [id$="PnlDateFilter"]:not([style*="none"]),
-        .qtn-app [id$="ItemGridPanel"]:not([style*="none"]),
-        .qtn-app [id$="PnlMaster"]:not([style*="none"]),
-        .qtn-app [id$="pnlDetailed"]:not([style*="none"]) { display: block !important; width: 100% !important; }
-        .qtn-app .qsx-filtercard:not(:has([id$="PnlDateFilter"]:not([style*="none"]))) { display: none; }
-
-        .qtn-app .qrg-fgrid {
-            display: grid;
-            grid-template-columns: repeat(5, max-content minmax(0, 200px));
-            justify-content: center;
-            align-items: center;
-            gap: 10px 10px;
-            padding: 4px 0;
-        }
-        .qtn-app .qrg-fgrid > .qs-label { text-align: right; padding-left: 14px; white-space: nowrap; }
-        .qtn-app .qrg-fgrid table { border-collapse: collapse; }
-        .qtn-app .qrg-fgrid table td { padding: 0; }
-        .qtn-app .qrg-fgrid input.txtbox,
-        .qtn-app .qrg-fgrid select { width: 100% !important; height: 26px; box-sizing: border-box; }
-        .qtn-app .qrg-fgrid [id$="UpdatePanel"],
-        .qtn-app .qrg-fgrid div[id*="Upl_lbl_Prefix"] { width: 100%; }
-        .qtn-app .qrg-fgrid div[id*="Upl_lbl_Prefix"] table { width: 100%; }
-        .qtn-app .qrg-date { display: flex; align-items: center; gap: 6px; }
-        .qtn-app .qrg-date input.txtbox_date { flex: 1 1 auto; min-width: 0; width: 100% !important; height: 26px; padding: 0 8px; box-sizing: border-box; }
-        .qtn-app .qrg-date button.btn { flex: 0 0 auto; width: 36px !important; height: 26px !important; padding: 0; }
-        .qtn-app .qrg-cust table { width: 100% !important; }
-        .qtn-app .qrg-cust input[id*="txtsearch"] { width: 100% !important; box-sizing: border-box; height: 26px; }
-        .qtn-app .qrg-fgrid .lbl_chk { display: inline-flex; align-items: center; width: auto !important; }
-        .qtn-app .qrg-fgrid .lbl_chk input { margin: 0 .4em 0 0; }
-        .qtn-app .qrg-property { margin-top: 10px; }
-        .qtn-app .qrg-property table.bor_table { max-width: 100%; }
-        .qtn-app .qrg-actions { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
-        .qtn-app .qrg-actions input[id$="btnSearch"],
-        .qtn-app .qrg-actions input[id$="btnClear"] {
-            height: 26px; min-width: 64px; width: auto !important; padding: 0 14px;
-            font-weight: 600; color: #fff !important; border: none !important; border-radius: var(--qs-r-sm, 6px);
-            background: var(--qs-grad-primary, #2563eb) !important;
-        }
-        .qtn-app .qrg-actions input[id$="btnClear"] {
-            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important;
-        }
-        .qtn-app .qrg-err { text-align: center; }
-        .qtn-app .qrg-err span:empty { display: none; }
-
-        /* ── Grid card ── */
-        .qtn-app #qsxRepBody { padding: 8px 10px 10px; min-width: 0; overflow: hidden; }
-        .qtn-app #qsxRepBody .qfu-grid { max-width: 100%; }
-        .qtn-app .qrg-gridtools { margin-bottom: 8px; }
-        .qtn-app .qrg-gridtools [class*="dxbButton"] {
-            border: 1.5px solid #bfd3f6 !important; border-radius: 6px !important;
-            background: #fff !important; background-image: none !important; color: #2563eb !important;
-            font-weight: 600; font-size: 12px;
-        }
-        .qtn-app .qrg-gridtools [class*="dxbButton"] * { color: #2563eb !important; }
-
-        /* ===== Grid skin: same as Quotation Followup / Quotation Register ===== */
-        .qfu-grid { border: 1px solid #d6e2ee !important; border-radius: 8px; overflow: hidden; font-size: 13px; }
-        .qfu-grid td[class*="dxgvHeader"] { background: #24598c !important; background-image: none !important; color: #fff !important;
-                                   font-weight: 600; border-color: #3a6d9e !important; padding: 5px 6px !important; white-space: nowrap; }
-        .qfu-grid td[class*="dxgvHeader"] a, .qfu-grid td[class*="dxgvHeader"] td { color: #fff !important; }
-        .qfu-grid tr[class*="dxgvDataRow"] > td { padding: 3px 8px !important; line-height: 18px; border-color: #e3ebf3 !important; vertical-align: middle; }
-        .qfu-grid tr[class*="dxgvDataRow"], .qfu-grid tr[class*="dxgvDataRow"] > td { background-color: #ffffff !important; }
-        .qfu-grid tr[class*="dxgvDataRowAlt"], .qfu-grid tr[class*="dxgvDataRowAlt"] > td { background-color: #e8f1fb !important; }
-        .qfu-grid tr[class*="dxgvFocusedRow"], .qfu-grid tr[class*="dxgvFocusedRow"] > td { background-color: #d3e5f8 !important; color: #10324f !important; }
-        .qfu-grid tr[class*="dxgvDataRow"]:hover > td, .qfu-grid tr[class*="dxgvDataRowHover"] > td { background-color: #fff2d6 !important; }
-        .qfu-grid tr[class*="dxgvDataRow"] a { color: #1d5fa0 !important; font-weight: 600; }
-        .qfu-grid tr[class*="dxgvFilterRow"] > td { background: #eef4fa !important; padding: 2px 4px !important; }
-        .qfu-grid tr[class*="dxgvFilterRow"] input { border: 1px solid #c9d7e5 !important; border-radius: 4px; height: 22px !important; }
-        .qfu-grid [class*="dxgvGroupPanel"] { background: #f7fafd !important; color: #6b819a !important; font-style: italic; font-size: 12px;
-                                   padding: 4px 10px !important; border-bottom: 1px solid #e1eaf3 !important; }
-        .qfu-grid tr[class*="dxgvFooter"], .qfu-grid tr[class*="dxgvFooter"] > td { background: #1d4e7e !important; background-image: none !important; color: #fff !important;
-                                   font-weight: 700; padding: 4px 8px !important; white-space: nowrap; }
-        .qfu-grid [class*="dxgvPagerBottomPanel"], .qfu-grid [class*="dxgvPagerTopPanel"] { background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; padding: 2px 8px !important; }
-        .qfu-grid [class*="dxgvFilterBar"] { background: #f7fafd !important; border-top: 1px solid #e1eaf3 !important; }
-        .qfu-grid [class*="dxgvEmptyDataRow"] > td { background: #fff !important; color: #6b819a !important; }
-        .qfu-grid ::-webkit-scrollbar { width: 11px; height: 11px; }
-        .qfu-grid ::-webkit-scrollbar-thumb { background: #9bb7d3; border-radius: 6px; border: 2px solid #f2f6fa; }
-        .qfu-grid ::-webkit-scrollbar-thumb:hover { background: #6f97bf; }
-        .qfu-grid ::-webkit-scrollbar-track { background: #f2f6fa; }
-    </style>
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
     <br />
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
 
@@ -244,7 +119,7 @@
                             <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
                             <div class="qs-card__body">
                         <asp:Panel ID="PnlDateFilter" runat="server">
-                            <div class="qrg-fgrid">
+                            <div class="qrg-fgrid" style="--qrg-cols:5; --qrg-fw:200px;">
                                 <%-- Row 1 --%>
                                 <span class="qs-label">V.No From</span>
                                 <div>

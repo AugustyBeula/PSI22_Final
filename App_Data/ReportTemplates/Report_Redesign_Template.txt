@@ -1,0 +1,219 @@
+<%--
+================================================================================
+ PSI Enterprise Redesign - REPORT PAGE TEMPLATE
+ (made from Reports/RP_SalesDeliveryReg_DevEx.aspx, the "sd_body" layout)
+
+ Kept in App_Data so it is deployed with the site but never served to browsers.
+ Live examples:  Reports/RP_SalesOrderReg_DevEx.aspx
+                 Reports/RP_SalesDeliveryReg_DevEx.aspx
+ Shared styles:  css/report-redesign.css   (do not copy styles into the page)
+
+ HOW TO CONVERT A REPORT
+  1. Back up the page:  <Page>.aspx  ->  <Page>.aspx.bak_predesign
+  2. Keep the page's own lines from <%@ Page ...%> down to its last <script>
+     include. Below them paste the block "A" (stylesheet links).
+  3. Replace everything from the ScriptManager to </asp:Content> with
+     block "B", then move the page's own controls into the marked places.
+     KEEP EVERY CONTROL ID EXACTLY AS IT WAS - the .vb and .js files use them.
+  4. Replace the @@...@@ placeholders:
+       @@ICON@@      an HTML entity, e.g. &#128666; (truck) &#128203; (clipboard)
+       @@TITLE@@     report name, e.g. Sales Delivery Register
+       @@MODULE@@    e.g. Sales / Reports
+       @@GRIDTITLE@@ grid card heading, e.g. Sales Deliveries
+       @@COLS@@ / @@FW@@  filter pairs per row and max field width
+                     (Sales Order: 4 / 220px, Sales Delivery: 5 / 200px)
+       @@EXPORTER@@  the page's ASPxGridViewExporter ID
+  5. Each DevExpress grid (ASPxGridView):
+       Width="100%" CssClass="qfu-grid" EnableRowHotTrack="true"
+       <Settings HorizontalScrollBarMode="Auto" ... />
+       <SettingsPager PageSize="20"><PageSizeItemSettings Visible="true"
+            Items="10, 20, 50, 100" ShowAllItem="true" /></SettingsPager>
+     Remove fixed Width="..." from the grid and from PnlMaster / pnlDetailed.
+  6. Add the page to App_Code/PSIRedesign.vb, e.g.
+        "~/Reports/RP_XXX_DevEx.aspx",
+     (this gives the page the company bar + menu).
+  7. Build / open the page once to check it compiles.
+
+ DEPLOYING: copy the changed .aspx, App_Code/PSIRedesign.vb,
+ css/quotation-page.css and css/report-redesign.css to the server.
+ This template itself is not needed at run time.
+================================================================================
+--%>
+
+
+<%-- ============================ BLOCK A ================================== --%>
+
+    <!-- Redesign: shared report look (qsx header + cards, Quotation Followup
+         grid skin). Original markup: <Page>.aspx.bak_predesign -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+
+
+<%-- ============================ BLOCK B ================================== --%>
+
+    <br />
+    <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
+        <%-- keep the page's own <Services> here --%>
+    </asp:ScriptManager>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <%-- Blue page header. The Filter checkbox (was in the old title bar) and
+             the Export controls (were at the bottom) live here. Kept outside
+             UpdatePanelSecond so Export still does a full postback (file download). --%>
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">@@ICON@@</div>
+                <div>
+                    <div class="qs-title">@@TITLE@@</div>
+                    <div class="qs-subtitle">@@MODULE@@</div>
+                </div>
+            </div>
+            <div class="qsx-header__right">
+                <div class="qrg-tools">
+                    <asp:UpdatePanel ID="uplFilter" runat="server" UpdateMode="Conditional" RenderMode="Inline">
+                        <ContentTemplate>
+                            <span class="qrg-filtertoggle">
+                                <asp:CheckBox ID="chkFilters" onclick="fnGetIfFilters()" runat="server" Text="Filter"
+                                    TabIndex="1"></asp:CheckBox>
+                            </span>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                    <asp:Label ID="lblEType" runat="server" Text="Export"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="21">
+                        <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
+                        <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button ID="btn_Export" TabIndex="22" runat="server" CssClass="btn" Text="Export"></asp:Button>
+                </div>
+            </div>
+        </div>
+
+    <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
+        <ContentTemplate>
+            <table border="0" cellpadding="0" cellspacing="0" width="1500px" class="bor_table qsx-maintable" align="center">
+                <tr style="display: none;">
+                    <td class="head">@@TITLE@@</td>
+                </tr>
+                <tr>
+                    <td>
+                    <%-- page's HiddenFields here, unchanged --%>
+                    </td>
+                </tr>
+                <!--Filter-->
+                <tr>
+                    <td>
+                        <div class="qrg-err">
+                            <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label>
+                        </div>
+                        <div class="qs-card qs-gap qsx-filtercard">
+                            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                            <div class="qs-card__body">
+                        <asp:Panel ID="PnlDateFilter" runat="server">
+                            <%-- One <span class="qs-label"> + one <div> per filter field,
+                                 left to right, top to bottom. --%>
+                            <div class="qrg-fgrid" style="--qrg-cols:@@COLS@@; --qrg-fw:@@FW@@;">
+                                <%-- plain text box --%>
+                                <span class="qs-label">V.No From</span>
+                                <div>
+                                    <asp:TextBox ID="txtVoucherFrom" runat="server" CssClass="txtbox" MaxLength="50" TabIndex="1"></asp:TextBox>
+                                </div>
+                                <%-- date + picker button --%>
+                                <span class="qs-label">V.Date From</span>
+                                <div class="qrg-date">
+                                    <input id="txtDateFrom" runat="server" class="txtbox_date" maxlength="50" type="text" readonly="readOnly" />
+                                    <button id="btndtfrm" value="..." type="reset" causesvalidation="false" class="btn"
+                                        tabindex="3" title="Pick date">&#128197;</button>
+                                </div>
+                                <%-- SearchList user control --%>
+                                <span class="qs-label">Customer</span>
+                                <div class="qrg-cust">
+                                    <%-- <usrctrl:SearchList ID="usrctrlCustomer" ... /> --%>
+                                </div>
+                                <%-- drop-down --%>
+                                <span class="qs-label">Order By</span>
+                                <div>
+                                    <asp:DropDownList ID="cboOrderBy" runat="server" TabIndex="6" CssClass="txtbox"></asp:DropDownList>
+                                </div>
+                                <%-- checkbox with no label on the left --%>
+                                <span></span>
+                                <div>
+                                    <asp:CheckBox ID="Chkdetailed" runat="server" CssClass="lbl_chk" TabIndex="10" Text="Detailed" />
+                                </div>
+                            </div>
+                            <%-- Item property filter (only if the page has one) --%>
+                            <div class="qrg-property">
+                                <%-- UpdatePanel upnlproperty > Panel ItemGridPanel, unchanged --%>
+                            </div>
+                            <div class="qrg-actions">
+                                <asp:Button ID="btnSearch" runat="server" CssClass="btn" TabIndex="18" Text="Search" />
+                                <asp:Button ID="btnClear" runat="server" CssClass="btn" TabIndex="19" Text="Clear" />
+                            </div>
+                        </asp:Panel>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!--End Filter-->
+                <!--Grid-->
+                <tr>
+                    <td>
+                        <div class="qs-card qs-gap">
+                            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>@@GRIDTITLE@@</div>
+                            <div class="qs-card__body" id="qsxRepBody">
+                                <div class="qrg-gridtools">
+                                    <%-- dx:ASPxButton buttonToggleCustomWindow (if the page has one) --%>
+                                </div>
+                                <asp:UpdatePanel ID="UpnlgrdMaster" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <asp:Panel ID="PnlMaster" runat="server">
+                                            <%-- master ASPxGridView, CssClass="qfu-grid" (step 5) --%>
+                                        </asp:Panel>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                                <asp:UpdatePanel ID="UpnlgrdDetail" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <asp:Panel ID="pnlDetailed" runat="server">
+                                            <%-- detail ASPxGridView, CssClass="qfu-grid" (step 5) --%>
+                                        </asp:Panel>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!--End Grid-->
+            </table>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+    <center>
+        <table>
+            <tr>
+                <td>
+                    <asp:UpdateProgress ID="udpMsg" runat="server" AssociatedUpdatePanelID="UpdatePanelSecond">
+                        <ProgressTemplate>
+                            <div id="progressBackgroundFilter">
+                            </div>
+                            <div id="processMessage">
+                                Loading&#8230;<br />
+                                <br />
+                                <img src="../images/Progress.gif" alt="" id="Progress" /></div>
+                            &nbsp;
+                        </ProgressTemplate>
+                    </asp:UpdateProgress>
+                </td>
+            </tr>
+        </table>
+    </center>
+    <dx:ASPxGridViewExporter ID="@@EXPORTER@@" TopMargin="19" LeftMargin="19"
+        RightMargin="19" BottomMargin="19" runat="server">
+        <PageHeader>
+            <Font Size="Smaller"></Font>
+        </PageHeader>
+        <PageFooter>
+            <Font Size="Smaller"></Font>
+        </PageFooter>
+    </dx:ASPxGridViewExporter>
+    </div></div><%-- /qsx-page /qsxFitRoot --%>
+
+</asp:Content>

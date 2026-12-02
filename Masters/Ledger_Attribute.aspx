@@ -9,6 +9,87 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 
 <script language='javascript' type='text/javascript' src='../js/UsrCtrl.js'></script>
+
+    <!-- Redesign: same look as Masters/Customer_Property.aspx (qsx header + cards).
+         Original markup: Ledger_Attribute.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-ia-card { max-width: 1180px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-ia-card .qs-card__body { --qs-col-label: 130px; padding: 14px 22px 18px; }
+        .qtn-app .qsx-ia-card .qs-form-row { min-height: 42px; align-items: center; }
+        .qtn-app .qsx-ia-card .qs-form-row__label { justify-content: flex-end; text-align: right; }
+
+        /* txtbox_name is not in the theme's input list → style it like the others */
+        .qtn-app input.txtbox_name {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
+            background: var(--qs-surface-raised); border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm);
+            box-shadow: var(--qs-shadow-inset); outline: none; padding: 0 8px; height: 26px; box-sizing: border-box;
+            width: 100% !important; max-width: 420px; transition: var(--qs-transition);
+        }
+        .qtn-app input.txtbox_name:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
+
+        /* Attributes list: S.No | Attribute Name | Attribute Type, plus the
+           Max Length / Precision / Values panel the script shows on the right */
+        /* list sized to its columns (no empty space after Attribute Type) */
+        .qtn-app #qsxIABody > table { width: auto !important; border-collapse: collapse; margin: 0; }
+        .qtn-app #qsxIABody td { padding: 0; }
+        .qtn-app #qsxIABody td[width="75%"] { width: auto; vertical-align: top; }
+        .qtn-app #qsxIABody td[width="75%"] > table { width: auto !important; }
+        .qtn-app #qsxIABody td[width="3%"] { width: 24px; min-width: 24px; }
+        .qtn-app #qsxIABody td[width="25%"] { width: auto; }
+        /* wider gap between Attribute Name and Attribute Type */
+        .qtn-app #qsxIABody td[width="75%"] > table tr > td:nth-child(2) { padding-right: 40px !important; }
+        .qtn-app #qsxIABody td[width="75%"] > table tr > td:nth-child(3) { padding-right: 14px !important; }
+        .qtn-app #qsxIABody td[width="75%"] > table tr > td:nth-child(4) { width: 0; }
+        .qtn-app #qsxIABody td.lblmsg1 {
+            background: #24598c !important; color: #fff !important; font-family: var(--qs-font);
+            font-size: 12px; font-weight: 600; padding: 7px 10px !important; height: auto !important; text-align: left;
+        }
+        .qtn-app #qsxIABody td[width="75%"] > table tr:first-child > td:first-child { border-radius: 8px 0 0 8px; text-align: center; }
+        .qtn-app #qsxIABody td[width="75%"] > table tr:first-child > td:last-child { border-radius: 0 8px 8px 0; }
+        .qtn-app #qsxIABody td.lblmsg_sno {
+            text-align: center; font-family: var(--qs-font); font-size: 12px; font-weight: 700; color: #24598c;
+            width: 8%; height: 36px;
+        }
+        .qtn-app #qsxIABody td[width="75%"] input.txtbox { width: 340px !important; height: 26px; box-sizing: border-box; }
+        .qtn-app #qsxIABody td.lblmsg_sno { min-width: 56px; }
+        .qtn-app #qsxIABody td[width="75%"] select.txtbox { width: 180px !important; height: 26px; box-sizing: border-box; }
+        .qtn-app #qsxIABody td[width="75%"] tr:has(> td.lblmsg_sno):nth-child(4n+3) > td { background: #f7fafd; }
+
+        /* LedgerAttribute.js marks rows with inline colours it also reads back as
+           state ("yellow" = row being edited, "cyan" = saved attribute), so the
+           script is left alone and the colours are repainted here in the theme. */
+        .qtn-app #qsxIABody input[style*="yellow" i], .qtn-app #qsxIABody select[style*="yellow" i] {
+            background: #dbeafe !important; border-color: #2563eb !important;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.15) !important; color: #10324f !important; font-weight: 600;
+        }
+        .qtn-app #qsxIABody input[style*="cyan" i], .qtn-app #qsxIABody select[style*="cyan" i] {
+            background: #e8f1fb !important; border-color: #9bb7d3 !important; color: #10324f !important;
+        }
+
+        /* Row 1 (Name / Text) is fixed and disabled; same width as the other rows */
+        .qtn-app #qsxIABody td[width="75%"] input.txtbox_name { width: 340px !important; max-width: none; }
+        .qtn-app #qsxIABody input.txtbox_name[disabled], .qtn-app #qsxIABody select[disabled] { background: #f1f5f9 !important; font-weight: 600; color: #334155; }
+
+        /* side panel */
+        .qtn-app #qsxIABody #maxlength, .qtn-app #qsxIABody #precision, .qtn-app #qsxIABody #values {
+            background: #f7fafd; border: 1px solid #d6e2ee; border-radius: 8px; padding: 12px 14px; min-width: 260px;
+        }
+        .qtn-app #qsxIABody #maxlength table, .qtn-app #qsxIABody #precision table, .qtn-app #qsxIABody #values table { width: 100% !important; }
+        .qtn-app #qsxIABody #maxlength td.lblmsg1, .qtn-app #qsxIABody #precision td.lblmsg1, .qtn-app #qsxIABody #values td.lblmsg1 {
+            background: none !important; color: #24598c !important; padding: 4px 0 !important;
+            text-transform: uppercase; letter-spacing: .04em; border-radius: 0 !important;
+        }
+        .qtn-app #qsxIABody #maxlength input.txtbox, .qtn-app #qsxIABody #precision input.txtbox, .qtn-app #qsxIABody #values input.txtbox {
+            width: 100% !important; height: 26px; box-sizing: border-box;
+        }
+        .qtn-app #qsxIABody #values select.lstbox {
+            width: 100% !important; border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm); padding: 4px; box-sizing: border-box;
+            font-family: var(--qs-font); font-size: 12px;
+        }
+        .qtn-app #qsxIABody td[align="center"] { padding-top: 6px !important; }
+        .qtn-app #qsxIABody td[align="center"] input.btn { margin: 0 2px; }
+    </style>
 <asp:ScriptManager id="ScriptManager1" runat="server">
          <services>
 <asp:ServiceReference Path="~/webservice/LedgerAttributeService.asmx"></asp:ServiceReference>
@@ -23,21 +104,41 @@
 <br />
  <asp:UpdatePanel ID="UpdatePanel1"   UpdateMode="Conditional" runat="server">
         <ContentTemplate>
-<TABLE class="bor_table" cellSpacing=0 cellPadding=0 width="85%" align=center border=0>
-<TBODY>
-<TR>
-<TD class="head" colSpan=2>Ledger Attribute</TD>
-</TR>
-<TR><TD colSpan=2 height=20></TD></TR>
-<TR><TD class="lbl" width="105">Attribute Group</TD>
-<TD>
+<div id="qsxFitRoot">
+<div class="qsx-page qtn-app">
+    <div class="qsx-header">
+        <div class="qsx-header__left">
+            <div class="qsx-header__icon">&#127991;</div>
+            <div>
+                <div class="qs-title">Ledger Attribute</div>
+                <div class="qs-subtitle">Masters</div>
+            </div>
+        </div>
+        <div class="qsx-header__right">
+            <div class="qsx-header__actions">
+                <uc1:usrctrl_GENAMDVC id="AMDVC" runat="server"></uc1:usrctrl_GENAMDVC>
+            </div>
+        </div>
+    </div>
+
+    <div class="qs-card qs-gap qsx-headcard qsx-ia-card">
+        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Attribute Group</div>
+        <div class="qs-card__body">
+            <div class="qs-form-row">
+                <div class="qs-form-row__label"><span class="qs-label">Attribute Group</span></div>
+                <div class="qs-form-row__ctrl">
 <asp:TextBox ID="txtPropertyGroup" CssClass="txtbox_name" runat="server" TabIndex="1" onkeypress="return KeyValidateDelimiters(this,event)" maxLength=50 onchange="PropertyGroupChange()" Width="323"></asp:TextBox>
 <INPUT id="h_PropIds" type=hidden name="hiddenField" runat="server" />
 <asp:HiddenField id="ctrlstr" runat="server" Value="IdeatecMaster$ContentPlaceHolder1$"></asp:HiddenField> 
-<asp:HiddenField id="h_PropIds2" runat="server" Value=""></asp:HiddenField></TD>
-</TR>
-<TR><TD height=25 colspan="2"></TD></TR>
-<TR><TD colSpan=2><TABLE cellSpacing=0 cellPadding=0 width="90%" align=center border=0><TBODY><TR><TD width="75%"><TABLE cellSpacing=0 cellPadding=0 width="100%" align=center border=0><TBODY><TR><TD class="lblmsg1" width="8%">S.No</TD><TD style="HEIGHT: 19px" class="lblmsg1">Attribute Name</TD><TD style="HEIGHT: 19px" class="lblmsg1" colSpan=2>Attribute Type</TD></TR><TR><TD colSpan=4 height=10></TD></TR><TR><TD class="lblmsg_sno">1. </TD><TD><asp:TextBox id="txtProperty1" onfocus="return fnSetFlagSetDiv(1);" tabIndex=2 onkeypress="return KeyValidateDelimiters(this,event)" runat="server" CssClass="txtbox" MaxLength="50" Width="320px"></asp:TextBox></TD><TD><asp:DropDownList id="cboType1" tabIndex=3 runat="server" CssClass="txtbox" Width="150px" onchange="return fnSetFlagSetDiv(1);"><asp:ListItem Selected="True" Value="0">Select</asp:ListItem>
+<asp:HiddenField id="h_PropIds2" runat="server" Value=""></asp:HiddenField>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qs-card qs-gap qsx-ia-card">
+        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Attributes</div>
+        <div class="qs-card__body" id="qsxIABody"><TABLE cellSpacing=0 cellPadding=0 width="90%" align=center border=0><TBODY><TR><TD width="75%"><TABLE cellSpacing=0 cellPadding=0 width="100%" align=center border=0><TBODY><TR><TD class="lblmsg1" width="8%">S.No</TD><TD style="HEIGHT: 19px" class="lblmsg1">Attribute Name</TD><TD style="HEIGHT: 19px" class="lblmsg1" colSpan=2>Attribute Type</TD></TR><TR><TD colSpan=4 height=10></TD></TR><TR><TD class="lblmsg_sno">1. </TD><TD><asp:TextBox id="txtProperty1" onfocus="return fnSetFlagSetDiv(1);" tabIndex=2 onkeypress="return KeyValidateDelimiters(this,event)" runat="server" CssClass="txtbox" MaxLength="50" Width="320px"></asp:TextBox></TD><TD><asp:DropDownList id="cboType1" tabIndex=3 runat="server" CssClass="txtbox" Width="150px" onchange="return fnSetFlagSetDiv(1);"><asp:ListItem Selected="True" Value="0">Select</asp:ListItem>
 <asp:ListItem Value="1">Text</asp:ListItem>
 <asp:ListItem Value="2">Dropdown</asp:ListItem>
 <asp:ListItem Value="3">Number</asp:ListItem>
@@ -77,7 +178,10 @@
 <asp:ListItem Value="1">Text</asp:ListItem>
 <asp:ListItem Value="2">Dropdown</asp:ListItem>
 <asp:ListItem Value="3">Number</asp:ListItem>
-</asp:DropDownList></TD><TD><INPUT id="h_Data10" type=hidden name="hiddenField" runat="server" /></TD></TR></TBODY></TABLE></TD><TD width="3%"></TD><TD vAlign=top width="25%"><TABLE cellSpacing=0 cellPadding=0 width="100%" border=0><TBODY><TR><TD height=20></TD></TR><TR><TD vAlign=top><DIV style="DISPLAY: none" id="maxlength"><TABLE cellSpacing=0 cellPadding=0 width="22%" border=0><TBODY><TR><TD class="lblmsg1">Max Length</TD></TR><TR><TD height=5></TD></TR><TR><TD><INPUT id="txtMaxLength" class="txtbox" onkeypress="return PrecessKeyNumeric(this,event)" type="textbox" maxLength=3 /></TD></TR><TR><TD style="HEIGHT: 5px"></TD></TR><TR><TD align=center><INPUT id="btn_MaxSave" class="btn" onclick="TextBoxSave()" type=button value="Save" runat="server" />&nbsp;<INPUT id="btntextboxupdate" class="btn" onclick="TextBoxUpdate()" type=button value="Update" />&nbsp;<INPUT id="btntextboxdelete" class="btn" onclick="DeleteProperty()" type=button value="Delete" /> </TD></TR></TBODY></TABLE></DIV></TD><TD vAlign=top><DIV style="DISPLAY: none" id="precision"><TABLE cellSpacing=0 cellPadding=0 width="22%" border=0><TBODY><TR><TD class="lblmsg1">Precision</TD></TR><TR><TD><INPUT id="txtPrecision" class="txtbox" onkeypress="return PrecessKeyNumeric(this,event)" type="textbox" maxLength=2 /></TD></TR><TR><TD height=5></TD></TR><TR><TD class="lblmsg1">Scale</TD></TR><TR><TD><INPUT id="txtScale" class="txtbox" onkeypress="return PrecessKeyNumeric(this,event)" type="textbox" maxLength=1 /></TD></TR><TR><TD height=5></TD></TR><TR><TD align=center><INPUT id="btn_ScaleSave" class="btn" onclick="return NumberSave()" type=button value="Save" runat="server" />&nbsp;<INPUT id="btnnumberupdate" class="btn" onclick="NumberUpdate()" type=button value="Update" />&nbsp;<INPUT id="btnnumberdelete" class="btn" onclick="DeleteProperty()" type=button value="Delete" /></TD></TR><TR><TD height=10></TD></TR></TBODY></TABLE></DIV></TD><TD vAlign=top><DIV style="DISPLAY: none" id="values"><TABLE cellSpacing=0 cellPadding=0 width="22%" border=0><TBODY><TR><TD class="lblmsg1">Values</TD></TR><TR><TD height=5></TD></TR><TR><TD style="HEIGHT: 23px"><INPUT id="txtValues" class="txtbox" onkeypress="return KeyValidateDelimiters(this,event)" type=text maxLength=50 runat="server" /></TD></TR><TR><TD style="HEIGHT: 10px"></TD></TR><TR><TD align=center><INPUT id="btnValueAdd" class="btn" onclick="DDAddValues()" type=button value="Add" />&nbsp;<INPUT id="btnmodify" class="btn" onclick="ModifySelectedItem()" type=button value="Modify" />&nbsp;<INPUT id="btnValueRemove" class="btn" onclick="DDRemoveValues()" type=button value="Remove" /></TD></TR><TR><TD height=10></TD></TR><TR><TD><SELECT style="DISPLAY: list-item" id="lstvalues" class="lstbox" onchange="ItemSelected()" size=8> <OPTION></OPTION></SELECT> </TD></TR><TR><TD height=10></TD></TR><TR></TR><TR><TD style="HEIGHT: 18px" align=center><INPUT id="btn_ValueSave" class="btn" onclick="SaveDropDown()" type=button value="Save" runat="server" />&nbsp;<INPUT id="btnupdatedropdown" class="btn" onclick="UpdateDropDown()" type=button value="Update" />&nbsp;<INPUT id="btndeletedropdown" class="btn" onclick="DeleteProperty()" type=button value="Delete" /></TD></TR></TBODY></TABLE></DIV></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE></TD></TR><TR><TD colSpan=2 height=20></TD></TR><TR><TD align=center colSpan=2><uc1:usrctrl_GENAMDVC id="AMDVC" runat="server"></uc1:usrctrl_GENAMDVC> </TD></TR></TBODY></TABLE>
+</asp:DropDownList></TD><TD><INPUT id="h_Data10" type=hidden name="hiddenField" runat="server" /></TD></TR></TBODY></TABLE></TD><TD width="3%"></TD><TD vAlign=top width="25%"><TABLE cellSpacing=0 cellPadding=0 width="100%" border=0><TBODY><TR><TD height=20></TD></TR><TR><TD vAlign=top><DIV style="DISPLAY: none" id="maxlength"><TABLE cellSpacing=0 cellPadding=0 width="22%" border=0><TBODY><TR><TD class="lblmsg1">Max Length</TD></TR><TR><TD height=5></TD></TR><TR><TD><INPUT id="txtMaxLength" class="txtbox" onkeypress="return PrecessKeyNumeric(this,event)" type="textbox" maxLength=3 /></TD></TR><TR><TD style="HEIGHT: 5px"></TD></TR><TR><TD align=center><INPUT id="btn_MaxSave" class="btn" onclick="TextBoxSave()" type=button value="Save" runat="server" />&nbsp;<INPUT id="btntextboxupdate" class="btn" onclick="TextBoxUpdate()" type=button value="Update" />&nbsp;<INPUT id="btntextboxdelete" class="btn" onclick="DeleteProperty()" type=button value="Delete" /> </TD></TR></TBODY></TABLE></DIV></TD><TD vAlign=top><DIV style="DISPLAY: none" id="precision"><TABLE cellSpacing=0 cellPadding=0 width="22%" border=0><TBODY><TR><TD class="lblmsg1">Precision</TD></TR><TR><TD><INPUT id="txtPrecision" class="txtbox" onkeypress="return PrecessKeyNumeric(this,event)" type="textbox" maxLength=2 /></TD></TR><TR><TD height=5></TD></TR><TR><TD class="lblmsg1">Scale</TD></TR><TR><TD><INPUT id="txtScale" class="txtbox" onkeypress="return PrecessKeyNumeric(this,event)" type="textbox" maxLength=1 /></TD></TR><TR><TD height=5></TD></TR><TR><TD align=center><INPUT id="btn_ScaleSave" class="btn" onclick="return NumberSave()" type=button value="Save" runat="server" />&nbsp;<INPUT id="btnnumberupdate" class="btn" onclick="NumberUpdate()" type=button value="Update" />&nbsp;<INPUT id="btnnumberdelete" class="btn" onclick="DeleteProperty()" type=button value="Delete" /></TD></TR><TR><TD height=10></TD></TR></TBODY></TABLE></DIV></TD><TD vAlign=top><DIV style="DISPLAY: none" id="values"><TABLE cellSpacing=0 cellPadding=0 width="22%" border=0><TBODY><TR><TD class="lblmsg1">Values</TD></TR><TR><TD height=5></TD></TR><TR><TD style="HEIGHT: 23px"><INPUT id="txtValues" class="txtbox" onkeypress="return KeyValidateDelimiters(this,event)" type=text maxLength=50 runat="server" /></TD></TR><TR><TD style="HEIGHT: 10px"></TD></TR><TR><TD align=center><INPUT id="btnValueAdd" class="btn" onclick="DDAddValues()" type=button value="Add" />&nbsp;<INPUT id="btnmodify" class="btn" onclick="ModifySelectedItem()" type=button value="Modify" />&nbsp;<INPUT id="btnValueRemove" class="btn" onclick="DDRemoveValues()" type=button value="Remove" /></TD></TR><TR><TD height=10></TD></TR><TR><TD><SELECT style="DISPLAY: list-item" id="lstvalues" class="lstbox" onchange="ItemSelected()" size=8> <OPTION></OPTION></SELECT> </TD></TR><TR><TD height=10></TD></TR><TR></TR><TR><TD style="HEIGHT: 18px" align=center><INPUT id="btn_ValueSave" class="btn" onclick="SaveDropDown()" type=button value="Save" runat="server" />&nbsp;<INPUT id="btnupdatedropdown" class="btn" onclick="UpdateDropDown()" type=button value="Update" />&nbsp;<INPUT id="btndeletedropdown" class="btn" onclick="DeleteProperty()" type=button value="Delete" /></TD></TR></TBODY></TABLE></DIV></TD></TR></TBODY></TABLE></TD></TR></TBODY></TABLE>
+        </div>
+    </div>
+</div></div><%-- /qsx-page /qsxFitRoot --%>
 </ContentTemplate>
         </asp:UpdatePanel>
 <br />

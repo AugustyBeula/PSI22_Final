@@ -5,6 +5,87 @@
 <%@ Register TagPrefix="usrctrl" TagName="Color" Src="~/Usr_Ctrl/FocusColoring.ascx" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
     <script language='javascript' type='text/javascript' src='../js/UsrCtrl.js'></script>
+
+    <!-- Redesign: same look as Masters/Item_Property.aspx (qsx header + cards).
+         Original markup: Customer_Property.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-ia-card { max-width: 1180px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-ia-card .qs-card__body { --qs-col-label: 130px; padding: 14px 22px 18px; }
+        .qtn-app .qsx-ia-card .qs-form-row { min-height: 42px; align-items: center; }
+        .qtn-app .qsx-ia-card .qs-form-row__label { justify-content: flex-end; text-align: right; }
+
+        /* txtbox_name is not in the theme's input list → style it like the others */
+        .qtn-app input.txtbox_name {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
+            background: var(--qs-surface-raised); border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm);
+            box-shadow: var(--qs-shadow-inset); outline: none; padding: 0 8px; height: 26px; box-sizing: border-box;
+            width: 100% !important; max-width: 420px; transition: var(--qs-transition);
+        }
+        .qtn-app input.txtbox_name:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
+
+        /* Attributes list: S.No | Attribute Name | Attribute Type, plus the
+           Max Length / Precision / Values panel the script shows on the right */
+        /* list sized to its columns (no empty space after Attribute Type) */
+        .qtn-app #qsxIABody > table { width: auto !important; border-collapse: collapse; margin: 0; }
+        .qtn-app #qsxIABody td { padding: 0; }
+        .qtn-app #qsxIABody td[width="75%"] { width: auto; vertical-align: top; }
+        .qtn-app #qsxIABody td[width="75%"] > table { width: auto !important; }
+        .qtn-app #qsxIABody td[width="3%"] { width: 24px; min-width: 24px; }
+        .qtn-app #qsxIABody td[width="25%"] { width: auto; }
+        /* wider gap between Attribute Name and Attribute Type */
+        .qtn-app #qsxIABody td[width="75%"] > table tr > td:nth-child(2) { padding-right: 40px !important; }
+        .qtn-app #qsxIABody td[width="75%"] > table tr > td:nth-child(3) { padding-right: 14px !important; }
+        .qtn-app #qsxIABody td[width="75%"] > table tr > td:nth-child(4) { width: 0; }
+        .qtn-app #qsxIABody td.lblmsg1 {
+            background: #24598c !important; color: #fff !important; font-family: var(--qs-font);
+            font-size: 12px; font-weight: 600; padding: 7px 10px !important; height: auto !important; text-align: left;
+        }
+        .qtn-app #qsxIABody td[width="75%"] > table tr:first-child > td:first-child { border-radius: 8px 0 0 8px; text-align: center; }
+        .qtn-app #qsxIABody td[width="75%"] > table tr:first-child > td:last-child { border-radius: 0 8px 8px 0; }
+        .qtn-app #qsxIABody td.lblmsg_sno {
+            text-align: center; font-family: var(--qs-font); font-size: 12px; font-weight: 700; color: #24598c;
+            width: 8%; height: 36px;
+        }
+        .qtn-app #qsxIABody td[width="75%"] input.txtbox { width: 340px !important; height: 26px; box-sizing: border-box; }
+        .qtn-app #qsxIABody td.lblmsg_sno { min-width: 56px; }
+        .qtn-app #qsxIABody td[width="75%"] select.txtbox { width: 180px !important; height: 26px; box-sizing: border-box; }
+        .qtn-app #qsxIABody td[width="75%"] tr:has(> td.lblmsg_sno):nth-child(4n+3) > td { background: #f7fafd; }
+
+        /* CustomerProperty.js marks rows with inline colours it also reads back as
+           state ("yellow" = row being edited, "cyan" = saved attribute), so the
+           script is left alone and the colours are repainted here in the theme. */
+        .qtn-app #qsxIABody input[style*="yellow" i], .qtn-app #qsxIABody select[style*="yellow" i] {
+            background: #dbeafe !important; border-color: #2563eb !important;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.15) !important; color: #10324f !important; font-weight: 600;
+        }
+        .qtn-app #qsxIABody input[style*="cyan" i], .qtn-app #qsxIABody select[style*="cyan" i] {
+            background: #e8f1fb !important; border-color: #9bb7d3 !important; color: #10324f !important;
+        }
+
+        /* Row 1 (Name / Text) is fixed and disabled; same width as the other rows */
+        .qtn-app #qsxIABody td[width="75%"] input.txtbox_name { width: 340px !important; max-width: none; }
+        .qtn-app #qsxIABody input.txtbox_name[disabled], .qtn-app #qsxIABody select[disabled] { background: #f1f5f9 !important; font-weight: 600; color: #334155; }
+
+        /* side panel */
+        .qtn-app #qsxIABody #maxlength, .qtn-app #qsxIABody #precision, .qtn-app #qsxIABody #values {
+            background: #f7fafd; border: 1px solid #d6e2ee; border-radius: 8px; padding: 12px 14px; min-width: 260px;
+        }
+        .qtn-app #qsxIABody #maxlength table, .qtn-app #qsxIABody #precision table, .qtn-app #qsxIABody #values table { width: 100% !important; }
+        .qtn-app #qsxIABody #maxlength td.lblmsg1, .qtn-app #qsxIABody #precision td.lblmsg1, .qtn-app #qsxIABody #values td.lblmsg1 {
+            background: none !important; color: #24598c !important; padding: 4px 0 !important;
+            text-transform: uppercase; letter-spacing: .04em; border-radius: 0 !important;
+        }
+        .qtn-app #qsxIABody #maxlength input.txtbox, .qtn-app #qsxIABody #precision input.txtbox, .qtn-app #qsxIABody #values input.txtbox {
+            width: 100% !important; height: 26px; box-sizing: border-box;
+        }
+        .qtn-app #qsxIABody #values select.lstbox {
+            width: 100% !important; border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm); padding: 4px; box-sizing: border-box;
+            font-family: var(--qs-font); font-size: 12px;
+        }
+        .qtn-app #qsxIABody td[align="center"] { padding-top: 6px !important; }
+        .qtn-app #qsxIABody td[align="center"] input.btn { margin: 0 2px; }
+    </style>
     <asp:ScriptManager ID="ScriptManager1" runat="server">
         <Services>
             <asp:ServiceReference Path="~/webservice/CustomerPropertyService.asmx"></asp:ServiceReference>
@@ -18,28 +99,41 @@
     <br />
     <asp:UpdatePanel ID="UpdatePanel1" UpdateMode="Conditional" runat="server">
         <ContentTemplate>
-            <table class="bor_table" cellspacing="0" cellpadding="0" width="85%" align="center" border="0">
-                <tbody>
-                    <tr>
-                        <td class="head" colspan="2">Customer Property</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" height="20"></td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="105">Customer Group</td>
-                        <td>
+            <div id="qsxFitRoot">
+            <div class="qsx-page qtn-app">
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#127991;</div>
+                        <div>
+                            <div class="qs-title">Customer Property</div>
+                            <div class="qs-subtitle">Masters</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <div class="qsx-header__actions">
+                            <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qs-card qs-gap qsx-headcard qsx-ia-card">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Customer Group</div>
+                    <div class="qs-card__body">
+                        <div class="qs-form-row">
+                            <div class="qs-form-row__label"><span class="qs-label">Customer Group</span></div>
+                            <div class="qs-form-row__ctrl">
                             <asp:TextBox ID="txtPropertyGroup" runat="server" CssClass="txtbox_name" TabIndex="1" MaxLength="50" onkeypress="return KeyValidateDelimiters(this,event)" onchange="PropertyGroupChange()" Width="323"></asp:TextBox>
                             <input id="h_PropIds" type="hidden" name="hiddenField" runat="server" />
                             <asp:HiddenField ID="ctrlstr" runat="server" Value="IdeatecMaster$ContentPlaceHolder1$"></asp:HiddenField>
                             <asp:HiddenField ID="h_PropIds2" runat="server" Value=""></asp:HiddenField>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" height="25"></td>
-                    </tr>
-                    <tr>
-                        <td colspan="2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qs-card qs-gap qsx-ia-card">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Properties</div>
+                    <div class="qs-card__body" id="qsxIABody">
                             <table cellspacing="0" cellpadding="0" width="90%" align="center" border="0">
                                 <tbody>
                                     <tr>
@@ -345,19 +439,9 @@
                                     </tr>
                                 </tbody>
                             </table>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="2" height="20"></td>
-                    </tr>
-                    <tr>
-                        <td align="center" colspan="2">
-                            <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
-
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                    </div>
+                </div>
+            </div></div><%-- /qsx-page /qsxFitRoot --%>
         </ContentTemplate>
     </asp:UpdatePanel>
     <br />
