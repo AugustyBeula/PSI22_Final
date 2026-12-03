@@ -8,37 +8,34 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "PSI22", "http://localhost:5
 		UseIISExpress = "true"
 		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
 		Debug.AspNetCompiler.VirtualPath = "/localhost_52504"
-		Debug.AspNetCompiler.PhysicalPath = "..\PSI22\"
+		Debug.AspNetCompiler.PhysicalPath = "..\..\..\..\..\Augusty\.Net Project - Work\PSI22\"
 		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_52504\"
 		Debug.AspNetCompiler.Updateable = "true"
 		Debug.AspNetCompiler.ForceOverwrite = "true"
 		Debug.AspNetCompiler.FixedNames = "false"
 		Debug.AspNetCompiler.Debug = "True"
 		Release.AspNetCompiler.VirtualPath = "/localhost_52504"
-		Release.AspNetCompiler.PhysicalPath = "..\PSI22\"
+		Release.AspNetCompiler.PhysicalPath = "..\..\..\..\..\Augusty\.Net Project - Work\PSI22\"
 		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_52504\"
 		Release.AspNetCompiler.Updateable = "true"
 		Release.AspNetCompiler.ForceOverwrite = "true"
 		Release.AspNetCompiler.FixedNames = "false"
 		Release.AspNetCompiler.Debug = "False"
-		SlnRelativePath = "..\PSI22\"
+		SlnRelativePath = "..\..\..\..\..\Augusty\.Net Project - Work\PSI22\"
 	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
-		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Release|Any CPU.ActiveCfg = Debug|Any CPU
-		{F4563CEC-312B-9EFE-4CFA-A8E6347730EB}.Release|Any CPU.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {9A98B5A4-F482-4EF9-8737-BD624774BEF5}
+		SolutionGuid = {67B8FFA7-83CE-41F8-AC31-0FCD2FE4680B}
 	EndGlobalSection
 EndGlobal
