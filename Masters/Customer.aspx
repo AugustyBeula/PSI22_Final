@@ -12,7 +12,6 @@
 <%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx" %>
 <%@ Register Assembly="System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Namespace="System.Web.UI" TagPrefix="cc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
-    <br />
 
     <script language='JavaScript' src="../js/Customer.js?v=6.9" type='text/javascript'></script>
 
@@ -77,8 +76,161 @@
                     height: 20px;
                 }
     </style>
-    <br />
 
+    <!-- Redesign: same look as Masters/Company.aspx (qsx header + cards).
+         Original markup: Customer.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-cust-card { max-width: 1480px; margin-left: auto; margin-right: auto; }
+        /* tabs fill the card so the Customer Property Details table stays inside it */
+        .qtn-app .qsx-cust-card .ajax__tab_xp { width: 100% !important; box-sizing: border-box; }
+        .qtn-app .qsx-cust-card .ajax__tab_body { overflow-x: auto; box-sizing: border-box; }
+        /* left column (Name + Communication Details): drop the 35px indent so the
+           boxes line up under Name; gap before Customer Match */
+        .qtn-app .qsx-cust-card td[style*="padding-left: 35px"] { padding-left: 0 !important; }
+        .qtn-app .qsx-cust-card td[width="400"][valign="top"] { padding-left: 48px !important; }
+        .qtn-app .qsx-cust-card > .qs-card__body { padding: 12px 18px 18px; }
+        .qtn-app table.qsx-cust-main { width: 100% !important; border-collapse: collapse; }
+        .qtn-app table.qsx-cust-main table[width="900"] { margin-left: auto; margin-right: auto; }
+
+        /* labels: same as .qs-label */
+        .qtn-app .qsx-cust-card td.lbl, .qtn-app .qsx-cust-card span.lbl, .qtn-app .qsx-cust-card td.lbl span,
+        .qtn-app .qsx-cust-card td.lbl_chk, .qtn-app .qsx-cust-card .lbl_property {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
+        }
+        .qtn-app .qsx-cust-card td.lbl { text-align: right; padding-right: var(--qs-gap-sm) !important; white-space: nowrap; }
+        .qtn-app .qsx-cust-card .lblchkbox label, .qtn-app .qsx-cust-card .lbl_chk label {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
+        }
+        .qtn-app .qsx-cust-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+        .qtn-app .qsx-cust-card table[width="500"] > tbody > tr > td,
+        .qtn-app .qsx-cust-card table[width="400"] > tbody > tr > td { padding-top: 3px; padding-bottom: 3px; }
+
+        /* section titles (Registration / Approval Details): same as Company */
+        .qtn-app .qsx-cust-card td.subhead_communication, .qtn-app .qsx-cust-card td.subhead_item {
+            font-family: var(--qs-font); font-size: 12px !important; font-weight: 700; letter-spacing: .04em;
+            text-transform: uppercase; color: #24598c !important; background: none !important;
+            border-bottom: 1px solid #d6e2ee; padding-top: 14px !important; padding-bottom: 6px !important; text-align: left;
+        }
+
+        /* Communication Details user control: label | control rows, like Company */
+        .qtn-app .qsx-cust-comm { --qs-col-label: 100px; }
+        .qtn-app .qsx-cust-comm > table, .qtn-app .qsx-cust-comm > table > tbody { display: block; width: 100% !important; }
+        .qtn-app .qsx-cust-comm tr:not(:has(> td.lbl)):not(:has(td.subhead_communication)) { display: none; }
+        .qtn-app .qsx-cust-comm tr:has(> td.lbl) {
+            display: grid; grid-template-columns: var(--qsx-cust-cols); width: max-content;
+            column-gap: 8px; align-items: center; min-height: 34px;
+        }
+        .qtn-app .qsx-cust-comm td { display: block; padding: 0 !important; width: auto !important; min-width: 0; }
+        .qtn-app .qsx-cust-comm td[colspan="3"] { grid-column: 2 / -1; }
+        .qtn-app .qsx-cust-comm td.lbl { padding-right: 0 !important; background: none !important; }
+        .qtn-app .qsx-cust-comm td.lbl[align="right"] { padding-left: 12px !important; }
+        .qtn-app .qsx-cust-comm input[type="text"] { width: 100% !important; height: 26px; box-sizing: border-box; }
+        /* Communication Details title on its own line above Address1 */
+        .qtn-app .qsx-cust-comm tr:has(td.subhead_communication) { display: block; margin: 0 0 6px; }
+        .qtn-app .qsx-cust-comm td.subhead_communication { display: block; padding: 4px 0 6px !important; }
+        /* no spacer row between Name and the Communication Details title */
+        .qtn-app .qsx-cust-card tr:has(> td[height="10"]:only-child):has(+ tr .qsx-cust-comm) { display: none; }
+        .qtn-app .qsx-cust-comm input.txtbox_name {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
+            background: var(--qs-surface-raised); border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm);
+            box-shadow: var(--qs-shadow-inset); outline: none; padding: 0 8px; height: 26px; box-sizing: border-box;
+        }
+        .qtn-app .qsx-cust-comm input.txtbox_name:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
+
+        /* Customer Match / GST No Match lists */
+        .qtn-app .qsx-cust-card select[id$="CustListBox"], .qtn-app .qsx-cust-card select[id$="GSTINListBox"] {
+            border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm); background: #f7fafd;
+            font-family: var(--qs-font); font-size: 12px; color: var(--qs-text); padding: 4px; box-sizing: border-box;
+        }
+        .qtn-app .qsx-cust-card div[id$="Panel4"], .qtn-app .qsx-cust-card div[id$="pnlGSTNo"] { border-radius: var(--qs-r-sm); }
+
+        /* Contact Details grid: steel-blue header like the other grids */
+        .qtn-app .qsx-cust-card .lbl_gridHeading { font-family: var(--qs-font); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #24598c; text-transform: uppercase; }
+        .qtn-app .qsx-cust-card .grd_head, .qtn-app .qsx-cust-card .grd_head td, .qtn-app .qsx-cust-card .grd_head th {
+            background: #24598c !important; background-image: none !important; color: #fff !important; border-color: #3a6d9e !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 600;
+        }
+        .qtn-app .qsx-cust-card .grd_content > td { background: #fff; }
+        .qtn-app .qsx-cust-card .grd_altcolrs > td { background: #e8f1fb; }
+        /* Registration / Approval Details grid */
+        .qtn-app .qsx-cust-card { --qsx-cust-cols: 100px 160px 66px 160px; }
+        .qtn-app .qsx-cust-reg { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 48px; align-items: start; padding: 0; }
+        @media (max-width: 1100px) { .qtn-app .qsx-cust-reg { grid-template-columns: minmax(0, 1fr); } }
+        .qtn-app .qsx-cust-sub {
+            display: flex; align-items: center; gap: 8px; margin: 10px 0 8px;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #24598c;
+        }
+        .qtn-app .qsx-cust-sub::after { content: ""; flex: 1 1 auto; height: 1px; background: #d6e2ee; }
+        .qtn-app .qsx-cr-grid {
+            display: grid; grid-template-columns: var(--qsx-cust-cols);
+            column-gap: 10px; row-gap: 8px; align-items: center;
+        }
+        .qtn-app .qsx-cr-grid.qsx-cr-grid2 { grid-template-columns: 120px minmax(0, 1fr); margin-bottom: 8px; }
+        /* Is Approved? sits in the label column on one line */
+        .qtn-app .qsx-cr-chkl { display: flex; justify-content: flex-end; white-space: nowrap; }
+        .qtn-app .qsx-cust-card .lblchkbox, .qtn-app .qsx-cust-card .lbl_chk { white-space: nowrap; }
+        .qtn-app .qsx-cr-row { display: contents; }
+        .qtn-app .qsx-cr-span3 { grid-column: 2 / -1; }
+        .qtn-app .qsx-cr-l, .qtn-app .qsx-cr-l span, .qtn-app .qsx-cr-inl {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
+        }
+        .qtn-app .qsx-cr-l { text-align: right; line-height: 1.25; }
+        .qtn-app .qsx-cr-ltop { align-self: start; padding-top: 4px; }
+        .qtn-app .qsx-cr-c { min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 28px; }
+        .qtn-app .qsx-cr-c input[type="text"], .qtn-app .qsx-cr-c select { width: 100% !important; max-width: 240px; height: 26px; box-sizing: border-box; }
+        .qtn-app .qsx-cr-c div[id$="UpGstBill"], .qtn-app .qsx-cr-c div[id$="upLedgerGroup"] { width: 100%; }
+        .qtn-app .qsx-cr-pair input[type="text"] { max-width: 220px; flex: 1 1 0; }
+        .qtn-app .qsx-cr-pair > span, .qtn-app .qsx-cr-unit > span { color: #64748b; }
+        .qtn-app .qsx-cr-unit input[type="text"] { flex: 1 1 auto; max-width: 160px; }
+        .qtn-app .qsx-cr-unit input[type="submit"], .qtn-app .qsx-cr-unit .btn { flex: 0 0 auto; }
+        .qtn-app .qsx-cr-c div[id$="divdt"] { display: inline-flex; }
+        .qtn-app .qsx-cr-checks { gap: 18px; flex-wrap: wrap; }
+        .qtn-app .qsx-cr-inl { margin-left: 10px; }
+        .qtn-app .qsx-cust-apcol div[id$="PanelApproval"] { display: block !important; }
+        .qtn-app .qsx-cust-apcol div[id$="PanelApproval"][style*="none"] { display: none !important; }
+        .qtn-app .qsx-cust-apcol div[id$="pnlGSTNo"] { width: 100% !important; max-width: 400px; }
+        .qtn-app .qsx-cust-apcol select[id$="GSTINListBox"] { width: 100% !important; }
+        .qtn-app .qsx-cr-c input[type="text"], .qtn-app .qsx-cr-c select { max-width: none !important; }
+        /* GST No: box uses the full column, Validate sits after it at the same height */
+        .qtn-app .qsx-cr-c:has([id$="btnGSTValid"]) { overflow: visible; }
+        .qtn-app .qsx-cr-c input[id$="txt_GSTNo"] { flex: 0 0 auto; width: 160px !important; }
+        .qtn-app .qsx-cr-c input[id$="btnGSTValid"] { height: 26px !important; padding: 0 12px !important; line-height: 24px; box-sizing: border-box; flex: 0 0 auto; margin: 0 !important; }
+        /* GST Bill Type / Ledger Group: inline Height="20" -> same height as Branch / Country */
+        .qtn-app .qsx-cr-c select[id$="DDLGSTBillType"], .qtn-app .qsx-cr-c select[id$="DDLLedgerGroup"] { height: 26px !important; }
+        .qtn-app .qsx-cr-checks { flex-wrap: nowrap !important; white-space: nowrap; }
+        /* wider last column (State / PAN No / GST No / Ledger Group reach the marked line);
+           Discount, App From and TIN / CST keep their own widths */
+        .qtn-app .qsx-cr-grid:not(.qsx-cr-grid2) { grid-template-columns: 100px 160px 66px 195px; }
+        .qtn-app .qsx-cr-pair { max-width: 406px; }
+        .qtn-app .qsx-cr-c input[id$="txtDiscount"] { flex: 0 0 auto; width: 85px !important; max-width: 85px !important; }
+        .qtn-app .qsx-cr-c input[id$="txtAppliedFromDate"] { flex: 0 0 auto; width: 160px !important; }
+        .qtn-app .qsx-cr-c input[id$="txt_GSTNo"] { flex: 1 1 auto !important; width: auto !important; min-width: 0; }
+        /* Approval Details closer to Registration (registration column sized to its fields) */
+        .qtn-app .qsx-cust-reg { grid-template-columns: max-content minmax(0, 1fr); gap: 0 48px; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-l { text-align: right; justify-content: flex-end; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-c input[type="text"] { flex: 0 0 auto; width: 180px !important; max-width: 180px !important; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-c input[id$="txtApprovedDate"] { width: 138px !important; max-width: 138px !important; }
+        .qtn-app .qsx-cust-apcol .qsx-cr-inl { margin-left: 0; }
+        /* less space between the card title and the tabs: the first row only holds hidden fields */
+        .qtn-app table.qsx-cust-main > tbody > tr:first-child > td { height: 0 !important; padding: 0 !important; line-height: 0; }
+        .qtn-app .qsx-cust-card > .qs-card__body { padding-top: 8px; }
+        /* gap between the tab strip and the tab body */
+        .qtn-app .qsx-cust-card .ajax__tab_xp .ajax__tab_header { margin-bottom: 8px !important; }
+        /* Communication Details title styled like Registration Details (line after the text) */
+        .qtn-app .qsx-cust-comm td.subhead_communication {
+            display: flex !important; align-items: center; gap: 8px; border-bottom: 0 !important;
+            margin: 10px 0 8px; padding: 0 !important;
+        }
+        .qtn-app .qsx-cust-comm td.subhead_communication::after { content: ""; flex: 1 1 auto; height: 1px; background: #d6e2ee; }
+        .qtn-app .qsx-cust-comm tr:has(td.subhead_communication) { margin: 0; }
+        .qtn-app .qsx-cust-comm tr:has(> td.lbl) { min-height: 26px; margin-bottom: 8px; }
+        /* smaller GST No Match box */
+        .qtn-app .qsx-cust-apcol div[id$="pnlGSTNo"] { width: 265px !important; max-width: 265px; height: 195px !important; }
+        .qtn-app .qsx-cust-apcol select[id$="GSTINListBox"] { width: 100% !important; height: 100% !important; }
+    </style>
+
+    <br />
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
         <Services>
             <asp:ServiceReference Path="~/webservice/CustomerService.asmx" />
@@ -91,13 +243,33 @@
     <asp:UpdatePanel ID="UpdatePanel1" UpdateMode="Conditional" ChildrenAsTriggers="false"
         runat="server">
         <ContentTemplate>
-            <table class="bor_table" cellspacing="0" cellpadding="0" width="600" align="center"
-                border="0">
+            <div id="qsxFitRoot">
+            <div class="qsx-page qtn-app">
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#128101;</div>
+                        <div>
+                            <div class="qs-title">Customer</div>
+                            <div class="qs-subtitle">Masters</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <div class="qsx-header__actions">
+                            <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+                            <asp:Button ID="BtnManageimg" class="btn" runat="server" Text="Manage Image" OnClientClick="return fnManageImage();"></asp:Button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qs-card qs-gap qsx-cust-card">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Customer Details</div>
+                    <div class="qs-card__body">
+            <table class="qsx-cust-main" cellspacing="0" cellpadding="0" border="0">
                 <tbody>
-                    <tr>
-                        <td class="head">Customer
-                        </td>
-                    </tr>
                     <tr>
                         <td height="20">
                             <asp:UpdatePanel ID="pnlHidden" runat="server" UpdateMode="Conditional">
@@ -183,7 +355,7 @@
                                                                                         </tr>
                                                                                         <tr>
                                                                                             <td style="padding-left: 35px;" colspan="4">
-                                                                                                <usrctrl:communicationdetails ID="ctrlcommunicationdetails" runat="server"></usrctrl:communicationdetails>
+<div class="qsx-cust-comm"><usrctrl:communicationdetails ID="ctrlcommunicationdetails" runat="server"></usrctrl:communicationdetails></div>
                                                                                             </td>
                                                                                         </tr>
                                                                                     </table>
@@ -254,410 +426,191 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>
-                                                                        <table border="0" cellpadding="0" cellspacing="0" width="900">
-                                                                            <tr>
-                                                                                <td width="500" valign="top">
-                                                                                    <table border="0" cssclass="bor_table" cellpadding="0" cellspacing="0" width="500">
-                                                                                        <tr>
-                                                                                            <td class="subhead_communication" colspan="4" style="padding-left: 50px;">Registration Details
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td height="10"></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td class="lbl" width="120">TIN No / CST
-                                                                                            </td>
-                                                                                            <td colspan="3" width="380">
-                                                                                                <asp:TextBox ID="txtTinNO" runat="server" MaxLength="50" CssClass="txtbox_no" Width="155"
-                                                                                                    TabIndex="35"></asp:TextBox>&nbsp;/&nbsp;<asp:TextBox ID="txtCST" runat="server"
-                                                                                                        MaxLength="50" CssClass="txtbox_no" Width="156" TabIndex="36"></asp:TextBox>
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td height="5" colspan="4"></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td class="lbl" width="119">Branch
-                                                                                            </td>
-                                                                                            <td width="150">
-                                                                                                <asp:DropDownList ID="comboBranch" runat="server" CssClass="txtbox" Width="138" TabIndex="39">
-                                                                                                </asp:DropDownList>
-                                                                                            </td>
-                                                                                            <td class="lbl" width="75">Discount
-                                                                                            </td>
-                                                                                            <td class="lbl_dis" width="146">
-                                                                                                <asp:TextBox ID="txtDiscount" onkeypress="return PrecessKeyDecimal(this,event)" runat="server"
-                                                                                                    MaxLength="5" CssClass="txtbox_no" Width="97" TabIndex="40"></asp:TextBox>
-                                                                                                %
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td height="5" colspan="4"></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td colspan="4">
-                                                                                                <div id="divForm17" runat="server">
-                                                                                                    <table border="0" cellpadding="0" cellspacing="0" width="500">
-                                                                                                        <tr>
-                                                                                                            <td width="80"></td>
-                                                                                                            <td width="100">
-                                                                                                                <asp:CheckBox ID="chkForm17" Text="Form17" onclick="fnform17Applied();" runat="server"
-                                                                                                                    CssClass="lbl_chk" TabIndex="42"></asp:CheckBox>
-                                                                                                            </td>
-                                                                                                            <td width="200"></td>
-                                                                                                            <td class="lbl" align="right" width="80">App From
-                                                                                                            </td>
-                                                                                                            <td width="150">
-                                                                                                                <asp:TextBox ID="txtAppliedFromDate" TabIndex="43" runat="server" CssClass="txtbox_disable"
-                                                                                                                    Enabled="false" MaxLength="50" BorderWidth="1px" Width="95"></asp:TextBox>&nbsp;
-                                                                                                            </td>
-                                                                                                            <td style="padding-bottom: 20px;">
-                                                                                                                <div style="position: absolute" id="divdt" runat="server">
-                                                                                                                    <button id="btnreqdt" class="btn" type="button" tabindex="44" causesvalidation="false">
-                                                                                                                        ...</button>
-                                                                                                                </div>
-                                                                                                            </td>
-                                                                                                        </tr>
-                                                                                                    </table>
-                                                                                                </div>
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td height="5" colspan="4"></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td class="lbl">
-                                                                                                <asp:Label ID="lblCountry" runat="server" Text="Country"></asp:Label>
-                                                                                            </td>
-                                                                                            <td>
-                                                                                                <asp:DropDownList ID="ddl_Country" runat="server" CssClass="txtbox" onchange="CountryChanged()" Width="150" TabIndex="42">
-                                                                                                    <asp:ListItem Text="India" Value="1"></asp:ListItem>
-                                                                                                    <asp:ListItem Text="Overseas" Value="2"></asp:ListItem>
-                                                                                                </asp:DropDownList>
-                                                                                            </td>
-                                                                                            <td class="lbl">
-                                                                                                <asp:Label ID="lbl_states" runat="server" Text="State"></asp:Label>
-                                                                                            </td>
-                                                                                            <td>
-                                                                                                <asp:DropDownList ID="cboStates" runat="server" CssClass="txtbox" Width="161" TabIndex="43" onchange="fnStateChange();">
-                                                                                                </asp:DropDownList>
-                                                                                            </td>
-                                                                                            <td></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td height="5" colspan="4"></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td align="left" width="10"></td>
-                                                                                            <td width="200">
-                                                                                                <asp:CheckBox ID="chkGST" runat="server" CssClass="lblchkbox" Text="GST Exempted"
-                                                                                                    TabIndex="44" onclick="FnChkGSTChanged();"></asp:CheckBox>
-                                                                                            </td>
-                                                                                            <td class="lbl" align="right">
-                                                                                                <asp:Label ID="lbl_PanNo" runat="server" Text="PAN No"></asp:Label>
-                                                                                            </td>
-                                                                                            <td>
-                                                                                                <asp:TextBox ID="txtPanNo" runat="server" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
-                                                                                                    MaxLength="10" CssClass="txtbox_no" Width="159" TabIndex="45"></asp:TextBox>
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td height="5" colspan="4"></td>
-                                                                                        </tr>
-                                                                                        <tr>
-                                                                                            <td class="lbl">
-                                                                                                <asp:Label ID="lblARN" runat="server" Text="ARN No"></asp:Label>
-                                                                                            </td>
-                                                                                            <td>
-                                                                                                <asp:TextBox ID="txt_ARNNo" TabIndex="46" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
-                                                                                                    runat="server" MaxLength="15" CssClass="txtbox " Width="159"></asp:TextBox>
-                                                                                            </td>
-                                                                                            <td class="lbl" align="right">
-                                                                                                <asp:Label ID="lbl_GST" runat="server" Text="GST No"></asp:Label>
-                                                                                            </td>
+                                                                        <!-- Registration / Approval Details: label | control grid (redesign) -->
+                                                                        <div class="qsx-cust-reg">
+                                                                            <div class="qsx-cust-regcol">
+                                                                                <div class="qsx-cust-sub">Registration Details</div>
+                                                                                <div class="qsx-cr-grid">
+                                                                                    <div class="qsx-cr-l">TIN No / CST</div>
+                                                                                    <div class="qsx-cr-c qsx-cr-span3 qsx-cr-pair">
+                                                                                        <asp:TextBox ID="txtTinNO" runat="server" MaxLength="50" CssClass="txtbox_no" Width="155"
+                                                                                            TabIndex="35"></asp:TextBox><span>/</span><asp:TextBox ID="txtCST" runat="server"
+                                                                                                MaxLength="50" CssClass="txtbox_no" Width="156" TabIndex="36"></asp:TextBox>
+                                                                                    </div>
 
-                                                                                            <td colspan="2">
-                                                                                                <table border="0" cellpadding="0" cellspacing="0" width="200">
-                                                                                                    <tr>
-                                                                                                        <td>
-                                                                                                            <asp:TextBox ID="txt_GSTNo" TabIndex="47" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
-                                                                                                                runat="server" MaxLength="15" CssClass="txtbox " Width="159" onkeyup="GSTNoOnchange();"></asp:TextBox>
-                                                                                                        </td>
+                                                                                    <div class="qsx-cr-l">Branch</div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:DropDownList ID="comboBranch" runat="server" CssClass="txtbox" Width="138" TabIndex="39">
+                                                                                        </asp:DropDownList>
+                                                                                    </div>
+                                                                                    <div class="qsx-cr-l">Discount</div>
+                                                                                    <div class="qsx-cr-c qsx-cr-unit">
+                                                                                        <asp:TextBox ID="txtDiscount" onkeypress="return PrecessKeyDecimal(this,event)" runat="server"
+                                                                                            MaxLength="5" CssClass="txtbox_no" Width="97" TabIndex="40"></asp:TextBox><span>%</span>
+                                                                                    </div>
 
-                                                                                                        <td>
-                                                                                                            <asp:Button ID="btnGSTValid" runat="server" Text="Validate" CssClass="btn" TabIndex="48" OnClientClick="fnGSTPopUp();" />
-                                                                                                        </td>
-                                                                                                        <td align="center">
-                                                                                                            <div id="divProgress" style="position: absolute" runat="server">
-                                                                                                                <asp:UpdatePanel ID="pnlProgressImage" runat="server" UpdateMode="Conditional">
-                                                                                                                    <ContentTemplate>
-                                                                                                                        <asp:UpdateProgress ID="UpdateProgress1" runat="server">
-                                                                                                                            <ProgressTemplate>
-                                                                                                                                <div id="processMessage">
-                                                                                                                                    Validating…<br />
-                                                                                                                                    <br />
-                                                                                                                                    <img src="../images/Progress.gif" alt="" />
-                                                                                                                                &nbsp;
-                                                                                                                            </ProgressTemplate>
-                                                                                                                        </asp:UpdateProgress>
-                                                                                                                    </ContentTemplate>
+                                                                                    <div id="divForm17" runat="server" class="qsx-cr-row">
+                                                                                        <div class="qsx-cr-l"></div>
+                                                                                        <div class="qsx-cr-c">
+                                                                                            <asp:CheckBox ID="chkForm17" Text="Form17" onclick="fnform17Applied();" runat="server"
+                                                                                                CssClass="lbl_chk" TabIndex="42"></asp:CheckBox>
+                                                                                        </div>
+                                                                                        <div class="qsx-cr-l">App From</div>
+                                                                                        <div class="qsx-cr-c qsx-cr-unit">
+                                                                                            <asp:TextBox ID="txtAppliedFromDate" TabIndex="43" runat="server" CssClass="txtbox_disable"
+                                                                                                Enabled="false" MaxLength="50" BorderWidth="1px" Width="95"></asp:TextBox>
+                                                                                            <div id="divdt" runat="server">
+                                                                                                <button id="btnreqdt" class="btn" type="button" tabindex="44" causesvalidation="false">
+                                                                                                    ...</button>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
 
-                                                                                                                    <Triggers>
-                                                                                                                        <asp:AsyncPostBackTrigger ControlID="btnGSTValid" EventName="Click"></asp:AsyncPostBackTrigger>
-                                                                                                                    </Triggers>
-                                                                                                                </asp:UpdatePanel>
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lblCountry" runat="server" Text="Country"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:DropDownList ID="ddl_Country" runat="server" CssClass="txtbox" onchange="CountryChanged()" Width="150" TabIndex="42">
+                                                                                            <asp:ListItem Text="India" Value="1"></asp:ListItem>
+                                                                                            <asp:ListItem Text="Overseas" Value="2"></asp:ListItem>
+                                                                                        </asp:DropDownList>
+                                                                                    </div>
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lbl_states" runat="server" Text="State"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:DropDownList ID="cboStates" runat="server" CssClass="txtbox" Width="161" TabIndex="43" onchange="fnStateChange();">
+                                                                                        </asp:DropDownList>
+                                                                                    </div>
+
+                                                                                    <div class="qsx-cr-l"></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:CheckBox ID="chkGST" runat="server" CssClass="lblchkbox" Text="GST Exempted"
+                                                                                            TabIndex="44" onclick="FnChkGSTChanged();"></asp:CheckBox>
+                                                                                    </div>
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lbl_PanNo" runat="server" Text="PAN No"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:TextBox ID="txtPanNo" runat="server" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
+                                                                                            MaxLength="10" CssClass="txtbox_no" Width="159" TabIndex="45"></asp:TextBox>
+                                                                                    </div>
+
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lblARN" runat="server" Text="ARN No"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:TextBox ID="txt_ARNNo" TabIndex="46" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
+                                                                                            runat="server" MaxLength="15" CssClass="txtbox " Width="159"></asp:TextBox>
+                                                                                    </div>
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lbl_GST" runat="server" Text="GST No"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c qsx-cr-unit">
+                                                                                        <asp:TextBox ID="txt_GSTNo" TabIndex="47" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
+                                                                                            runat="server" MaxLength="15" CssClass="txtbox " Width="159" onkeyup="GSTNoOnchange();"></asp:TextBox>
+                                                                                        <asp:Button ID="btnGSTValid" runat="server" Text="Validate" CssClass="btn" TabIndex="48" OnClientClick="fnGSTPopUp();" />
+                                                                                        <div id="divProgress" style="position: absolute" runat="server">
+                                                                                            <asp:UpdatePanel ID="pnlProgressImage" runat="server" UpdateMode="Conditional">
+                                                                                                <ContentTemplate>
+                                                                                                    <asp:UpdateProgress ID="UpdateProgress1" runat="server">
+                                                                                                        <ProgressTemplate>
+                                                                                                            <div id="processMessage">
+                                                                                                                Validating...<br />
+                                                                                                                <br />
+                                                                                                                <img src="../images/Progress.gif" alt="" />
+                                                                                                                &nbsp;
                                                                                                             </div>
-                                                                                                        </td>
+                                                                                                        </ProgressTemplate>
+                                                                                                    </asp:UpdateProgress>
+                                                                                                </ContentTemplate>
+                                                                                                <Triggers>
+                                                                                                    <asp:AsyncPostBackTrigger ControlID="btnGSTValid" EventName="Click"></asp:AsyncPostBackTrigger>
+                                                                                                </Triggers>
+                                                                                            </asp:UpdatePanel>
+                                                                                        </div>
+                                                                                    </div>
 
-                                                                                                    </tr>
-                                                                                        </tr>
-                                                                                    </table>
-                                                                                </td>
-
-                                                                                <%-- </tr>
-                                                                        </table>
-                                                                    </td>--%>
-                                                                            </tr>
-
-
-                                                                            <tr>
-                                                                                <td height="5" colspan="4"></td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td align="right">
-                                                                                    <asp:Label ID="lbl_ProvisionalID" runat="server" Text="GST Provisional ID" CssClass="lbl"></asp:Label>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <asp:TextBox ID="txt_ProvisionalID" TabIndex="49" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
-                                                                                        runat="server" MaxLength="15" CssClass="txtbox" Width="159"></asp:TextBox>
-                                                                                </td>
-                                                                                <td width="50"></td>
-                                                                                <td width="50">
-                                                                                    <div id="div2">
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lbl_ProvisionalID" runat="server" Text="GST Provisional ID"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:TextBox ID="txt_ProvisionalID" TabIndex="49" onkeypress="return ProcessKeyAlfaNumericNew(this,event)"
+                                                                                            runat="server" MaxLength="15" CssClass="txtbox" Width="159"></asp:TextBox>
+                                                                                    </div>
+                                                                                    <div class="qsx-cr-l"></div>
+                                                                                    <div class="qsx-cr-c qsx-cr-checks" id="div2">
                                                                                         <asp:CheckBox ID="ChkProspect" TabIndex="50" runat="server" CssClass="lblchkbox"
-                                                                                            Enabled="True" Checked="true" Text="IsProspect?" Visible="true"></asp:CheckBox>&nbsp;&nbsp;&nbsp;&nbsp;
-                                                                                                <%--</div>
-                                                                                                 <div id="divDeem">--%>
+                                                                                            Enabled="True" Checked="true" Text="IsProspect?" Visible="true"></asp:CheckBox>
                                                                                         <asp:CheckBox ID="chkDeemedExp" TabIndex="51" runat="server" CssClass="lblchkbox"
                                                                                             Enabled="True" Text="Deemed Export" Visible="true"></asp:CheckBox>
                                                                                     </div>
-                                                                                </td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td height="5" colspan="4"></td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td align="right">
-                                                                                    <asp:Label ID="lblSchme" runat="server" Text="GST Bill Type" CssClass="lbl"></asp:Label>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <asp:UpdatePanel ID="UpGstBill" runat="server" UpdateMode="Conditional">
-                                                                                        <ContentTemplate>
-                                                                                            <asp:DropDownList ID="DDLGSTBillType" runat="server" CssClass="txtbox" Width="250" onchange="GSTBillTypeChanged()"
-                                                                                                Height="20" TabIndex="52">
-                                                                                                <asp:ListItem Text="Select" Value="-1" Selected="True"></asp:ListItem>
-                                                                                                <asp:ListItem Text="Regular" Value="1"></asp:ListItem>
-                                                                                                <asp:ListItem Text="SEZ WO Payment" Value="2"></asp:ListItem>
-                                                                                                <asp:ListItem Text="SEZ With Payment" Value="3"></asp:ListItem>
-                                                                                                <asp:ListItem Text="WO Tax" Value="4"></asp:ListItem>
-                                                                                                <asp:ListItem Text="With Tax" Value="5"></asp:ListItem>
-                                                                                            </asp:DropDownList>
-                                                                                        </ContentTemplate>
-                                                                                    </asp:UpdatePanel>
-                                                                                </td>
-                                                                                <td align="right">
-                                                                                    <asp:Label ID="lblledgergroup" runat="server" Text="Ledger Group" CssClass="lbl"></asp:Label>
-                                                                                </td>
-                                                                                <td>
-                                                                                    <asp:UpdatePanel ID="upLedgerGroup" runat="server" UpdateMode="Conditional">
-                                                                                        <ContentTemplate>
-                                                                                            <asp:DropDownList ID="DDLLedgerGroup" runat="server" CssClass="txtbox" Width="250"
-                                                                                                Height="20" TabIndex="53">
-                                                                                            </asp:DropDownList>
-                                                                                        </ContentTemplate>
-                                                                                    </asp:UpdatePanel>
-                                                                                </td>
-                                                                                <td colspan="2"></td>
-                                                                            </tr>
-                                                                            <%--  <tr>
-                                                                                            <td colspan="4">
-                                                                                                <div id="div2" runat="server">
-                                                                                                    <table border="0" cellpadding="0" cellspacing="0" width="500">
-                                                                                                        <tr>
-                                                                                                            <td class="lbl" width="119">
-                                                                                                                Ledger Group</td>
-                                                                                                            <td width="381">
-                                                                                                                <asp:DropDownList ID="DDLLedgerGroup" runat="server" CssClass="txtbox" Width="335"
-                                                                                                                    Height="20">
-                                                                                                                </asp:DropDownList></td>
-                                                                                                        </tr>
-                                                                                                    </table>
-                                                                                                </div>
-                                                                                            </td>
-                                                                                        </tr>--%>
-                                                                            <tr>
-                                                                                <td colspan="4">
-                                                                                    <div class="hiddencol">
-                                                                                        <table border="0" cellpadding="0" cellspacing="0" width="500">
-                                                                                            <tr>
-                                                                                                <td class="lbl">Category
-                                                                                                </td>
-                                                                                                <td>
-                                                                                                    <asp:DropDownList ID="comboCategory" runat="server" CssClass="txtbox" Width="161"
-                                                                                                        TabIndex="32">
-                                                                                                    </asp:DropDownList>
-                                                                                                </td>
-                                                                                                <td class="lbl">Code
-                                                                                                </td>
-                                                                                                <td>
-                                                                                                    <asp:TextBox ID="txtCode" runat="server" CssClass="txtbox_no" Enabled="False" Width="78"
-                                                                                                        TabIndex="33"></asp:TextBox>
-                                                                                                </td>
-                                                                                            </tr>
-                                                                                            <tr>
-                                                                                                <td height="5" colspan="4"></td>
-                                                                                            </tr>
-                                                                                        </table>
+
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lblSchme" runat="server" Text="GST Bill Type"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:UpdatePanel ID="UpGstBill" runat="server" UpdateMode="Conditional">
+                                                                                            <ContentTemplate>
+                                                                                                <asp:DropDownList ID="DDLGSTBillType" runat="server" CssClass="txtbox" Width="250" onchange="GSTBillTypeChanged()"
+                                                                                                    Height="20" TabIndex="52">
+                                                                                                    <asp:ListItem Text="Select" Value="-1" Selected="True"></asp:ListItem>
+                                                                                                    <asp:ListItem Text="Regular" Value="1"></asp:ListItem>
+                                                                                                    <asp:ListItem Text="SEZ WO Payment" Value="2"></asp:ListItem>
+                                                                                                    <asp:ListItem Text="SEZ With Payment" Value="3"></asp:ListItem>
+                                                                                                    <asp:ListItem Text="WO Tax" Value="4"></asp:ListItem>
+                                                                                                    <asp:ListItem Text="With Tax" Value="5"></asp:ListItem>
+                                                                                                </asp:DropDownList>
+                                                                                            </ContentTemplate>
+                                                                                        </asp:UpdatePanel>
                                                                                     </div>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </table>
-                                                                    </td>
-                                                                    <td width="400" valign="top">
-                                                                        <table>
-                                                                            <tr>
-                                                                                <td>
-                                                                                    <asp:Panel ID="PanelApproval" runat="server">
-                                                                                        <table cellspacing="0" cellpadding="0" width="400" align="center" border="0">
-                                                                                            <tbody>
-                                                                                                <tr>
-                                                                                                    <td style="height: 20px" class="subhead_communication">Approval Details
-                                                                                                    </td>
-                                                                                                </tr>
-                                                                                                <tr>
-                                                                                                    <td height="10"></td>
-                                                                                                </tr>
-                                                                                                <tr>
-                                                                                                    <td colspan="2">
-                                                                                                        <table id="TABLE2" cellspacing="0" cellpadding="0" width="400" align="center" border="0">
-                                                                                                            <tbody>
-                                                                                                                <tr>
-                                                                                                                    <td>
-                                                                                                                        <asp:Panel ID="Panel3" runat="server">
-                                                                                                                            <table border="0" cellpadding="0" cellspacing="0" width="400">
-                                                                                                                                <tr>
-                                                                                                                                    <td width="80"></td>
-                                                                                                                                    <td width="100">
-                                                                                                                                        <div id="div1">
-                                                                                                                                            <asp:CheckBox ID="chkApproval" TabIndex="37" runat="server" CssClass="lblchkbox"
-                                                                                                                                                OnClick="fnchkApprovalChanged();" Enabled="false" Text="Is Approved?" Visible="true"></asp:CheckBox>
-                                                                                                                                        </div>
-                                                                                                                                    </td>
-                                                                                                                                    <td class="lbl" width="50">Date
-                                                                                                                                    </td>
-                                                                                                                                    <td width="170">
-                                                                                                                                        <asp:TextBox ID="txtApprovedDate" runat="server" MaxLength="12" CssClass="txtbox_date"
-                                                                                                                                            Enabled="false" BorderWidth="1px" TabIndex="38"></asp:TextBox>
-                                                                                                                                    </td>
-                                                                                                                                </tr>
-                                                                                                                                <tr>
-                                                                                                                                    <td colspan="4" height="5"></td>
-                                                                                                                                </tr>
-                                                                                                                                <tr>
-                                                                                                                                    <td class="lbl" width="80">Approved By
-                                                                                                                                    </td>
-                                                                                                                                    <td colspan="3" width="320">
-                                                                                                                                        <asp:TextBox ID="txtApprovedExe" runat="server" MaxLength="50" CssClass="txtbox"
-                                                                                                                                            Enabled="false" BorderWidth="1px" TabIndex="40" Width="252"></asp:TextBox>
-                                                                                                                                    </td>
-                                                                                                                                </tr>
-                                                                                                                                <tr>
-                                                                                                                                    <td colspan="4" height="5"></td>
-                                                                                                                                </tr>
+                                                                                    <div class="qsx-cr-l"><asp:Label ID="lblledgergroup" runat="server" Text="Ledger Group"></asp:Label></div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <asp:UpdatePanel ID="upLedgerGroup" runat="server" UpdateMode="Conditional">
+                                                                                            <ContentTemplate>
+                                                                                                <asp:DropDownList ID="DDLLedgerGroup" runat="server" CssClass="txtbox" Width="250"
+                                                                                                    Height="20" TabIndex="53">
+                                                                                                </asp:DropDownList>
+                                                                                            </ContentTemplate>
+                                                                                        </asp:UpdatePanel>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="hiddencol">
+                                                                                    <asp:DropDownList ID="comboCategory" runat="server" CssClass="txtbox" Width="161"
+                                                                                        TabIndex="32">
+                                                                                    </asp:DropDownList>
+                                                                                    <asp:TextBox ID="txtCode" runat="server" CssClass="txtbox_no" Enabled="False" Width="78"
+                                                                                        TabIndex="33"></asp:TextBox>
+                                                                                </div>
+                                                                            </div>
 
-                                                                                                                            </table>
-                                                                                                                        </asp:Panel>
-                                                                                                                    </td>
-                                                                                                                </tr>
-
-                                                                                                            </tbody>
-                                                                                                        </table>
-                                                                                                    </td>
-                                                                                                </tr>
-                                                                                            </tbody>
-                                                                                        </table>
+                                                                            <div class="qsx-cust-regcol qsx-cust-apcol">
+                                                                                <asp:Panel ID="PanelApproval" runat="server">
+                                                                                    <div class="qsx-cust-sub">Approval Details</div>
+                                                                                    <asp:Panel ID="Panel3" runat="server">
+                                                                                        <div class="qsx-cr-grid qsx-cr-grid2">
+                                                                                            <div class="qsx-cr-l qsx-cr-chkl" id="div1">
+                                                                                                <asp:CheckBox ID="chkApproval" TabIndex="37" runat="server" CssClass="lblchkbox"
+                                                                                                    OnClick="fnchkApprovalChanged();" Enabled="false" Text="Is Approved?" Visible="true"></asp:CheckBox>
+                                                                                            </div>
+                                                                                            <div class="qsx-cr-c qsx-cr-unit">
+                                                                                                <span class="qsx-cr-inl">Date</span>
+                                                                                                <asp:TextBox ID="txtApprovedDate" runat="server" MaxLength="12" CssClass="txtbox_date"
+                                                                                                    Enabled="false" BorderWidth="1px" TabIndex="38"></asp:TextBox>
+                                                                                            </div>
+                                                                                            <div class="qsx-cr-l">Approved By</div>
+                                                                                            <div class="qsx-cr-c">
+                                                                                                <asp:TextBox ID="txtApprovedExe" runat="server" MaxLength="50" CssClass="txtbox"
+                                                                                                    Enabled="false" BorderWidth="1px" TabIndex="40" Width="252"></asp:TextBox>
+                                                                                            </div>
+                                                                                        </div>
                                                                                     </asp:Panel>
-                                                                                </td>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <tr>
-                                                                                    <td height="5" colspan="4"></td>
-                                                                                </tr>
-                                                                            </tr>
-                                                                            <tr>
-                                                                                <td>
-                                                                                    <table>
-                                                                                        <tr>
-                                                                                            <td class="lbl" width="80">Ideatec Incharge
-
-                                                                                            </td>
-                                                                                            <td colspan="4" width="400" class="lbl_rht">
-                                                                                                <usrctrl:SearchList ID="usrctrlIdeatecIncharge" TabIndex="54" runat="server" DelayTime="250" ListHeight="200" UsrCtrlWidth="253" UsrCtrlMaxLength="50" WebFunctionName="GetExeData"
-                                                                                                    WebServiceName="CustomerService"></usrctrl:SearchList>
-
-                                                                                            </td>
-                                                                                        </tr>
-                                                                                    </table>
-                                                                                </td>
-
-
-                                                                            </tr>
-                                                                        </table>
-
-
-                                                                        <asp:Panel ID="Panel5" runat="server">
-                                                                            <table cellspacing="0" cellpadding="0" width="400" align="center" border="0">
-                                                                                <tbody>
-                                                                                    <%--<tr>
-                                 <td width="100">
-                                     <div id="div2">
-                                         <asp:CheckBox ID="ChkProspect" TabIndex="2" runat="server" CssClass="lblchkbox" Enabled="True"
-                                             Checked="true" Text="IsProspect" Visible="true"></asp:CheckBox>
-                                     </div>
-                                 </td>
-                             </tr>--%>
-                                                                                    <tr>
-                                                                                        <td colspan="4" height="5"></td>
-                                                                                    </tr>
-                                                                                    <tr>
-                                                                                        <td width="400" valign="top">
-                                                                                            <table cellspacing="0" cellpadding="0" width="400" align="center" border="0">
-                                                                                                <tbody>
-                                                                                                    <tr>
-                                                                                                        <td class="lbl_chk">GST No Match
-                                                                                                        </td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td height="2"></td>
-                                                                                                    </tr>
-                                                                                                    <tr>
-                                                                                                        <td>
-                                                                                                            <asp:Panel ID="pnlGSTNo" runat="server" Height="215" Width="400" ScrollBars="Auto">
-                                                                                                                <asp:ListBox ID="GSTINListBox" runat="server" Width="420" Height="215"></asp:ListBox>
-                                                                                                            </asp:Panel>
-                                                                                                        </td>
-                                                                                                    </tr>
-                                                                                                </tbody>
-                                                                                            </table>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                </tbody>
-                                                                            </table>
-                                                                        </asp:Panel>
-                                                                    </td>
-                                                                </tr>
-                                                            </table>
+                                                                                </asp:Panel>
+                                                                                <div class="qsx-cr-grid qsx-cr-grid2">
+                                                                                    <div class="qsx-cr-l">Ideatec Incharge</div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <usrctrl:SearchList ID="usrctrlIdeatecIncharge" TabIndex="54" runat="server" DelayTime="250" ListHeight="200" UsrCtrlWidth="253" UsrCtrlMaxLength="50" WebFunctionName="GetExeData"
+                                                                                            WebServiceName="CustomerService"></usrctrl:SearchList>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <asp:Panel ID="Panel5" runat="server">
+                                                                                    <div class="qsx-cr-grid qsx-cr-grid2">
+                                                                                        <div class="qsx-cr-l qsx-cr-ltop">GST No Match</div>
+                                                                                        <div class="qsx-cr-c">
+                                                                                            <asp:Panel ID="pnlGSTNo" runat="server" Height="215" Width="400" ScrollBars="Auto">
+                                                                                                <asp:ListBox ID="GSTINListBox" runat="server" Width="420" Height="215"></asp:ListBox>
+                                                                                            </asp:Panel>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </asp:Panel>
+                                                                            </div>
+                                                                        </div>
                                                             </td>
                                                             </tr>
                                                             </table>                                                       
@@ -1297,43 +1250,20 @@
 
                     <!--End PopUp--->
 
-                    <table align="center">
-                        <tr>
-                            <td>
-                                <tr>
-                                    <td align="center">
-                                        <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
-                                            <ContentTemplate>
-                                                <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
-                                    </td>
-                                </tr>
-                            </td>
-                        </tr>
-                    </table>
                     <tr>
                         <td align="center">
                             <asp:Button ID="BtnSaveCredit" runat="server" Text="Save & Credit Approval" CssClass="hiddencol"
                                 Width="160" OnClientClick="fnSave_CreditApproval()" ondblclick="fndblsave();" />
                         </td>
                     </tr>
-                    <table align="center">
-                        <tr>
-                            <td>
-                                <tr>
-                                    <td align="center">
-                                        <asp:Button ID="BtnManageimg" class="btn" runat="server" Text="Manage Image" OnClientClick="return fnManageImage();"></asp:Button>
-                                    </td>
-                                </tr>
-                            </td>
-                        </tr>
-                    </table>
                     <tr>
                         <td height="20"></td>
                     </tr>
                 </tbody>
             </table>
+                    </div>
+                </div>
+            </div></div><%-- /qsx-page /qsxFitRoot --%>
         </ContentTemplate>
     </asp:UpdatePanel>
     <usrctrl:Color ID="GridColor" runat="server"></usrctrl:Color>
