@@ -120,8 +120,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>0</FooterRequired>
-      <SessionDtName>Sesscustomer_364a5cf8-9597-4b02-b97d-dbe64db4d8ae</SessionDtName>
-      <SessionDelIdName>Sesscustid_364a5cf8-9597-4b02-b97d-dbe64db4d8ae</SessionDelIdName>
+      <SessionDtName>Sesscustomer</SessionDtName>
+      <SessionDelIdName>Sesscustid</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>CustomerContactID</KeyColumn>
       <DisHead>0_Name,1_Phone,2_EMail,3_Designation,4_CustomerContactID,5_CustomerID</DisHead>
@@ -2634,8 +2634,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>0</FooterRequired>
-      <SessionDtName>SessMulItem</SessionDtName>
-      <SessionDelIdName>SessMulItemDel</SessionDelIdName>
+      <SessionDtName>SessMulItem_2b12c290-4117-4f0e-8dd6-07ca79079977</SessionDtName>
+      <SessionDelIdName>SessMulItemDel_2b12c290-4117-4f0e-8dd6-07ca79079977</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>Id</KeyColumn>
       <DisHead>0_Code,1_Display Name</DisHead>

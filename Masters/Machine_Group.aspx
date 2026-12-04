@@ -5,6 +5,53 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 <script language='JavaScript' src='../js/MachineGroup.js?ver=1' type='text/javascript'></script>
 <script language='javascript' src="../js/UsrCtrl.js"></script>
+
+    <!-- Redesign: same look as Masters/Tax.aspx (qsx header + card).
+         Original markup: Machine_Group.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-dept-card { max-width: 720px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-dept-card .qs-card__body { --qs-col-label: 130px; padding: 14px 22px 18px; }
+        .qtn-app .qsx-dept-card .qs-form-row { min-height: 42px; align-items: center; }
+        .qtn-app .qsx-dept-card .qs-form-row__label { justify-content: flex-end; text-align: right; }
+        .qtn-app .qsx-dept-card .qsx-dept-namerow { display: flex; align-items: center; gap: 10px; }
+        .qtn-app .qsx-dept-card .lblchkbox { white-space: nowrap; }
+        .qtn-app .qsx-dept-card .lblchkbox label {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
+        }
+        .qtn-app .qsx-dept-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+
+        /* txtbox_name is not in the theme's input list; style it the same */
+        .qtn-app input.txtbox_name {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
+            background: var(--qs-surface-raised); border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm);
+            box-shadow: var(--qs-shadow-inset); outline: none; padding: 0 8px; height: 26px; box-sizing: border-box;
+            width: 100% !important; max-width: 420px; transition: var(--qs-transition);
+        }
+        .qtn-app input.txtbox_name:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
+        .qtn-app input.txtbox_name[disabled] { background: #f1f5f9; font-weight: 700; }
+
+        /* Description box: same look, same width as Name */
+        .qtn-app .qsx-dept-card textarea[id$="txtDesc"] {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
+            background: var(--qs-surface-raised); border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm);
+            box-shadow: var(--qs-shadow-inset); outline: none; padding: 5px 8px; box-sizing: border-box;
+            min-height: 56px; resize: both; transition: border-color .15s, box-shadow .15s;
+        }
+        .qtn-app .qsx-dept-card textarea[id$="txtDesc"]:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
+        .qtn-app .qsx-dept-card .qsx-dept-namerow input.txtbox_name { flex: 0 0 auto; width: 330px !important; max-width: 330px; }
+        /* Starts at Name's width; the corner grip can drag it wider (to the row's edge) and taller */
+        .qtn-app .qsx-dept-card textarea[id$="txtDesc"] { min-width: 330px; max-width: 430px; }
+        .qtn-app .qsx-dept-card .qs-form-row--top .qs-form-row__label { padding-top: 6px; }
+
+        /* Tighter label gap; rows share one width and sit centred in the card */
+        .qtn-app .qsx-dept-card .qs-card__body .qs-form-row {
+            grid-template-columns: 100px 430px; column-gap: 14px;
+            width: max-content; max-width: 100%; margin-left: auto; margin-right: auto;
+        }
+        .qtn-app .qsx-dept-card .qs-card__body .qs-form-row__label { padding-right: 0; }
+    </style>
+
 <br />
 <asp:ScriptManager id="ScriptManager1" runat="server">
 <Services>
@@ -13,44 +60,47 @@
 </asp:ScriptManager>
 <asp:UpdatePanel id="UpdatePanel1" runat="server">
 <ContentTemplate>
-<table border="0" cellpadding="0" cellspacing="0" width="500" align="center" class="bor_table">
-<tr>
-<td class="head">Machine Group</td>
-</tr>
-<tr>
-<td height="20"><INPUT id="hidid" type=hidden runat="server" /> </td>
-</tr>
-<tr>
-<td>
-<table border="0" cellspacing="0" cellpadding="0" width="500">
-<tr>
-<td class="lbl" width="100">Name</td>
-<td width="300"><asp:TextBox id="txtName" tabIndex=1 runat="server" CssClass="txtbox_name" MaxLength="50" Width="300"></asp:TextBox></td>
-<td width="100"><DIV id="divActive"><asp:CheckBox id="chkActive" tabIndex=3 runat="server" CssClass="lblchkbox" Text="Active?" visible="false"></asp:CheckBox></DIV></td>
-</tr>
-<tr>
-<td height="5" colspan="3"></td>
-</tr>
-<tr>
-<td class="lbl">Description</td>
-<td colspan="2"><asp:TextBox id="txtDesc" runat="server" CssClass="txtbox" Textmode="multiline" Tabindex="4" Height="40" width="300"></asp:TextBox></td>
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td height="15"></td>
-</tr>
-<tr>
-<td align="center"><usrctrl:AMDVC id="AMDVC" runat="server"></usrctrl:AMDVC></td>
-</tr>
-<tr>
-<td height="5"></td>
-</tr>
-</table>
+            <INPUT id="hidid" type=hidden runat="server" />
+            <div id="qsxFitRoot">
+            <div class="qsx-page qtn-app">
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#9881;</div>
+                        <div>
+                            <div class="qs-title">Machine Group</div>
+                            <div class="qs-subtitle">Masters</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <div class="qsx-header__actions">
+                            <usrctrl:AMDVC id="AMDVC" runat="server"></usrctrl:AMDVC>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qs-card qs-gap qsx-headcard qsx-dept-card">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Machine Group Details</div>
+                    <div class="qs-card__body">
+                        <div class="qs-form-row">
+                            <div class="qs-form-row__label"><span class="qs-label">Name</span></div>
+                            <div class="qs-form-row__ctrl">
+                                <div class="qsx-dept-namerow">
+                                    <asp:TextBox id="txtName" tabIndex=1 runat="server" CssClass="txtbox_name" MaxLength="50" Width="300"></asp:TextBox>
+                                    <DIV id="divActive"><asp:CheckBox id="chkActive" tabIndex=3 runat="server" CssClass="lblchkbox" Text="Active?" visible="false"></asp:CheckBox></DIV>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="qs-form-row qs-form-row--top">
+                            <div class="qs-form-row__label"><span class="qs-label">Description</span></div>
+                            <div class="qs-form-row__ctrl">
+                                <div class="qsx-desc-wrap"><asp:TextBox id="txtDesc" runat="server" CssClass="txtbox" Textmode="multiline" Tabindex="4" Height="40" width="300"></asp:TextBox></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div></div><%-- /qsx-page /qsxFitRoot --%>
 </ContentTemplate>
 </asp:UpdatePanel>
 <br />
 <usrctrl:Color id="GridColor" runat="server"></usrctrl:Color>
 </asp:Content>
-
