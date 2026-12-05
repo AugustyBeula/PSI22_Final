@@ -13,7 +13,7 @@
 <%@ Register Assembly="System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Namespace="System.Web.UI" TagPrefix="cc1" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
 
-    <script language='JavaScript' src="../js/Customer.js?v=6.9" type='text/javascript'></script>
+    <script language='JavaScript' src="../js/Customer.js?v=6.9.1" type='text/javascript'></script>
 
     <script language='JavaScript' src="../js/ideavalidation.js" type='text/javascript'></script>
 
@@ -182,6 +182,7 @@
         .qtn-app .qsx-cr-c div[id$="UpGstBill"], .qtn-app .qsx-cr-c div[id$="upLedgerGroup"] { width: 100%; }
         .qtn-app .qsx-cr-pair input[type="text"] { max-width: 220px; flex: 1 1 0; }
         .qtn-app .qsx-cr-pair > span, .qtn-app .qsx-cr-unit > span { color: #64748b; }
+        .qtn-app .qsx-cr-unit > span.qsx-cr-inl { color: var(--qs-text-label); }  /* "Date" is a label, not a unit mark */
         .qtn-app .qsx-cr-unit input[type="text"] { flex: 1 1 auto; max-width: 160px; }
         .qtn-app .qsx-cr-unit input[type="submit"], .qtn-app .qsx-cr-unit .btn { flex: 0 0 auto; }
         .qtn-app .qsx-cr-c div[id$="divdt"] { display: inline-flex; }
@@ -197,7 +198,12 @@
         .qtn-app .qsx-cr-c input[id$="txt_GSTNo"] { flex: 0 0 auto; width: 160px !important; }
         .qtn-app .qsx-cr-c input[id$="btnGSTValid"] { height: 26px !important; padding: 0 12px !important; line-height: 24px; box-sizing: border-box; flex: 0 0 auto; margin: 0 !important; }
         /* GST Bill Type / Ledger Group: inline Height="20" -> same height as Branch / Country */
-        .qtn-app .qsx-cr-c select[id$="DDLGSTBillType"], .qtn-app .qsx-cr-c select[id$="DDLLedgerGroup"] { height: 26px !important; }
+        .qtn-app .qsx-cr-c select[id$="DDLGSTBillType"], .qtn-app .qsx-cr-c select[id$="DDLLedgerGroup"], .qtn-app .qsx-cr-c select[id$="DDLKindAttention"] { height: 26px !important; }
+        .qtn-app .qsx-cr-c select[id$="DDLKindAttention"] { width: 140px !important; }
+        /* a little space between Kind Attention (last row) and the bottom of the form */
+        .qtn-app .qsx-cr-c:has(select[id$="DDLKindAttention"]),
+        .qtn-app .qsx-cr-c:has(select[id$="DDLKindAttention"]) ~ * { margin-bottom: 16px; }
+        .qtn-app .qsx-cr-l:has(+ .qsx-cr-c select[id$="DDLKindAttention"]) { margin-bottom: 16px; }
         .qtn-app .qsx-cr-checks { flex-wrap: nowrap !important; white-space: nowrap; }
         /* wider last column (State / PAN No / GST No / Ledger Group reach the marked line);
            Discount, App From and TIN / CST keep their own widths */
@@ -227,7 +233,47 @@
         .qtn-app .qsx-cust-comm tr:has(> td.lbl) { min-height: 26px; margin-bottom: 8px; }
         /* smaller GST No Match box */
         .qtn-app .qsx-cust-apcol div[id$="pnlGSTNo"] { width: 265px !important; max-width: 265px; height: 195px !important; }
-        .qtn-app .qsx-cust-apcol select[id$="GSTINListBox"] { width: 100% !important; height: 100% !important; }
+        /* like Customer Match: list 20px wider than its box, so the box shows its scroll bars */
+        .qtn-app .qsx-cust-apcol div[id$="pnlGSTNo"] { overflow: auto !important; }
+        .qtn-app .qsx-cust-apcol select[id$="GSTINListBox"] { width: 285px !important; max-width: none !important; height: 195px !important; }
+        /* -- Customer Property Details: Properties block like Item's Attributes block --
+           The script shows each row with display:table-cell; with no <br/> between them the rows
+           sat side by side. Force them to stack, one row per property. */
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"][style*="table-cell"],
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"][style*="block"] { display: block !important; width: 100% !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlspace"][style*="table-cell"],
+        .qtn-app .qsx-cust-card div[id*="_pnlspace"][style*="block"] { display: block !important; height: 6px; overflow: hidden; }
+        .qtn-app .qsx-cust-card div[id*="_pnlspace"] td { height: 6px !important; }
+
+        /* the box: 440px, centred, steel-blue title bar, rounded white panel */
+        .qtn-app .qsx-cust-card table:has(> tbody > tr > td.subhead_item) {
+            width: 516px !important; margin: 18px 0 0 15px !important; border-collapse: separate; border-spacing: 0;  /* left edge unchanged, right edge extended */
+        }
+        .qtn-app .qsx-cust-card td.subhead_item {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            font-family: var(--qs-font); font-size: 12px !important; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+            padding: 8px 14px !important; border: 0 !important; border-radius: 10px 10px 0 0; height: auto !important;
+        }
+        .qtn-app .qsx-cust-card table#TABLE1 {
+            width: 100% !important; border: 1px solid #d6e2ee !important; border-top: 0 !important; border-radius: 0 0 10px 10px;
+            background: #fff; min-height: 220px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+        }
+        .qtn-app .qsx-cust-card table#TABLE1 > tbody > tr > td { padding: 14px 10px !important; vertical-align: top; }
+
+        /* each row: indent | label (right) | field | [hint] */
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table { table-layout: fixed; width: 100% !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td { padding: 0 !important; vertical-align: middle; height: 34px; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(1) { width: 4px !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(2) {
+            width: 120px !important; text-align: right !important; padding-right: 16px !important; white-space: normal; line-height: 1.25;
+        }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(3) { width: 212px !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(4) { padding-left: 8px !important; font-size: 11px; line-height: 1.2; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] > table td:nth-child(n+5) { width: 0 !important; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] select.txtbox,
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] input.txtbox { width: 200px !important; max-width: 200px !important; height: 26px; box-sizing: border-box; margin: 0; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] .lbl_property { font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 700; color: var(--qs-text); text-transform: uppercase; }
+        .qtn-app .qsx-cust-card div[id*="_pnlProperty"] .lbl_property1 { font-family: var(--qs-font); color: var(--qs-text-label); }
     </style>
 
     <br />
@@ -559,6 +605,16 @@
                                                                                                 </asp:DropDownList>
                                                                                             </ContentTemplate>
                                                                                         </asp:UpdatePanel>
+                                                                                    </div>
+                                                                                    <div class="qsx-cr-l">Kind Attention</div>
+                                                                                    <div class="qsx-cr-c">
+                                                                                        <div id="div3" runat="server">
+                                                                                            <asp:DropDownList ID="DDLKindAttention" runat="server" CssClass="txtbox" Width="150"
+                                                                                                Height="20">
+                                                                                                <asp:ListItem Text="Name" Value="1" Selected="True"></asp:ListItem>
+                                                                                                <asp:ListItem Text="Designation" Value="2"></asp:ListItem>
+                                                                                            </asp:DropDownList>
+                                                                                        </div>
                                                                                     </div>
                                                                                 </div>
                                                                                 <div class="hiddencol">

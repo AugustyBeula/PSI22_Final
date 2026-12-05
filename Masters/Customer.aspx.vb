@@ -398,6 +398,9 @@ Partial Public Class Masters_Customer
                         If Not IsDBNull(ds.Tables("customers").Rows(0)("GSTBillType")) Then
                             DDLGSTBillType.SelectedValue = ds.Tables("customers").Rows(0)("GSTBillType")
                         End If
+                        If Not IsDBNull(ds.Tables("customers").Rows(0)("KindAttention")) Then
+                            DDLKindAttention.SelectedValue = ds.Tables("customers").Rows(0)("KindAttention")
+                        End If
 
                         If Not IsDBNull(ds.Tables("customers").Rows(0)("CountryID")) Then
                             ddl_Country.SelectedValue = ds.Tables("customers").Rows(0)("CountryID")

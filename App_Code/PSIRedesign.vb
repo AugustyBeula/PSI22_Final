@@ -82,6 +82,7 @@ Public NotInheritable Class PSIRedesign
         "~/Masters/Ledger_Property.aspx",
         "~/Masters/AgeingDefinition.aspx",
         "~/Masters/StockAgeingDefinition.aspx",
+        "~/Masters/ImageUploadManager.aspx",
         "~/Masters/Item_Attribute.aspx",
         "~/Masters/Item_Property.aspx",
         "~/Masters/Customer_Property.aspx",

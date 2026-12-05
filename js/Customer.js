@@ -95,7 +95,9 @@
    var hidIsValidGST;
    var chkDeemedExp;
    var txtIdeatechIn;
-   var txtIdeatechInID;
+var txtIdeatechInID;
+var DDLKindAttention;
+
 
     function fnFormatGrid()
     {
@@ -191,6 +193,7 @@
         txtIdeatechIn = document.getElementById(ctrlBaseCtrlTab1 + "usrctrlIdeatecIncharge_txtsearch");
         txtIdeatechInID = document.getElementById(ctrlBaseCtrlTab1 + "usrctrlIdeatecIncharge_id");
         hidSessionId = document.getElementById(ctrlBasestr + "hidGID");
+        DDLKindAttention = document.getElementById(ctrlBaseCtrlTab1 + "DDLKindAttention");
     }
     
 
@@ -781,9 +784,9 @@ function fnEnlargeSave() {
                 strparam += fnconcat("isValidGSTNo", OleDbTypeTinyInt, hidIsValidGST.value, 1);
                 strparam += fnconcat("Country", OleDbTypeTinyInt, ddl_Country.value, 1);
                 strparam += fnconcat("DeemedExp", OleDbTypeBoolean, chkDeemedExp.checked, 1);
-                strparam += fnconcat("IdeatecInchargeID", OleDbTypeTinyInt, txtIdeatechInID.value, 0);
+                strparam += fnconcat("IdeatecInchargeID", OleDbTypeTinyInt, txtIdeatechInID.value, 1);
                
-
+                strparam += fnconcat("KindAttention", OleDbTypeTinyInt, DDLKindAttention.value,0)
                 //--------------------------------------------------------------------------------------
                    strparam += "|"         
                    if(hidBtnEvtFlag.value =="" || hidBtnEvtFlag.value =="0"){
@@ -1045,7 +1048,7 @@ function fnEnlargeSave() {
             hid_propertyData =document.getElementById(ctrlBasestr+"hid_propertyData");
             hid_propertyData.value="";
             combo_Category.value="-1";
-            
+            DDLKindAttention.value="1"
             ddl_Country.selectedIndex = 0;
             ddl_Country.disabled = false;
             cboStates.selectedIndex=0;
