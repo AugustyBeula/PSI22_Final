@@ -191,165 +191,227 @@
 
     </style>
 
+    <!-- Redesign: qsx header + card in the current theme.
+         Original markup: CreateTemplate.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-dept-card { max-width: 720px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-dept-card .qs-card__body { --qs-col-label: 130px; padding: 14px 22px 18px; }
+        .qtn-app .qsx-dept-card .qs-form-row { min-height: 42px; align-items: center; }
+        .qtn-app .qsx-dept-card .qs-form-row__label { justify-content: flex-end; text-align: right; }
+        .qtn-app .qsx-dept-card .qs-label { white-space: nowrap; }
+        .qtn-app .qsx-dept-card .qs-card__body .qs-form-row {
+            grid-template-columns: 110px 440px; column-gap: 14px;
+            width: max-content; max-width: 100%; margin-left: auto; margin-right: auto;
+        }
+        .qtn-app .qsx-dept-card .qs-card__body .qs-form-row__label { padding-right: 0; }
+        .qtn-app .qsx-dept-card .qsx-inline { display: flex; align-items: center; gap: 10px; }
+        .qtn-app .qsx-dept-card .lblchkbox { white-space: nowrap; }
+        .qtn-app .qsx-dept-card .lblchkbox label {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
+        }
+        .qtn-app .qsx-dept-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; margin: 0; }
+
+        /* Fields: Voucher Type / Template Name / Credit / Debit all 300px */
+        .qtn-app .qsx-dept-card select[id$="cboVoucherType"],
+        .qtn-app .qsx-dept-card input[id$="txtName"] {
+            width: 300px !important; height: 28px !important; box-sizing: border-box; font-family: var(--qs-font); font-size: var(--qs-fs-sm);
+            border: 1.5px solid var(--qs-border) !important; border-radius: var(--qs-r-sm); background: #fff !important; padding: 0 8px;
+        }
+        .qtn-app .qsx-dept-card select[id$="cboVoucherType"]:focus,
+        .qtn-app .qsx-dept-card input[id$="txtName"]:focus { border-color: var(--qs-accent) !important; box-shadow: var(--qs-focus-ring); outline: none; }
+
+        /* Credit / Debit multiselect (bootstrap-multiselect) in the theme box */
+        .qtn-app .qsx-dept-card .btn-group { width: 300px; }
+        .qtn-app .qsx-dept-card .btn-group > button.multiselect {
+            width: 300px !important; height: 28px; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 10px !important; text-align: left !important; background: #fff !important; color: var(--qs-text) !important;
+            border: 1.5px solid var(--qs-border) !important; border-radius: var(--qs-r-sm) !important; box-shadow: none !important;
+            font-family: var(--qs-font) !important; font-size: var(--qs-fs-sm) !important;
+        }
+        .qtn-app .qsx-dept-card .btn-group > button.multiselect .multiselect-selected-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .qtn-app .qsx-dept-card .btn-group > button.multiselect .caret { border-top-color: #24598c; margin-left: 8px; }
+        .qtn-app .qsx-dept-card .btn-group.open > button.multiselect,
+        .qtn-app .qsx-dept-card .btn-group > button.multiselect:focus { border-color: var(--qs-accent) !important; box-shadow: var(--qs-focus-ring) !important; }
+        .qtn-app .qsx-dept-card .multiselect-container { min-width: 300px; border-radius: 8px; border-color: #d6e2ee; box-shadow: 0 6px 18px rgba(15, 23, 42, .12); }
+        .qtn-app .qsx-dept-card .multiselect-container > li > a { font-family: var(--qs-font); color: var(--qs-text); }
+        .qtn-app .qsx-dept-card .multiselect-container > li.active > a { background: #e8f1fb; color: #24598c; }
+        .qtn-app .qsx-dept-card .multiselect-container input[type="checkbox"] { accent-color: #24598c; }
+
+        /* Dropdown rows: checkbox | text, side by side (no overlap) */
+        .qtn-app .qsx-dept-card .multiselect-container { max-width: 460px; overflow-x: hidden; padding: 4px 0; }
+        .qtn-app .qsx-dept-card .multiselect-container > li > a { padding: 0 !important; }
+        .qtn-app .qsx-dept-card .multiselect-container > li > a > label {
+            display: flex !important; align-items: center; gap: 8px; margin: 0 !important; padding: 6px 14px !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 400; color: var(--qs-text);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+        }
+        .qtn-app .qsx-dept-card .multiselect-container > li > a > label > input[type="checkbox"] {
+            position: static !important; margin: 0 !important; flex: 0 0 auto; width: 14px; height: 14px;
+        }
+        .qtn-app .qsx-dept-card .multiselect-container > li > a:hover > label { background: #eef5fd; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-all > a > label {
+            font-weight: 700; color: #24598c; border-bottom: 1px solid #e3ebf3;
+        }
+
+        /* Search bar: icon | input | clear, one rounded box */
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter { padding: 8px 12px 6px; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter .input-group { display: flex !important; width: 100%; align-items: stretch; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter .input-group-addon {
+            display: flex; align-items: center; justify-content: center; width: 34px; padding: 0;
+            background: #f1f5f9; color: #24598c; border: 1.5px solid var(--qs-border); border-right: 0; border-radius: 6px 0 0 6px;
+        }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter input.multiselect-search {
+            flex: 1 1 auto; width: auto !important; height: 30px !important; padding: 0 8px;
+            border: 1.5px solid var(--qs-border) !important; border-radius: 0 !important; box-shadow: none !important;
+            font-family: var(--qs-font); font-size: 12px;
+        }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter .input-group-btn { display: flex; width: auto; }
+        .qtn-app .qsx-dept-card .multiselect-container > li.multiselect-filter button.multiselect-clear-filter {
+            display: flex; align-items: center; justify-content: center; width: 34px !important; height: 30px !important; padding: 0 !important;
+            background: #f1f5f9 !important; color: #24598c !important; border: 1.5px solid var(--qs-border) !important; border-left: 0 !important;
+            border-radius: 0 6px 6px 0 !important; box-shadow: none !important;
+        }
+
+        /* View Templates button: steel blue */
+        .qtn-app .qsx-dept-card input[id$="btnView"] {
+            width: auto !important; height: 28px; padding: 0 14px; border-radius: var(--qs-r-sm);
+            background: #24598c !important; color: #fff !important; border: 1px solid #1d4e7e !important;
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; cursor: pointer;
+        }
+        .qtn-app .qsx-dept-card input[id$="btnView"]:hover { background: #1d4e7e !important; }
+        .qtn-app .qsx-dept-card span[id$="lblerrmsg"]:empty { display: none; }
+        .qtn-app .qsx-dept-card span[id$="lblerrmsg"] { display: block; text-align: center; margin-top: 6px; font-family: var(--qs-font); font-weight: 600; }
+
+        /* Templates grid */
+        .qtn-app .qsx-dept-card .qsx-ct-grid { display: flex; justify-content: center; margin-top: 10px; }
+        .qtn-app .qsx-dept-card .grd_head, .qtn-app .qsx-dept-card .grd_head td, .qtn-app .qsx-dept-card .grd_head th {
+            background: #24598c !important; background-image: none !important; color: #fff !important; border-color: #3a6d9e !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 600;
+        }
+        .qtn-app .qsx-dept-card .grd_content > td { background: #fff; font-family: var(--qs-font); font-size: 12px; }
+        .qtn-app .qsx-dept-card .grd_altcolrs > td { background: #e8f1fb; font-family: var(--qs-font); font-size: 12px; }
+
+        /* Header buttons (Add / Update / List / Reset): override the inline legacy colours */
+        .qtn-app .qsx-header__actions .qsx-ct-btns { display: flex; align-items: center; gap: 8px; }
+        .qtn-app .qsx-header__actions .qsx-ct-btns input.btnAmdvc {
+            width: auto !important; min-width: 64px; height: 28px; padding: 0 14px; border-radius: var(--qs-r-sm);
+            font-family: var(--qs-font) !important; font-size: var(--qs-fs-sm) !important; font-weight: 600; cursor: pointer;
+            background: rgba(255,255,255,.15) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.35) !important;
+        }
+        .qtn-app .qsx-header__actions .qsx-ct-btns input.btnAmdvc:hover { background: rgba(255,255,255,.28) !important; border-color: rgba(255,255,255,.6) !important; }
+        .qtn-app .qsx-header__actions .qsx-ct-btns input[id$="btnAdd"],
+        .qtn-app .qsx-header__actions .qsx-ct-btns input[id$="btnupdate"] {
+            background: #16a34a !important; border-color: #15803d !important;
+        }
+        .qtn-app .qsx-header__actions .qsx-ct-btns input[id$="btnAdd"]:hover,
+        .qtn-app .qsx-header__actions .qsx-ct-btns input[id$="btnupdate"]:hover { background: #15803d !important; }
+    </style>
+
     <asp:UpdatePanel ID="UpdatePanel1" runat="server" ChildrenAsTriggers="false" UpdateMode="Conditional">
         <ContentTemplate>
-            <table border="0" cellpadding="0" cellspacing="0" width="500" align="center" class="bor_table">
-                <tr>
-                    <td class="head">Digital Bill Voucher Template</td>
-                </tr>
-                <tr>
-                    <td height="20">
-                        <input id="hidid" type="hidden" runat="server" />
-                        <asp:HiddenField ID="hidvoucher" runat="server" />
-                        <asp:HiddenField ID="hidCreaditchk" runat="server"></asp:HiddenField>
-                        <asp:HiddenField ID="hidledTypechk" runat="server"></asp:HiddenField>
-                        <asp:HiddenField ID="hidTemplateId" runat="server"></asp:HiddenField>
-                        <asp:HiddenField ID="HidRights" runat="server"></asp:HiddenField>
+            <input id="hidid" type="hidden" runat="server" />
+            <asp:HiddenField ID="hidvoucher" runat="server" />
+            <asp:HiddenField ID="hidCreaditchk" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="hidledTypechk" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="hidTemplateId" runat="server"></asp:HiddenField>
+            <asp:HiddenField ID="HidRights" runat="server"></asp:HiddenField>
+            <div id="qsxFitRoot">
+            <div class="qsx-page qtn-app">
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#129534;</div>
+                        <div>
+                            <div class="qs-title">Digital Bill Voucher Template</div>
+                            <div class="qs-subtitle">Admin</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <div class="qsx-header__actions">
+                            <div class="qsx-ct-btns">
+                                <asp:Button ID="btnAdd" Text="Add" CssClass = "btnAmdvc txtbox" Width="50" BorderColor="Black" ForeColor="White" BackColor="#3C7EAE" OnClientClick ="return fnValidate();" TabIndex="7" runat="server" />
+                                <asp:Button ID="btnupdate" Text="Update" CssClass = "btnAmdvc txtbox" Width="50" BorderColor="Black" ForeColor="White" BackColor="#3C7EAE"  Visible="false" OnClientClick ="return fnValidate();" TabIndex="8" runat="server" />
+                                <asp:Button ID="btnList" Text="List" CssClass = "btnAmdvc txtbox" Width="50" BorderColor="Black" ForeColor="White" BackColor="#3C7EAE"  runat="server" TabIndex="9" />
+                                <asp:Button ID="btnreset" Text="Reset" CssClass = "btnAmdvc txtbox" Width="50" BackColor="#3C7EAE"  runat="server" ForeColor="White" BorderColor="Black" TabIndex="10" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-
-
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="7">
-                        <table border="0" cellpadding="0" cellspacing="0" width="500">
-                            <tr>
-                                <td class="lbl">Voucher Type
-                                </td>
-                                <td width="300">
+                <div class="qs-card qs-gap qsx-headcard qsx-dept-card">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Template Details</div>
+                    <div class="qs-card__body">
+                        <div class="qs-form-row">
+                            <div class="qs-form-row__label"><span class="qs-label">Voucher Type</span></div>
+                            <div class="qs-form-row__ctrl">
+                                <div class="qsx-inline">
                                     <asp:DropDownList ID="cboVoucherType" TabIndex="1" runat="server" Width="261" onchange="return fnvoucher();" CssClass="txtbox">
                                     </asp:DropDownList>
-
-                                </td>
-                                <td>
                                     <div id="divActive">
                                         <asp:CheckBox ID="chkActive" runat="server" Text="Active?" CssClass="lblchkbox" TabIndex="2"></asp:CheckBox>
                                     </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td height="10"></td>
-                            </tr>
-                            <tr>
-
-                                <td class="lbl" width="100">Template Name</td>
-                                <td width="300">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="qs-form-row">
+                            <div class="qs-form-row__label"><span class="qs-label">Template Name</span></div>
+                            <div class="qs-form-row__ctrl">
+                                <div class="qsx-inline">
                                     <asp:TextBox ID="txtName" runat="server" MaxLength="50" CssClass="txtbox" BackColor="White" Width="300" TabIndex="3"></asp:TextBox>
-
-                                </td>
-                               
-                                <td width="100" style="padding-left:1px">
-
-                                    <%--  </td>
-                                <td style="padding-right:5px">--%>
                                     <asp:Button ID="btnView" runat="server" Text="View Templates" Width="100px" TabIndex="4" OnClientClick="openTemplateWindow();" CssClass="btnAmdvc" ForeColor="White" BorderColor="Black" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td height="5" colspan="3"></td>
-                            </tr>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="qs-form-row">
+                            <div class="qs-form-row__label"><span class="qs-label">Credit</span></div>
+                            <div class="qs-form-row__ctrl">
+                                <asp:ListBox ID="cbocredit" runat="server" CssClass="txtbox" SelectionMode="Multiple" Height="20px" Width="300" TabIndex="5" ClientIDMode="Static" />
+                            </div>
+                        </div>
+                        <div class="qs-form-row">
+                            <div class="qs-form-row__label"><span class="qs-label">Debit</span></div>
+                            <div class="qs-form-row__ctrl">
+                                <asp:ListBox ID="cboDebit" runat="server" CssClass="txtbox" SelectionMode="Multiple" Height="20px" Width="300" TabIndex="6" ClientIDMode="Static" />
+                            </div>
+                        </div>
 
-                            <tr>
-                                <td height="5" colspan="3"></td>
-                            </tr>
-                            <tr>
+                        <asp:Label ID="lblerrmsg" runat="server" CssClass="lbl" ForeColor="Red"></asp:Label>
 
-
-                                <td class="lbl" width="100">Credit
-                                </td>
-                                <td colspan="2">
-                                    <asp:ListBox ID="cbocredit" runat="server" CssClass="txtbox" SelectionMode="Multiple" Height="20px" Width="300" TabIndex="5" ClientIDMode="Static" />
-                                </td>
-                            </tr>
-                            <tr>
-                                <td height="5" colspan="4"></td>
-                            </tr>
-                            <tr>
-                                <td class="lbl">Debit</td>
-                                <td colspan="2">
-                                    <asp:ListBox ID="cboDebit" runat="server" CssClass="txtbox" SelectionMode="Multiple" Height="20px" Width="300" TabIndex="6" ClientIDMode="Static" />
-                            </tr>
-
-                            <tr>
-                                <td height="5" colspan="4" align="center">
-                                    <asp:Label ID="lblerrmsg" runat="server" CssClass="lbl" ForeColor="Red"></asp:Label>
-                                </td>
-                            </tr>
-                            <tr>
-
-                                <td colspan="3" style="padding-left: 100px">
-                                    <asp:Panel ID="pnltemplate" runat="server" Style="display: none" HorizontalAlign="left" CssClass="ScrollGrid_header">
-
-                                        <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                                            <tr>
-                                                <td align="left">
-
-                                                    <asp:GridView ID="gvwTemplates" runat="server" AutoGenerateColumns="False"
-                                                        ShowHeader="true" AllowSorting="True" ShowFooter="false" Width="300px">
-                                                        <RowStyle CssClass="grd_content"></RowStyle>
-                                                        <HeaderStyle CssClass="grd_head"></HeaderStyle>
-                                                        <AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
-                                                        <Columns>
-                                                            <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
-                                                                <ItemStyle CssClass="hiddencol" />
-                                                            </asp:BoundField>
-                                                         <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
-                                                                <ItemStyle CssClass="hiddencol" />
-                                                            </asp:BoundField>
-                                                         <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
-                                                                <ItemStyle CssClass="hiddencol" />
-                                                            </asp:BoundField>
-                                                         <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
-                                                                <ItemStyle CssClass="hiddencol" />
-                                                            </asp:BoundField>
-                                                         <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
-                                                                <ItemStyle CssClass="hiddencol" />
-                                                            </asp:BoundField>
-                                                         <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
-                                                                <ItemStyle CssClass="hiddencol" />
-                                                            </asp:BoundField>
-                                                        
-
-                                                        </Columns>
-                                                    </asp:GridView>
-
-                                                </td>
-                                            </tr>
-                                        </table>
-
-                                    </asp:Panel>
-
-                                </td>
-                            </tr>
-                    </td>
-                </tr>
-            </table>
-            </td>
-                </tr>
-                <tr>
-                    <td height="20"></td>
-                </tr>
-            <tr>
-            </tr>
-
-            <tr>
-                <td align="center" width="170">
-                  
-
-                    <asp:Button ID="btnAdd" Text="Add" CssClass = "btnAmdvc txtbox" Width="50" BorderColor="Black" ForeColor="White" BackColor="#3C7EAE" OnClientClick ="return fnValidate();" TabIndex="7" runat="server" />
-                    <asp:Button ID="btnupdate" Text="Update" CssClass = "btnAmdvc txtbox" Width="50" BorderColor="Black" ForeColor="White" BackColor="#3C7EAE"  Visible="false" OnClientClick ="return fnValidate();" TabIndex="8" runat="server" />
-                    <asp:Button ID="btnList" Text="List" CssClass = "btnAmdvc txtbox" Width="50" BorderColor="Black" ForeColor="White" BackColor="#3C7EAE"  runat="server" TabIndex="9" />
-                    <asp:Button ID="btnreset" Text="Reset" CssClass = "btnAmdvc txtbox" Width="50" BackColor="#3C7EAE"  runat="server" ForeColor="White" BorderColor="Black" TabIndex="10" />
-
-                </td>
-            </tr>
-            <tr>
-                <td height="5"></td>
-            </tr>
-            </table>
+                        <div class="qsx-ct-grid">
+                            <asp:Panel ID="pnltemplate" runat="server" Style="display: none" HorizontalAlign="left" CssClass="ScrollGrid_header">
+                                <asp:GridView ID="gvwTemplates" runat="server" AutoGenerateColumns="False"
+                                    ShowHeader="true" AllowSorting="True" ShowFooter="false" Width="300px">
+                                    <RowStyle CssClass="grd_content"></RowStyle>
+                                    <HeaderStyle CssClass="grd_head"></HeaderStyle>
+                                    <AlternatingRowStyle CssClass="grd_altcolrs"></AlternatingRowStyle>
+                                    <Columns>
+                                        <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
+                                            <ItemStyle CssClass="hiddencol" />
+                                        </asp:BoundField>
+                                        <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
+                                            <ItemStyle CssClass="hiddencol" />
+                                        </asp:BoundField>
+                                        <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
+                                            <ItemStyle CssClass="hiddencol" />
+                                        </asp:BoundField>
+                                        <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
+                                            <ItemStyle CssClass="hiddencol" />
+                                        </asp:BoundField>
+                                        <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
+                                            <ItemStyle CssClass="hiddencol" />
+                                        </asp:BoundField>
+                                        <asp:BoundField DataField="Id" HeaderStyle-CssClass="hiddencol" FooterStyle-CssClass="hiddencol">
+                                            <ItemStyle CssClass="hiddencol" />
+                                        </asp:BoundField>
+                                    </Columns>
+                                </asp:GridView>
+                            </asp:Panel>
+                        </div>
+                    </div>
+                </div>
+            </div></div><%-- /qsx-page /qsxFitRoot --%>
         </ContentTemplate>
     </asp:UpdatePanel>
     <usrctrl:Color ID="GridColor" runat="server"></usrctrl:Color>
     <br />
 </asp:Content>
-

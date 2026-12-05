@@ -16,54 +16,175 @@
 
     <script type="text/javascript" language="javascript" src="../js/ComodityItemGroup.js?v=2"></script>
 
+    <!-- Redesign: same look as Masters/ComodityMaster.aspx (HSN/SAC Master). Grid columns, data
+         sources and events unchanged. Original markup: CommodityItmGroup.aspx.bak_predesign. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-hsn-card { max-width: 980px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-hsn-card .qs-card__body { padding: 14px 20px 18px; }
+
+        /* Toolbar: Tax Area + Search on the left, Export on the right */
+        .qtn-app .qsx-hsn-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+        .qtn-app .qsx-hsn-grp { display: flex; align-items: center; gap: 10px; }
+        .qtn-app .qsx-hsn-grp .qs-label,
+        .qtn-app .qsx-hsn-grp span[id$="lblEType"] { font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); white-space: nowrap; }
+        .qtn-app .qsx-hsn-card select[id$="ddlTaxArea"] { width: 200px !important; height: 28px; }
+        .qtn-app .qsx-hsn-card select[id$="cboExport"] { width: 120px !important; height: 28px; }
+        .qtn-app .qsx-hsn-card .qsx-hsn-grp input.btn { height: 28px; padding: 0 16px; }
+        .qtn-app .qsx-hsn-card span.error_msg:empty { display: none; }
+        .qtn-app .qsx-hsn-card span.error_msg { display: block; margin-bottom: 8px; text-align: center; font-family: var(--qs-font); font-weight: 600; }
+
+        /* DevExpress grid in steel blue */
+        .qtn-app .qsx-hsn-grid { display: flex; justify-content: center; }
+        .qtn-app .qsx-hsn-grid table[id$="gvwComodity"] { border: 1px solid #d6e2ee !important; border-radius: 10px; overflow: hidden; font-family: var(--qs-font); font-size: 12px; }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            border-color: #3a6d9e !important; font-family: var(--qs-font); font-size: 12px; font-weight: 600; padding: 8px 10px !important;
+        }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] a,
+        .qtn-app .qsx-hsn-grid td[class*="dxgvHeader"] span { color: #fff !important; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvGroupPanel"] {
+            background: #f4f8fd !important; background-image: none !important; color: var(--qs-text-3) !important;
+            border-color: #d6e2ee !important; font-family: var(--qs-font); font-size: 12px;
+        }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterRow"] > td { background: #fff !important; border-color: #e3ebf3 !important; padding: 6px 8px !important; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvDataRow"] > td { background: #fff; border-color: #e3ebf3 !important; padding: 6px 10px !important; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvDataRow"]:nth-child(even) > td { background: #e8f1fb; }
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvDataRow"]:hover > td { background: #dbeafe; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvFooter"] td,
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFooter"] { background: #e8f1fb !important; background-image: none !important; border-color: #d6e2ee !important; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvFilterBar"] td,
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterBar"] { background: #f8fafc !important; background-image: none !important; border-color: #e3ebf3 !important; font-family: var(--qs-font); font-size: 12px; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvFilterBar"] a { color: #24598c !important; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvEmptyDataRow"] td { color: var(--qs-text-3); font-family: var(--qs-font); }
+        .qtn-app .qsx-hsn-grid [class*="dxgvCommandColumn"] a { color: #24598c; font-weight: 600; }
+
+        /* DevExpress editors (filter row + edit form): theme box, field fills the cell */
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterRow"] > td > table[class*="dxe"],
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterRow"] > td table[class*="dxeButtonEdit"],
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvFilterRow"] > td table[class*="dxeTextBox"] { width: 100% !important; }
+        .qtn-app .qsx-hsn-grid table[class*="dxeTextBox"],
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"],
+        .qtn-app .qsx-hsn-grid table[class*="dxeMemo"] {
+            border: 1.5px solid var(--qs-border) !important; border-radius: 6px; background: #fff !important;
+            border-collapse: separate; overflow: hidden; box-sizing: border-box;
+        }
+        .qtn-app .qsx-hsn-grid table[class*="dxeTextBox"],
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] { height: 28px; }
+        .qtn-app .qsx-hsn-grid table[class*="dxe"] td[class*="dxic"],
+        .qtn-app .qsx-hsn-grid table[class*="dxe"] td.dxic { width: 100%; padding: 0 6px !important; background: transparent !important; }
+        .qtn-app .qsx-hsn-grid input[class*="dxeEditArea"],
+        .qtn-app .qsx-hsn-grid textarea[class*="dxeEditArea"] {
+            width: 100% !important; border: 0 !important; box-shadow: none !important; background: transparent !important;
+            font-family: var(--qs-font); font-size: 12px; color: var(--qs-text); height: auto; padding: 0 !important; outline: none;
+        }
+        .qtn-app .qsx-hsn-grid table[class*="dxeTextBox"]:focus-within,
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:focus-within,
+        .qtn-app .qsx-hsn-grid table[class*="dxeMemo"]:focus-within { border-color: var(--qs-accent) !important; box-shadow: var(--qs-focus-ring); }
+
+        /* Dropdown arrow button in steel blue (same as Module Form Property) */
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"] {
+            background: #24598c !important; background-image: none !important; border-color: #1d4e7e !important;
+            width: 22px !important; min-width: 22px; max-width: 22px; padding: 0 3px !important;
+        }
+        /* Only the dropdown arrow (the last button) is kept; the extra blank button cell before it is hidden */
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] > tbody > tr > td[class*="dxeButtonEditButton"]:not(:last-child),
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] > tbody > tr > td[class*="ClearButton"] { display: none !important; }
+        /* The text part takes all remaining width, so the box runs right up to the arrow */
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] { table-layout: auto; }
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] > tbody > tr > td:not([class*="dxeButtonEditButton"]) { width: 100% !important; }
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"] input[class*="dxeEditArea"] { width: 100% !important; min-width: 0; }
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButton"]:hover,
+        .qtn-app .qsx-hsn-grid table[class*="dxeButtonEdit"]:not([class*="dxeDisabled"]) td[class*="dxeButtonEditButtonPressed"] { background: #1d4e7e !important; }
+
+        /* Edit / New form: soft panel, theme captions, Update / Cancel as buttons */
+        .qtn-app .qsx-hsn-grid tr[class*="dxgvEditFormDisplayRow"] > td,
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditForm"] {
+            background: #f4f8fd !important; background-image: none !important; border-color: #d6e2ee !important; padding: 14px 18px !important;
+        }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCaption"] {
+            background: transparent !important; font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600;
+            color: var(--qs-text-label); text-align: right; padding: 6px 10px 6px 4px !important; white-space: nowrap;
+        }
+        /* Fixed caption column so labels right-align and both field columns start on one line */
+        .qtn-app .qsx-hsn-grid table[class*="dxgvEditFormTable"] { width: 100% !important; table-layout: fixed; border-collapse: separate; }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCaption"] {
+            width: 110px !important; min-width: 110px; text-align: right !important; vertical-align: middle;
+        }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCaption"] * { text-align: right !important; }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCaption"] label,
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCaption"] span { font: inherit; color: inherit; }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditFormCell"] { background: transparent !important; padding: 6px 4px !important; }
+        .qtn-app .qsx-hsn-grid td[class*="dxgvEditForm"] table[class*="dxe"] { width: 100% !important; }
+        .qtn-app .qsx-hsn-grid table[class*="dxeMemo"] textarea { min-height: 44px; padding: 5px 0 !important; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a,
+        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a[class*="dxgvCommandColumnItem"] {
+            display: inline-block; margin-left: 8px; padding: 5px 16px; border-radius: 6px;
+            background: #24598c; color: #fff !important; text-decoration: none !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 600;
+        }
+        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a:hover { background: #1d4e7e; }
+        .qtn-app .qsx-hsn-grid [class*="dxgvEditForm"] a:last-child { background: #fff; color: #24598c !important; border: 1px solid #24598c; }
+
+        /* Pager */
+        .qtn-app .qsx-hsn-grid [class*="dxgvPagerBottomPanel"],
+        .qtn-app .qsx-hsn-grid [class*="dxpLite"], .qtn-app .qsx-hsn-grid [class*="dxpControl"] { background: #fff !important; background-image: none !important; font-family: var(--qs-font); font-size: 12px; }
+        .qtn-app .qsx-hsn-grid [class*="dxpCurrentPageNumber"] { background: #24598c !important; color: #fff !important; border-radius: 4px; padding: 1px 6px; }
+        .qtn-app .qsx-hsn-grid [class*="dxpPageNumber"], .qtn-app .qsx-hsn-grid [class*="dxpButton"] { color: #24598c !important; }
+    </style>
+
     <asp:HiddenField ID="hidTaxAreaID" runat="server" />
     <br />
-    <table border="0" cellpadding="0" cellspacing="0" width="853" class="bor_table" align="center">
-        <tr>
-            <td class="head">
-                Commodity Item Group Master</td>
-        </tr>
-        <tr>
-            <td height="20">
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="280" align="center">
-                    <tr>
-                        <td class="lbl">
-                            Tax Area</td>
-                        <td>
-                            <asp:DropDownList ID="ddlTaxArea" runat="server" CssClass="txtbox">
-                            </asp:DropDownList></td>
-                        <td>
-                            <asp:Button ID="btnSearch" OnClientClick="return btnSearch_Click();" runat="server"
-                                Text="Search" CssClass="btn" /></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20">
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label></td>
-        </tr>
-        <tr>
-            <td height="10">
-            </td>
-        </tr>
-        <tr>
-            <td align="center">
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128230;</div>
+                <div>
+                    <div class="qs-title">Commodity Item Group Master</div>
+                    <div class="qs-subtitle">Masters</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qs-card qs-gap qsx-hsn-card">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Commodity Item Groups</div>
+            <div class="qs-card__body">
+                <div class="qsx-hsn-bar">
+                    <div class="qsx-hsn-grp">
+                        <span class="qs-label">Tax Area</span>
+                        <asp:DropDownList ID="ddlTaxArea" runat="server" CssClass="txtbox">
+                        </asp:DropDownList>
+                        <asp:Button ID="btnSearch" OnClientClick="return btnSearch_Click();" runat="server"
+                            Text="Search" CssClass="btn" />
+                    </div>
+                    <div class="qsx-hsn-grp">
+                        <dxwgv:ASPxGridViewExporter ID="gveCommodityItemGroup" GridViewID="gvwComodity" MaxColumnWidth="500"
+                            runat="server">
+                        </dxwgv:ASPxGridViewExporter>
+                        <asp:Label ID="lblEType" runat="server" Text="Export Type" ></asp:Label>
+                        <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" >
+                            <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                            <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
+                            <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
+                            <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
+                            <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
+                        </asp:DropDownList>
+                        <asp:Button runat="server" ID="btn_Export" CssClass="btn" Text="Export" >
+                        </asp:Button>
+                    </div>
+                </div>
+
+                <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+
+                <div class="qsx-hsn-grid">
                 <dxwgv:ASPxGridView ID="gvwComodity" ClientInstanceName="gvwComodity" runat="server"
                     KeyFieldName="Property_DDLID" AutoGenerateColumns="False" SettingsPager-PageSize="10"
                     Width="700px" OnCellEditorInitialize="grid_CellEditorInitialize">
                     <SettingsEditing Mode="EditForm" NewItemRowPosition="Bottom" />
                     <Columns>
                         <dxwgv:GridViewCommandColumn Caption="Edit" ShowEditButton="true"  VisibleIndex="0" Width="20">
-                            
+
                         </dxwgv:GridViewCommandColumn>
                         <dxwgv:GridViewDataColumn FieldName="CommodityDetailID" Caption="CommodityDetailID"
                             Visible="false" VisibleIndex="0" Width="250">
@@ -99,44 +220,10 @@
                         ShowGroupPanel="True" ShowHeaderFilterButton="True" />
                     <SettingsBehavior ColumnResizeMode="Control" />
                 </dxwgv:ASPxGridView>
-            </td>
-        </tr>
-        <tr>
-            <td height="20">
-            </td>
-        </tr>
-        <tr>
-            <td align="center">
-                <table cellspacing="0" cellpadding="0" border="0" align="center" width="280">
-                    <tr>
-                        <td>
-                            <dxwgv:ASPxGridViewExporter ID="gveCommodityItemGroup" GridViewID="gvwComodity" MaxColumnWidth="500"
-                                runat="server">
-                            </dxwgv:ASPxGridViewExporter>
-                        </td>
-                    
-                        <td class="lbl">
-                            <asp:Label ID="lblEType" runat="server" Text="Export Type" ></asp:Label></td>
-                        <td>
-                            <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" >
-                                <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
-                                <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
-                                <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
-                                <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
-                            </asp:DropDownList>
-                        </td>
-                        <td>
-                            <asp:Button runat="server" ID="btn_Export" CssClass="btn" Text="Export" >
-                            </asp:Button>
-                        </td>
-                    </tr>
-        <tr>
-            <td height="15">
-            </td>
-        </tr>
-    </table>
-    </td> </tr> </table>
+                </div>
+            </div>
+        </div>
+    </div></div><%-- /qsx-page /qsxFitRoot --%>
     <asp:SqlDataSource ID="DSrcComCode" runat="server" ConnectionString="<%$ appSettings:ConnectionInfo %>"
         ProviderName="System.Data.OleDb" SelectCommand="SSP_Comoditycode" SelectCommandType="StoredProcedure">
         <SelectParameters>

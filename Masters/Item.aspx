@@ -102,6 +102,95 @@
                     height: 20px;
                 }
     </style>
+
+    <!-- Redesign: qsx header + card in the current theme. The inner tables are kept as they were
+         (Item.js drives them); only the look changes here. Original: Item.aspx.bak_predesign. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        /* Buttons in the header: AMDVC + Manage Image on one line */
+        .qtn-app .qsx-header__actions [id$="UpdatePanelCtrl"] { display: flex; align-items: center; gap: 10px; }
+
+        .qtn-app .qsx-item-card { max-width: 1010px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-item-card .qs-card__body { padding: 10px 24px 20px; }
+        .qtn-app .qsx-item-card table.qsx-item-main { margin: 0 auto; }
+
+        /* Labels */
+        .qtn-app .qsx-item-card td.lbl {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
+            text-align: right; padding-right: 10px; white-space: nowrap; background: none; height: 32px;
+        }
+        .qtn-app .qsx-item-card td.lbl span { font: inherit; color: inherit; }
+        .qtn-app .qsx-item-card .lblchkbox { white-space: nowrap; }
+        .qtn-app .qsx-item-card .lblchkbox label {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
+        }
+        .qtn-app .qsx-item-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+
+        /* txtbox_name is not in the theme's input list; style it the same */
+        .qtn-app input.txtbox_name {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text);
+            background: var(--qs-surface-raised); border: 1.5px solid var(--qs-border); border-radius: var(--qs-r-sm);
+            box-shadow: var(--qs-shadow-inset); outline: none; padding: 0 8px; height: 26px; box-sizing: border-box;
+            transition: var(--qs-transition);
+        }
+        .qtn-app input.txtbox_name:focus { border-color: var(--qs-accent); box-shadow: var(--qs-focus-ring), var(--qs-shadow-inset); }
+        .qtn-app input.txtbox_name[disabled] { background: #f1f5f9; font-weight: 700; }
+        .qtn-app .qsx-item-card select.txtbox { height: 26px !important; }
+
+        /* Boxes (Tax Area, Properties, Attributes, Branch grid): soft rounded panels */
+        .qtn-app .qsx-item-card .bor_table {
+            border: 1px solid #d6e2ee !important; border-radius: 10px; background: #fff; overflow: hidden;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+        }
+        .qtn-app .qsx-item-card div.bor_table { overflow: auto; }
+
+        /* Properties / Attributes titles: steel-blue bar like the theme's section heads */
+        .qtn-app .qsx-item-card td.subhead_item {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+            padding: 8px 14px; border-radius: 10px 10px 0 0;
+        }
+        .qtn-app .qsx-item-card .lbl_property, .qtn-app .qsx-item-card .lbl_property1 {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
+        }
+
+        /* Grids: steel-blue header, white / light-blue rows */
+        .qtn-app .qsx-item-card .grd_head, .qtn-app .qsx-item-card .grd_head td, .qtn-app .qsx-item-card .grd_head th {
+            background: #24598c !important; background-image: none !important; color: #fff !important; border-color: #3a6d9e !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 600; padding: 6px 6px;
+        }
+        .qtn-app .qsx-item-card .grd_content > td { background: #fff; font-family: var(--qs-font); font-size: 12px; border-color: #e3ebf3 !important; padding: 3px 4px; }
+        .qtn-app .qsx-item-card .grd_altcolrs > td { background: #e8f1fb; font-family: var(--qs-font); font-size: 12px; border-color: #e3ebf3 !important; padding: 3px 4px; }
+        .qtn-app .qsx-item-card .grd_content input.txtbox, .qtn-app .qsx-item-card .grd_altcolrs input.txtbox { height: 24px; }
+        .qtn-app .qsx-item-card .lbl_gridHeading { font-family: var(--qs-font); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #24598c; text-transform: uppercase; }
+
+        /* Properties rows: fixed columns -> small indent | label (left) | field | [hint] */
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] > table { table-layout: fixed; width: 100%; }
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] > table td:nth-child(1) { width: 10px !important; }
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] > table td:nth-child(2) {
+            width: 70px !important; text-align: right !important; padding-right: 8px; white-space: normal; overflow-wrap: normal; line-height: 1.25;
+        }
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] > table td:nth-child(3) { width: 248px !important; }
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] > table td:nth-child(4) { padding-left: 4px; font-size: 11px; line-height: 1.2; }
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] > table td:nth-child(n+5) { width: 0 !important; padding: 0; }
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] select.txtbox,
+        .qtn-app .qsx-item-card div[id*="_pnlProperty"] input.txtbox { width: 240px !important; box-sizing: border-box; margin: 0; }
+
+        /* Attributes rows: same idea -> label (left) | field | [hint] */
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] > table { table-layout: fixed; width: 100%; }
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] > table td:nth-child(1) {
+            width: 110px !important; text-align: right !important; padding: 0 30px 0 6px; white-space: normal; line-height: 1.25;
+        }
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] > table td:nth-child(2) { width: 212px !important; }
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] > table td:nth-child(3) { padding-left: 6px; font-size: 11px; line-height: 1.2; }
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] > table td:nth-child(n+4) { width: 0 !important; padding: 0; }
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] select.txtbox,
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] input.txtbox { width: 200px !important; box-sizing: border-box; margin: 0; }
+        .qtn-app .qsx-item-card div[id*="_pnlAttribute"] .lbl_property { font-weight: 700; color: var(--qs-text); }
+
+        /* Item Description */
+        .qtn-app .qsx-item-card textarea[id$="txtItemDescription"] { border-radius: var(--qs-r-sm); resize: both; }
+    </style>
     <asp:HiddenField ID="hid_SngMlt" runat="server" />
     <asp:HiddenField ID="hid_valuechanged" runat="server" />
     <asp:HiddenField ID="hid_vat" runat="server" />
@@ -118,12 +207,42 @@
 
 
         <ContentTemplate>
-            <table border="0" cellpadding="0" cellspacing="0" width="950" align="center" class="bor_table">
+            <div id="qsxFitRoot">
+            <div class="qsx-page qtn-app">
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#128230;</div>
+                        <div>
+                            <div class="qs-title">Item</div>
+                            <div class="qs-subtitle">Masters</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <div class="qsx-header__actions">
+                            <asp:Panel ID="pnlAMDVC" runat="server">
+                                <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+
+                                        <asp:Button
+                                            ID="BtnManageimg"
+                                            runat="server"
+                                            CssClass="btn"
+                                            Text="Manage Image"
+                                            OnClientClick="fnManageImage(); return false;" />
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </asp:Panel>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qs-card qs-gap qsx-item-card">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Item Details</div>
+                    <div class="qs-card__body">
+            <table border="0" cellpadding="0" cellspacing="0" width="950" align="center" class="qsx-item-main">
                 <tr>
-                    <td class="head">ITEM</td>
-                </tr>
-                <tr>
-                    <td height="20">
+                    <td height="4">
                         <asp:HiddenField ID="hid_DefaultValue" runat="Server"></asp:HiddenField>
                         <input id="hid_propertyData" type="hidden" runat="server" />
                         <input id="hidpopup" type="hidden" name="hidden" runat="server" />
@@ -1231,40 +1350,10 @@
                 </tr>
                 
               
-                <tr>
-                    <td align="center">
-                        <asp:Panel ID="pnlAMDVC" runat="server">
-                            <table>
-                                <tr>
-                                    <td>
-                                        <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
-                                            <ContentTemplate>
-                                                <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
-
-                                                <asp:Button
-                                                    ID="BtnManageimg"
-                                                    runat="server"
-                                                    CssClass="btn"
-                                                    Text="Manage Image"
-                                                    OnClientClick="fnManageImage(); return false;" />
-                                            </ContentTemplate>
-                                        </asp:UpdatePanel>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td height="10"></td>
-                                </tr>
-                                <tr>
-                                    <td height="10"></td>
-                                </tr>
-                            </table>
-                        </asp:Panel>
-                    </td>
-                </tr>
-
             </table>
-                
-       
+                    </div>
+                </div>
+            </div></div><%-- /qsx-page /qsxFitRoot --%>
         </ContentTemplate>
     </asp:UpdatePanel>
     <usrctrl:Color ID="GridColor" runat="server"></usrctrl:Color>

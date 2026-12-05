@@ -6,6 +6,64 @@
     <br />
     <script language="javascript" src="../js/Ledger.js?v=1.2" type="text/javascript"></script>
     <script language='javascript' src="../js/UsrCtrl.js" type="text/javascript"></script>
+
+    <!-- Redesign: qsx header + card in the current theme (same approach as Masters/Item.aspx).
+         Original markup: TN_Ledger_Master.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        .qtn-app .qsx-ledger-card { max-width: 980px; margin-left: auto; margin-right: auto; }
+        .qtn-app .qsx-ledger-card .qs-card__body { padding: 14px 24px 20px; }
+        .qtn-app .qsx-ledger-card table.qsx-ledger-main { margin: 0 auto; }
+        .qtn-app .qsx-ledger-card table.qsx-ledger-main > tbody > tr > td > table { margin: 0 auto; }
+
+        /* Labels: right-aligned, theme font */
+        .qtn-app .qsx-ledger-card td.lbl {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
+            text-align: right; padding-right: 12px; white-space: nowrap; background: none; height: 34px;
+        }
+        .qtn-app .qsx-ledger-card .lbl_chk { white-space: nowrap; }
+        .qtn-app .qsx-ledger-card .lbl_chk label {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label); margin-left: 4px;
+        }
+        .qtn-app .qsx-ledger-card input[type="checkbox"] { accent-color: #24598c; vertical-align: middle; }
+        .qtn-app .qsx-ledger-card div[id$="divGroup"] { padding-left: 10px; }
+
+        /* Left column fields share one width */
+        .qtn-app .qsx-ledger-card input[id$="txtName"],
+        .qtn-app .qsx-ledger-card select[id$="cboGroupName"],
+        .qtn-app .qsx-ledger-card select[id$="cboLedgerType"],
+        .qtn-app .qsx-ledger-card select[id$="cboBranch"],
+        .qtn-app .qsx-ledger-card div[id$="divaddress"] input.txtbox { width: 250px !important; box-sizing: border-box; }
+        .qtn-app .qsx-ledger-card select.txtbox { height: 26px !important; }
+        .qtn-app .qsx-ledger-card input[id$="btnAddress"] { margin-left: 10px; height: 26px; padding: 0 14px; }
+        .qtn-app .qsx-ledger-card select[id$="CboAttributeGroup"] { width: 220px !important; }
+
+        /* Attributes box: rounded panel with steel-blue title bar */
+        .qtn-app .qsx-ledger-card table#table1 {
+            border: 1px solid #d6e2ee !important; border-top: 0 !important; border-radius: 0 0 10px 10px; background: #fff;
+            min-height: 200px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+        }
+        .qtn-app .qsx-ledger-card td.subhead_item {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            font-family: var(--qs-font); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+            padding: 8px 14px; border-radius: 10px 10px 0 0;
+        }
+        .qtn-app .qsx-ledger-card .lbl_property, .qtn-app .qsx-ledger-card .lbl_property1, .qtn-app .qsx-ledger-card .lbl_property2 {
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 600; color: var(--qs-text-label);
+        }
+
+        /* Attribute rows: indent | label (right) | field | [hint] */
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] > table { table-layout: fixed; width: 100%; }
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] > table td:nth-child(1) { width: 6px !important; }
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] > table td:nth-child(2) {
+            width: 120px !important; text-align: right !important; padding-right: 12px; white-space: normal; line-height: 1.25;
+        }
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] > table td:nth-child(3) { width: 250px !important; }
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] > table td:nth-child(4) { padding-left: 4px; font-size: 11px; line-height: 1.2; }
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] > table td:nth-child(n+5) { width: 0 !important; padding: 0; }
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] select.txtbox,
+        .qtn-app .qsx-ledger-card div[id*="_pnlProperty"] input.txtbox { width: 240px !important; box-sizing: border-box; margin: 0; }
+    </style>
     <div>
         <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
             <Services>
@@ -14,10 +72,31 @@
         </asp:ScriptManager>
         <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="conditional">
             <ContentTemplate>
-                <table border="0" cellpadding="0" cellspacing="0" width="920" align="center" class="bor_table">
-                    <tr>
-                        <td class="head">Ledger Master</td>
-                    </tr>
+                <div id="qsxFitRoot">
+                <div class="qsx-page qtn-app">
+                    <div class="qsx-header">
+                        <div class="qsx-header__left">
+                            <div class="qsx-header__icon">&#128210;</div>
+                            <div>
+                                <div class="qs-title">Ledger Master</div>
+                                <div class="qs-subtitle">Masters</div>
+                            </div>
+                        </div>
+                        <div class="qsx-header__right">
+                            <div class="qsx-header__actions">
+                                <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qs-card qs-gap qsx-ledger-card">
+                        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Ledger Details</div>
+                        <div class="qs-card__body">
+                <table border="0" cellpadding="0" cellspacing="0" width="920" align="center" class="qsx-ledger-main">
                     <tr>
                         <td height="20">
                             <asp:HiddenField ID="hid_id" runat="server"></asp:HiddenField>
@@ -607,19 +686,10 @@
                             </table>
                         </td>
                     </tr>
-                    <tr>
-                        <td height="15"></td>
-                    </tr>
-                    <tr>
-                        <td align="center">
-                            <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
-                                <ContentTemplate>
-                                    <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
-                                </ContentTemplate>
-                            </asp:UpdatePanel>
-                        </td>
-                    </tr>
                 </table>
+                        </div>
+                    </div>
+                </div></div><%-- /qsx-page /qsxFitRoot --%>
             </ContentTemplate>
         </asp:UpdatePanel>
     </div>
