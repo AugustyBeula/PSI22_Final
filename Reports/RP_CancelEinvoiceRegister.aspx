@@ -209,6 +209,67 @@
 
     </script>
 
+    <!-- Redesign: same look as Reports/RP_SalesInvoiceRegisterNew.aspx (qsx header +
+         cards, Quotation Followup grid skin).
+         Original markup: RP_CancelEinvoiceRegister.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* The Filter toggle and the scripts set these panels to display:table-cell;
+           keep them full width inside the cards. The code-behind also sets the grid
+           panels to the screen width in px - keep them inside the card instead. */
+        .qtn-app [id$="PanelDateFilter2"]:not([style*="none"]),
+        .qtn-app [id$="PanelDateFilter3"]:not([style*="none"]),
+        .qtn-app [id$="PanelDateFilter4"]:not([style*="none"]),
+        .qtn-app [id$="pnlSDMaster"]:not([style*="none"]),
+        .qtn-app [id$="PnlSDDetail"]:not([style*="none"]) { display: block !important; width: 100% !important; }
+
+        /* Export button: report-redesign.css styles "btn_Export"; this page's button is btn_export. */
+        .qtn-app .qrg-tools input[id$="btn_export"] {
+            height: 26px; padding: 0 16px; border: 0 !important; border-radius: 13px;
+            background: #ffb547 !important; background-image: none !important; color: #2a1a00 !important;
+            font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); width: auto !important;
+        }
+        .qtn-app .qrg-tools input[id$="btn_export"]:hover { background: #ffc66e !important; }
+
+        /* Header Filter toggle: one-character gap between the box and "Filter",
+           and the whole toggle moved 15px in from the Export controls. */
+        .qtn-app .qrg-filtertoggle { margin-right: 15px; }
+        .qtn-app .qrg-filtertoggle input[type="checkbox"] { margin: 0 .4em 0 0 !important; }
+
+        /* Item property panel (same as the Sales Delivery registers). */
+        .qtn-app .qrg-property table { width: auto !important; margin-left: auto; margin-right: auto; }
+        .qtn-app .qrg-property td.lbl {
+            width: 110px; min-width: 110px; text-align: right; white-space: nowrap;
+            padding: 4px 8px 4px 0 !important;
+        }
+        .qtn-app .qrg-property td.lbl + td { width: 204px; min-width: 204px; padding: 4px 4px 4px 0 !important; }
+        .qtn-app .qrg-property table:not([id$="GVProperties"]) > tbody > tr > td.lbl:nth-child(1),
+        .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(2) { width: 92px; min-width: 92px; }
+        .qtn-app .qrg-property table:not([id$="GVProperties"]) > tbody > tr > td.lbl:nth-child(3),
+        .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(5) { width: 66px; min-width: 66px; }
+        .qtn-app .qrg-property table:not([id$="GVProperties"]) > tbody > tr > td.lbl:nth-child(5),
+        .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(8) { width: 92px; min-width: 92px; }
+        .qtn-app .qrg-property td:not(.lbl):not(:has(*)) { width: 0 !important; padding: 0 !important; }
+        .qtn-app .qrg-property td.lbl + td select { width: 200px !important; height: 26px; box-sizing: border-box; }
+
+        /* Customer Property Search block: same blue box, steel-blue title bar. */
+        .qtn-app .qrg-custprop { margin-top: 10px; }
+        .qtn-app .qrg-custprop table { width: auto !important; margin-left: auto; margin-right: auto; }
+        .qtn-app .qrg-custprop table[bgcolor] { min-width: 853px; border: 1px solid #7fa7d4; border-radius: 6px; overflow: hidden; }
+        .qtn-app .qrg-custprop td.head {
+            background: #24598c !important; color: #fff !important; text-align: center;
+            font-weight: 700; font-size: 12px; letter-spacing: .3px; padding: 6px 10px; height: auto;
+        }
+        .qtn-app .qrg-custprop td.lbl {
+            width: auto !important; text-align: right; white-space: nowrap;
+            padding: 4px 8px 4px 12px !important;
+        }
+        .qtn-app .qrg-custprop td.lbl + td { width: auto !important; padding: 4px 4px 4px 0 !important; }
+        .qtn-app .qrg-custprop td.lbl + td select { width: 200px !important; height: 26px; box-sizing: border-box; }
+        .qtn-app .qrg-custprop td:not(.lbl):not(:has(*)) { padding: 0 !important; }
+    </style>
+
     <asp:HiddenField ID="hidCurrDt" runat="server" />
     <br />
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server" AsyncPostBackTimeout ="360000">
@@ -216,9 +277,47 @@
             <asp:ServiceReference Path="~/webservice/SearchList.asmx"></asp:ServiceReference>
         </Services>
     </asp:ScriptManager>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <%-- Blue page header. The Filter checkbox (was in the old title bar) and
+             the Export controls (were at the bottom) live here. Kept outside
+             UpdatePanelSecond so Export still does a full postback (file download). --%>
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128683;</div>
+                <div>
+                    <div class="qs-title">Cancelled EInvoice Register</div>
+                    <div class="qs-subtitle">Sales / Reports</div>
+                </div>
+            </div>
+            <div class="qsx-header__right">
+                <div class="qrg-tools">
+                    <asp:UpdatePanel ID="uplFilter" runat="server" UpdateMode="Conditional" RenderMode="Inline">
+                        <ContentTemplate>
+                            <span class="qrg-filtertoggle">
+                                <asp:CheckBox ID="chkFilters" onclick="fnGetIfFilters()" runat="server" Text="Filter"
+                                    TabIndex="0"></asp:CheckBox>
+                            </span>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                    <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="20">
+                        <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
+                        <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button ID="btn_export" TabIndex="21" runat="server" CssClass="btn" Text="Export">
+                    </asp:Button>
+                </div>
+            </div>
+        </div>
+
     <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
         <ContentTemplate>
-            <table border="0" cellpadding="0" cellspacing="0" width="1200" align="center" class="bor_table">
+            <table border="0" cellpadding="0" cellspacing="0" width="1500px" class="bor_table qsx-maintable" align="center">
+                <tr style="display: none;">
+                    <td id="name" runat="server" class="head">Cancelled EInvoice Register</td>
+                </tr>
                 <tr>
                     <td>
                         <asp:HiddenField ID="HiddenField1" runat="server" />
@@ -245,413 +344,178 @@
                         <asp:HiddenField ID="HidFinYear" runat="server" />
                         <asp:HiddenField ID="hidProperyGroup" runat="server" />
                         <asp:HiddenField ID="hidPropertycheck" runat="server" />
-
                     </td>
                 </tr>
+                <!--Filter-->
                 <tr>
-                    <td class="head" align="left">
-                        <table cellspacing="0" cellpadding="0" border="0" align="left" style="width: 1538px">
-                            <tr>
-                                <td align="Left" width="400px">
-                                    <asp:UpdatePanel ID="uplFilter" runat="server" UpdateMode="Conditional">
-                                        <ContentTemplate>
-                                            <asp:CheckBox ID="chkFilters" onclick="fnGetIfFilters()" runat="server" Text="Filter"
-                                                TabIndex="0"></asp:CheckBox>
-                                        </ContentTemplate>
-                                    </asp:UpdatePanel>
-                                </td>
-                                <td id="name" runat="server" align="left" width="800">
-                                    Cancelled EInvoice Register 
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr align="left">
-                    <td style="padding-left:20px">
+                    <td>
+                        <div class="qs-card qs-gap qsx-filtercard">
+                            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                            <div class="qs-card__body">
                         <asp:Panel ID="PnlDateFilter" runat="server">
-                            <table border="0" cellpadding="0" cellspacing="0" width="1200">
-                                <tr>
-                                    <td height="10">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <!--left-->
-                                    <td width="300" valign="top">
-                                        <table border="0" cellpadding="0" cellspacing="0">
-                                            <tr>
-                                                <td class="lbl">
-                                                    Branch
-                                                </td>
-                                                <td width="100">
-                                                    <asp:UpdatePanel ID="UpnlBranch" runat="server" UpdateMode="Conditional">
-                                                        <ContentTemplate>
-                                                            <asp:DropDownList ID="cboBranch" TabIndex="1" runat="server" CssClass="txtbox" Width="100">
-                                                            </asp:DropDownList>
-                                                        </ContentTemplate>
-                                                    </asp:UpdatePanel>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td height="5" colspan="4">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td class="lbl">
-                                                    V.No From
-                                                </td>
-                                                <td width="100">
-                                                    <asp:TextBox runat="server" ID="txtVoucherFrom" CssClass="txtbox" Width="100" TabIndex="7"></asp:TextBox>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td height="5" colspan="4">
-                                                </td>
-                                            </tr>
-                                             <tr>
-                                                <td class="lbl">
-                                                   Invoice Type
-                                                </td>
-                                                <td width="50">
-                                                    <asp:DropDownList ID="ddlinvType" runat="server" CssClass="txtbox" Width="100" TabIndex="11">
-                                                        <asp:ListItem Value="0">All</asp:ListItem>
-                                                        <asp:ListItem Value="1">Cash</asp:ListItem>
-                                                        <asp:ListItem Value="2">Credit</asp:ListItem>
-                                                        <%--<asp:ListItem Value="4">OnLineSales</asp:ListItem>--%>
-                                                    </asp:DropDownList>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td height="5" colspan="4">
-                                                </td>
-                                            </tr>
-                                             <tr>
-                                                <td class="lbl">
-                                                    is Service
-                                                </td>
-                                                <td width="50">
-                                                    <asp:DropDownList ID="ddlService" runat="server" CssClass="txtbox" Width="100" TabIndex="15">
-                                                        <asp:ListItem Value="0">All</asp:ListItem>
-                                                        <asp:ListItem Value="1">Yes</asp:ListItem>
-                                                        <asp:ListItem Value="2">No</asp:ListItem>
-                                                    </asp:DropDownList>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                    <td width="400" valign="top" style="padding-right:25px;">
-                                        <table border="0" cellspacing="0" cellpadding="0">
-                                            <tr>
-                                                <td class="lbl" width="50">
-                                                    Month
-                                                </td>
-                                                <td style="width: 100px">
-                                                    <asp:DropDownList ID="ddlmonth" runat="server" AutoPostBack="False" CssClass="txtbox"
-                                                        onchange="endOfMonth();" Width="100" TabIndex="2">
-                                                        <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                                        <asp:ListItem Text="Apr" Value="1"></asp:ListItem>
-                                                        <asp:ListItem Text="May" Value="2"></asp:ListItem>
-                                                        <asp:ListItem Text="Jun" Value="3"></asp:ListItem>
-                                                        <asp:ListItem Text="Jul" Value="4"></asp:ListItem>
-                                                        <asp:ListItem Text="Aug" Value="5"></asp:ListItem>
-                                                        <asp:ListItem Text="Sep" Value="6"></asp:ListItem>
-                                                        <asp:ListItem Text="Oct" Value="7"></asp:ListItem>
-                                                        <asp:ListItem Text="Nov" Value="8"></asp:ListItem>
-                                                        <asp:ListItem Text="Dec" Value="9"></asp:ListItem>
-                                                        <asp:ListItem Text="Jan" Value="10"></asp:ListItem>
-                                                        <asp:ListItem Text="Feb" Value="11"></asp:ListItem>
-                                                        <asp:ListItem Text="Mar" Value="12"></asp:ListItem>
-                                                    </asp:DropDownList>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td height="0" colspan="4">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td class="lbl" width="20" style="padding-top:7px;">
-                                                   V.No To
-                                                </td>
-                                                <td width="100" style="padding-top:7px;">
-                                                    <asp:TextBox runat="server" ID="txtVoucherTo" CssClass="txtbox" Width="102" TabIndex="8"></asp:TextBox>&nbsp;
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td height="5" colspan="4">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="2" style="padding-left: 5.5em;" width="200">
-                                                    <asp:CheckBox ID="ChkCust" runat="server" Checked="True" CssClass="lbl_chk" OnClick="fnchkCust();"
-                                                        TabIndex="12" Text="Include Customer Details" />
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4" height="4">
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                    <!--endleft-->
-                                    <!--right-->
-                                    <td width="300" valign="top">
-                                        <table border="0" cellspacing="0" cellpadding="0">
-                                            <tr>
-                                                <td class="lbl" width="100">
-                                                    Date From
-                                                </td>
-                                                <td width="245">
-                                                    <table>
-                                                        <tr>
-                                                            <td>
-                                                                <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="80px"
-                                                        maxlength="50" borderwidth="1px" type="text" readonly="readOnly" tabindex="3" />&nbsp;
-                                                            </td>
-                                                            <td>
-                                                                <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="4">
-                                                        ...</button>
-                                                            </td>
-                                                        </tr>
-                                                    </table>                                                  
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td height="4" colspan="4">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td class="lbl">
-                                                    Against
-                                                </td>
-                                                <td style="width: 110px">
-                                                    <asp:DropDownList ID="cboBillAgainst" runat="server" CssClass="txtbox" TabIndex="9"
-                                                        Width="100" onchange="fnTypechange();">
-                                                        <asp:ListItem Value="0">All</asp:ListItem>
-                                                        <asp:ListItem Value="1">Direct</asp:ListItem>
-                                                        <asp:ListItem Value="2">Sales Order</asp:ListItem>
-                                                        <asp:ListItem Value="3">DC Sales</asp:ListItem>
-                                                        <asp:ListItem Value="4">Job No</asp:ListItem>
-                                                    </asp:DropDownList>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4" height="5">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="2" style="padding-left: 6em">
-                                                    <asp:CheckBox ID="chkReportType" runat="server" CssClass="lbl_chk" Text="Detailed"
-                                                        Checked="True" TabIndex="13" OnClick="fnchkchange();" />
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                    <td width="300" valign="top">
-                                        <table border="0" cellspacing="0" cellpadding="0" >
-                                            <tr align="left">
-                                                <td class="lbl">
-                                                    Date To
-                                                </td>
-                                                <td width="135">
-                                                    <table>
-                                                        <tr>
-                                                            <td>
-                                                                <input id="txtDateTo" runat="server" borderwidth="1px" class="txtbox_date" enabled="false"
-                                                        maxlength="50" readonly="readOnly" tabindex="5" type="text" width="80px" />&nbsp;
-                                                            </td>
-                                                            <td>
-                                                                <button id="btnreqdt" causesvalidation="false" class="btn" tabindex="6" type="reset">
-                                                        ...
-                                                    </button>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4" height="5">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <asp:Label ID="lblAgainstRefNo" runat="server" Text="A.RefNo" CssClass="lbl"></asp:Label>
-                                                </td>
-                                                <td>
-                                                    <usrctrl:SearchList ID="usrctrlAgainstRefNo" TabIndex="10" runat="server" ValidateJsFn="fnAgainstRefNoValidate();"
-                                                        ItemSelectedJsFn="fnAgainstRefNoselected();" DelayTime="250" ListHeight="200"
-                                                        UsrCtrlWidth="252" UsrCtrlMaxLength="50" WebFunctionName="fnGetCancelInvAgainstRefNo"
-                                                        WebServiceName="SearchList"></usrctrl:SearchList>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="4" height="4">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td colspan="2" style="padding-left: 2.8em">
-                                                    <asp:CheckBox ID="ChkItem" runat="server" AutoPostBack="true" Checked="True" CssClass="lbl_chk"
-                                                        TabIndex="14" Width="200px" Text="Include Item Property Infos" OnClick="fnchkItem();" />
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                    <!--end right-->
-                                </tr>
-                                <tr>
-                                    <td height="20">
-                                    </td>
-                                </tr>
-                            </table>
-                        </asp:Panel>
-                    </td>
-                </tr>
-                <tr>
-                    <td align="left" style="padding-left: 7em">
-                         <asp:UpdatePanel ID="upnlcusproperty" runat="server" UpdateMode="Conditional">
-                                            <ContentTemplate>
-                                                <asp:Panel ID="PanelDateFilter2" runat="server">
-                            <table border="0" cellpadding="0" cellspacing="0">
-                                <tr>
-                                    <td class="bor_table">
-                                        <usrctrl:CustomerProperty ID="CustomerPropertyGRID" runat="server"></usrctrl:CustomerProperty>
-                                    </td>
-                                </tr>
-                            </table>
-                        </asp:Panel>
-                                            </ContentTemplate>
-                             </asp:UpdatePanel>                        
-                    </td>
-                </tr>
-                <tr>
-                    <td height="10">
-                    </td>
-                </tr>
-                <tr>
-                    <td align="left" style="padding-left: 4em">
-                        <asp:UpdatePanel ID="upnlproperty" runat="server" UpdateMode="Conditional">
-                                            <ContentTemplate>
-                        <asp:Panel ID="PanelDateFilter3" runat="server">
-                            <table class="bor_table" cellspacing="0" cellpadding="0" width="800" align="left"
-                                border="0">
-                                <tbody>
-                                    <tr>
-                                        <td bgcolor="#9dc7f6" height="10">
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td align="center" colspan="6">
-                                            <usrctrl:Header ID="GRID" runat="server"></usrctrl:Header>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </asp:Panel>
-                                                </ContentTemplate>
-                                        </asp:UpdatePanel>
-                    </td>
-                </tr>
-                <%--<tr>
-                    <td>
-                        <table width="300" align="center">
-                            <tr>
-                                <td class="lbl">
-                                    Order By
-                                </td>
-                                <td>
-                                    <asp:DropDownList ID="cboOrderBy" runat="server" CssClass="txtbox" TabIndex="17">
-                                        <asp:ListItem Value="1">Voucher No</asp:ListItem>
-                                    </asp:DropDownList>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>--%>
-                <%--<tr>
-                    <td>
-                        <asp:Panel ID="PanelDateFilter4" runat="server">
-                            <table cellspacing="0" cellpadding="0" border="0" align="left" width="1500">
-                                <tr>
-                                    <td height="10">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <dxwgv:ASPxGridViewExporter ID="gvexp_SD2" TopMargin="19" LeftMargin="19" RightMargin="19"
-                                            BottomMargin="19" runat="server">
-                                            <PageHeader>
-                                                <Font Size="Smaller"></Font>
-                                            </PageHeader>
-                                            <PageFooter>
-                                                <Font Size="Smaller"></Font>
-                                            </PageFooter>
-                                        </dxwgv:ASPxGridViewExporter>
-                                    </td>
-                                    <td class="lbl">
-                                        &nbsp;
-                                        <asp:Label ID="lblEType2" runat="server" Width="80" Text="Export Type"></asp:Label>
-                                    </td>
-                                    <td>
-                                        <asp:DropDownList ID="cboExport2" runat="server" Width="125" CssClass="txtbox" TabIndex="16">
-                                            <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
+                            <div class="qrg-fgrid" style="--qrg-cols:5; --qrg-fw:200px;">
+                                <%-- Row 1 --%>
+                                <span class="qs-label">Branch</span>
+                                <asp:UpdatePanel ID="UpnlBranch" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <asp:DropDownList ID="cboBranch" TabIndex="1" runat="server" CssClass="txtbox" Width="100">
                                         </asp:DropDownList>
-                                        &nbsp;
-                                        <asp:Button ID="btn_export2" TabIndex="17" runat="server" CssClass="btn" Text="Export">
-                                        </asp:Button>
-                                    </td>
-                                </tr>
-                            </table>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                                <span class="qs-label">Month</span>
+                                <div>
+                                    <asp:DropDownList ID="ddlmonth" runat="server" AutoPostBack="False" CssClass="txtbox"
+                                        onchange="endOfMonth();" Width="100" TabIndex="2">
+                                        <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                                        <asp:ListItem Text="Apr" Value="1"></asp:ListItem>
+                                        <asp:ListItem Text="May" Value="2"></asp:ListItem>
+                                        <asp:ListItem Text="Jun" Value="3"></asp:ListItem>
+                                        <asp:ListItem Text="Jul" Value="4"></asp:ListItem>
+                                        <asp:ListItem Text="Aug" Value="5"></asp:ListItem>
+                                        <asp:ListItem Text="Sep" Value="6"></asp:ListItem>
+                                        <asp:ListItem Text="Oct" Value="7"></asp:ListItem>
+                                        <asp:ListItem Text="Nov" Value="8"></asp:ListItem>
+                                        <asp:ListItem Text="Dec" Value="9"></asp:ListItem>
+                                        <asp:ListItem Text="Jan" Value="10"></asp:ListItem>
+                                        <asp:ListItem Text="Feb" Value="11"></asp:ListItem>
+                                        <asp:ListItem Text="Mar" Value="12"></asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                                <span class="qs-label">Date From</span>
+                                <div class="qrg-date">
+                                    <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="80px"
+                                        maxlength="50" borderwidth="1px" type="text" readonly="readOnly" tabindex="3" />
+                                    <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="4"
+                                        title="Pick date">&#128197;</button>
+                                </div>
+                                <span class="qs-label">Date To</span>
+                                <div class="qrg-date">
+                                    <input id="txtDateTo" runat="server" borderwidth="1px" class="txtbox_date" enabled="false"
+                                        maxlength="50" readonly="readOnly" tabindex="5" type="text" width="80px" />
+                                    <button id="btnreqdt" causesvalidation="false" class="btn" tabindex="6" type="reset"
+                                        title="Pick date">&#128197;</button>
+                                </div>
+                                <span class="qs-label">Against</span>
+                                <div>
+                                    <asp:DropDownList ID="cboBillAgainst" runat="server" CssClass="txtbox" TabIndex="9"
+                                        Width="100" onchange="fnTypechange();">
+                                        <asp:ListItem Value="0">All</asp:ListItem>
+                                        <asp:ListItem Value="1">Direct</asp:ListItem>
+                                        <asp:ListItem Value="2">Sales Order</asp:ListItem>
+                                        <asp:ListItem Value="3">DC Sales</asp:ListItem>
+                                        <asp:ListItem Value="4">Job No</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                                <%-- Row 2 --%>
+                                <span class="qs-label">V.No From</span>
+                                <div>
+                                    <asp:TextBox runat="server" ID="txtVoucherFrom" CssClass="txtbox" Width="100" TabIndex="7"></asp:TextBox>
+                                </div>
+                                <span class="qs-label">V.No To</span>
+                                <div>
+                                    <asp:TextBox runat="server" ID="txtVoucherTo" CssClass="txtbox" Width="102" TabIndex="8"></asp:TextBox>
+                                </div>
+                                <asp:Label ID="lblAgainstRefNo" runat="server" Text="A.RefNo" CssClass="lbl qs-label"></asp:Label>
+                                <div class="qrg-cust">
+                                    <usrctrl:SearchList ID="usrctrlAgainstRefNo" TabIndex="10" runat="server" ValidateJsFn="fnAgainstRefNoValidate();"
+                                        ItemSelectedJsFn="fnAgainstRefNoselected();" DelayTime="250" ListHeight="200"
+                                        UsrCtrlWidth="200" UsrCtrlMaxLength="50" WebFunctionName="fnGetCancelInvAgainstRefNo"
+                                        WebServiceName="SearchList"></usrctrl:SearchList>
+                                </div>
+                                <span class="qs-label">Invoice Type</span>
+                                <div>
+                                    <asp:DropDownList ID="ddlinvType" runat="server" CssClass="txtbox" Width="100" TabIndex="11">
+                                        <asp:ListItem Value="0">All</asp:ListItem>
+                                        <asp:ListItem Value="1">Cash</asp:ListItem>
+                                        <asp:ListItem Value="2">Credit</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                                <span class="qs-label">is Service</span>
+                                <div>
+                                    <asp:DropDownList ID="ddlService" runat="server" CssClass="txtbox" Width="100" TabIndex="15">
+                                        <asp:ListItem Value="0">All</asp:ListItem>
+                                        <asp:ListItem Value="1">Yes</asp:ListItem>
+                                        <asp:ListItem Value="2">No</asp:ListItem>
+                                    </asp:DropDownList>
+                                </div>
+                                <%-- Row 3: options --%>
+                                <span></span>
+                                <div>
+                                    <asp:CheckBox ID="ChkCust" runat="server" Checked="True" CssClass="lbl_chk" OnClick="fnchkCust();"
+                                        TabIndex="12" Text="Include Customer Details" />
+                                </div>
+                                <span></span>
+                                <div>
+                                    <asp:CheckBox ID="chkReportType" runat="server" CssClass="lbl_chk" Text="Detailed"
+                                        Checked="True" TabIndex="13" OnClick="fnchkchange();" />
+                                </div>
+                                <span></span>
+                                <div>
+                                    <asp:CheckBox ID="ChkItem" runat="server" AutoPostBack="true" Checked="True" CssClass="lbl_chk"
+                                        TabIndex="14" Text="Include Item Property Infos" OnClick="fnchkItem();" />
+                                </div>
+                            </div>
                         </asp:Panel>
-                    </td>
-                </tr>--%>
-                <tr>
-                    <td align="left" style="padding-left: 30em">
+                        <div class="qrg-custprop">
+                            <asp:UpdatePanel ID="upnlcusproperty" runat="server" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <asp:Panel ID="PanelDateFilter2" runat="server">
+                                        <usrctrl:CustomerProperty ID="CustomerPropertyGRID" runat="server"></usrctrl:CustomerProperty>
+                                    </asp:Panel>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+                        </div>
+                        <div class="qrg-property">
+                            <asp:UpdatePanel ID="upnlproperty" runat="server" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <asp:Panel ID="PanelDateFilter3" runat="server">
+                                        <table class="bor_table" cellspacing="0" cellpadding="0" width="800" align="center" border="0">
+                                            <tbody>
+                                                <tr>
+                                                    <td bgcolor="#9dc7f6" height="10"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td align="center" colspan="6">
+                                                        <usrctrl:Header ID="GRID" runat="server"></usrctrl:Header>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </asp:Panel>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+                        </div>
                         <asp:Panel ID="PanelDateFilter4" runat="server">
-                            <table border="0" cellpadding="0" cellspacing="0" width="120" align="left">
-                                <tr>
-                                    <td height="15">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <asp:Button runat="server" ID="btn_Search" CssClass="btn" Text="Search" Width="55"
-                                            OnClientClick="return fnDatevalidate();" TabIndex="16"></asp:Button>
-                                    </td>
-                                    <td>
-                                        <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" Width="55" OnClick="btnClear_Click"
-                                            OnClientClick="return fnctrlclear();" TabIndex="17"></asp:Button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td height="8">
-                                    </td>
-                                </tr>
-                            </table>
+                            <div class="qrg-actions">
+                                <asp:Button runat="server" ID="btn_Search" CssClass="btn" Text="Search" Width="55"
+                                    OnClientClick="return fnDatevalidate();" TabIndex="16"></asp:Button>
+                                <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" Width="55" OnClick="btnClear_Click"
+                                    OnClientClick="return fnctrlclear();" TabIndex="17"></asp:Button>
+                            </div>
                         </asp:Panel>
+                            </div>
+                        </div>
                     </td>
                 </tr>
+                <!--End Filter-->
+                <!--Grid-->
                 <tr>
-                    <td align="left">
-                        <table border="0" cellpadding="0" cellspacing="0" width="1000">
-                            <tr>
-                                <td align="left">
+                    <td>
+                        <div class="qs-card qs-gap">
+                            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Cancelled EInvoices</div>
+                            <div class="qs-card__body" id="qsxRepBody">
+                                <div class="qrg-gridtools">
                                     <dx:ASPxButton TabIndex="18" ID="btShowCustomizationWindow" AutoPostBack="false"
-                                        runat="server" Text="Show Customization Window" Style="height: 10px;" BackColor="#cccccc"
+                                        runat="server" Text="Show Customization Window"
                                         ClientInstanceName="btShowColumnChooser">
                                         <ClientSideEvents Click="function (s, e) {onShowChooserClick(s,e);}" />
                                     </dx:ASPxButton>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td height="5">
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
+                                </div>
                                     <asp:UpdatePanel ID="UpnlgrdMaster" runat="server" UpdateMode="Conditional">
                                         <ContentTemplate>
                                             <asp:Panel ID="pnlSDMaster" runat="server">
-                                                <dx:ASPxGridView ID="gv_SDMaster" AutoGenerateColumns="false" ClientInstanceName="gv_SDMaster" Settings-HorizontalScrollBarMode="Visible"
-                                                    runat="server" TabIndex="19" KeyFieldName="SaleID" Width="2680">
+                                                <dx:ASPxGridView ID="gv_SDMaster" AutoGenerateColumns="false" ClientInstanceName="gv_SDMaster" Settings-HorizontalScrollBarMode="Auto"
+                                                    runat="server" TabIndex="19" KeyFieldName="SaleID" Width="100%" CssClass="qfu-grid">
                                                     <SettingsPager AlwaysShowPager="true" Mode="ShowAllRecords">
                                                     </SettingsPager>
                                                     <SettingsCustomizationWindow Enabled="true" />
@@ -869,13 +733,10 @@
                                                             </CellStyle>
                                                         </dx:GridViewDataColumn>
                                                     </Columns>
-                                                    <Styles>
-                                                        <Header BackColor="#3c7eae" Font-Bold="True" ForeColor="White">
-                                                        </Header>
-                                                        <AlternatingRow BackColor="#B1D6FA">
-                                                        </AlternatingRow>
-                                                        <Footer BackColor="#3c7eae">
-                                                        </Footer>
+                                                    <Styles Footer-Font-Bold="true" Footer-HorizontalAlign="Right">
+                                                        <Header Font-Bold="True" ForeColor="White" Wrap="False"></Header>
+                                                        <AlternatingRow Enabled="True"></AlternatingRow>
+                                                        <Footer HorizontalAlign="Right" ForeColor="White" Font-Bold="true"></Footer>
                                                     </Styles>
                                                     <Settings ShowFilterRow="true" ShowGroupPanel="true" ShowFilterRowMenu="true" ShowFooter="true"
                                                         ShowFilterBar="Visible" ShowHeaderFilterButton="true" />
@@ -900,8 +761,6 @@
                                                         <dx:ASPxSummaryItem DisplayFormat="{0:n2}" FieldName="SaleRetQty" ShowInColumn="Sal Ret Qty"
                                                             ShowInGroupFooterColumn="true" SummaryType="Sum" />
                                                     </TotalSummary>
-                                                    <Styles Footer-Font-Bold="true" Footer-HorizontalAlign="Right">
-                                                    </Styles>
                                                 </dx:ASPxGridView>
                                             </asp:Panel>
                                         </ContentTemplate>
@@ -910,7 +769,7 @@
                                         <ContentTemplate>
                                             <asp:Panel ID="PnlSDDetail" runat="server">
                                                 <dx:ASPxGridView ID="gv_SDDetail" AutoGenerateColumns="false" ClientInstanceName="gv_SDDetail"
-                                                    runat="server" KeyFieldName="SaleID" TabIndex="19" Width="3390">
+                                                    runat="server" KeyFieldName="SaleID" TabIndex="19" Width="100%" CssClass="qfu-grid">
                                                     <SettingsCustomizationWindow Enabled="true" />
                                                     <SettingsPager AlwaysShowPager="true" Mode="ShowAllRecords">
                                                     </SettingsPager>
@@ -1195,15 +1054,12 @@
                                                             </CellStyle>
                                                         </dx:GridViewDataColumn>
                                                     </Columns>
-                                                    <Styles>
-                                                        <Header BackColor="#3c7eae" Font-Bold="True" ForeColor="White">
-                                                        </Header>
-                                                        <AlternatingRow BackColor="#B1D6FA">
-                                                        </AlternatingRow>
-                                                        <Footer BackColor="#3c7eae">
-                                                        </Footer>
+                                                    <Styles Footer-Font-Bold="true" Footer-HorizontalAlign="Right">
+                                                        <Header Font-Bold="True" ForeColor="White" Wrap="False"></Header>
+                                                        <AlternatingRow Enabled="True"></AlternatingRow>
+                                                        <Footer HorizontalAlign="Right" ForeColor="White" Font-Bold="true"></Footer>
                                                     </Styles>
-                                                    <Settings ShowFilterRow="true" ShowGroupPanel="true" ShowFilterRowMenu="true" ShowFooter="true" HorizontalScrollBarMode="Visible"
+                                                    <Settings ShowFilterRow="true" ShowGroupPanel="true" ShowFilterRowMenu="true" ShowFooter="true" HorizontalScrollBarMode="Auto"
                                                         ShowFilterBar="Visible" ShowHeaderFilterButton="true" />
                                                     <Settings ShowGroupPanel="true" ShowHeaderFilterButton="true" />
                                                     <SettingsBehavior ColumnResizeMode="Control" />
@@ -1227,22 +1083,16 @@
                                                       <%--  <dxwgv:ASPxSummaryItem DisplayFormat="{0:n2}" FieldName="TotalInvAmount" ShowInColumn="Total Inv Amount"
                                                             ShowInGroupFooterColumn="true" SummaryType="Sum" />--%>
                                                     </TotalSummary>
-                                                    <Styles Footer-Font-Bold="true" Footer-HorizontalAlign="Right">
-                                                    </Styles>
                                                     <ClientSideEvents CustomizationWindowCloseUp="gv_SDDetail_CustomizationWindowCloseUp" />
                                                 </dx:ASPxGridView>
                                             </asp:Panel>
                                         </ContentTemplate>
                                     </asp:UpdatePanel>
-                                </td>
-                            </tr>
-                        </table>
+                            </div>
+                        </div>
                     </td>
                 </tr>
-                <tr>
-                    <td height="20">
-                    </td>
-                </tr>
+                <!--End Grid-->
             </table>
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -1255,47 +1105,24 @@
                             <div id="progressBackgroundFilter">
                             </div>
                             <div id="processMessage">
-                                Loading…<br />
+                                Loading&#8230;<br />
                                 <br />
                                 <img src="../images/Progress.gif" alt="" id="Progress" /></div>
                             &nbsp;
                         </ProgressTemplate>
                     </asp:UpdateProgress>
-                    &nbsp;
                 </td>
             </tr>
         </table>
     </center>
-    <table cellspacing="0" cellpadding="0" border="0" align="center" width="1500">
-        <tr>
-            <td>
-                <dx:ASPxGridViewExporter ID="gvexp_SD" TopMargin="19" LeftMargin="19" RightMargin="19"
-                    BottomMargin="19" runat="server">
-                    <PageHeader>
-                        <Font Size="Smaller"></Font>
-                    </PageHeader>
-                    <PageFooter>
-                        <Font Size="Smaller"></Font>
-                    </PageFooter>
-                </dx:ASPxGridViewExporter>
-            </td>
-            <td class="lbl">
-                &nbsp;
-                <asp:Label ID="lblEType" runat="server" Width="80" Text="Export Type"></asp:Label>
-            </td>
-            <td>
-                <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="20">
-                    <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
-                    <%-- <asp:ListItem Text="Csv" Value="1"></asp:ListItem>--%>
-                    <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
-                    <%--<asp:ListItem Text="Rtf" Value="4"></asp:ListItem>--%>
-                </asp:DropDownList>
-                &nbsp;
-                <asp:Button ID="btn_export" TabIndex="21" runat="server" CssClass="btn" Text="Export">
-                </asp:Button>
-            </td>
-        </tr>
-    </table>
-    <br />
+    <dx:ASPxGridViewExporter ID="gvexp_SD" TopMargin="19" LeftMargin="19" RightMargin="19"
+        BottomMargin="19" runat="server">
+        <PageHeader>
+            <Font Size="Smaller"></Font>
+        </PageHeader>
+        <PageFooter>
+            <Font Size="Smaller"></Font>
+        </PageFooter>
+    </dx:ASPxGridViewExporter>
+    </div></div><%-- /qsx-page /qsxFitRoot --%>
 </asp:Content>
-

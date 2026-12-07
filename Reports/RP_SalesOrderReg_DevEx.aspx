@@ -31,6 +31,35 @@
          Original markup: RP_SalesOrderReg_DevEx.aspx.bak_predesign -->
     <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
     <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* Same alignment as Reports/RP_DCSalesReturnReg_Devexp.aspx. */
+
+        /* Header Filter toggle: one-character gap between the box and "Filter",
+           and the whole toggle moved 15px in from the Export controls. */
+        .qtn-app .qrg-filtertoggle { margin-right: 15px; }
+        .qtn-app .qrg-filtertoggle input[type="checkbox"] { margin: 0 .4em 0 0 !important; }
+
+        /* Item property panel: the top row (Part Number / Item Name / Property Group)
+           and the property DataList rows are separate tables. Give both the same
+           label | field widths so the columns line up, and collapse the empty
+           cells the DataList puts before each label. */
+        .qtn-app .qrg-property table { width: auto !important; margin-left: auto; margin-right: auto; }
+        .qtn-app .qrg-property td.lbl {
+            width: 110px; min-width: 110px; text-align: right; white-space: nowrap;
+            padding: 4px 8px 4px 0 !important;
+        }
+        .qtn-app .qrg-property td.lbl + td { width: 204px; min-width: 204px; padding: 4px 4px 4px 0 !important; }
+        /* Per-column label widths, just wide enough for the longest label in each column.
+           Top row cells: lbl,fld,lbl,fld,lbl,fld. DataList cells: (empty),lbl,fld x3. */
+        .qtn-app .qrg-property table:not([id$="GVProperties"]) > tbody > tr > td.lbl:nth-child(1),
+        .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(2) { width: 92px; min-width: 92px; }
+        .qtn-app .qrg-property table:not([id$="GVProperties"]) > tbody > tr > td.lbl:nth-child(3),
+        .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(5) { width: 66px; min-width: 66px; }
+        .qtn-app .qrg-property table:not([id$="GVProperties"]) > tbody > tr > td.lbl:nth-child(5),
+        .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(8) { width: 92px; min-width: 92px; }
+        .qtn-app .qrg-property td:not(.lbl):not(:has(*)) { width: 0 !important; padding: 0 !important; }
+        .qtn-app .qrg-property td.lbl + td select { width: 200px !important; height: 26px; box-sizing: border-box; }
+    </style>
     <br />
 
 

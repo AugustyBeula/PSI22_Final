@@ -120,8 +120,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>0</FooterRequired>
-      <SessionDtName>Sesscustomer_e2ab17b4-3286-4f2a-8d77-c8b1fc5263a8</SessionDtName>
-      <SessionDelIdName>Sesscustid_e2ab17b4-3286-4f2a-8d77-c8b1fc5263a8</SessionDelIdName>
+      <SessionDtName>Sesscustomer</SessionDtName>
+      <SessionDelIdName>Sesscustid</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>CustomerContactID</KeyColumn>
       <DisHead>0_Name,1_Phone,2_EMail,3_Designation,4_CustomerContactID,5_CustomerID</DisHead>
@@ -1433,8 +1433,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessQT</SessionDtName>
-      <SessionDelIdName>SessQTID</SessionDelIdName>
+      <SessionDtName>SessQT_2506c455-0315-40e0-9a3d-3f805cc63075</SessionDtName>
+      <SessionDelIdName>SessQTID_2506c455-0315-40e0-9a3d-3f805cc63075</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QDetailId</KeyColumn>
       <DisHead>
@@ -1475,8 +1475,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>Quot_OthCharge</SessionDtName>
-      <SessionDelIdName>Quot_OthChargeID</SessionDelIdName>
+      <SessionDtName>Quot_OthCharge_2506c455-0315-40e0-9a3d-3f805cc63075</SessionDtName>
+      <SessionDelIdName>Quot_OthChargeID_2506c455-0315-40e0-9a3d-3f805cc63075</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QuotationOtherID</KeyColumn>
       <DisHead>

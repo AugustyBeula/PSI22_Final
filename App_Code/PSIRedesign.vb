@@ -92,7 +92,12 @@ Public NotInheritable Class PSIRedesign
         "~/Reports/RP_ChatKeywords.aspx",
         "~/Reports/Rp_Quotation_Register.aspx",
         "~/Reports/RP_SalesOrderReg_DevEx.aspx",
-        "~/Reports/RP_SalesDeliveryReg_DevEx.aspx"
+        "~/Reports/RP_SalesDeliveryReg_DevEx.aspx",
+        "~/Reports/RP_DCSalesReturnReg_Devexp.aspx",
+        "~/Reports/RP_ProformaInvoiceReg_Devexp.aspx",
+        "~/Reports/RP_SalesInvoiceRegisterNew.aspx",
+        "~/Reports/RP_SalesReturnReg_DevEx.aspx",
+        "~/Reports/RP_CancelEinvoiceRegister.aspx"
     }
 
     Private Sub New()
