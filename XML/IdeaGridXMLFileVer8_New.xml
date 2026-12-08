@@ -1433,8 +1433,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessQT_68a9113c-b2fc-4858-b807-768c4b034275</SessionDtName>
-      <SessionDelIdName>SessQTID_68a9113c-b2fc-4858-b807-768c4b034275</SessionDelIdName>
+      <SessionDtName>SessQT</SessionDtName>
+      <SessionDelIdName>SessQTID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QDetailId</KeyColumn>
       <DisHead>
@@ -1475,8 +1475,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>Quot_OthCharge_68a9113c-b2fc-4858-b807-768c4b034275</SessionDtName>
-      <SessionDelIdName>Quot_OthChargeID_68a9113c-b2fc-4858-b807-768c4b034275</SessionDelIdName>
+      <SessionDtName>Quot_OthCharge</SessionDtName>
+      <SessionDelIdName>Quot_OthChargeID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QuotationOtherID</KeyColumn>
       <DisHead>
@@ -3969,8 +3969,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>PurOrd_OthCharge</SessionDtName>
-      <SessionDelIdName>PurOrd_OthChargeID</SessionDelIdName>
+      <SessionDtName>PurOrd_OthCharge_f9ccb648-05e2-417d-bc73-d9ea974e89f4</SessionDtName>
+      <SessionDelIdName>PurOrd_OthChargeID_f9ccb648-05e2-417d-bc73-d9ea974e89f4</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>PurchaseOrderOtherID</KeyColumn>
       <DisHead>
@@ -5696,8 +5696,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessPO</SessionDtName>
-      <SessionDelIdName>SessPOID</SessionDelIdName>
+      <SessionDtName>SessPO_f9ccb648-05e2-417d-bc73-d9ea974e89f4</SessionDtName>
+      <SessionDelIdName>SessPOID_f9ccb648-05e2-417d-bc73-d9ea974e89f4</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>PODetailId</KeyColumn>
       <DisHead>0_Part Number,1_Item,2_ItemDescription,3_ItemId,4_PODetailId,5_Rate,6_Dic,7_DicAmount,8_Qty,9_UOM,10_UOMID,11_Amount,12_QtyReceived</DisHead>

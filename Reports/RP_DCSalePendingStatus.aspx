@@ -1,4 +1,4 @@
-<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
+﻿<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
     CodeFile="RP_DCSalePendingStatus.aspx.vb" Inherits="Reports_RP_DCSalePendingStatus"
     Title="DCSalePendingStatusReport" %>
     <%@ Register Assembly="DevExpress.Web.v19.2, Version=19.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a"
@@ -37,63 +37,135 @@ function fnGeneral()
   } 
     </script>
 
+    <!-- Redesign: current qsx theme (same look as the other Sales report registers).
+         Original markup: RP_DCSalePendingStatus.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* Export button: report-redesign.css styles "btn_Export"; this page's button is btnExport. */
+        .qtn-app .qrg-tools input[id$="btnExport"] {
+            height: 26px; padding: 0 16px; border: 0 !important; border-radius: 13px;
+            background: #ffb547 !important; background-image: none !important; color: #2a1a00 !important;
+            font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.2); width: auto !important;
+        }
+        .qtn-app .qrg-tools input[id$="btnExport"]:hover { background: #ffc66e !important; }
+        /* Single filter: centre the As On Date field. */
+        .qtn-app .qrg-fgrid { justify-content: center; }
+        /* Detail row + Item Details tab: same as Quotation Register — inactive light
+           blue pill, active dark blue, white content box with a blue top line. */
+        .qfu-grid td[class*="dxgvDetailCell"] { background: #f9fbfe !important; padding: 10px !important; }
+        .qfu-grid [class*="dxtc-strip"],
+        .qfu-grid [class*="dxtc-strip"] > li { background: transparent !important; border: none !important; }
+        .qfu-grid [class*="dxtc-tab"]:not([class*="dxtc-tabs"]),
+        .qfu-grid [class*="dxtcTab"] {
+            background: #e8f1fb !important; background-image: none !important;
+            border: 1px solid #c9dcf0 !important; border-bottom: none !important;
+            border-radius: 6px 6px 0 0 !important;
+            margin-right: 4px !important;
+        }
+        .qfu-grid [class*="dxtc-tab"]:not([class*="dxtc-tabs"]) a,
+        .qfu-grid [class*="dxtc-tab"]:not([class*="dxtc-tabs"]) span,
+        .qfu-grid [class*="dxtcTab"] a, .qfu-grid [class*="dxtcTab"] span {
+            color: #1d4e7e !important; font-weight: 600; text-decoration: none !important;
+        }
+        .qfu-grid [class*="dxtc-tabHover"], .qfu-grid [class*="dxtcTabHover"] { background: #d3e5f8 !important; }
+        .qfu-grid [class*="dxtc-activeTab"][class][class], .qfu-grid [class*="dxtcActiveTab"][class][class] {
+            background: #24598c !important; background-image: none !important;
+            border-color: #24598c !important;
+        }
+        .qfu-grid [class*="dxtc-activeTab"][class][class] a, .qfu-grid [class*="dxtc-activeTab"][class][class] span,
+        .qfu-grid [class*="dxtcActiveTab"][class][class] a, .qfu-grid [class*="dxtcActiveTab"][class][class] span { color: #fff !important; }
+        .qfu-grid [class*="dxtc-content"], .qfu-grid [class*="dxtcContent"] {
+            background: #fff !important; background-image: none !important;
+            border: 1px solid #d6e2ee !important; border-top: 2px solid #24598c !important;
+            border-radius: 0 8px 8px 8px !important;
+        }
+        .qfu-grid [class*="dxtc-leftIndent"], .qfu-grid [class*="dxtc-rightIndent"],
+        .qfu-grid [class*="dxtc-spacer"] { background: transparent !important; border: none !important; }
+        /* Tab sizes to its item grid instead of stretching across the row. */
+        .qfu-grid [id$="PR_Detail"] { width: auto !important; display: inline-table; }
+        /* Keep the outer panel full width. */
+        .qtn-app [id$="Panel1"] { display: block !important; width: 100% !important; }
+    </style>
+
     <asp:HiddenField ID="hidFinStartDate" runat="server" />
     <asp:HiddenField ID="hidFinEndDate" runat="server" />
     <asp:HiddenField ID="hidCurDate" runat="server" />
-    </br>
-    <asp:Panel ID="Panel1" runat="server" >
-        <table align="center" bgcolor="#EBF3FB" cellspacing="0" cellpadding="0"  class="bor_table" BackColor="#EBF3FB"  >
-            <tr>
-                <td class="head" align="center">
-                    DC Sale Pending Status Report
-                </td>
-            </tr>
-            <tr>
-                <td height="20">
-                </td>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <%-- Blue page header. The Export controls (were at the bottom) live here. --%>
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128666;</div>
+                <div>
+                    <div class="qs-title">DC Sale Pending Status Report</div>
+                    <div class="qs-subtitle">Sales / Reports</div>
+                </div>
+            </div>
+            <div class="qsx-header__right">
+                <div class="qrg-tools">
+                    <asp:Label ID="lblExport" runat="server" Text="Export Mode"></asp:Label>
+                    <asp:DropDownList ID="ddlMode" runat="server" CssClass="txtbox" Width="116px">
+                        <asp:ListItem Value="0">Master</asp:ListItem>
+                        <asp:ListItem Value="1">Master &amp; Detail</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Label ID="lblExportType" runat="server" Text="Export Type"></asp:Label>
+                    <asp:DropDownList ID="ddlType" runat="server" CssClass="txtbox" Width="113px">
+                        <asp:ListItem Value="0">Pdf</asp:ListItem>
+                        <asp:ListItem Value="1">Xls</asp:ListItem>
+                        <asp:ListItem Value="2">Csv</asp:ListItem>
+                        <asp:ListItem Value="3">Rtf</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button ID="btnExport" runat="server" Text="Export" CssClass="btn" />
+                </div>
+            </div>
+        </div>
+
+    <asp:Panel ID="Panel1" runat="server">
+        <table class="bor_table qsx-maintable" cellspacing="0" cellpadding="0" border="0" width="100%" align="center">
+            <tr style="display: none;">
+                <td class="head">DC Sale Pending Status Report</td>
             </tr>
             <tr>
                 <td>
+                    <div class="qrg-err">
+                        <asp:Label ID="lblerrmsg" runat="server" CssClass="error_msg"></asp:Label>
+                    </div>
+                    <div class="qs-card qs-gap qsx-filtercard">
+                        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                        <div class="qs-card__body">
                     <asp:Panel ID="PnlDateFilter" runat="server">
-                        <table cellspacing="0" cellpadding="0" align="center">
-                            <tr>
-                                <td class="lbl">
-                                    As On Date
-                                </td>
-                                <td>
-                                    <input id="txtDate" runat="server" class="txtbox_date" enabled="false" maxlength="50"
-                                        borderwidth="1px" type="text" readonly="readOnly" tabindex="1" />&nbsp;
-                                    <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="2">
-                                        ...</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td height="20">
-                                </td>
-                            </tr>
-                            <tr align="center">
-                                <td colspan="4">
-                                    <asp:Button ID="btnSearch" CssClass="btn" runat="server" Text="Search"></asp:Button>
-                                    <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="btn" />
-                                </td>
-                            </tr>
-                        </table>
+                        <div class="qrg-fgrid" style="--qrg-cols: 1;">
+                            <span class="qs-label">As On Date</span>
+                            <div class="qrg-date">
+                                <input id="txtDate" runat="server" class="txtbox_date" enabled="false" maxlength="50"
+                                    borderwidth="1px" type="text" readonly="readOnly" tabindex="1" />
+                                <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="2" title="Pick date">&#128197;</button>
+                            </div>
+                        </div>
+                        <div class="qrg-actions">
+                            <asp:Button ID="btnSearch" CssClass="btn" runat="server" Text="Search"></asp:Button>
+                            <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="btn" />
+                        </div>
                     </asp:Panel>
+                        </div>
+                    </div>
                 </td>
             </tr>
             <tr>
                 <td>
+                    <div class="qs-card qs-gap" id="qsxRepBody">
+                        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Pending DC Sales</div>
+                        <div class="qs-card__body">
+                    <div class="qrg-gridtools">
                     <dxe:ASPxButton ID="buttonToggleCustomWindow" runat="server" ClientInstanceName="btnToggleCustomWindow"
                         Text="Show Customization Window" AutoPostBack="false">
                         <ClientSideEvents Click="function(s,e) {OnBtnToggleCustomWindowClick(s,e);}" />
                     </dxe:ASPxButton>
-                </td>
-            </tr>
-            <tr>
-                <td>
+                    </div>
                     <dxwgv:ASPxGridView ID="grdv_DCSalePending" runat="server" KeyFieldName="DcSaleID"
-                        ClientInstanceName="grdv_DCSalePending" Width="1500px" Settings-ShowHeaderFilterButton="true">
-                        <Settings ShowFooter="True" ShowFilterRow="True" ShowFilterBar="Visible" ShowFilterRowMenu="True"
+                        ClientInstanceName="grdv_DCSalePending" Width="100%" CssClass="qfu-grid" Settings-ShowHeaderFilterButton="true">
+                        <Settings ShowFooter="True" ShowFilterRow="True" ShowFilterBar="Visible" ShowFilterRowMenu="True" HorizontalScrollBarMode="Auto"
                             ShowGroupPanel="true" />
                            <SettingsPager AllButton-Visible="true" Mode="ShowPager" ></SettingsPager>
                         <ClientSideEvents CustomizationWindowCloseUp="function(s,e) {OnCustomizationWindowCloseUp(s,e);}" />
@@ -162,16 +234,16 @@ function fnGeneral()
                                 <dxwgv:ASPxGridView ID="grdv_DCSaleDetailPendingStatus" runat="server" KeyFieldName="SoNo"
                                     DataSourceID="SQL_DCSaleDetailPendingStatus" OnBeforePerformDataSelect="DCSaleDetailPendingStatus"
                                     OnCustomColumnDisplayText="grdvDetail_DCSalePending_CustomColumnDisplayText"
-                                    SettingsBehavior-AllowSort="false" Settings-ShowHeaderFilterButton="false">
+                                    SettingsBehavior-AllowSort="false" Settings-ShowHeaderFilterButton="false" Width="1100px">
                                    <SettingsPager Mode="ShowAllRecords" ></SettingsPager>
                                     <Styles>
-                                        <Header BackColor="#3c7eae" Font-Bold="True" ForeColor="White">
+                                        <Header Font-Bold="True" ForeColor="White">
                                         </Header>
-                                        <AlternatingRow BackColor="#B1D6FA">
+                                        <AlternatingRow Enabled="True">
                                         </AlternatingRow>
                                         <Cell Wrap="True">
                                         </Cell>
-                                        <Footer BackColor="#3c7eae" ForeColor="White" HorizontalAlign="Right">
+                                        <Footer ForeColor="White" HorizontalAlign="Right">
                                         </Footer>
                                     </Styles>
                                     <Columns>
@@ -237,61 +309,24 @@ function fnGeneral()
                             </DetailRow>
                         </Templates>
                         <Styles>
-                            <Header BackColor="#3c7eae" Font-Bold="True" ForeColor="White">
+                            <Header Font-Bold="True" ForeColor="White" Wrap="False">
                             </Header>
-                            <AlternatingRow BackColor="#B1D6FA">
+                            <AlternatingRow Enabled="True">
                             </AlternatingRow>
                             <Cell Wrap="True">
                             </Cell>
-                            <Footer BackColor="#3c7eae" ForeColor="White" HorizontalAlign="Right">
+                            <Footer HorizontalAlign="Right" ForeColor="White" Font-Bold="true">
                             </Footer>
                         </Styles>
-                 
                     </dxwgv:ASPxGridView>
-                   
-                </td>
-            </tr>
-            <tr>
-            <td>
-            <table bgcolor="#EBF3FB">
-        <tr bgcolor="EBF3FB">
-            <td>
-                <asp:Label ID="lblExport" runat="server" Text="Export Mode"></asp:Label>
-            </td>
-            <td>
-                <asp:DropDownList ID="ddlMode" runat="server" Width="116px">
-                    <asp:ListItem Value="0">Master</asp:ListItem>
-                    <asp:ListItem Value="1">Master &amp; Detail</asp:ListItem>
-                </asp:DropDownList>
-            </td>
-            <td>
-                <asp:Label ID="lblExportType" runat="server" Text="Export Type"></asp:Label>
-            </td>
-            <td>
-                <asp:DropDownList ID="ddlType" runat="server" Width="113px">
-                    <asp:ListItem Value="0">Pdf</asp:ListItem>
-                    <asp:ListItem Value="1">Xls</asp:ListItem>
-                    <asp:ListItem Value="2">Csv</asp:ListItem>
-                    <asp:ListItem Value="3">Rtf</asp:ListItem>
-                </asp:DropDownList>
-            </td>
-            <td>
-            </td>
-            <td>
-                <asp:Button ID="btnExport" runat="server" Text="Export" CssClass="btn" />
-            </td>
-    </table>
-            </td>
-            </tr>
-        </table>
-        <table>
-            <tr>
-                <td align="center" colspan="3">
-                    <asp:Label ID="lblerrmsg" runat="server" CssClass="error_msg"></asp:Label>
+                        </div>
+                    </div>
                 </td>
             </tr>
         </table>
     </asp:Panel>
+    </div>
+    </div>
     <asp:SqlDataSource ID="SQL_DCSalePending" runat="server" ConnectionString="<%$appSettings:ConnectionInfo %>"
         ProviderName="System.Data.OleDb" SelectCommand="USP_020001_S_DCSalePendingStatus"
         SelectCommandType="storedProcedure" DataSourceMode="dataset">

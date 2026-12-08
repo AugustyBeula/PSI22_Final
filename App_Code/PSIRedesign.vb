@@ -99,7 +99,9 @@ Public NotInheritable Class PSIRedesign
         "~/Reports/RP_SalesReturnReg_DevEx.aspx",
         "~/Reports/RP_CancelEinvoiceRegister.aspx",
         "~/Reports/RP_QuatationStatusReport_DevEx.aspx",
-        "~/Reports/RP_SalesOrderSatusDevExpress.aspx"
+        "~/Reports/RP_SalesOrderSatusDevExpress.aspx",
+        "~/Reports/RP_DCSalePendingStatus.aspx",
+        "~/Reports/RP_PurchaseOrderReg_Devexp.aspx"
     }
 
     Private Sub New()
