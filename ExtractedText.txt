@@ -85,3 +85,15 @@ Checked By Prepared By For MASSPRO PRINTERS
 Authorized Signatory
 
 <br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : C:\Augusty\.Net Project - Work\PSI22\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdf<br/>Output Folder : C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\upload.pdf" "C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\pages\page"<br/>WorkingDirectory = C:\Augusty\.Net Project - Work\PSI22\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\Admin\AppData\Local\Temp\d51d902d-95a6-4572-a8df-55b0a6d0f8a3\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>
+
+12:14:56 PM
+46,000.00
+
+Grand Total
+
+48,300.00
+Remarks Rupees Fourty Eight Thousands Three Hundreds Only
+
+Checked By Prepared By For MASSPRO PRINTERS
+
+Authorized Signatory
