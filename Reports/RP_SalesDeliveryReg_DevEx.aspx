@@ -70,6 +70,17 @@
         .qtn-app .qrg-property table[id$="GVProperties"] > tbody > tr > td.lbl:nth-child(8) { width: 92px; min-width: 92px; }
         .qtn-app .qrg-property td:not(.lbl):not(:has(*)) { width: 0 !important; padding: 0 !important; }
         .qtn-app .qrg-property td.lbl + td select { width: 200px !important; height: 26px; box-sizing: border-box; }
+
+        /* Filter grid column widths: V.No From / Order By and V.No To / Sort By are
+           short, V.Date and Stock Point / Against stay 200px, Customer is wider. */
+        .qtn-app .qrg-fgrid {
+            grid-template-columns: max-content 120px max-content 120px max-content 200px max-content 200px max-content 300px;
+        }
+        /* Customer suggestion list: as wide as the Customer box, and drawn above the
+           results card below. */
+        .qtn-app .qsx-filtercard { position: relative; z-index: 20; overflow: visible !important; }
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
+        .qtn-app .qrg-cust select[id$="lstitems"] { width: 300px !important; box-sizing: border-box; }
     </style>
     <br />
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
@@ -178,7 +189,7 @@
                                 <div class="qrg-cust">
                                     <usrctrl:SearchList ID="usrctrlCustomer" runat="server" ValidateJsFn="fnCustomerValidate();"
                                         WebServiceName="SearchList" WebFunctionName="fnCustomers" ItemSelectedJsFn="fnCustSelected();"
-                                        DelayTime="250" ListHeight="75" MaxLength="50" TabIndex="5" UsrCtrlWidth="230"></usrctrl:SearchList>
+                                        DelayTime="250" ListHeight="170" MaxLength="50" TabIndex="5" UsrCtrlWidth="300"></usrctrl:SearchList>
                                     <asp:HiddenField ID="hidCustomer" runat="server" />
                                 </div>
                                 <%-- Row 2 --%>
