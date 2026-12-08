@@ -13,6 +13,9 @@ Imports System.IO
 Imports DevExpress.Web
 Imports System.Xml
 Imports Microsoft.VisualBasic
+Imports System.Collections.Generic
+Imports System.Text
+Imports System.Text.RegularExpressions
 
 
 Partial Class Sales_Sales_Order
@@ -797,6 +800,11 @@ Partial Class Sales_Sales_Order
             End If
 
 
+            ' New Sales Order opened from an uploaded file (Uploaded Files > Form = Sales Order > View)
+            If Not Page.IsPostBack AndAlso Request.QueryString("id") Is Nothing AndAlso Not String.IsNullOrEmpty(Request.QueryString("UploadFileID")) Then
+                sb_FillFromUpload()
+            End If
+
             If hidconsodrpdwnvalue.Value <> "0" And hidconsodrpdwnvalue.Value <> "" Then
                 Me.ClientScript.RegisterStartupScript(Me.GetType, "hidconsodrpdwn", "<SCRIPT type=text/javascript>fnconsodrpdwnchange();</SCRIPT>")
             End If
@@ -809,6 +817,115 @@ Partial Class Sales_Sales_Order
         End Try
     End Sub
 
+
+#Region "Sales Order from uploaded file"
+    ''' <summary>
+    ''' Reads the uploaded customer PO (UploadedFiles, ModuleID 130), shows it on the page and fills the
+    ''' header (customer by GSTIN, reference, delivery address, due date, payment terms, remarks) and the
+    ''' item grid (lines matched to the Item Master). Everything stays editable; nothing is saved here.
+    ''' On Add, SalesOrderService.fnAdd attaches the file and marks it used (SOUploadAutoFill.AfterSave).
+    ''' </summary>
+    Private Sub sb_FillFromUpload()
+        Dim fileID As Integer
+        If Not Integer.TryParse(Request.QueryString("UploadFileID"), fileID) Then Return
+        Dim enc As Func(Of String, String) = Function(s) HttpUtility.HtmlEncode(If(s, ""))
+        Try
+            Dim branchID As Integer = CInt(Session("BranchID"))
+            Dim r As SOUploadResult = SOUploadAutoFill.Read(fileID, branchID, Now)
+            phUploadDoc.Visible = True
+            If r.ErrorMessage <> "" AndAlso r.FileName = "" Then
+                litUploadInfo.Text = "<div class='so-doc-err'>" & enc(r.ErrorMessage) & "</div>"
+                Return
+            End If
+            litUploadName.Text = enc(r.FileName)
+            litUploadDoc.Text = "<iframe src='SOUploadFile.aspx?FileID=" & fileID & "' title='Uploaded document'></iframe>"
+            Session("SOUploadFileID_" & hidGID.Value) = fileID
+
+            Dim h As POHeader = If(r.Header, New POHeader())
+            Dim found As New List(Of String), notFound As New List(Of String)
+
+            ' ---- customer (by GSTIN), address, state, GST bill type, incharge: as picking the customer does
+            If r.CustomerID > 0 Then
+                usrctrlCustomer.UsrCtrlValue = CStr(r.CustomerID)
+                usrctrlCustomer.UsrCtrlText = r.CustomerName
+                usrctrlCustomer.UsrCtrl_AcceptChanges()
+                Dim dsC As DataSet = dbac.fn_sp_DataSetTblNm("SP_02211_S_CustomerAddress", dbac.fn_concat("CustomerID", DBAccess.DBAccess.EnumDbtype.DbTypeInteger, r.CustomerID, 0), "CustAddress")
+                If dsC IsNot Nothing AndAlso dsC.Tables("CustAddress").Rows.Count > 0 Then
+                    Dim c As DataRow = dsC.Tables("CustAddress").Rows(0)
+                    txtAddress.Text = Convert.ToString(c("Address1")) & Environment.NewLine & Convert.ToString(c("Address2")) & Environment.NewLine & Convert.ToString(c("City")) & " - " & Convert.ToString(c("Pincode"))
+                    hidCustomerStateID.Value = If(IsDBNull(c("StateID")), "0", Convert.ToString(c("StateID")))
+                    Dim gbt As String = If(IsDBNull(c("GSTBillType")), "0", Convert.ToString(c("GSTBillType")))
+                    If gbt = "0" Then gbt = "-1"
+                    If cboGSTBillType.Items.FindByValue(gbt) IsNot Nothing Then cboGSTBillType.SelectedValue = gbt
+                    upGstBillType.Update()
+                    If Not IsDBNull(c("IdeatecInchargeID")) AndAlso Convert.ToString(c("IdeatecInchargeID")) <> "0" Then
+                        usrctrlIdeatecIncharge.UsrCtrlValue = c("IdeatecInchargeID")
+                        usrctrlIdeatecIncharge.UsrCtrlText = Convert.ToString(c("IdeatecIncharge"))
+                        usrctrlIdeatecIncharge.UsrCtrl_AcceptChanges()
+                    End If
+                End If
+                btnnew.Value = "View"
+                found.Add("Customer (GSTIN " & h.CustomerGSTIN & ")")
+            ElseIf h.CustomerGSTIN <> "" Then
+                notFound.Add("Customer: GSTIN " & h.CustomerGSTIN & " is not in the Customer Master")
+            Else
+                notFound.Add("Customer GSTIN")
+            End If
+
+            ' ---- header fields
+            If h.PONo <> "" Then
+                txtReference.Text = If(h.PONo.Length > 50, h.PONo.Substring(0, 50), h.PONo)
+                found.Add("Reference (PO No)")
+            ElseIf h.DocType <> "QUOTATION" Then
+                notFound.Add("PO No")
+            End If
+            If h.DeliveryAddress <> "" Then txtDeliveryAddress.Text = h.DeliveryAddress : found.Add("Delivery address")
+            If h.DeliveryDate <> "" Then txtDueDate.Text = h.DeliveryDate : found.Add("Due date (delivery date)")
+            If h.PaymentTerms <> "" Then
+                Dim dm As Match = Regex.Match(h.PaymentTerms, "\b([0-9]{1,3})\s*days?\b", RegexOptions.IgnoreCase)
+                Dim picked As Boolean = False
+                If dm.Success Then
+                    For Each li As ListItem In cboPaymentTerms.Items
+                        If Regex.IsMatch(li.Text, "\b" & dm.Groups(1).Value & "\s*days?\b", RegexOptions.IgnoreCase) Then
+                            cboPaymentTerms.ClearSelection() : li.Selected = True : picked = True : Exit For
+                        End If
+                    Next
+                End If
+                found.Add("Payment terms" & If(picked, "", " (in Remarks)"))
+            End If
+            If r.ExecutiveID > 0 Then
+                usrctrlExecutive.UsrCtrlValue = CStr(r.ExecutiveID)
+                usrctrlExecutive.UsrCtrlText = r.ExecutiveName
+                usrctrlExecutive.UsrCtrl_AcceptChanges()
+                btnExeNew.Text = "View"
+                found.Add("Executive")
+            End If
+            Dim remParts As New List(Of String)
+            If h.PONo <> "" Then remParts.Add("Customer PO " & h.PONo & If(h.PODate <> "", " dt " & h.PODate, ""))
+            If h.DocType = "QUOTATION" AndAlso h.QuotationRef <> "" Then remParts.Add("Against our quotation " & h.QuotationRef & If(h.PODate <> "", " dt " & h.PODate, ""))
+            If h.DocType <> "QUOTATION" AndAlso h.QuotationRef <> "" Then remParts.Add("Our quotation ref " & h.QuotationRef)
+            If h.PaymentTerms <> "" Then remParts.Add("Payment: " & h.PaymentTerms)
+            If remParts.Count > 0 Then
+                txtRemarks.Text = String.Join("; ", remParts.ToArray())
+                If txtRemarks.Text.Length > 250 Then txtRemarks.Text = txtRemarks.Text.Substring(0, 250)
+            End If
+
+            ' ---- item lines: matched lines go into the grid; the rest are listed for the user
+            Dim grid As DataTable = SOUploadAutoFill.BuildGridTable(r, r.CustomerID, branchID, Now)
+            If grid.Rows.Count > 0 Then
+                Session("SessSO" & "_" & hidGID.Value) = grid
+                If cmbAgainst.SelectedValue = "1" AndAlso IsNumeric(hidCustomerStateID.Value) Then
+                    HidCustomerChange_ValueChanged(Me, EventArgs.Empty)   ' tax lines + totals, as after picking a customer
+                End If
+            End If
+
+            If r.ErrorMessage <> "" Then litUploadInfo.Text = "<div class='so-doc-err'>" & enc(r.ErrorMessage) & "</div>"
+        Catch ex As Exception
+            phUploadDoc.Visible = True
+            litUploadInfo.Text = "<div class='so-doc-err'>Could not read the uploaded file: " & enc(ex.Message) & "</div>"
+        End Try
+    End Sub
+#End Region
 
     Sub sb_loadGrid(ByVal sender As Object, ByVal e As EventArgs) Handles hidGridFill.ValueChanged
         Try

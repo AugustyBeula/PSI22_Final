@@ -92,6 +92,37 @@
                 <asp:ServiceReference Path="../webservice/SearchList.asmx" />
             </Services>
         </asp:ScriptManager>
+        <%-- Sales Order from an uploaded file: the document is docked on the right, beside the form.
+             Outside the UpdatePanels so partial postbacks never reload it. --%>
+        <asp:PlaceHolder ID="phUploadDoc" runat="server" Visible="false">
+            <style type="text/css">
+                body.so-doc-open #qsxFitRoot { margin-right: calc(42vw + 16px); }
+                #soDocPane { position: fixed; top: 150px; right: 8px; bottom: 8px; width: 42vw; z-index: 900;
+                             display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(37,99,235,.25);
+                             border-radius: 10px; box-shadow: 0 4px 20px rgba(37,99,235,.15); overflow: hidden; }
+                #soDocPane .so-doc-hd { display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: #fff; font-size: 11px;
+                                        font-weight: 700; background: linear-gradient(90deg,#2563eb 0%,#3b82f6 60%,#60a5fa 100%); }
+                #soDocPane .so-doc-hd a { margin-left: auto; color: #fff; font-weight: 600; text-decoration: underline; cursor: pointer; }
+                #soDocPane iframe { flex: 1 1 auto; width: 100%; border: 0; background: #fff; }
+                #soDocPane .so-doc-err { padding: 6px 10px; color: #b91c1c; font-size: 12px; }
+                #soDocTab { position: fixed; top: 160px; right: 0; z-index: 900; display: none; writing-mode: vertical-rl;
+                            padding: 12px 6px; border: 0; border-radius: 8px 0 0 8px; color: #fff; font-weight: 700; cursor: pointer;
+                            background: linear-gradient(135deg,#1d4ed8 0%,#3b82f6 100%); }
+                body:not(.so-doc-open) #soDocPane { display: none; }
+                body:not(.so-doc-open) #soDocTab { display: block; }
+                @media (max-width: 1100px) { body.so-doc-open #qsxFitRoot { margin-right: 0; } #soDocPane { width: 96vw; top: auto; height: 55vh; } }
+            </style>
+            <div id="soDocPane">
+                <div class="so-doc-hd">
+                    <asp:Literal ID="litUploadName" runat="server"></asp:Literal>
+                    <a onclick="document.body.classList.remove('so-doc-open');">Hide</a>
+                </div>
+                <asp:Literal ID="litUploadInfo" runat="server"></asp:Literal>
+                <asp:Literal ID="litUploadDoc" runat="server"></asp:Literal>
+            </div>
+            <button type="button" id="soDocTab" onclick="document.body.classList.add('so-doc-open');">Show document</button>
+            <script type="text/javascript">document.body.classList.add('so-doc-open');</script>
+        </asp:PlaceHolder>
         <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
             <ContentTemplate>
                 <div id="qsxFitRoot"><div class="qsx-page qtn-app">

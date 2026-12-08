@@ -434,6 +434,13 @@ Public Class SalesOrderService
 
                 dbac.fn_Tranaction_Log(ModuleRights.ModuleEnumtype.SALESORDER, strTraIDNOSplit(0), strTraIDNOSplit(1), 1)
 
+                ' Sales Order made from an uploaded file: attach the file, mark it used, remember item links.
+                ' Best effort after the commit: it never changes the save result.
+                Try
+                    SOUploadAutoFill.AfterSave(Guidid, CInt(Val(strTraIDNOSplit(0))), CInt(Val(dbac.fn_StrRetVal(strparam, "CustomerID"))))
+                Catch
+                End Try
+
                 If bolIsApproved Then
                     shrEMailAdd = GetMailID(intExecutiveID)
                     shrProExecEMailAdd = GetMailID(intProcessExecutiveID)
