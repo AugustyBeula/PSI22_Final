@@ -37,6 +37,10 @@
         .qtn-app .qrg-filtertoggle { margin-right: 15px; }
         .qtn-app .qrg-filtertoggle input[type="checkbox"] { margin: 0 .4em 0 0 !important; }
 
+        /* Loading popup: centre the "Loading&#8230;" text and the spinner. */
+        #processMessage { text-align: center; }
+        #processMessage img { display: block; margin: 0 auto; }
+
         /* Detailed grid panel: not covered by report-redesign.css (different ID). */
         .qtn-app [id$="PnlgrdDetailed"]:not([style*="none"]) { display: block !important; width: 100% !important; }
 
@@ -176,23 +180,23 @@
                                     <div class="qrg-date">
                                         <input id="txtDueDateFrom" runat="server" width="81px" maxlength="50" borderwidth="1px"
                                             type="text" class="txtbox_date" readonly="readOnly" />
-                                        <button id="btnDueDateFrom" class="btn" type="reset" causesvalidation="false" tabindex="7" title="Pick date">&#128197;</button>
+                                        <button id="btnDueDateFrom" class="btn" type="reset" causesvalidation="false" tabindex="6" title="Pick date">&#128197;</button>
                                     </div>
                                     <span class="qs-label">Due Date To</span>
                                     <div class="qrg-date">
                                         <input id="txtDueDateTo" runat="server" width="81px" maxlength="50" borderwidth="1px"
                                             type="text" class="txtbox_date" readonly="readOnly" />
-                                        <button id="btnDueDateTo" class="btn" type="reset" causesvalidation="false" tabindex="8" title="Pick date">&#128197;</button>
+                                        <button id="btnDueDateTo" class="btn" type="reset" causesvalidation="false" tabindex="7" title="Pick date">&#128197;</button>
                                     </div>
                                     <span class="qs-label">Supplier</span>
                                     <div class="qrg-cust">
                                         <usrctrl:SearchList ID="usrctrlSupplier" runat="server" DelayTime="250" ItemSelectedJsFn="fnSupplierSelected();"
-                                            ListHeight="170" TabIndex="9" UsrCtrlMaxLength="100" UsrCtrlWidth="275" ValidateJsFn="fnSupplierValidate();"
+                                            ListHeight="170" TabIndex="8" UsrCtrlMaxLength="100" UsrCtrlWidth="275" ValidateJsFn="fnSupplierValidate();"
                                             WebFunctionName="GetSuppData" WebServiceName="SearchList" />
                                     </div>
                                     <span class="qs-label">PoStatus</span>
                                     <div>
-                                        <asp:DropDownList ID="cboPoStatus" TabIndex="6" runat="server" CssClass="txtbox">
+                                        <asp:DropDownList ID="cboPoStatus" TabIndex="9" runat="server" CssClass="txtbox">
                                             <asp:ListItem Value="-1">All</asp:ListItem>
                                             <asp:ListItem Value="0" Text="Open"></asp:ListItem>
                                             <asp:ListItem Value="1" Text="Completed"></asp:ListItem>

@@ -101,7 +101,19 @@ Public NotInheritable Class PSIRedesign
         "~/Reports/RP_QuatationStatusReport_DevEx.aspx",
         "~/Reports/RP_SalesOrderSatusDevExpress.aspx",
         "~/Reports/RP_DCSalePendingStatus.aspx",
-        "~/Reports/RP_PurchaseOrderReg_Devexp.aspx"
+        "~/Reports/RP_PurchaseOrderReg_Devexp.aspx",
+        "~/Reports/RP_DCPurchaseReg_DevEx.aspx",
+        "~/Reports/RP_PurchaseRegister_Devexp.aspx",
+        "~/Reports/RP_PurchaseBillRegister_DevEx.aspx",
+        "~/Reports/RP_PurchaseReceiptReg_Devexp.aspx",
+        "~/Reports/RP_DC_PurchaseReturnRegister_DevEx.aspx",
+        "~/Reports/RP_PurchaseReturn_DevEx.aspx",
+        "~/Reports/RP_PurchaseRatehistory.aspx",
+        "~/Reports/RP_PurchaseOrderStatus_Devexp.aspx",
+        "~/Reports/RP_InputVatReg.aspx",
+        "~/Reports/Rp_vatPercentReport.aspx",
+        "~/Reports/RP_TaxReportOutput.aspx",
+        "~/Reports/RP_VATAnnexureIA.aspx"
     }
 
     Private Sub New()

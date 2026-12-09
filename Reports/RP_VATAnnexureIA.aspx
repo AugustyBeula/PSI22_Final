@@ -1,5 +1,5 @@
-<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
-    CodeFile="RP_VATAnnexureIA.aspx.vb" Inherits="Reports_ComodityCodeReport" Title="Untitled Page" %>
+﻿<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
+    CodeFile="RP_VATAnnexureIA.aspx.vb" Inherits="Reports_ComodityCodeReport" Title="VAT Annexure - IA" %>
 
 <%@ Register Assembly="DevExpress.Web.v19.2, Version=19.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a"
     Namespace="DevExpress.Web" TagPrefix="dxtc" %>
@@ -11,7 +11,6 @@
 <%@ Register Assembly="DevExpress.Web.v19.2, Version=19.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a"
     Namespace="DevExpress.Web" TagPrefix="dxw" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
-    <br />
 
     <script type="text/javascript" language="javascript" src="../js/RP_Date_RequestHandler.js"></script>
 
@@ -30,17 +29,53 @@
     <script language='javascript' src="../js/ideavalidation.js" type="text/javascript"></script>
 
     <script language='javascript' src="../js/RP_VAT_ Annexure_IA.js" type="text/javascript"></script>
-
+    <!-- Redesign: same look as Reports/Rp_vatPercentReport.aspx (VAT Annexure-A1).
+         Original markup: RP_VATAnnexureIA.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel (that's
+           how the Filter checkbox works on other pages). This page has neither, so keep
+           the card visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Grid panel: full card width (pnlGvw isn't covered by report-redesign.css). */
+        .qtn-app div[id$="pnlGvw"] { display: block !important; width: 100% !important; }
+    </style>
     <asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>
-    <table border="0" cellpadding="0" cellspacing="0" width="1000" align="center" class="bor_table">
-        <tr>
-            <td class="head">
-                VAT Annexure - IA
-            </td>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <%-- Blue page header. The Export controls (were at the bottom) live here. --%>
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#129534;</div>
+                <div>
+                    <div class="qs-title">VAT Annexure - IA</div>
+                    <div class="qs-subtitle">Tax / Reports</div>
+                </div>
+            </div>
+            <div class="qsx-header__right">
+                <div class="qrg-tools">
+                    <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" Width="125" TabIndex="7">
+                        <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                        <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
+                        <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
+                        <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
+                        <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button runat="server" ID="btn_Export" CssClass="btn" Text="Export" TabIndex="8"></asp:Button>
+                </div>
+            </div>
+        </div>
+
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table qsx-maintable">
+        <tr style="display: none;">
+            <td class="head">VAT Annexure - IA</td>
         </tr>
         <tr>
-            <td height="20">
+            <td>
                 <asp:HiddenField ID="hidSuppName" runat="server" />
                 <asp:HiddenField ID="hidSuppID" runat="server" />
                 <asp:HiddenField ID="hidCurrDt" runat="server" />
@@ -52,106 +87,64 @@
                 <asp:HiddenField ID="hidToDate" runat="server" />
             </td>
         </tr>
-        <tr>
-            <td align="center">
-                <table border="0" cellpadding="0" cellspacing="0" width="400">
-                    <tr>
-                        <td class="lbl" width="100">
-                            Date From
-                        </td>
-                        <td width="160" align="left">
-                            <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="81px"
-                                maxlength="50" borderwidth="1px" type="text" readonly="readOnly" tabindex="1" />&nbsp;
-                            <button id="btndtfrm" value="..." type="reset" causesvalidation="false" class="btn"
-                                tabindex="2">
-                                ...</button>
-                        </td>
-                        <td class="lbl" width="20">
-                            To
-                        </td>
-                        <td width="160">
-                            <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" width="81px"
-                                enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3">&nbsp;
-                            <button class="btn" id="btnreqdt" type="reset" value="..." causesvalidation="false"
-                                tabindex="4">
-                                ...</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="100">
-                            Tax Area
-                        </td>
-                        <td colspan="3" width="300" align="left">
-                            <asp:DropDownList ID="cboTaxArea" runat="server" CssClass="txtbox" Width="275" TabIndex="5"
-                                Height="20">
-                            </asp:DropDownList>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="100">
-                            Branch
-                        </td>
-                        <td colspan="3" width="300" align="left">
-                            <asp:DropDownList ID="cboBranch" runat="server" CssClass="txtbox" Width="275" TabIndex="5"
-                                Height="20">
-                            </asp:DropDownList>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="15">
-            </td>
-        </tr>
+        <!--Filter-->
         <tr>
             <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="120" align="center">
-                    <tr>
-                        <td>
+                <div class="qrg-err">
+                    <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+                </div>
+                <div class="qs-card qs-gap qsx-filtercard">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                    <div class="qs-card__body">
+                        <div class="qrg-fgrid">
+                            <span class="qs-label">Date From</span>
+                            <div class="qrg-date">
+                                <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="81px"
+                                    maxlength="50" borderwidth="1px" type="text" readonly="readOnly" />
+                                <button id="btndtfrm" value="..." type="reset" causesvalidation="false" class="btn" tabindex="1" title="Pick date">&#128197;</button>
+                            </div>
+                            <span class="qs-label">Date To</span>
+                            <div class="qrg-date">
+                                <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" width="81px"
+                                    enabled="false" class="txtbox_date" type="text" readonly="readOnly" />
+                                <button class="btn" id="btnreqdt" type="reset" value="..." causesvalidation="false" tabindex="2" title="Pick date">&#128197;</button>
+                            </div>
+                            <span class="qs-label">Tax Area</span>
+                            <div>
+                                <asp:DropDownList ID="cboTaxArea" runat="server" CssClass="txtbox" Width="275" TabIndex="3">
+                                </asp:DropDownList>
+                            </div>
+                            <span class="qs-label">Branch</span>
+                            <div>
+                                <asp:DropDownList ID="cboBranch" runat="server" CssClass="txtbox" Width="275" TabIndex="4">
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="qrg-actions">
                             <asp:Button ID="btnSearch" CssClass="btn" runat="server" Text="Search" OnClientClick="return btnSearch_Click();"
-                                Width="55" TabIndex="7"></asp:Button>
-                        </td>
-                        <td>
-                            <asp:Button runat="server" CssClass="btn" ID="btnClear" Text="Clear"  UseSubmitBehavior="False" 
-                                Width="55" TabIndex="8"></asp:Button>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="15">
-            </td>
-        </tr>
-        <tr>
-            <td>
+                                Width="55" TabIndex="5"></asp:Button>
+                            <asp:Button runat="server" CssClass="btn" ID="btnClear" Text="Clear" UseSubmitBehavior="False"
+                                Width="55" TabIndex="6"></asp:Button>
+                        </div>
+                    </div>
+                </div>
                 <asp:UpdatePanel ID="UplComodity" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
                     <ContentTemplate>
                     </ContentTemplate>
                 </asp:UpdatePanel>
             </td>
         </tr>
+        <!--Report-->
         <tr>
             <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="853">
-                    <tr>
-                        <td>
+                <div class="qs-card qs-gap">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Purchase Details</div>
+                    <div class="qs-card__body" id="qsxRepBody">
                             <asp:UpdatePanel ID="UplGrid" runat="server" UpdateMode="Conditional" >
                                 <ContentTemplate>
-                                    <asp:Panel runat="server" ID="pnlGvw" Width="1100" Style="padding-left: 10px; padding-right: 10px;"
-                                        ScrollBars="Horizontal" >
-                                
+                                    <asp:Panel runat="server" ID="pnlGvw">
                                         <dxwgv:ASPxGridView ID="gvwComodity" runat="server" KeyFieldName="ID" AutoGenerateColumns="false"
-                                            SettingsPager-PageSize="10" Width="2200" >
+                                            SettingsPager-PageSize="10" Width="100%" CssClass="qfu-grid">
                                             <Columns>
                                                 <dxwgv:GridViewDataTextColumn Caption="S.No" VisibleIndex="0" Width="30" UnboundType="String">
                                                 </dxwgv:GridViewDataTextColumn>
@@ -268,70 +261,26 @@
                                                 </dxwgv:GridViewDataColumn>
                                             </Columns>
                                             <Settings ShowFooter="True" ShowFilterRow="True" ShowFilterBar="Visible" ShowFilterRowMenu="True" 
-                                                ShowGroupPanel="True" ShowHeaderFilterButton="True" />
+                                                ShowGroupPanel="True" ShowHeaderFilterButton="True" HorizontalScrollBarMode="Auto" />
                                             <SettingsBehavior ColumnResizeMode="Control"  />
+                                            <Styles>
+                                                <Header Font-Bold="True" ForeColor="White" Wrap="False"></Header>
+                                                <AlternatingRow Enabled="True"></AlternatingRow>
+                                                <Footer HorizontalAlign="Right" ForeColor="White" Font-Bold="true"></Footer>
+                                            </Styles>
                                         </dxwgv:ASPxGridView>
                                     </asp:Panel>
                                 </ContentTemplate>
                             </asp:UpdatePanel>
-                        </td>
-                    </tr>
-                </table>
+                    </div>
+                </div>
             </td>
         </tr>
-        <tr>
-            <td height="15">
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table cellspacing="0" cellpadding="0" border="0" align="center" width="300">
-                    <tr>
-                        <td>
-                            <dxwgv:ASPxGridViewExporter ID="gweComodity" GridViewID="gvwComodity" MaxColumnWidth="100"
-                                runat="server">
-                            </dxwgv:ASPxGridViewExporter>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="10">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="80">
-                            <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
-                        </td>
-                        <td width="100">
-                            <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" Width="90" Height="20">
-                                <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
-                                <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
-                                <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
-                                <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
-                            </asp:DropDownList>
-                        </td>
-                        <td width="120">
-                            <asp:Button runat="server" ID="btn_Export" CssClass="btn" Text="Export" TabIndex="8">
-                            </asp:Button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="15">
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="15">
-            </td>
-        </tr>
-        <tr>
-            <td align="center">
-                <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
-            </td>
-        </tr>
+        <!--End Report-->
     </table>
+    <dxwgv:ASPxGridViewExporter ID="gweComodity" GridViewID="gvwComodity" MaxColumnWidth="100"
+        runat="server">
+    </dxwgv:ASPxGridViewExporter>
     <asp:SqlDataSource ID="MasterDataSource" runat="server" ConnectionString="<%$ appSettings:ConnectionInfo %>"
         ProviderName="System.Data.OleDb" SelectCommand="RP_01234_PurchaseRec_PurchaseBill"
         SelectCommandType="StoredProcedure">
@@ -343,5 +292,6 @@
             <asp:SessionParameter Name="TaxAreaID" DbType="int32" DefaultValue="" />
         </SelectParameters>
     </asp:SqlDataSource>
-    <br />
+    </div>
+    </div>
 </asp:Content>
