@@ -866,7 +866,10 @@ Partial Class Sales_Sales_Order
                 End If
                 btnnew.Value = "View"
                 found.Add("Customer (GSTIN " & h.CustomerGSTIN & ")")
+            ElseIf h.CustomerGSTIN <> "" AndAlso r.CustomerMatches > 1 Then
+                litUploadInfo.Text = "<div class='so-doc-note'>GSTIN " & enc(h.CustomerGSTIN) & " is used by " & r.CustomerMatches & " customers: pick the customer.</div>"
             ElseIf h.CustomerGSTIN <> "" Then
+                litUploadInfo.Text = "<div class='so-doc-note'>GSTIN " & enc(h.CustomerGSTIN) & " is not in the Customer Master: pick or create the customer.</div>"
                 notFound.Add("Customer: GSTIN " & h.CustomerGSTIN & " is not in the Customer Master")
             Else
                 notFound.Add("Customer GSTIN")
@@ -919,7 +922,7 @@ Partial Class Sales_Sales_Order
                 End If
             End If
 
-            If r.ErrorMessage <> "" Then litUploadInfo.Text = "<div class='so-doc-err'>" & enc(r.ErrorMessage) & "</div>"
+            If r.ErrorMessage <> "" Then litUploadInfo.Text &= "<div class='so-doc-err'>" & enc(r.ErrorMessage) & "</div>"
         Catch ex As Exception
             phUploadDoc.Visible = True
             litUploadInfo.Text = "<div class='so-doc-err'>Could not read the uploaded file: " & enc(ex.Message) & "</div>"

@@ -161,4 +161,319 @@ For MEHALA MACHINES INDIA LIMITED}
 Received By Checked By Approved By Administrator
 
 
-<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\baac6841-0865-48e9-ab54-21eb3098b94c\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = E:\TSG\Projects\PSI2022\R1341\OCRTemp\a1d762bf-6ae0-45e6-b8b3-49db38f6a0fb<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\upload.pdf<br/>Output Folder : E:\TSG\Projects\PSI2022\R1341\OCRTemp\a1d762bf-6ae0-45e6-b8b3-49db38f6a0fb<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\upload.pdf" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\a1d762bf-6ae0-45e6-b8b3-49db38f6a0fb\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>E:\TSG\Projects\PSI2022\R1341\OCRTemp\a1d762bf-6ae0-45e6-b8b3-49db38f6a0fb\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = E:\TSG\Projects\PSI2022\R1341\OCRTemp\a1d762bf-6ae0-45e6-b8b3-49db38f6a0fb\page-1.png<br/>Tesseract Arguments = "E:\TSG\Projects\PSI2022\R1341\OCRTemp\a1d762bf-6ae0-45e6-b8b3-49db38f6a0fb\page-1.png" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\5f37c3e2-dd65-442f-9a76-fff4f57e0113" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>IDEATEC SOFTWARES (INDIA) PVT LTD
+16, Athiyaman 1st Street, Cross Cut Road, Coimbatore - 628220
+Phone: 936011214 , 936654854 Fax: 936014254545
+GSTIN : 33BKAPS7086K1ZP - Tamil Nadu ( 33 )
+
+PURCHASE ORDER
+
+To : M/s A1 Supplier A1 SupplierA1 SupplierA1 PO. No:22 Date: 08-Oct-2026
+SupplierA1 SupplierA1 SupplierA1 SupplierA1 Due Date + 22-Oct-2026
+Suppl0103
+Coimbatore-125487 Reference
+GSTIN : 33AAACC1294K1ZS - Tamil Nadu ( 33 )
+Kind Attn : .
+S.No |Part Number Item Tax%| Rate(Rs) |Dis %| Quantity |UOM| Amount (Rs)
+1 |o00 khkh 18.00 320.00 2 Nos 640.00
+Sub Total (Rs) 2 640.00
+GST 18.00% on 640.00 115.20
+Grand Total (Rs) 755.20
+
+Rupees : Seven Hundreds Fifty Five And Paise Twenty Only
+
+Payment Terms
+Delivery Terms
+Others :
+Terms & Condition :
+Remarks
+
+For IDEATEC SOFTWARES (INDIA) PVT LTD
+
+( Birundha )
+Received By Prepared By
+
+Authorized Signatory
+
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\1fcbe839-7b61-42c4-9d07-7a877c3b4570\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = E:\TSG\Projects\PSI2022\R1341\OCRTemp\20700c4a-9d9d-461d-b0f3-2f59e8a381cf<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\upload.pdf<br/>Output Folder : E:\TSG\Projects\PSI2022\R1341\OCRTemp\20700c4a-9d9d-461d-b0f3-2f59e8a381cf<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\upload.pdf" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\20700c4a-9d9d-461d-b0f3-2f59e8a381cf\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>E:\TSG\Projects\PSI2022\R1341\OCRTemp\20700c4a-9d9d-461d-b0f3-2f59e8a381cf\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = E:\TSG\Projects\PSI2022\R1341\OCRTemp\20700c4a-9d9d-461d-b0f3-2f59e8a381cf\page-1.png<br/>Tesseract Arguments = "E:\TSG\Projects\PSI2022\R1341\OCRTemp\20700c4a-9d9d-461d-b0f3-2f59e8a381cf\page-1.png" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\26162b6d-bf36-4619-97aa-bec75d88fedc" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>GK Tex
+
+GK TEX 358/1, Vasankuzhli thottam ,Thannerpandalcolony,
+|Anuparpalayam (post)
+Tirupur-641652,Phone: 1234567890
+
+GSTIN : 33AACFG8093R1ZR,State : Tamil Nadu(33)
+
+YARN PURCHASE ORDER
+
+To
+M/s.1 A
+
+GSTIN : 33YFURtuf£u34534
+State : Tamil Nadu (33)
+
+Delivery To
+
+Y.PO.No
+
+Y.PO.Date :10-Dec-2026
+
+:YF19
+
+Kind Attn :
+
+Received By
+
+Prepared By
+
+S.No Nennee Item Dia Bags | Quantity Rate UOM Amount
+1 /yoo1 20 Item Y0O1 0 5.000 84.75| Kgs 423.73
+Total) 0 5.000 423.73
+GST 18% On 423.73 76.27
+Grand Total 5.000 500.00
+Rupees :Five Hundreds Only
+Delivery
+Remarks
+Forla For GK Tex
+
+Authorized Signatory
+
+Quotes:
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\279a4b9c-aceb-4e3a-ba51-06c0f5cba90f\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = E:\TSG\Projects\PSI2022\R1341\OCRTemp\9fd076ad-fa4b-4562-a526-37b5eebd5e4f<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\upload.pdf<br/>Output Folder : E:\TSG\Projects\PSI2022\R1341\OCRTemp\9fd076ad-fa4b-4562-a526-37b5eebd5e4f<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\upload.pdf" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\9fd076ad-fa4b-4562-a526-37b5eebd5e4f\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>E:\TSG\Projects\PSI2022\R1341\OCRTemp\9fd076ad-fa4b-4562-a526-37b5eebd5e4f\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = E:\TSG\Projects\PSI2022\R1341\OCRTemp\9fd076ad-fa4b-4562-a526-37b5eebd5e4f\page-1.png<br/>Tesseract Arguments = "E:\TSG\Projects\PSI2022\R1341\OCRTemp\9fd076ad-fa4b-4562-a526-37b5eebd5e4f\page-1.png" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\e646cfd8-d049-4dc0-923d-dda428420976" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>Lp) JRL CLOTHING
+VY
+
+r ® 7,PARAPALAYAM,MANGALAM ROAD
+
+OPP, MPS THEATER
+TIRUPUR-641604,Phone: 9788777033
+GSTIN : 33AALFJ3620Q1Z2,State : Tamil Nadu(33)
+
+FABRIC PURCHASE ORDER
+
+To : Delivery To : F.PO.No :YF120
+M/s.Market shop (IGST) F.PO.Date :24-Feb-2026
+505 Order No :
+Design No:
+GSTIN : O1AAATJO676M3ZN Buyer
+State : Jammu and Reference :
+Kashmir (01)
+Kind Attn :
+Part 3
+S.No Item Dia|Rolls| HSN/SAC | Tax %| Qty Rate [UOM Amount
+Number
+1 |Part Dyed_Lycra 0 60041000 |15.00 20.000 10.00/Kgs 200.00
+Number |Jersey 34s RL
+2 Compact 100%
+Cotton_Black_*_K Dia
+30_28GG_2.80LL_* F
+Dia 60"
+Total 0 20.000 200.00
+IGST 15 % on 200.00 30.00
+Grand Total 20.000 230.00
+Rupees :Two Hundreds And Thirty Only
+Delivery
+Remarks
+For Market shop (IGST) 505 For JRL CLOTHING
+Received By Prepared By Authorized Signatory
+
+Quotes:
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\5b945443-eb8e-4ea2-9006-909851e73b7d\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = E:\TSG\Projects\PSI2022\R1341\OCRTemp\e0758c5a-cb58-4a73-9f3e-fc16593a4d2c<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\upload.pdf<br/>Output Folder : E:\TSG\Projects\PSI2022\R1341\OCRTemp\e0758c5a-cb58-4a73-9f3e-fc16593a4d2c<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\upload.pdf" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\e0758c5a-cb58-4a73-9f3e-fc16593a4d2c\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>E:\TSG\Projects\PSI2022\R1341\OCRTemp\e0758c5a-cb58-4a73-9f3e-fc16593a4d2c\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = E:\TSG\Projects\PSI2022\R1341\OCRTemp\e0758c5a-cb58-4a73-9f3e-fc16593a4d2c\page-1.png<br/>Tesseract Arguments = "E:\TSG\Projects\PSI2022\R1341\OCRTemp\e0758c5a-cb58-4a73-9f3e-fc16593a4d2c\page-1.png" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\7287ae8c-2a25-4042-93d0-e12435cea1ea" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>Lp) JRL CLOTHING
+VY
+
+r ® 7,PARAPALAYAM,MANGALAM ROAD
+
+OPP, MPS THEATER
+TIRUPUR-641604,Phone: 9788777033
+GSTIN : 33AALFJ3620Q1Z2,State : Tamil Nadu(33)
+
+FABRIC PURCHASE ORDER
+
+To : Delivery To : F.PO.No :YF120
+M/s.Market shop (IGST) F.PO.Date :24-Feb-2026
+505 Order No :
+Design No:
+GSTIN : O1AAATJO676M3ZN Buyer
+State : Jammu and Reference :
+Kashmir (01)
+Kind Attn :
+Part 3
+S.No Item Dia|Rolls| HSN/SAC | Tax %| Qty Rate [UOM Amount
+Number
+1 |Part Dyed_Lycra 0 60041000 |15.00 20.000 10.00/Kgs 200.00
+Number |Jersey 34s RL
+2 Compact 100%
+Cotton_Black_*_K Dia
+30_28GG_2.80LL_* F
+Dia 60"
+Total 0 20.000 200.00
+IGST 15 % on 200.00 30.00
+Grand Total 20.000 230.00
+Rupees :Two Hundreds And Thirty Only
+Delivery
+Remarks
+For Market shop (IGST) 505 For JRL CLOTHING
+Received By Prepared By Authorized Signatory
+
+Quotes:
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\111702f6-af4a-4921-b742-f3dd710540ff\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = E:\TSG\Projects\PSI2022\R1341\OCRTemp\51725595-41a7-460d-8b3c-658825fbad92<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\upload.pdf<br/>Output Folder : E:\TSG\Projects\PSI2022\R1341\OCRTemp\51725595-41a7-460d-8b3c-658825fbad92<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\upload.pdf" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\51725595-41a7-460d-8b3c-658825fbad92\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>E:\TSG\Projects\PSI2022\R1341\OCRTemp\51725595-41a7-460d-8b3c-658825fbad92\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = E:\TSG\Projects\PSI2022\R1341\OCRTemp\51725595-41a7-460d-8b3c-658825fbad92\page-1.png<br/>Tesseract Arguments = "E:\TSG\Projects\PSI2022\R1341\OCRTemp\51725595-41a7-460d-8b3c-658825fbad92\page-1.png" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\3364df4e-7e20-450f-b78b-b48cbd45c396" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>¥
+
+TECHNO ACTIVEWEAR
+
+TECHNO ACTIVEWEAR PRIVATE LIMITED
+Plot No. MM4, Sipcot, Ingur Village Perundurai Industrial Park
+
+Erode 638052
+CIN:
+
+GSTIN :33AAJCT5082B1ZJ)
+
+Purchase Order
+
+Vendor Name
+
+: Ideatec Softwares(India) Pvt Ltd
+
+Order No : POTA/07-26/07284
+Date : 17/07/2026
+Validate Period : 16/07/20;
+
+126
+
+Vendor Address : 197, 2nd FLOOR,GANDHIPURAM Document No
+Ist STREET, Credit Days : 100% Advance Payment
+COIMBATORE 6410212 Consignment : No
+India
+Contact No : +91 98947 80011 Product Reference No
+Email : info@ideatec.co.in , jayavel@readmeter.in |Transportation Mode — : Vendor
+GSTIN : 33AAACI8909B1ZX Expected Arival : 16/07/2026 15:23:40
+GST State : Tamil Nadu (IN) Remarks : For ETP - TNPCB Online AMC.
+Product Description SN Rate Qty | UOM} GST% GST Amt Amount
+ode
+Annual Annual Maintenance Charges - WQW. 998313 | 20,000.000 | 1.0 | PCS 18% 3,600.00 | % 20,000.00
+Maintenance Connectivity y GSTP
+Readmeter - TNPCB Client Side Software for
+Period 23-Jun-2026 to 22-Jun-2027)
+Total Qty | 1.0} Total Amount | % 3,600.00 | % 20,000.00
+Untaxed Amount % 20,000.00
+SGST on % 20,000.00 % 1,800.00
+CGST on % 20,000.00 % 1,800.00
+Total % 23,600.00
+
+Amount (In Words) : Rs Twenty-Three Thousand, Six Hundred Rupees Only.
+
+Created By
+Sakthivel - TAPL
+
+Print Date: 20-07-2026
+
+For TECHNO ACTIVEWEAR PRIVATE LIMITED
+
+Approved By
+Ramesh Babu
+
+Page: 1/1
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\4d734849-db4f-4ac6-b1c2-5c822160c491\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\upload.pdfScanned PDF detected. Starting OCR...<br/>OCR Temp Folder = E:\TSG\Projects\PSI2022\R1341\OCRTemp\a3ddcbaa-9476-40fa-8f1a-f731f63ea3ef<br/><br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\upload.pdf<br/>Output Folder : E:\TSG\Projects\PSI2022\R1341\OCRTemp\a3ddcbaa-9476-40fa-8f1a-f731f63ea3ef<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\upload.pdf" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\a3ddcbaa-9476-40fa-8f1a-f731f63ea3ef\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>E:\TSG\Projects\PSI2022\R1341\OCRTemp\a3ddcbaa-9476-40fa-8f1a-f731f63ea3ef\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>PNG Count = 1<br/>PNG File = E:\TSG\Projects\PSI2022\R1341\OCRTemp\a3ddcbaa-9476-40fa-8f1a-f731f63ea3ef\page-1.png<br/>Tesseract Arguments = "E:\TSG\Projects\PSI2022\R1341\OCRTemp\a3ddcbaa-9476-40fa-8f1a-f731f63ea3ef\page-1.png" "E:\TSG\Projects\PSI2022\R1341\OCRTemp\57c14424-9aab-4b48-a9ba-2eda06abc903" -l eng<br/>Tesseract ExitCode = 0<br/>Tesseract STDERR = <br/>Ended ReadImage (txt found) <br/>PURCHASE ORDER
+
+Invoice To Voucher No.
+USM UNICCARE TECHNOLOGIES PVT LTD USM/PO/26-27/00122
+
+Dated
+20-Jul-26
+
+309, Women's SIDCO Industrial park
+Kattur, Thirumullaivoyal
+
+Chennai Tiruvallur TN - 600062
+GSTIN/UIN: 33AAGCK0436P2ZD
+
+Mode/Terms of Payment
+100% Payment Against PI
+
+State Name : Tamil Nadu, Code : 33 Reference No. & Date.
+GIN! U29100TN2016P TC 103705,
+
+E-Mail = info@uniccare.com USM/PO/26-27/00122
+
+Other References
+
+Consignee (Ship to) Dispatched through
+USM UNICCARE TECHNOLOGIES PVT LTD
+
+Destination
+
+309, Women's SIDCO Industrial park Terms of Delivery
+Kattur, Thirumullaivoyal 3 Days
+Chennai Tiruvallur TN - 600062
+
+e-mail : info@uniccare.com
+
+GSTIN/UIN : 33AAGCK0436P2ZD
+State Name : Tamil Nadu, Code : 33
+Supplier (Bill from)
+
+Idea tech softwares ia pvt Itd
+
+197, 2nd Floor,Gandhipuram ‘st street,
+Coimbatore
+
+GSTIN/UIN : 33AAACI8909B1ZX
+State Name : Tamil Nadu, Code : 33
+
+SI Description of Goods GST | Due on | Quantity Rate
+No. Rate
+
+per ]Disc. %] Amount
+
+Data Logger 18 %| 23-Jul-26 5 NOS| 28,000.00
+
+Input CGST 9% 9
+Input SGST 9% 9
+
+NOS 1,40,000.00
+
+% 12,600.00
+% 12,600.00
+
+Total 5 NOS
+
+IZ 1,65,200.00
+
+‘Amount Chargeable (in words)
+INR One Lakh Sixty Five Thousand Two Hundred Only
+
+Remarks:
+
+Terms and Conditions:
+
+1 Delivery: 3 Days
+
+2 Payment Terms: 100% Payment Against
+
+PI
+
+3. Freight Charge : Extra at actuals
+
+4 LD: In the event of Delay Beyond the stipulated time Mutually
+agreed, Uniccare Shall be Compensated by way of Liquidity
+damages @0.5% Per week or part there of subject to a maximum
+of 5% of the basic value of the PO
+
+5 Need Certificate : Data Sheet , Callibration Certifcate , QAP
+
+E&OE
+
+Certificate , Test Certifcate , warrantly Certficate, Schematic Instrumentation Drawings
+Company's PAN : AAGCK0436P:
+
+for USM UNICCARE TECHNOLOGIES PVT LTD
+
+Authorised Signatory
+
+This is a Computer Generated Document
+
+
+<br/>===== ConvertPdfToImages Started =====<br/>Poppler Path : E:\TSG\Projects\PSI2022\R1341\Tools\Poppler\pdftoppm.exe<br/>PDF Path : C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\upload.pdf<br/>Output Folder : C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\pages<br/>Poppler Exists : True<br/>PDF Exists : True<br/>Arguments = -png "C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\upload.pdf" "C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\pages\page"<br/>WorkingDirectory = E:\TSG\Projects\PSI2022\R1341\Tools\Poppler<br/>ExitCode = 0<br/>STDOUT = <br/>STDERR = <br/>Files Created = 1<br/>C:\Users\sabari\AppData\Local\Temp\31642fc0-fdc4-4b73-8fe3-b1255d1cd810\pages\page-1.png<br/>===== ConvertPdfToImages Completed =====<br/>

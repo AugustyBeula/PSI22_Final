@@ -23,6 +23,7 @@ Public Class SOUploadResult
     Public Header As POHeader
     Public CustomerID As Integer
     Public CustomerName As String = ""
+    Public CustomerMatches As Integer          ' customers having the GSTIN; > 1 means none was picked
     Public ExecutiveID As Integer
     Public ExecutiveName As String = ""
     Public Lines As New List(Of SOUploadLine)
@@ -46,11 +47,37 @@ Public Class SOUploadAutoFill
         End Get
     End Property
 
-    ''' <summary>Our company's GSTINs, never taken as the customer's (Web.config appSetting OwnGSTINs, comma separated).</summary>
+    ''' <summary>
+    ''' Our own GSTINs, never taken as the customer's: mCompanies.GSTNo and mBranches.GSTNo,
+    ''' plus any in the Web.config appSetting OwnGSTINs (comma separated). Cached for 10 minutes.
+    ''' </summary>
     Public Shared Function OwnGstins() As String()
+        Dim cached As String() = TryCast(HttpRuntime.Cache("SOUpload_OwnGSTINs"), String())
+        If cached IsNot Nothing Then Return cached
+        Dim list As New List(Of String)
         Dim s As String = ConfigurationManager.AppSettings("OwnGSTINs")
-        If String.IsNullOrEmpty(s) Then s = "33AAACI8909B1ZX"
-        Return s.Split(","c)
+        If Not String.IsNullOrEmpty(s) Then list.AddRange(s.Split(","c))
+        Try
+            Using con As New SqlConnection(ConnStr)
+                Using cmd As New SqlCommand("SELECT GSTNo FROM mCompanies WHERE ISNULL(GSTNo,'')<>'' UNION SELECT GSTNo FROM mBranches WHERE ISNULL(GSTNo,'')<>''", con)
+                    con.Open()
+                    Using rd As SqlDataReader = cmd.ExecuteReader()
+                        While rd.Read()
+                            list.Add(Convert.ToString(rd(0)))
+                        End While
+                    End Using
+                End Using
+            End Using
+        Catch
+        End Try
+        Dim result As New List(Of String)
+        For Each g As String In list
+            Dim v As String = g.Replace(" ", "").Trim().ToUpperInvariant()
+            If v.Length = 15 AndAlso Not result.Contains(v) Then result.Add(v)
+        Next
+        Dim arr As String() = result.ToArray()
+        HttpRuntime.Cache.Insert("SOUpload_OwnGSTINs", arr, Nothing, DateTime.Now.AddMinutes(10), System.Web.Caching.Cache.NoSlidingExpiration)
+        Return arr
     End Function
 
     ' ------------------------------------------------------------------ read
@@ -121,16 +148,25 @@ Public Class SOUploadAutoFill
 
     Private Shared Sub FindCustomer(ByVal gstin As String, ByVal branchID As Integer, ByVal r As SOUploadResult)
         Using con As New SqlConnection(ConnStr)
-            Using cmd As New SqlCommand("SELECT TOP 1 CustomerID, Name FROM mCustomers WHERE REPLACE(UPPER(ISNULL(GSTNo,'')),' ','')=@g ORDER BY CASE WHEN BranchID=@b THEN 0 ELSE 1 END, CustomerID", con)
+            ' Pick the customer only when the GSTIN points to exactly one (in this branch, else overall);
+            ' when several customers share it, pick none: the user chooses.
+            Using cmd As New SqlCommand("SELECT CustomerID, Name, BranchID FROM mCustomers WHERE REPLACE(UPPER(ISNULL(GSTNo,'')),' ','')=@g", con)
                 cmd.Parameters.AddWithValue("@g", gstin.ToUpperInvariant())
-                cmd.Parameters.AddWithValue("@b", branchID)
                 con.Open()
+                Dim all As New List(Of Object()), inBranch As New List(Of Object())
                 Using rd As SqlDataReader = cmd.ExecuteReader()
-                    If rd.Read() Then
-                        r.CustomerID = rd.GetInt32(0)
-                        r.CustomerName = Convert.ToString(rd(1)).Trim()
-                    End If
+                    While rd.Read()
+                        Dim row As Object() = {rd.GetInt32(0), Convert.ToString(rd(1)).Trim()}
+                        all.Add(row)
+                        If Not rd.IsDBNull(2) AndAlso CInt(rd(2)) = branchID Then inBranch.Add(row)
+                    End While
                 End Using
+                Dim pick As List(Of Object()) = If(inBranch.Count = 1, inBranch, all)
+                r.CustomerMatches = If(inBranch.Count = 1, 1, all.Count)
+                If pick.Count = 1 Then
+                    r.CustomerID = CInt(pick(0)(0))
+                    r.CustomerName = CStr(pick(0)(1))
+                End If
             End Using
         End Using
     End Sub
