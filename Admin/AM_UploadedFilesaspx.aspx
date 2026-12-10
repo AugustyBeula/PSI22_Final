@@ -158,6 +158,14 @@
                     <div class="qsx-msg">
                         <asp:Label ID="lblerrmsg" runat="server" CssClass="error_msg"></asp:Label>
                     </div>
+                    <%-- Form filter: Voucher files open Bill Vouching (PDFViewer), Sales Order files open the Sales Order page. --%>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;">
+                        <span class="qs-label">Form</span>
+                        <asp:DropDownList ID="ddlForm" runat="server" CssClass="txtbox" AutoPostBack="true" Width="180">
+                            <asp:ListItem Text="Voucher" Value="150"></asp:ListItem>
+                            <asp:ListItem Text="Sales Order" Value="130"></asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
                     <asp:UpdatePanel ID="UpnlgrdMaster" runat="server" UpdateMode="Conditional">
                         <ContentTemplate>
                             <asp:Panel ID="PnlMaster" runat="server" Wrap="False" Width="550" HorizontalAlign="Center">

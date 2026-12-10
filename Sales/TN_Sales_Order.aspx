@@ -92,6 +92,47 @@
                 <asp:ServiceReference Path="../webservice/SearchList.asmx" />
             </Services>
         </asp:ScriptManager>
+        <%-- Sales Order from an uploaded file: the document is docked on the left, the form on the right.
+             Outside the UpdatePanels so partial postbacks never reload it. --%>
+        <asp:PlaceHolder ID="phUploadDoc" runat="server" Visible="false">
+            <style type="text/css">
+                body.so-doc-open #qsxFitRoot { margin-left: calc(40vw + 16px); }
+                /* beside the document the form is narrower: stack the header's two columns (and the
+                   image strip) instead of the 3-column desktop layout, so nothing slides under the panel */
+                body.so-doc-open .qtn-app .qsx-head-grid { grid-template-columns: minmax(0, 1fr) !important; }
+                body.so-doc-open .qtn-app .qsx-head-media { grid-column: auto !important; justify-content: flex-start; }
+                body.so-doc-open .qtn-app .qsx-totals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+                body.so-doc-open .qtn-app .qs-form-row__ctrl input.txtbox_big,
+                body.so-doc-open .qtn-app .qs-form-row__ctrl textarea { max-width: 100%; }
+                .so-doc-note { padding: 6px 10px; color: #92400e; background: #fffbeb; border-bottom: 1px solid #fcd34d; font-size: 12px; }
+                #soDocPane { position: fixed; top: 150px; left: 8px; bottom: 8px; width: 40vw; z-index: 55; /* above page cards (<=50), below the app bar + menus (60) */
+                             display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(37,99,235,.25);
+                             border-radius: 10px; box-shadow: 0 4px 20px rgba(37,99,235,.15); overflow: hidden; }
+                #soDocPane .so-doc-hd { display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: #fff; font-size: 11px;
+                                        font-weight: 700; background: linear-gradient(90deg,#2563eb 0%,#3b82f6 60%,#60a5fa 100%); }
+                #soDocPane .so-doc-hd a { margin-left: auto; color: #fff; font-weight: 600; text-decoration: underline; cursor: pointer; }
+                #soDocPane iframe { flex: 1 1 auto; width: 100%; border: 0; background: #fff; }
+                #soDocPane .so-doc-err { padding: 6px 10px; color: #b91c1c; font-size: 12px; }
+                #soDocTab { position: fixed; top: 160px; left: 0; z-index: 55; display: none; writing-mode: vertical-rl;
+                            padding: 12px 6px; border: 0; border-radius: 0 8px 8px 0; color: #fff; font-weight: 700; cursor: pointer;
+                            background: linear-gradient(135deg,#1d4ed8 0%,#3b82f6 100%); }
+                body:not(.so-doc-open) #soDocPane { display: none; }
+                body:not(.so-doc-open) #soDocTab { display: block; }
+                /* always docked on the left; on small screens it keeps a usable minimum width */
+                @media (max-width: 1100px) { #soDocPane { width: 45vw; min-width: 340px; } body.so-doc-open #qsxFitRoot { margin-left: calc(max(45vw, 340px) + 16px); } }
+                @media (min-width: 1800px) { body.so-doc-open .qtn-app .qsx-head-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+            </style>
+            <div id="soDocPane">
+                <div class="so-doc-hd">
+                    <asp:Literal ID="litUploadName" runat="server"></asp:Literal>
+                    <a onclick="document.body.classList.remove('so-doc-open');">Hide</a>
+                </div>
+                <asp:Literal ID="litUploadInfo" runat="server"></asp:Literal>
+                <asp:Literal ID="litUploadDoc" runat="server"></asp:Literal>
+            </div>
+            <button type="button" id="soDocTab" onclick="document.body.classList.add('so-doc-open');">Show document</button>
+            <script type="text/javascript">document.body.classList.add('so-doc-open');</script>
+        </asp:PlaceHolder>
         <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
             <ContentTemplate>
                 <div id="qsxFitRoot"><div class="qsx-page qtn-app">
