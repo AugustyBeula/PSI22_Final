@@ -46,6 +46,10 @@ Public NotInheritable Class PSIRedesign
         "~/Purchase/TN_Payment_Voucher.aspx",
         "~/Stock/TN_AdhocStock_IN.aspx",
         "~/Stock/TN_AdhocStock_Out.aspx",
+        "~/Service/TN_MachineRec_Notes.aspx",
+        "~/Service/TN_Job_Card.aspx",
+        "~/Service/TN_Spares_Details.aspx",
+        "~/Service/TN_Job_Completion.aspx",
         "~/Maintenance/TN_Change_Finyear.aspx",
         "~/Search/Search2005.aspx",
         "~/Search/Search2005INSTR.aspx",
@@ -113,7 +117,19 @@ Public NotInheritable Class PSIRedesign
         "~/Reports/RP_InputVatReg.aspx",
         "~/Reports/Rp_vatPercentReport.aspx",
         "~/Reports/RP_TaxReportOutput.aspx",
-        "~/Reports/RP_VATAnnexureIA.aspx"
+        "~/Reports/RP_VATAnnexureIA.aspx",
+        "~/Reports/RP_Customer.aspx",
+        "~/Reports/RP_Executive.aspx",
+        "~/Reports/RP_Suppliers.aspx",
+        "~/Reports/RP_SupplierRegister.aspx",
+        "~/Reports/RP_Department.aspx",
+        "~/Reports/RP_Branch.aspx",
+        "~/Reports/RP_Tax.aspx",
+        "~/Reports/RP_TaxArea.aspx",
+        "~/Reports/RP_Machinegroup.aspx",
+        "~/Reports/RP_Machinemodal.aspx",
+        "~/Reports/RP_DDLReg.aspx",
+        "~/Reports/RP_Complaint.aspx"
     }
 
     Private Sub New()

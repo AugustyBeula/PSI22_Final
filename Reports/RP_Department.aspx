@@ -2,55 +2,69 @@
 <%@ Register Assembly="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304"
     Namespace="CrystalDecisions.Web" TagPrefix="CR" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-<script language="javascript" type="text/javascript">
-// <!CDATA[
+    <!-- Redesign: same look as Reports/RP_Suppliers.aspx (qsx header, Filter card, Report card).
+         Original markup: RP_Department.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel (that's
+           how the Filter checkbox works on other pages). This page has neither, so keep
+           the card visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Crystal report: centred in its card ("safe" keeps a too-wide report from being
+           cut off on the left), scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+    </style>
 
-function TABLE1_onclick() {
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#127991;</div>
+                <div>
+                    <div class="qs-title">Department Report</div>
+                    <div class="qs-subtitle">Masters / Reports</div>
+                </div>
+            </div>
+        </div>
 
-}
-
-// ]]>
-</script>
-<br />
-<table border="0" cellpadding="0" cellspacing="0" width="85%" bgcolor="#EBF3FB" class="bor_table" align="center" id="TABLE1" onclick="return TABLE1_onclick()">
-<tr>
-<td bgcolor="#3C7EAE" class="head" colspan="2">
-    Department Report</td>
-</tr>
-<tr>
-<td height="20"  colspan="2"></td>
-</tr>
-<tr>
-    <td class="lbl">Department Name</td><td><asp:TextBox runat="server" ID="txtDepartment" CssClass="txtbox"></asp:TextBox></td>
-</tr>
-<tr>
-<td style="height: 20px"></td>
-</tr>
-<tr>
-<td align="center" colspan="2"><asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search"></asp:Button>&nbsp;<asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear"></asp:Button></td>
-</tr>
-<tr>
-<td style="height: 25px">
-    
-</td>
-</tr>
-<!--Report-->
-<tr>
-<td align="center"  colspan="2"> 
-   <table cellpadding="0" cellspacing="0" width="100%" border="0">
-   <tr>
-      <td width="10px"></td>
-        <td align="left"><CR:CrystalReportViewer ID="CustomerReportViewer" runat="server" AutoDataBind="true"  HasSearchButton="False" HasToggleGroupTreeButton="False" ToolPanelView="None"/></td>
-   </tr>
-   </table>
-</td>
-</tr>
-<!--End Report-->
-<tr>
-    <td align ="center" style="height: 25px" colspan="2">
-        <asp:Label ID="lblerrmsg" runat="server" ></asp:Label>
-    </td>
-</tr>
-</table>
-<br />
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table qsx-maintable">
+        <!--Filter-->
+        <tr>
+            <td>
+                <div class="qrg-err">
+                    <asp:Label ID="lblerrmsg" runat="server"></asp:Label>
+                </div>
+                <div class="qs-card qs-gap qsx-filtercard">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                    <div class="qs-card__body">
+                        <div class="qrg-fgrid" style="--qrg-cols:1;">
+                            <span class="qs-label">Department Name</span>
+                            <div>
+                                <asp:TextBox runat="server" ID="txtDepartment" CssClass="txtbox" TabIndex="1"></asp:TextBox>
+                            </div>
+                        </div>
+                        <div class="qrg-actions">
+                            <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search" TabIndex="2"></asp:Button>
+                            <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" TabIndex="3"></asp:Button>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <!--Report-->
+        <tr>
+            <td>
+                <div class="qs-card qs-gap">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+                    <div class="qs-card__body qrg-crystal">
+                        <CR:CrystalReportViewer ID="CustomerReportViewer" runat="server" AutoDataBind="true" HasSearchButton="False" HasToggleGroupTreeButton="False" ToolPanelView="None" />
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <!--End Report-->
+    </table>
+    </div>
+    </div>
 </asp:Content>

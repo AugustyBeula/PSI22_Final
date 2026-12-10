@@ -3899,8 +3899,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>gd_jc_spares</SessionDtName>
-      <SessionDelIdName>gd_jc_sparesid</SessionDelIdName>
+      <SessionDtName>gd_jc_spares_c4e03c19-c483-4231-92f1-94e00267790e</SessionDtName>
+      <SessionDelIdName>gd_jc_sparesid_c4e03c19-c483-4231-92f1-94e00267790e</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>ID</KeyColumn>
       <DisHead>
@@ -3933,8 +3933,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>gd_jc_labour</SessionDtName>
-      <SessionDelIdName>gd_jc_labourid</SessionDelIdName>
+      <SessionDtName>gd_jc_labour_c4e03c19-c483-4231-92f1-94e00267790e</SessionDtName>
+      <SessionDelIdName>gd_jc_labourid_c4e03c19-c483-4231-92f1-94e00267790e</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>JobServiceID</KeyColumn>
       <DisHead>
@@ -4521,8 +4521,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessDCSalesRet_638738be-8fc2-4dd8-a37f-ba70b369f594</SessionDtName>
-      <SessionDelIdName>SessDCSalesRetID_638738be-8fc2-4dd8-a37f-ba70b369f594</SessionDelIdName>
+      <SessionDtName>SessDCSalesRet</SessionDtName>
+      <SessionDelIdName>SessDCSalesRetID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>DCSalesRetDetailId</KeyColumn>
       <DisHead>
