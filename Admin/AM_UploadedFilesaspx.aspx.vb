@@ -33,6 +33,8 @@ Partial Class Admin_AM_UploadedFilesaspx
 
             '  pnlexp.Style.Add("display", "none")
             ' btnUploadSelected.Style.Add("display", "none")
+            ' ?Form=130 opens the list on Sales Order files
+            If Request.QueryString("Form") = "130" Then ddlForm.SelectedValue = "130"
         End If
         LoadFiles()
     End Sub
@@ -68,13 +70,20 @@ Partial Class Admin_AM_UploadedFilesaspx
         dbac.ModuleURL = strpath.Substring(strpath.LastIndexOf("/") + 1)
     End Sub
 
+    ''' <summary>Form chosen in the filter: 150 Voucher (default) or 130 Sales Order.</summary>
+    Private Function SelectedFormID() As Integer
+        Dim v As Integer
+        If Integer.TryParse(ddlForm.SelectedValue, v) AndAlso (v = 150 OrElse v = SOUploadAutoFill.SALES_ORDER_MODULE) Then Return v
+        Return 150
+    End Function
+
     Private Sub LoadFiles()
 
         Using con As New SqlConnection(strcon)
             ' Dim cmd As New SqlCommand("SELECT Row_number() Over(Order by UF.FileID) as Sno, UF.FileID, UF.FileName, UF.FileHash, UF.FileContent,mE.Name as ExeName,UF.uploadedDate as Date  FROM UploadedFiles UF Left Join mExecutives mE on mE.ExecutiveID=UF.ExecutiveID WHERE UF.ModuleID = @ModuleID  AND UF.BranchID = @BranchID  AND UF.Isused = @IsUsed", con)
             Dim cmd As New SqlCommand("USP_S_UploadedFiles", con)
             cmd.CommandType = CommandType.StoredProcedure
-            cmd.Parameters.Add("@ModuleID", SqlDbType.Int).Value = 150
+            cmd.Parameters.Add("@ModuleID", SqlDbType.Int).Value = SelectedFormID()
             cmd.Parameters.Add("@BranchID", SqlDbType.Int).Value = Convert.ToInt32(Session("branchid"))
             cmd.Parameters.Add("@IsUsed", SqlDbType.Bit).Value = 0
             con.Open()
@@ -112,7 +121,11 @@ Partial Class Admin_AM_UploadedFilesaspx
 
                 ' Build redirect URL
                 Dim url As String = ""
-                If extension = ".pdf" Then
+                If SelectedFormID() = SOUploadAutoFill.SALES_ORDER_MODULE Then
+                    ' Sales Order file: open a new Sales Order with the file beside it, filled in from the file
+                    Session("PdfContent") = Nothing
+                    url = "../Sales/TN_Sales_Order.aspx?UploadFileID=" & fileID
+                ElseIf extension = ".pdf" Then
                     url = "../FA/PDFViewer.aspx?fileID=" & fileID & "&file=" & Server.UrlEncode(fileName) & "&Content=" & FileContent & "&Req=" & fileID & "&Guid=" & Request.QueryString("GIUDID") & "&parent=VoucherPage" & "&PDF=1"
                 ElseIf extension = ".jpg" Or extension = ".jpeg" Or extension = ".png" Then
                     '   url = "../Masters/ImageEnlarger.aspx?id=" & fileID & "&file=" & Server.UrlEncode(fileName) & "&Content=" & FileContent & "&Req=fileID"

@@ -154,6 +154,7 @@
                                 <asp:DropDownList ID="DdlFormList" CssClass="txtbox" TabIndex="1" runat="server" onchange="fnclearlbl();">
                                     <%--[RP_00172_S_FormName_PdfUpload],Table -UploadedFiles,[tmImageProcessedManager]--%>
                                     <asp:ListItem Text="Voucher" Value="150"></asp:ListItem>
+                                    <asp:ListItem Text="Sales Order" Value="130"></asp:ListItem>
                                 </asp:DropDownList>
                             </div>
                             <div class="qsx-filter">

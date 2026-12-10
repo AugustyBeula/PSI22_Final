@@ -599,8 +599,9 @@ function fnEnlargeSave() {
                 strparam += fnconcat("isValidGSTNo", OleDbTypeTinyInt, hidIsValidGST.value, 1);
                 strparam += fnconcat("Country", OleDbTypeTinyInt, ddl_Country.value, 1);
                 strparam += fnconcat("DeemedExp", OleDbTypeBoolean, chkDeemedExp.checked, 1);
-                strparam += fnconcat("IdeatecInchargeID", OleDbTypeTinyInt, txtIdeatechInID.value, 0);
+                strparam += fnconcat("IdeatecInchargeID", OleDbTypeTinyInt, txtIdeatechInID.value, 1);
 
+                strparam += fnconcat("KindAttention", OleDbTypeTinyInt, DDLKindAttention.value, 0)
               
                                 
                         //--------------------------------------------------------------------------------------

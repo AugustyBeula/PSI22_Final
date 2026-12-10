@@ -1433,8 +1433,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessQT_68a9113c-b2fc-4858-b807-768c4b034275</SessionDtName>
-      <SessionDelIdName>SessQTID_68a9113c-b2fc-4858-b807-768c4b034275</SessionDelIdName>
+      <SessionDtName>SessQT</SessionDtName>
+      <SessionDelIdName>SessQTID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QDetailId</KeyColumn>
       <DisHead>
@@ -1475,8 +1475,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>Quot_OthCharge_68a9113c-b2fc-4858-b807-768c4b034275</SessionDtName>
-      <SessionDelIdName>Quot_OthChargeID_68a9113c-b2fc-4858-b807-768c4b034275</SessionDelIdName>
+      <SessionDtName>Quot_OthCharge</SessionDtName>
+      <SessionDelIdName>Quot_OthChargeID</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>QuotationOtherID</KeyColumn>
       <DisHead>
@@ -1555,8 +1555,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessSO</SessionDtName>
-      <SessionDelIdName>SessSOID</SessionDelIdName>
+      <SessionDtName>SessSO_0cc2f7f1-bca6-4820-8691-180526c37c9b</SessionDtName>
+      <SessionDelIdName>SessSOID_0cc2f7f1-bca6-4820-8691-180526c37c9b</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>SODetailId</KeyColumn>
       <DisHead>0_Part Number,1_Item,2_ItemId,3_SODetailId,4_Rate,5_Qty,6_UOM,7_UOMID,8_Amount</DisHead>
@@ -1610,8 +1610,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessConsolidateItemDetails</SessionDtName>
-      <SessionDelIdName>SessConsolidateItemDetailsID</SessionDelIdName>
+      <SessionDtName>SessConsolidateItemDetails_0cc2f7f1-bca6-4820-8691-180526c37c9b</SessionDtName>
+      <SessionDelIdName>SessConsolidateItemDetailsID_0cc2f7f1-bca6-4820-8691-180526c37c9b</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>ConsolidateItemID</KeyColumn>
       <DisHead>
@@ -6449,8 +6449,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SO_OthCharge</SessionDtName>
-      <SessionDelIdName>SO_OthChargeID</SessionDelIdName>
+      <SessionDtName>SO_OthCharge_0cc2f7f1-bca6-4820-8691-180526c37c9b</SessionDtName>
+      <SessionDelIdName>SO_OthChargeID_0cc2f7f1-bca6-4820-8691-180526c37c9b</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>SaleOrderOtherID</KeyColumn>
       <DisHead>
