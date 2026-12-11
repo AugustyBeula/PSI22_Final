@@ -26,6 +26,10 @@
             position: absolute; left: 0; top: 0; width: calc(100% - 8px) !important; height: 100% !important;
             opacity: 0; cursor: pointer;
         }
+        /* Narrower form: the whole page (header, tabs, cards) is capped at 1100px and
+           centred, the same on all three Job pages so the tabs don't jump. */
+        #qsxFitRoot > .qsx-page.qtn-app { max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important; }
+
         /* This page's tab. */
         .qtn-app .qsx-jobtabs td:nth-child(2)::before,
         .qtn-app .qsx-jobtabs td:nth-child(2):hover::before { background: #2563eb; border-color: #2563eb; color: #fff; }
@@ -54,7 +58,7 @@
             border: 1px solid #d6e2ee !important; border-radius: 8px; overflow: hidden; font-size: 13px; }
         .qtn-app .qsx-spgrid th, .qtn-app .qsx-spgrid tr.grd_head td,
         .qtn-app .qsx-spgrid .grd_head th, .qtn-app .qsx-spgrid .grd_head td {
-            background: #2563eb !important; background-image: none !important; color: #fff !important;
+            background: #2f5f8a !important; background-image: none !important; color: #fff !important; /* dark steel blue */
             font-weight: 600; padding: 8px 10px !important; border: none !important; white-space: nowrap;
         }
         .qtn-app .qsx-spgrid td { padding: 7px 10px !important; border: none !important; border-top: 1px solid #e6eef6 !important;

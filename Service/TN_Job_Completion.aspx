@@ -46,6 +46,10 @@
             position: absolute; left: 0; top: 0; width: calc(100% - 8px) !important; height: 100% !important;
             opacity: 0; cursor: pointer;
         }
+        /* Narrower form: the whole page (header, tabs, cards) is capped at 1100px and
+           centred, the same on all three Job pages so the tabs don't jump. */
+        #qsxFitRoot > .qsx-page.qtn-app { max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important; }
+
         /* This page's tab. */
         .qtn-app .qsx-jobtabs td:nth-child(3)::before,
         .qtn-app .qsx-jobtabs td:nth-child(3):hover::before { background: #2563eb; border-color: #2563eb; color: #fff; }
@@ -64,7 +68,7 @@
             grid-template-columns: repeat(4, max-content max-content);
             column-gap: 10px; row-gap: 12px;
         }
-        .qtn-app .qsx-jcgrid > .qs-label { text-align: right; padding-left: 14px; }
+        .qtn-app .qsx-jcgrid > .qs-label { text-align: right; }
         .qtn-app .qsx-jcgrid .qsx-igrp { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
         .qtn-app .qsx-jcgrid input.txtbox_disable,
         .qtn-app .qsx-inspgrid input.txtbox_disable { height: 26px; padding: 0 8px; box-sizing: border-box; }
@@ -73,7 +77,7 @@
         .qtn-app .qsx-inspgrid input[id$="txtInspected"] { width: 150px !important; }
         .qtn-app .qsx-jcgrid input[id$="txtStartTime"],
         .qtn-app .qsx-jcgrid input[id$="txtCompleteTime"] { width: 80px !important; }
-        .qtn-app .qsx-jcgrid select[id$="JobStatus"] { width: 150px !important; }
+        .qtn-app .qsx-jcgrid select[id$="JobStatus"] { width: 130px !important; }
         .qtn-app .qsx-jcgrid .qsx-hint { color: #dc2626; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
         /* Inspection: checkbox, On date, Incharge on one centred row. */
@@ -86,8 +90,11 @@
 
         /* Spares / Service grid, then the totals table. */
         .qtn-app #qsxLineBody { overflow-x: auto; max-width: 100%; }
-        .qtn-app #qsxLineBody > table { margin: 0 auto; }
-        .qtn-app .qsx-jctotals { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+        /* Grid centred in its card; the totals table and Cancel Completion follow below. */
+        .qtn-app #qsxLineBody { display: flex !important; flex-direction: column; align-items: center; }
+        .qtn-app #qsxLineBody > * { max-width: 100%; }
+        .qtn-app .qsx-jctotals { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
+        .qtn-app .qsx-jctotals > div:has(input[id$="btnCanclCompletion"]) { align-self: center; }
         .qtn-app .qsx-jctotals table[id$="gvtotal"] {
             border-collapse: separate !important; border-spacing: 0; border: 1px solid #d6e2ee !important;
             border-radius: 8px; overflow: hidden; font-size: 13px; min-width: 280px;

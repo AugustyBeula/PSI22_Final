@@ -48,6 +48,10 @@
             position: absolute; left: 0; top: 0; width: calc(100% - 8px) !important; height: 100% !important;
             opacity: 0; cursor: pointer;
         }
+        /* Narrower form: the whole page (header, tabs, cards) is capped at 1100px and
+           centred, the same on all three Job pages so the tabs don't jump. */
+        #qsxFitRoot > .qsx-page.qtn-app { max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important; }
+
         /* This page's tab. */
         .qtn-app .qsx-jobtabs td:nth-child(1)::before,
         .qtn-app .qsx-jobtabs td:nth-child(1):hover::before { background: #2563eb; border-color: #2563eb; color: #fff; }

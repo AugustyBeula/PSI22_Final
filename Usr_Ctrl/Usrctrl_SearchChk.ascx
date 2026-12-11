@@ -1,166 +1,160 @@
 <%@ control language="VB" autoeventwireup="false" inherits="usrctrl_Usrctrl_SearchChk, Search2005_deploy" %>
 <%@ Register TagPrefix="usrctrl" TagName="Header"	Src="~/usr_ctrl/searchheader.ascx"%>
+<%@ Register TagPrefix="usrctrl" TagName="AppHeader" Src="~/Usr_Ctrl/Header.ascx" %>
 <%@ Register TagPrefix="usrctrl" TagName="Footer"	Src="~/usr_ctrl/Footer.ascx"%>
+<%-- ============================================================================
+     PICK-WITH-CHECKBOX SEARCH (Machine Delivery / Proforma / Sales Invoice job
+     pickers). Code-behind is precompiled (Bin/Search2005_deploy.dll): every
+     server control ID is kept; only the layout around them changed. Same look
+     as the list pages (css/search-list.css, scoped under .srch).
+     Previous design: Usrctrl_SearchChk.ascx.bak_predesign
+     ============================================================================ --%>
  <asp:ScriptManager ID ="ScriptManager1" EnablePartialRendering ="true" runat ="server" >
 <Services>
 </Services>
-</asp:ScriptManager>   
+</asp:ScriptManager>
 	<LINK title="win2k-cold-1" media="all" href="../css/stylz.css" type="text/css" rel="stylesheet"/>
         <link href="../css/SearchStyle.css" rel="stylesheet" type="text/css" />
         <link href="../css/GridStyle.css" rel="stylesheet" type="text/css" />
+        <link href="../css/psi-redesign.css?v=10" rel="stylesheet" type="text/css" />
+        <link href="../css/search-list.css?v=4" rel="stylesheet" type="text/css" />
     <script language ="javascript"   type ="text/javascript"  src="../js/calendar1.js" ></script>
     <script language ="javascript"   type ="text/javascript" src="../js/ideavalidation.js" ></script>
-<table border="0" cellpadding="0" cellspacing="0" width="100%">
-<tr>
-<td><usrctrl:header id="header" runat="server"></usrctrl:header></td>
-</tr>
-<tr>
-<td height="30"></td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="85%" class="bor_table" bgcolor="#ebf3fb">
-<TR>
-<TD  bgColor="#3c7eae" colspan="2" class="head"><asp:label id="lblhead"  runat="server" Width="244px"></asp:label></TD>
-				</TR>
-<tr>
-<td height="30"></td>
-</tr>
-<tr>
-<td><asp:Button ID="btnSelect" runat="server" CssClass="btn" Text="Select" /></td>
-</tr>
-<tr>
-<td>
-			  <asp:UpdatePanel ID="UpdatePanel2"  updatemode="conditional" runat="server" >
-<ContentTemplate >
-			<table cellSpacing="0" cellPadding="0" width="100%" border="0" align="center">
-				
-				<tr vAlign="top">
-					<td colSpan="3"><asp:label id="lblerrmsg" runat="server"></asp:label><br>
-					</td>
-				</tr>
-			<TR>
-			  <TD colSpan="3" align="center">
+<style type="text/css">
+    body { margin: 0; background: #eef2f9; }
+    html[data-theme="dark"] body { background: #070c16; }
+    .srch-chk { max-width: 1200px; }
+    .srch-chk .srch-head__icon { font-size: 20px; }
+    .srch-chk .srch-head__title span { width: auto !important; }
 
-						<TABLE id="Table1" cellSpacing="0" cellPadding="0" width="100%" border="0" >
-							<TR>
-								<TD style="WIDTH: 94px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 152px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 229px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 327px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 80px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 163px; HEIGHT: 22px"></TD>
-							</TR>
-							<TR>
-								<TD class="contentbold" align="right" style="WIDTH: 94px; HEIGHT: 5px">
-									Total&nbsp;</TD>
-								<TD style="WIDTH: 152px; HEIGHT: 5px" class="contentbold">
-									<asp:label id="rclbl" runat="server" Font-Bold="True" EnableViewState="true" CssClass="txtback"
-										Font-Underline="True"></asp:label><span class="txtback">&nbsp;Records</span></TD>
-								<TD class="contentbold" align="right" style="WIDTH: 229px; HEIGHT: 5px">
-									<asp:linkbutton id="FirstLink" onclick="ChangeLink" runat="server" Text="« First"></asp:linkbutton>
-									<asp:linkbutton id="PreviousLink" onclick="ChangeLink" runat="server" Text="« Previous"></asp:linkbutton>
-									Page</TD>
-								<TD style="WIDTH: 327px; HEIGHT: 5px" class="contentbold">
-									<asp:dropdownlist id="JumpPage" CssClass="inputxt_trn" runat="server" AutoPostBack="true" OnSelectedIndexChanged="JumpPage_SelectedIndexChanged" Width="100"></asp:dropdownlist>/
-									<asp:label id="PgClbl" runat="server" Font-Bold="True" EnableViewState="true"></asp:label>
-									<asp:linkbutton id="NextLink" onclick="ChangeLink" runat="server"   Text="Next »"></asp:linkbutton>
-									<asp:linkbutton id="LastLink" onclick="ChangeLink" runat="server"    Text="Last »"></asp:linkbutton></TD>
-								<TD class="contentbold" align="right" style="WIDTH: 80px; HEIGHT: 5px">
-									Per Page</TD>
-								<TD style="WIDTH: 163px; HEIGHT: 5px" class="contentbold">
-									<asp:dropdownlist id="SelectPageSize" CssClass="inputxt_trn" runat="server" OnSelectedIndexChanged="SetChangeFlag" Width="100">
-										<asp:ListItem Text="10" Value="10" />
-										<asp:ListItem Text="25" Value="25" />
-										<asp:ListItem Text="50" Value="50" />
-										<asp:ListItem Text="75" Value="75" />
-										<asp:ListItem Text="100" Value="100" />
-										<asp:ListItem Text="250" Value="250" />
-										<asp:ListItem Text="500" Value="500" />
-									</asp:dropdownlist>Records</TD>
-							</TR>
-							<TR>
-								<TD class="contentbold" style="WIDTH: 94px; HEIGHT: 6px" align="right"></TD>
-								<TD style="WIDTH: 152px; HEIGHT: 6px"></TD>
-								<TD class="contentbold" style="WIDTH: 229px; HEIGHT: 6px" align="right"></TD>
-								<TD class="contentbold" style="WIDTH: 327px; HEIGHT: 6px"></TD>
-								<TD class="contentbold" style="WIDTH: 80px; HEIGHT: 6px" vAlign="middle" align="left">&nbsp;
-								</TD>
-								<TD class="contentbold" style="WIDTH: 163px; HEIGHT: 6px" vAlign="middle">&nbsp;&nbsp;&nbsp;
-								</TD>
-							</TR>
-							<TR>
-								 
-								<TD class="contentbold"  align="center" colSpan="6">Sort By: 
-									&nbsp;
-									<asp:dropdownlist id="SortBy" runat="server" CssClass="inputxt_trn" OnSelectedIndexChanged="SetChangeFlag">
-										<asp:ListItem Text="Accessories Name" Value="AccessoriesNm" />
-									</asp:dropdownlist>
-									<asp:dropdownlist id="SortDir" runat="server" CssClass="inputxt_trn" OnSelectedIndexChanged="SetChangeFlag">
-										<asp:ListItem Text="ASC" Value="ASC" />
-										<asp:ListItem Text="DESC" Value="DESC" />
-									</asp:dropdownlist>
-									<asp:button id="UpdateDisplayButton" CssClass="btn"   runat="server" Width="112px" Text="Update Display"
-										BorderWidth="1px" OnClick="UpdateDisplayButton_Click"></asp:button></TD>
-							</TR>
-							<TR>
-					<TD style="HEIGHT: 42px" align="center" colSpan="6">
-					
+    /* Toolbar dropdowns */
+    .srch-chk .srch-toolbar select {
+        height: 32px; padding: 0 8px !important; width: auto !important; min-width: 64px;
+        border: 1px solid var(--border-strong) !important; border-radius: 8px !important;
+        background: var(--surface) !important; color: var(--text) !important;
+        font-family: var(--font) !important; font-size: 12.5px !important;
+    }
+    .srch-chk .srch-toolbar select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-ring) !important; outline: none; }
+    .srch-chk .srch-count__n { text-decoration: none !important; }
+    .srch-chk .srch-pager a { color: var(--text-2) !important; font-size: 12px; font-weight: 700; text-decoration: none !important;
+        padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+    .srch-chk .srch-pager a:hover { color: var(--accent) !important; border-color: var(--accent); background: var(--accent-soft); }
+    .srch-chk .srch-pager a[disabled] { opacity: .4; pointer-events: none; }
 
-					 <asp:placeholder id="PlaceHolder1" runat="server"></asp:placeholder>
-					
- 
-					</TD>
-				</TR>
-				<tr>
-					<td  align="center" colSpan="6">
-						<P align="center">&nbsp;<asp:button id="Button1" CssClass="hiddencol" runat="server" BorderWidth="1px" Text="Search"></asp:button>&nbsp;<asp:button id="btnClear"  CssClass ="hiddencol" runat="server" BorderWidth="1px" Text="Clear" CausesValidation="False"></asp:button>&nbsp;<asp:button id="btnBack"  CssClass="hiddencol" runat="server" BorderWidth="1px" Text="Back" CausesValidation="False"></asp:button>
-						</P>
-					</td>
-				</tr>
-						</TABLE>
-  
-					</TD>
-				</TR>
-				<tr>
-					<td  align="center" width="90%" colSpan="3">
-		 
-					<asp:GridView  CssClass="grd_bgclr" id="DbGrid" runat="server" Width="90%"  AutoGenerateColumns="false" RowDataBound=DbGrid_ItemCreated
-							  >
-					 <HeaderStyle CssClass =grd_head />
-                      <RowStyle CssClass=grd_altcolrs />
-                      <AlternatingRowStyle CssClass=grd_content />
-                      <FooterStyle CssClass ="grd_head" />
-						 
-						</asp:GridView> 
-						</td>
-				</tr>
-				<TR>
-					<TD align="center" colSpan="3" height="60">
-						<asp:textbox id="TextBox1" runat="server" Visible="False" Width="182px"></asp:textbox><br>
-						<asp:label id="lblFullQuery" runat="server" Width="600px"  ></asp:label>
-						<asp:label id="lblKeyQuery" runat="server" Width="600px"  ></asp:label></TD>
-				</TR>
-				
-			</table>
-	 
-			<asp:textbox id="backurl" runat="server" Visible="false"></asp:textbox>
-			
+    /* Dynamic filters (only when the search defines some). */
+    .srch-chk .srch-fieldsrc:empty, .srch-chk .srch-fieldsrc:not(:has(*)) { display: none; }
+    .srch-chk .srch-fieldsrc { padding: 4px 16px 0; }
 
-			</ContentTemplate> 
-</asp:UpdatePanel> 
-</td>
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td height="30"></td>
-</tr>
-<tr>
-<td><usrctrl:footer id="Footer" runat="server"></usrctrl:footer></td>
-</tr>
-</table>
+    .srch-chk .srch-msg { padding: 10px 16px 0; }
 
- 
+    /* Results grid */
+    .srch-chk .srch-results { overflow: hidden; }
+    .srch-chk table.srch-grid tr td { padding: 8px 12px !important; border: none !important; border-bottom: 1px solid var(--border) !important;
+        color: var(--text) !important; font-size: 12.5px; }
+    .srch-chk table.srch-grid tr.grd_altcolrs td { background: var(--surface) !important; }
+    .srch-chk table.srch-grid tr.grd_content td { background: var(--row-alt) !important; }
+    .srch-chk table.srch-grid tr.grd_content:hover td,
+    .srch-chk table.srch-grid tr.grd_altcolrs:hover td { background: var(--row-hover) !important; }
+    .srch-chk table.srch-grid tr.grd_head td, .srch-chk table.srch-grid tr.grd_head th { text-align: center; }
+    .srch-chk table.srch-grid tr:has(input[type="checkbox"]:checked) td { background: #dbeafe !important; }
+    .srch-chk table.srch-grid input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
+</style>
+
+<%-- Old banner header: kept (hidden) because the precompiled control expects it. --%>
+<div style="display:none"><usrctrl:header id="header" runat="server"></usrctrl:header></div>
+<%-- Same app bar as every other page. --%>
+<usrctrl:AppHeader ID="usrctrlAppHeader" runat="server"></usrctrl:AppHeader>
+
+<div class="srch srch-chk">
+    <div class="srch-head">
+        <div class="srch-head__icon" aria-hidden="true">&#9745;</div>
+        <div class="srch-head__text">
+            <h1 class="srch-head__title"><asp:label id="lblhead"  runat="server"></asp:label></h1>
+            <div class="srch-head__sub">Tick the rows you want, then click Select.</div>
+        </div>
+        <div class="srch-head__actions">
+            <asp:Button ID="btnSelect" runat="server" CssClass="btn srch-btn" Text="Select" />
+        </div>
+    </div>
+
+    <asp:UpdatePanel ID="UpdatePanel2"  updatemode="conditional" runat="server" >
+    <ContentTemplate >
+        <section class="srch-card srch-results">
+            <asp:label id="lblerrmsg" runat="server" CssClass="srch-msg"></asp:label>
+
+            <div class="srch-toolbar" id="Table1">
+                <div class="srch-count">
+                    <span class="srch-count__lbl">Total</span>
+                    <asp:label id="rclbl" runat="server" EnableViewState="true" CssClass="srch-count__n"></asp:label>
+                    <span class="srch-count__lbl">records</span>
+                </div>
+
+                <div class="srch-tool">
+                    <span class="srch-tool__lbl">Sort by</span>
+                    <asp:dropdownlist id="SortBy" runat="server" CssClass="inputxt_trn" OnSelectedIndexChanged="SetChangeFlag">
+                        <asp:ListItem Text="Accessories Name" Value="AccessoriesNm" />
+                    </asp:dropdownlist>
+                    <asp:dropdownlist id="SortDir" runat="server" CssClass="inputxt_trn" OnSelectedIndexChanged="SetChangeFlag">
+                        <asp:ListItem Text="ASC" Value="ASC" />
+                        <asp:ListItem Text="DESC" Value="DESC" />
+                    </asp:dropdownlist>
+                </div>
+
+                <div class="srch-tool">
+                    <span class="srch-tool__lbl">Per page</span>
+                    <asp:dropdownlist id="SelectPageSize" CssClass="inputxt_trn" runat="server" OnSelectedIndexChanged="SetChangeFlag">
+                        <asp:ListItem Text="10" Value="10" />
+                        <asp:ListItem Text="25" Value="25" />
+                        <asp:ListItem Text="50" Value="50" />
+                        <asp:ListItem Text="75" Value="75" />
+                        <asp:ListItem Text="100" Value="100" />
+                        <asp:ListItem Text="250" Value="250" />
+                        <asp:ListItem Text="500" Value="500" />
+                    </asp:dropdownlist>
+                </div>
+
+                <asp:button id="UpdateDisplayButton" CssClass="btn srch-btn srch-btn--ghost srch-btn--sm" runat="server" Text="Update Display"
+                    OnClick="UpdateDisplayButton_Click"></asp:button>
+
+                <div class="srch-pager">
+                    <asp:linkbutton id="FirstLink" onclick="ChangeLink" runat="server" ToolTip="First page" Text="&laquo;"></asp:linkbutton>
+                    <asp:linkbutton id="PreviousLink" onclick="ChangeLink" runat="server" ToolTip="Previous page" Text="&lsaquo; Prev"></asp:linkbutton>
+                    <span class="srch-pager__page">Page
+                        <asp:dropdownlist id="JumpPage" CssClass="inputxt_trn" runat="server" AutoPostBack="true" OnSelectedIndexChanged="JumpPage_SelectedIndexChanged"></asp:dropdownlist>
+                        of <asp:label id="PgClbl" runat="server" EnableViewState="true" CssClass="srch-pager__total"></asp:label>
+                    </span>
+                    <asp:linkbutton id="NextLink" onclick="ChangeLink" runat="server" ToolTip="Next page" Text="Next &rsaquo;"></asp:linkbutton>
+                    <asp:linkbutton id="LastLink" onclick="ChangeLink" runat="server" ToolTip="Last page" Text="&raquo;"></asp:linkbutton>
+                </div>
+            </div>
+
+            <div class="srch-fieldsrc"><asp:placeholder id="PlaceHolder1" runat="server"></asp:placeholder></div>
+            <div style="display:none;">
+                <asp:button id="Button1" CssClass="hiddencol" runat="server" BorderWidth="1px" Text="Search"></asp:button>
+                <asp:button id="btnClear"  CssClass ="hiddencol" runat="server" BorderWidth="1px" Text="Clear" CausesValidation="False"></asp:button>
+                <asp:button id="btnBack"  CssClass="hiddencol" runat="server" BorderWidth="1px" Text="Back" CausesValidation="False"></asp:button>
+            </div>
+
+            <div class="srch-gridwrap">
+                <asp:GridView  CssClass="grd_bgclr srch-grid" id="DbGrid" runat="server" Width="100%" GridLines="None" AutoGenerateColumns="false" RowDataBound=DbGrid_ItemCreated>
+                    <HeaderStyle CssClass =grd_head />
+                    <RowStyle CssClass=grd_altcolrs />
+                    <AlternatingRowStyle CssClass=grd_content />
+                    <FooterStyle CssClass ="grd_head" />
+                </asp:GridView>
+            </div>
+
+            <div style="display:none;">
+                <asp:textbox id="TextBox1" runat="server" Visible="False" Width="182px"></asp:textbox>
+                <asp:label id="lblFullQuery" runat="server"></asp:label>
+                <asp:label id="lblKeyQuery" runat="server"></asp:label>
+            </div>
+            <asp:textbox id="backurl" runat="server" Visible="false"></asp:textbox>
+        </section>
+    </ContentTemplate>
+    </asp:UpdatePanel>
+</div>
+
+<usrctrl:footer id="Footer" runat="server"></usrctrl:footer>
+
 <a href="javascript:cal3.popup();"></a>

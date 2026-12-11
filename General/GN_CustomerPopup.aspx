@@ -1,5 +1,6 @@
 <%@ Page Language="VB" AutoEventWireup="false" CodeFile="GN_CustomerPopup.aspx.vb" Inherits="General_GN_CustomerPopup" %>
 <%@ Register TagPrefix="usrctrl" TagName="Header"	Src="~/Usr_ctrl/SearchHeader.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="AppHeader" Src="~/Usr_Ctrl/Header.ascx" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html>
 	<head>
@@ -28,23 +29,29 @@
 			  overflow: hidden;
 			}
 
-			/* Header bar */
+			/* Page: same background as the other redesigned forms. */
+			body { margin: 0; background: #eef2f9 !important; }
+
+			/* Header bar: same blue header as the transaction forms
+			   (icon tile + title + subtitle, left-aligned). */
 			.cust-head {
-			  display: flex; align-items: center; justify-content: center; gap: 10px;
+			  display: flex; align-items: center; justify-content: flex-start; gap: 12px;
 			  height: auto !important; line-height: 1.2 !important;
-			  padding: 15px 18px !important;
-			  font-size: 16px !important; font-weight: 700; letter-spacing: .3px;
+			  padding: 16px 22px !important; text-align: left !important;
+			  font-size: 16px !important; font-weight: 700; letter-spacing: .2px;
 			  color: #fff !important; border-radius: 0 !important;
-			  background: linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%) !important;
+			  background: linear-gradient(135deg,#2563eb 0%,#3b82f6 60%,#60a5fa 100%) !important;
 			  box-shadow: inset 0 -1px 0 rgba(255,255,255,.18);
-			  text-shadow: 0 1px 2px rgba(0,0,0,.18);
 			}
 			.cust-head__ico {
 			  display: inline-flex; align-items: center; justify-content: center;
-			  width: 30px; height: 30px; border-radius: 50%;
-			  background: rgba(255,255,255,.16);
+			  width: 36px; height: 36px; border-radius: 10px; flex: 0 0 auto;
+			  background: rgba(255,255,255,.18);
 			  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
 			}
+			.cust-head__txt { display: flex; flex-direction: column; gap: 2px; }
+			.cust-head__title { font-size: 18px; font-weight: 800; }
+			.cust-head__sub { font-size: 11.5px; font-weight: 500; opacity: .9; letter-spacing: 0; }
 			.cust-head__ico svg { display: block; }
 
 			/* Body */
@@ -181,7 +188,9 @@
 	</head>
 	<body>
 		<form id="Form1" method="post" runat="server">
-			<usrctrl:Header id="usrctrlHeader" runat="server"></usrctrl:Header>
+			<%-- Old banner header: kept (hidden); the app bar below replaces it. --%>
+			<div style="display:none"><usrctrl:Header id="usrctrlHeader" runat="server"></usrctrl:Header></div>
+			<usrctrl:AppHeader ID="usrctrlAppHeader" runat="server"></usrctrl:AppHeader>
 
 			<asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
 				<Services></Services>
@@ -201,7 +210,10 @@
 								<path d="M21 21v-2a4 4 0 0 0-3-3.87"></path>
 							</svg>
 						</span>
-						Customers
+						<span class="cust-head__txt">
+							<span class="cust-head__title">Customers</span>
+							<span class="cust-head__sub">Search or pick a letter, then click a customer name.</span>
+						</span>
 					</div>
 
 					<div class="cust-body">
