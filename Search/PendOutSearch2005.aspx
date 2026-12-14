@@ -1,237 +1,201 @@
- <%@ page language="VB" autoeventwireup="false" inherits="Search_TestSearch, Search2005_deploy" %>
- <%@ Register TagPrefix="usrctrl" TagName="Header"	Src="~/Usr_Ctrl/Header.ascx"%>
-<%@ Register TagPrefix="usrctrl" TagName="Footer"	Src="~/Usr_Ctrl/footer.ascx" %>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<%@ Page Language="VB" AutoEventWireup="false" Inherits="Search_TestSearch, Search2005_deploy" %>
 
+<%@ Register TagPrefix="usrctrl" TagName="Header" Src="~/Usr_Ctrl/Header.ascx" %>
+<%@ Register TagPrefix="usrctrl" TagName="Footer" Src="~/Usr_Ctrl/footer.ascx" %>
+<%-- ============================================================================
+     PENDING LIST PAGE (e.g. Stock In Stock Point -> ?tgnm=sr_Stocktransferin)
+     Same redesign as Search2005.aspx. The code-behind is precompiled
+     (Bin/Search2005_deploy.dll, class Search_TestSearch), so every server control
+     ID, the three UpdatePanels and their triggers are kept exactly as before -
+     only the layout around them changed. "List" still goes to the saved-entries list.
+       Look : css/search-list.css   (scoped under .srch)
+       Feel : js/search-list.js
+     Previous design: PendOutSearch2005.aspx.bak_predesign_20261201
+     ============================================================================ --%>
 <script runat="server">
- 
-
     Protected Sub btn_List_Click(ByVal sender As Object, ByVal e As System.EventArgs)
         Session("sessionquery") = " tmSISP.branchid=" & Session("branchid") & " and tmSISP.year=" & Session("Finyear")
         Response.Redirect("../Search/Search2005.aspx?tgnm=sr_StockInSP")
     End Sub
 </script>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title><%=Session("companynm")%></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="../css/stylz.css?v=5" rel="stylesheet" type="text/css" />
+    <link href="../css/psi-redesign.css?v=10" rel="stylesheet" type="text/css" />
+    <link href="../css/SearchStyle.css" rel="stylesheet" type="text/css" />
+    <link href="../css/GridStyle.css" rel="stylesheet" type="text/css" />
+    <link href="../css/search-list.css?v=4" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="../js/ideavalidation.js"></script>
+    <script type="text/javascript" src="../js/calendar1.js"></script>
+    <script type="text/javascript">
+        // First / Previous call this on click, but it is not defined anywhere: keep a no-op
+        // so those links never stop on a script error.
+        if (typeof window.saveSearchPageIndex !== 'function') { window.saveSearchPageIndex = function () { }; }
+    </script>
+</head>
+<body class="srch-body">
+    <form id="Form1" method="post" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
+            <Services>
+                <asp:ServiceReference Path="~/webservice/ExecutiveService.asmx" />
+            </Services>
+        </asp:ScriptManager>
 
-<HTML xmlns="http://www.w3.org/1999/xhtml" >
-	<HEAD>
-		<title><%=Session("companynm")%></title>
-		<meta content="Microsoft Visual Studio .NET 7.1" name="GENERATOR"/>
-		<meta content="Visual Basic .NET 7.1" name="CODE_LANGUAGE"/>
-		<meta content="JavaScript" name="vs_defaultClientScript"/>
-		<meta content="http://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema"/>
-			<LINK title="win2k-cold-1" media="all" href="../css/stylz.css" type="text/css" rel="stylesheet"/>
-        <link href="../css/SearchStyle.css" rel="stylesheet" type="text/css" />
-        <link href="../css/GridStyle.css" rel="stylesheet" type="text/css" />
-		<script language="javascript" src="../js/ideavalidation.js"></script>
-		<script language="JavaScript" src="../js/calendar1.js"></script>
-		 <script language =javascript type ="text/javascript">
-		 function fnSelect()
-		 {
-			  window.location.href  ="http://localhost/Mehala_final/Search/Search2005.aspx?tgnm=sr_StockInSP";
-			  return true;
-	    }
-		 </script>
-	</HEAD>
-	<body>
-		<form id="Form1"   method="post" runat="server">
-		 <asp:ScriptManager ID ="ScriptManager1" EnablePartialRendering ="true" runat ="server" >
-<Services>
-<asp:ServiceReference Path ="~/webservice/ExecutiveService.asmx"/>
-</Services>
-</asp:ScriptManager>     
-<table border="0" cellpadding="0" cellspacing="0" width="100%">
-<tr>	
-<td><usrctrl:header id="usrctrlHeader" runat="server"></usrctrl:header></td>
-</tr>
-<tr>
-<td height="20">
-</td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="85%" bgcolor="#ebf3fb" class="bor_table" align="center">
-<TR>
-					<TD class="head" bgcolor="#3c7eae"><asp:label id="lblhead" CssClass ="lbl_fnts" runat="server" Width="244px"></asp:label></TD>
-				</TR>
-				<tr vAlign="top">
-					<td><asp:label id="lblerrmsg" runat="server"></asp:label><br>
-					</td>
-				</tr>
-<tr>
-<td>
-<asp:UpdatePanel ID="UpdatePanel2"    UpdateMode =conditional runat=server  ChildrenAsTriggers=true>
-<ContentTemplate>
-<TABLE id="Table1" cellSpacing="0" cellPadding="0" width="100%" border="0">
-								
-							<TR>
-								<TD style="WIDTH: 94px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 152px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 229px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 327px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 80px; HEIGHT: 22px"></TD>
-								<TD style="WIDTH: 163px; HEIGHT: 22px"></TD>
-							</TR>
-							<TR>
-								<TD class="contentbold" align="right" style="WIDTH: 94px; HEIGHT: 5px">
-									Total&nbsp;</TD>
-								<TD style="WIDTH: 152px; HEIGHT: 5px" class="contentbold">
-									<asp:label id="rclbl" runat="server" Font-Bold="True" EnableViewState="true" CssClass="txtback"
-										Font-Underline="True"></asp:label><span class="txtback">&nbsp;Records</span></TD>
-								<TD class="contentbold" align="right" style="WIDTH: 229px; HEIGHT: 5px">
-										<asp:linkbutton id="FirstLink" onclick="ChangePage" runat="server" Text="« First"  OnClientClick="saveSearchPageIndex();" ></asp:linkbutton>
-									<asp:linkbutton id="PreviousLink" onclick="ChangePage" runat="server" Text="« Previous"  OnClientClick="saveSearchPageIndex();" ></asp:linkbutton>&nbsp;&nbsp;PageList</TD>
-								<TD style="WIDTH: 327px; HEIGHT: 5px" class="contentbold">
-									<asp:dropdownlist id="JumpPage" CssClass="inputxt_trn" runat="server" OnSelectedIndexChanged="ChangePage" AutoPostBack="true" Width="50"></asp:dropdownlist>/
-									<asp:label id="PgClbl" runat="server" Font-Bold="True" EnableViewState="true"></asp:label>
-									<asp:linkbutton id="NextLink" onclick="ChangePage" runat="server" Text="Next »"></asp:linkbutton>
-									<asp:linkbutton id="LastLink" onclick="ChangePage" runat="server" Text="Last »"></asp:linkbutton></TD>
-								<TD class="contentbold" align="right" style="WIDTH: 80px; HEIGHT: 5px">
-									Per Page&nbsp;</TD>
-								<TD style="WIDTH: 163px; HEIGHT: 5px" class="contentbold">
-									<asp:dropdownlist id="SelectPageSize" CssClass="inputxt_trn" runat="server" OnSelectedIndexChanged="SetChangeFlag" Width="55">
-										<asp:ListItem Text="10" Value="10" />
-										<asp:ListItem Text="25" Value="25" />
-										<asp:ListItem Text="50" Value="50" />
-										<asp:ListItem Text="75" Value="75" />
-										<asp:ListItem Text="100" Value="100" />
-										<asp:ListItem Text="250" Value="250" />
-										<asp:ListItem Text="500" Value="500" />
-									</asp:dropdownlist>Records</TD>
-							</TR>
-							<TR>
-								<TD class="contentbold" style="WIDTH: 94px; HEIGHT: 6px" align="right"></TD>
-								<TD style="WIDTH: 152px; HEIGHT: 6px"></TD>
-								<TD class="contentbold" style="WIDTH: 229px; HEIGHT: 6px" align="right"></TD>
-								<TD class="contentbold" style="WIDTH: 327px; HEIGHT: 6px"></TD>
-								<TD class="contentbold" style="WIDTH: 80px; HEIGHT: 6px" vAlign="middle" align="left">&nbsp;
-								</TD>
-								<TD class="contentbold" style="WIDTH: 163px; HEIGHT: 6px" vAlign="middle">&nbsp;&nbsp;&nbsp;
-								</TD>
-							</TR>
-							<TR>
-								 
-								<TD class="contentbold"  align="center" colSpan="6">Sort By: 
-									&nbsp;
-									<asp:dropdownlist id="SortBy" runat="server" CssClass="inputxt_trn" OnSelectedIndexChanged="SetChangeFlag">
-										<asp:ListItem Text="Accessories Name" Value="AccessoriesNm" />
-									</asp:dropdownlist>
-									<asp:dropdownlist id="SortDir" runat="server" CssClass="inputxt_trn" OnSelectedIndexChanged="SetChangeFlag">
-										<asp:ListItem Text="ASC" Value="ASC" />
-										<asp:ListItem Text="DESC" Value="DESC" />
-									</asp:dropdownlist>
-									<asp:button id="UpdateDisplayButton" CssClass=btn onclick="ChangePage"  runat="server" Width="112px" Text="Update Display" 
-										BorderWidth="1px"></asp:button></TD>
-							</TR>
-					 <tr>
-					 <td height="15"></td>
-					 </tr>
-			
-				 </table>
-				 
-				</ContentTemplate> 
-						  <Triggers>
-	   <asp:AsyncPostBackTrigger ControlID="Button1" EventName="Click" />
-        <asp:AsyncPostBackTrigger ControlID="btnClear" EventName="Click" />
-        <asp:AsyncPostBackTrigger ControlID="UpdateDisplayButton" EventName="Click" />
-             <asp:AsyncPostBackTrigger ControlID="NextLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="LastLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="FirstLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="PreviousLink" EventName="Click" />
- 
+        <%-- App bar + module menu (this page has always used Header.ascx as usrctrlHeader). --%>
+        <usrctrl:Header ID="usrctrlHeader" runat="server"></usrctrl:Header>
 
- 
-    </Triggers>		
-			</asp:UpdatePanel>
-</td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="100%" align="center">
-<tr>
-					<td  align="center" colSpan="3">
-						<P align="center">&nbsp;<asp:button id="Button1" CssClass="btn" runat="server" BorderWidth="1px" Text="Search"></asp:button>&nbsp;<asp:button id="btnClear"  CssClass ="btn" runat="server" BorderWidth="1px" Text="Clear" CausesValidation="False"></asp:button>&nbsp;<asp:button id="btnBack"  CssClass="hiddencol" runat="server" BorderWidth="1px" Text="Back" CausesValidation="False"></asp:button>
-						<asp:button id="btn_List"  CssClass="btn" runat="server" BorderWidth="1px" Text="List"  CausesValidation="False" OnClick="btn_List_Click"></asp:button>
-						</P>
-					</td>
-				</tr>
-				 <tr>
-					 <td height="15"></td>
-					 </tr>
-				<tr>
-				<td align="center">
-				<asp:UpdatePanel ID="UpdatePanel3"    UpdateMode =conditional runat=server  ChildrenAsTriggers=true>
-				 <ContentTemplate>
-					 <asp:placeholder id="PlaceHolder1" runat="server"></asp:placeholder>
- 
-					 </ContentTemplate> 
-					 				  <Triggers>
-	   <asp:AsyncPostBackTrigger ControlID="Button1" EventName="Click" />
-        <asp:AsyncPostBackTrigger ControlID="btnClear" EventName="Click" />
-        <asp:AsyncPostBackTrigger ControlID="UpdateDisplayButton" EventName="Click" />
-             <asp:AsyncPostBackTrigger ControlID="NextLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="LastLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="FirstLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="PreviousLink" EventName="Click" />
-    </Triggers>		
-	 </asp:UpdatePanel> 
-				</td>
-				</tr>
-				 <tr>
-					 <td height="15"></td>
-					 </tr>
-				<tr>
-				<td>
-				<asp:UpdatePanel ID="UpdatePanel1"    UpdateMode =conditional runat=server  ChildrenAsTriggers=true>
-<ContentTemplate>
-				 <table width =100%>
-				<tr>
-					<td  align="center" width="90%" colSpan="6">
-		 
-					<asp:datagrid  CssClass="grd_bgclr" id="DbGrid" runat="server" Width="90%"  AutoGenerateColumns="false" ItemDataBound=DbGrid_ItemCreated>
-							<HeaderStyle CssClass ="grd_head" />
-                      <ItemStyle CssClass="grd_altcolrs"/>
-                      <AlternatingItemStyle CssClass="grd_content" />
-                      <FooterStyle CssClass ="grd_head" />
-						 
-						</asp:datagrid> 
-						</td>
-				</tr>
-				<TR>
-					<TD align="center" colSpan="3">
-						<asp:textbox id="TextBox1" runat="server" Visible="False" Width="182px"></asp:textbox><br>
-						<asp:label id="lblFullQuery" runat="server" Width="600px"></asp:label>
-						<asp:label id="lblKeyQuery" runat="server" Width="600px"></asp:label></TD>
-				</TR>
-				
-			</table>
-			<asp:textbox id="backurl" runat="server" Visible="false"></asp:textbox>
-			</ContentTemplate> 
-						 <Triggers>
-	   <asp:AsyncPostBackTrigger ControlID="Button1" EventName="Click" />
-        <asp:AsyncPostBackTrigger ControlID="btnClear" EventName="Click" />
-        <asp:AsyncPostBackTrigger ControlID="UpdateDisplayButton" EventName="Click" />
-         <asp:AsyncPostBackTrigger ControlID="NextLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="LastLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="FirstLink" EventName="Click" />
-          <asp:AsyncPostBackTrigger ControlID="PreviousLink" EventName="Click" />
-    </Triggers>		
-</asp:UpdatePanel>
-				</td>
-				</tr>
-</table>
-</td>
-</tr>
-</table>
-</td>
-</tr>	
-<tr>
-<td height="20">
-</td>
-</tr>
-<tr>
-<td><usrctrl:Footer id="usrctrlFooter" runat="server"></usrctrl:Footer></td>
-</tr>
-</table>
-		</form>
-	</body>
-</HTML>
+        <div class="srch" id="srchApp">
+
+            <%-- -- page heading ------------------------------------------- --%>
+            <div class="srch-head">
+                <div class="srch-head__icon" aria-hidden="true"><i class="ti ti-list-search"></i></div>
+                <div class="srch-head__text">
+                    <h1 class="srch-head__title"><asp:Label ID="lblhead" runat="server"></asp:Label></h1>
+                    <div class="srch-head__sub">Pending entries - click a row to receive it. Use List for saved entries.</div>
+                </div>
+                <div class="srch-head__actions">
+                    <asp:Button ID="btn_List" CssClass="srch-btn" runat="server" Text="List" CausesValidation="False" OnClick="btn_List_Click"></asp:Button>
+                    <asp:Button ID="btnBack" CssClass="hiddencol" runat="server" Text="Back" CausesValidation="False"></asp:Button>
+                </div>
+            </div>
+
+            <asp:Label ID="lblerrmsg" runat="server" CssClass="srch-msg"></asp:Label>
+
+            <%-- -- filters ------------------------------------------------ --%>
+            <section class="srch-card srch-filters" id="srchFilters">
+                <div class="srch-card__hd">
+                    <button type="button" class="srch-toggle" id="srchFilterToggle" aria-expanded="true" aria-controls="srchFilterBody">
+                        <i class="ti ti-adjustments-horizontal"></i><span>Filters</span>
+                        <span class="srch-badge" id="srchFilterCount" hidden></span>
+                        <i class="ti ti-chevron-up srch-toggle__chev"></i>
+                    </button>
+                    <span class="srch-hint">Press <kbd>Enter</kbd> in any field to search</span>
+                </div>
+                <div class="srch-filters__body" id="srchFilterBody">
+                    <asp:UpdatePanel ID="UpdatePanel3" UpdateMode="conditional" runat="server" ChildrenAsTriggers="true">
+                        <ContentTemplate>
+                            <div class="srch-fieldsrc"><asp:PlaceHolder ID="PlaceHolder1" runat="server"></asp:PlaceHolder></div>
+                        </ContentTemplate>
+                        <Triggers>
+                            <asp:AsyncPostBackTrigger ControlID="Button1" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="btnClear" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="UpdateDisplayButton" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="NextLink" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="LastLink" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="FirstLink" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="PreviousLink" EventName="Click" />
+                        </Triggers>
+                    </asp:UpdatePanel>
+                    <div class="srch-filters__actions">
+                        <asp:Button ID="Button1" CssClass="srch-btn" runat="server" Text="Search"></asp:Button>
+                        <asp:Button ID="btnClear" CssClass="srch-btn srch-btn--ghost" runat="server" Text="Clear" CausesValidation="False"></asp:Button>
+                    </div>
+                </div>
+            </section>
+
+            <%-- -- results ------------------------------------------------ --%>
+            <section class="srch-card srch-results" id="srchResults">
+                <asp:UpdatePanel ID="UpdatePanel2" UpdateMode="conditional" runat="server" ChildrenAsTriggers="true">
+                    <ContentTemplate>
+                        <div class="srch-toolbar" id="Table1">
+                            <div class="srch-count">
+                                <asp:Label ID="rclbl" runat="server" EnableViewState="true" CssClass="srch-count__n"></asp:Label>
+                                <span class="srch-count__lbl">records</span>
+                            </div>
+
+                            <div class="srch-tool">
+                                <label for="SortBy" class="srch-tool__lbl">Sort by</label>
+                                <asp:DropDownList ID="SortBy" runat="server" CssClass="srch-select" OnSelectedIndexChanged="SetChangeFlag">
+                                    <asp:ListItem Text="Accessories Name" Value="AccessoriesNm" />
+                                </asp:DropDownList>
+                                <asp:DropDownList ID="SortDir" runat="server" CssClass="srch-select srch-select--sm" OnSelectedIndexChanged="SetChangeFlag">
+                                    <asp:ListItem Text="ASC" Value="ASC" />
+                                    <asp:ListItem Text="DESC" Value="DESC" />
+                                </asp:DropDownList>
+                            </div>
+
+                            <div class="srch-tool">
+                                <label for="SelectPageSize" class="srch-tool__lbl">Rows</label>
+                                <asp:DropDownList ID="SelectPageSize" CssClass="srch-select srch-select--sm" runat="server" OnSelectedIndexChanged="SetChangeFlag">
+                                    <asp:ListItem Text="10" Value="10" />
+                                    <asp:ListItem Text="25" Value="25" />
+                                    <asp:ListItem Text="50" Value="50" />
+                                    <asp:ListItem Text="75" Value="75" />
+                                    <asp:ListItem Text="100" Value="100" />
+                                    <asp:ListItem Text="250" Value="250" />
+                                    <asp:ListItem Text="500" Value="500" />
+                                </asp:DropDownList>
+                            </div>
+
+                            <%-- Sort / rows changes apply automatically (search-list.js clicks this); kept visible without JS. --%>
+                            <asp:Button ID="UpdateDisplayButton" CssClass="srch-btn srch-btn--ghost srch-btn--sm srch-apply" OnClick="ChangePage" runat="server" Text="Apply"></asp:Button>
+
+                            <div class="srch-pager" id="srchPagerTop">
+                                <asp:LinkButton ID="FirstLink" OnClick="ChangePage" runat="server" CssClass="srch-pg" ToolTip="First page" Text="&laquo;" OnClientClick="saveSearchPageIndex();"></asp:LinkButton>
+                                <asp:LinkButton ID="PreviousLink" OnClick="ChangePage" runat="server" CssClass="srch-pg" ToolTip="Previous page" Text="&lsaquo; Prev" OnClientClick="saveSearchPageIndex();"></asp:LinkButton>
+                                <span class="srch-pager__page">Page
+                                    <asp:DropDownList ID="JumpPage" CssClass="srch-select srch-select--sm" runat="server" OnSelectedIndexChanged="ChangePage" AutoPostBack="true"></asp:DropDownList>
+                                    of <asp:Label ID="PgClbl" runat="server" EnableViewState="true" CssClass="srch-pager__total"></asp:Label>
+                                </span>
+                                <asp:LinkButton ID="NextLink" OnClick="ChangePage" runat="server" CssClass="srch-pg" ToolTip="Next page" Text="Next &rsaquo;"></asp:LinkButton>
+                                <asp:LinkButton ID="LastLink" OnClick="ChangePage" runat="server" CssClass="srch-pg" ToolTip="Last page" Text="&raquo;"></asp:LinkButton>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                    <Triggers>
+                        <asp:AsyncPostBackTrigger ControlID="Button1" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="btnClear" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="UpdateDisplayButton" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="NextLink" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="LastLink" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="FirstLink" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="PreviousLink" EventName="Click" />
+                    </Triggers>
+                </asp:UpdatePanel>
+
+                <asp:UpdatePanel ID="UpdatePanel1" UpdateMode="conditional" runat="server" ChildrenAsTriggers="true">
+                    <ContentTemplate>
+                        <div class="srch-gridwrap" id="srchGridWrap">
+                            <asp:DataGrid CssClass="grd_bgclr srch-grid" ID="DbGrid" runat="server" Width="100%" AutoGenerateColumns="false" ItemDataBound="DbGrid_ItemCreated">
+                                <HeaderStyle CssClass="grd_head" />
+                                <ItemStyle CssClass="grd_altcolrs" />
+                                <AlternatingItemStyle CssClass="grd_content" />
+                                <FooterStyle CssClass="grd_head" />
+                            </asp:DataGrid>
+                        </div>
+                        <div class="srch-empty" id="srchEmpty" hidden>
+                            <i class="ti ti-database-search"></i>
+                            <b>No pending entries</b>
+                            <span>Nothing is waiting to be received. Use List to see saved entries.</span>
+                        </div>
+                        <div class="srch-debug">
+                            <asp:TextBox ID="TextBox1" runat="server" Visible="False" Width="182px"></asp:TextBox>
+                            <asp:Label ID="lblFullQuery" runat="server"></asp:Label>
+                            <asp:Label ID="lblKeyQuery" runat="server"></asp:Label>
+                        </div>
+                        <asp:TextBox ID="backurl" runat="server" Visible="false"></asp:TextBox>
+                    </ContentTemplate>
+                    <Triggers>
+                        <asp:AsyncPostBackTrigger ControlID="Button1" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="btnClear" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="UpdateDisplayButton" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="NextLink" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="LastLink" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="FirstLink" EventName="Click" />
+                        <asp:AsyncPostBackTrigger ControlID="PreviousLink" EventName="Click" />
+                    </Triggers>
+                </asp:UpdatePanel>
+
+                <div class="srch-pager srch-pager--bottom" id="srchPagerBottom" hidden></div>
+                <div class="srch-loading" id="srchLoading" hidden><span class="srch-spinner"></span> Loading&hellip;</div>
+            </section>
+        </div>
+
+        <usrctrl:Footer ID="usrctrlFooter" runat="server"></usrctrl:Footer>
+    </form>
+    <script type="text/javascript" src="../js/search-list.js?v=8"></script>
+</body>
+</html>

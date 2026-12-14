@@ -25,6 +25,115 @@
 
     <script language='javascript' src="../js/Usrctrl.js"></script>
 
+    <!-- Redesign (matches Invoice / Stock Out Stock Point). Global look comes from
+         css/psi-redesign.css (injected by the master for pages listed in App_Code/PSIRedesign.vb);
+         this page-scoped sheet adds the card layout. Markup-only change: every server control ID,
+         UpdatePanel, TabIndex and JS hook is the same as before
+         (backup: TN_Stock_Modification.aspx.bak_predesign_20261202). -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        /* Legacy 853 frame stretches to full width; drop the bor_table chrome so only the cards show. */
+        .qtn-app table.bor_table[width="853"] {
+            table-layout: fixed; width: 100% !important;
+            background: transparent !important; border: none !important; box-shadow: none !important;
+            -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+        }
+        /* The item grid scrolls inside its own card, never the page. */
+        .qtn-app table.qsx-gridwrap { table-layout: fixed; width: 100% !important; }
+        .qtn-app table.qsx-gridwrap > tbody > tr > td { max-width: 100%; }
+        #qsxLineBody { overflow-x: auto; overflow-y: hidden; max-width: 100%; width: 100%; }
+        .qtn-app .qsx-gridcard { overflow-x: auto; max-width: 100%; }
+        /* Header / footer cards: equal-height rows so left/right line up; every field fills its column. */
+        .qtn-app .qsx-headcard .qs-form-row { min-height: 44px; align-items: center; }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl input,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl select,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl textarea { max-width: 100%; box-sizing: border-box; }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > input[type="text"],
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > textarea,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > div > select,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > div > textarea,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > div > input[type="text"] { width: 100% !important; }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > select { width: 100% !important; }
+        /* Date / As-on: text box + calendar button on one line. */
+        .qtn-app .qsx-igrp { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+        .qtn-app .qsx-igrp > input[id$="txtDate"],
+        .qtn-app .qsx-igrp > input[id$="txtAsOnDate"] { flex: 1 1 auto; width: auto !important; min-width: 0; }
+        /* divdt / divdate are shown/hidden from VB/JS (display table-cell / none); only fix their position. */
+        .qtn-app .qsx-igrp > div[id$="divdt"],
+        .qtn-app .qsx-igrp > div[id$="divdate"] { flex: 0 0 auto; position: static !important; }
+        .qtn-app .qsx-headcard input#btndt,
+        .qtn-app .qsx-headcard input#btnAsOndt { height: 28px; min-width: 38px; padding: 0 10px; }
+        /* Date-validation message under the Date box. */
+        .qtn-app span[id$="lblDateValidation"]:not(:empty) { display: block; margin-top: 4px; color: #b91c1c; font-size: 12px; }
+        /* Executive search + "..." + New on one line. */
+        .qtn-app .qsx-exe { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+        .qtn-app .qsx-exe > .qsx-sl { flex: 1 1 auto; min-width: 0; }
+        .qtn-app .qsx-exe .qsx-sl > div,
+        .qtn-app .qsx-exe .qsx-sl table { width: 100% !important; }
+        .qtn-app .qsx-exe .qsx-sl input[id*="txtsearch"] { width: 100% !important; box-sizing: border-box; }
+        .qtn-app .qsx-exe input.btn { flex: 0 0 auto; height: 28px; padding: 0 10px; }
+        /* The cards are separate layers (backdrop-filter), so the Executive drop-down list was painted
+           under the grid card below it. Lift the Header Details card above the grid card. */
+        .qtn-app .qsx-headcard--top { position: relative; z-index: 40; } /* above the grid card (z 30) so header search lists show on top */
+        /* Authorized check box sits after the As-on date (it was its own row). */
+        .qtn-app .qsx-auth { display: inline-flex; align-items: center; margin-left: 8px; }
+        /* Qty error message above the grid. */
+        .qtn-app span[id$="lblQtyError"]:not(:empty) { display: block; margin-bottom: 8px; }
+        /* Available-New-Part-Number popup -> modern modal card (same as Stock Out Stock Point). */
+        .qtn-app .ANewPartNo {
+            position: fixed !important; left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important;
+            transform: translate(-50%, -50%); z-index: 10000 !important; max-width: 94vw;
+        }
+        .qtn-app .ANewPartNo::before { content: ""; position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: -1; }
+        .qtn-app .ANewPartNo > table.bor_table {
+            background: #ffffff !important; border: none !important; border-radius: 14px !important;
+            box-shadow: 0 24px 60px rgba(2, 20, 60, .35) !important;
+        }
+        .qtn-app .ANewPartNo td.head {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important; color: #fff !important;
+            font-weight: 600; font-size: 15px; padding: 13px 20px !important; border: none !important; border-radius: 14px 14px 0 0;
+        }
+        /* Serial No popups -> card look (VB toggles display, so never set it here). */
+        .qtn-app .serialno > table.bor_table {
+            background: #ffffff !important; border: none !important; border-radius: 12px !important;
+            box-shadow: 0 18px 48px rgba(2, 20, 60, .30) !important; overflow: hidden;
+        }
+        .qtn-app .serialno td.head {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important; color: #fff !important;
+            font-weight: 600; padding: 10px 16px !important; border: none !important;
+        }
+        /* Item grid column headings: each header <th> is <span.lable/><br><hr>[entry box];
+           normalise so every heading and every entry box sits on one line (same fix as Item Conversion). */
+        html body .qtn-app #qsxLineBody [id*="GV_IdeaGrid"] > tbody > tr.grd_head > th {
+            vertical-align: top !important;
+            padding-top: 8px !important; padding-bottom: 8px !important;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th > span.lable {
+            display: block; height: 18px; line-height: 18px; white-space: nowrap; text-align: center;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th > br { display: none; }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th > hr {
+            margin: 4px 0 6px !important; height: 0; border: 0; border-top: 1px solid rgba(255,255,255,.55);
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th table {
+            margin: 0 !important; border-spacing: 0 !important; border-collapse: collapse !important;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th table td {
+            padding: 0 2px !important; vertical-align: top !important; border: 0 !important;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th input[type="text"],
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th select {
+            height: 26px !important; box-sizing: border-box; margin: 0 !important; vertical-align: top;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th input[type="submit"] {
+            height: 26px !important; min-width: 26px; padding: 0 6px !important; margin: 0 !important;
+        }
+        /* Flat blue grid headers (no legacy gradient), same as Invoice. */
+        .qtn-app .grd_head,
+        .qtn-app td.grd_head,
+        .qtn-app th.grd_head { background: #2563eb !important; background-image: none !important; }
+    </style>
+
     <div>
         <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
             <Services>
@@ -34,14 +143,37 @@
         </asp:ScriptManager>
         <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
             <ContentTemplate>
+                <div id="qsxFitRoot"><div class="qsx-page qtn-app">
+                <%-- Blue page-header card (matches the Invoice redesign) --%>
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#128260;</div>
+                        <div>
+                            <div class="qs-title">Stock Modification</div>
+                            <div class="qs-subtitle">Stock / Transaction Entry</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <%-- Action bar relocated from the old bottom bar. pnlAMDVC is shown/hidden server-side. --%>
+                        <asp:Panel ID="pnlAMDVC" runat="server">
+                            <div class="qsx-header__actions">
+                                <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
+                                    <ContentTemplate>
+                                        <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                        </asp:Panel>
+                    </div>
+                </div>
                 <table class="bor_table" cellspacing="0" cellpadding="0" width="853" align="center"
                     border="0">
                     <tbody>
-                        <tr>
+                        <tr style="display: none;">
                             <td class="head">Stock Modification</td>
                         </tr>
                         <tr>
-                            <td height="20">
+                            <td height="15">
                                 <asp:HiddenField ID="hidDate" runat="server"></asp:HiddenField>
                                 <asp:HiddenField ID="hidfinyear" runat="server"></asp:HiddenField>
                                 <asp:HiddenField ID="hidStockModiClear" runat="server"></asp:HiddenField>
@@ -63,7 +195,6 @@
                                 <asp:HiddenField ID="hidIsSuperVisor" runat="Server" Value=""></asp:HiddenField>
                                 <input id="hidOtherDelete" type="hidden" runat="server" />
                                 <asp:HiddenField ID="HidPackCount" runat="Server"></asp:HiddenField>
-                                .
                                 <asp:HiddenField ID="HidSerialFlag" runat="Server"></asp:HiddenField>
                                 <asp:HiddenField ID="HidPOPack" runat="Server"></asp:HiddenField>
                                 <asp:HiddenField ID="HidPOQty" runat="Server"></asp:HiddenField>
@@ -74,10 +205,8 @@
                                 <asp:HiddenField ID="hidSerialSessClear" runat="Server"></asp:HiddenField>
                                 <asp:HiddenField ID="Hid_SNoType" runat="Server"></asp:HiddenField>
                                 <asp:HiddenField ID="HidPartNumber" runat="Server"></asp:HiddenField>
-                                 <asp:HiddenField ID="HidSTkClear" runat="server"></asp:HiddenField>
+                                <asp:HiddenField ID="HidSTkClear" runat="server"></asp:HiddenField>
                                 <asp:HiddenField ID="hidGID" runat="Server"></asp:HiddenField>
-                            </td>
-                            <td>
                                 <%--<asp:UpdatePanel id="pnlHidden" runat="server" RenderMode="Inline" ChildrenAsTriggers="False" UpdateMode="Conditional">--%>
                                 <asp:UpdatePanel ID="pnlHidden" runat="server" UpdateMode="Conditional">
                                     <ContentTemplate>
@@ -89,247 +218,186 @@
                         <!--top-->
                         <tr>
                             <td>
-                                <table cellspacing="0" cellpadding="0" width="853" border="0">
-                                    <tbody>
-                                        <tr>
-                                            <!--left-->
-                                            <td valign="top" width="427">
-                                                <table cellspacing="0" cellpadding="0" width="427" border="0">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td class="lbl" width="75">V.No</td>
-                                                            <td>
-                                                                <asp:TextBox ID="txtVNo" TabIndex="1" runat="server" Enabled="false" CssClass="txtbox_no"></asp:TextBox>
-                                                            </td>
-                                                            <td class="lbl">Date</td>
-                                                            <td>
-                                                                <asp:UpdatePanel ID="UpdatePaneldate" runat="server" UpdateMode="Conditional">
-                                                                    <ContentTemplate>
-                                                                        <table>
-                                                                            <tr>
-                                                                                <td>
-                                                                                    <asp:TextBox ID="txtDate" TabIndex="2" runat="server" Enabled="false" CssClass="txtbox_date"
-                                                                                        MaxLength="50" BorderWidth="1px" ReadOnly="True"></asp:TextBox>&nbsp;
-                                                                                </td>
-                                                                                <td style="padding-bottom:20px;">
-                                                                                    <div style="position: absolute" id="divdt" runat="server">
-                                                                                        <input id="btndt" class="btn" tabindex="3" type="button" value="..." causesvalidation="false" />
-                                                                                        <button id="btndt1" class="hiddencol" tabindex="3" type="reset" causesvalidation="false">
-                                                                                            ...</button>
-                                                                                    </div>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </table>
-
-
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="4" height="5"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td></td>
-                                                            <td width="285" colspan="4" align="right">
-                                                                <asp:Label ID="lblDateValidation" runat="server" CssClass="lbl"></asp:Label>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="lbl">Executive</td>
-                                                            <td colspan="3">
-                                                                <table cellspacing="0" cellpadding="0" width="360" border="0">
-                                                                    <tbody>
-                                                                        <tr>
-                                                                            <td width="291">
-                                                                                <usrctrl:SearchList ID="ExecutiveSearch" TabIndex="5" runat="server" UsrCtrlWidth="283"
-                                                                                    MaxLength="50" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnExecutiveselected();"
-                                                                                    WebServiceName="StockModificationService" WebFunctionName="fnGetExeData"></usrctrl:SearchList>
-                                                                            </td>
-                                                                            <td>
-                                                                                <input id="btnSearch" class="btn" tabindex="0" onclick="fnExecutiveSearch(1);" type="button"
-                                                                                    value="..." runat="server" /></td>
-                                                                            <td>
-                                                                                <input id="btnnew" class="btn" tabindex="0" onclick="fnExecutiveSearch(2);" type="button"
-                                                                                    value="New" runat="server" />
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
-                                                                </table>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="4" height="5"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td></td>
-                                                            <td colspan="3">
-                                                                <asp:UpdatePanel ID="pnlAuthorized" runat="server" UpdateMode="Conditional">
-                                                                    <ContentTemplate>
-                                                                        <div id="divAuthorized" runat="server" class="hiddencol">
-                                                                            <asp:CheckBox ID="chkAuthorized" runat="server" Text="Authorized" CssClass="lbl_chk"
-                                                                                TabIndex="11"></asp:CheckBox>
-                                                                        </div>
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </td>
-                                                        </tr>
-                                                        <!--<tr><td class="lbl"></td>
+                                <div class="qs-card qs-gap qsx-headcard qsx-headcard--top">
+                                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Header Details</div>
+                                    <div class="qs-card__body">
+                                    <%-- Rows follow the tab order, left to right: V.No(1)|Date(2,3), Reference(4)|Executive(5),
+                                         As on(9,10) + Authorized(11)|Stock Point(12). TabIndex values are the original ones. --%>
+                                    <div class="qsx-head-grid">
+                                        <!--Left-->
+                                        <div class="qsx-col">
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">V.No</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <asp:TextBox ID="txtVNo" TabIndex="1" runat="server" Enabled="false" CssClass="txtbox_no"></asp:TextBox>
+                                                </div>
+                                            </div>
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">Reference</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <asp:TextBox ID="txtReference" TabIndex="4" runat="server" CssClass="txtbox" MaxLength="50"
+                                                        Width="285"></asp:TextBox>
+                                                </div>
+                                            </div>
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">As on</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <div class="qsx-igrp">
+                                                        <asp:UpdatePanel ID="UpdatePanelAsOndate" runat="server" UpdateMode="Conditional" RenderMode="Inline">
+                                                            <ContentTemplate>
+                                                                <span class="qsx-igrp">
+                                                                    <asp:TextBox ID="txtAsOnDate" TabIndex="9" runat="server" Enabled="false" CssClass="txtbox_date"
+                                                                        MaxLength="50" BorderWidth="1px"></asp:TextBox>
+                                                                    <div style="display: inline-block;" id="divdate" onclick="fnDDSessClear();" runat="server">
+                                                                        <input id="btnAsOndt" class="btn" tabindex="10" type="button" value="&#128197;" title="Pick date" causesvalidation="false" />
+                                                                        <button id="btnAsOndt1" class="hiddencol" tabindex="10" type="reset" causesvalidation="false">
+                                                                            ...</button>
+                                                                    </div>
+                                                                </span>
+                                                            </ContentTemplate>
+                                                        </asp:UpdatePanel>
+                                                        <%-- Authorized (hidden unless the code shows it) - was its own row under Executive. --%>
+                                                        <asp:UpdatePanel ID="pnlAuthorized" runat="server" UpdateMode="Conditional" RenderMode="Inline">
+                                                            <ContentTemplate>
+                                                                <span class="qsx-auth">
+                                                                    <div id="divAuthorized" runat="server" class="hiddencol">
+                                                                        <asp:CheckBox ID="chkAuthorized" runat="server" Text="Authorized" CssClass="lbl_chk"
+                                                                            TabIndex="11"></asp:CheckBox>
+                                                                    </div>
+                                                                </span>
+                                                            </ContentTemplate>
+                                                        </asp:UpdatePanel>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--End Left-->
+                                        <!--Right-->
+                                        <div class="qsx-col">
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">Date</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <asp:UpdatePanel ID="UpdatePaneldate" runat="server" UpdateMode="Conditional">
+                                                        <ContentTemplate>
+                                                            <div class="qsx-igrp">
+                                                                <asp:TextBox ID="txtDate" TabIndex="2" runat="server" Enabled="false" CssClass="txtbox_date"
+                                                                    MaxLength="50" BorderWidth="1px" ReadOnly="True"></asp:TextBox>
+                                                                <div style="display: inline-block;" id="divdt" runat="server">
+                                                                    <input id="btndt" class="btn" tabindex="3" type="button" value="&#128197;" title="Pick date" causesvalidation="false" />
+                                                                    <button id="btndt1" class="hiddencol" tabindex="3" type="reset" causesvalidation="false">
+                                                                        ...</button>
+                                                                </div>
+                                                            </div>
+                                                        </ContentTemplate>
+                                                    </asp:UpdatePanel>
+                                                    <asp:Label ID="lblDateValidation" runat="server" CssClass="lbl"></asp:Label>
+                                                </div>
+                                            </div>
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">Executive</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <div class="qsx-exe">
+                                                        <div class="qsx-sl">
+                                                            <usrctrl:SearchList ID="ExecutiveSearch" TabIndex="5" runat="server" UsrCtrlWidth="283"
+                                                                MaxLength="50" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnExecutiveselected();"
+                                                                WebServiceName="StockModificationService" WebFunctionName="fnGetExeData"></usrctrl:SearchList>
+                                                        </div>
+                                                        <input id="btnSearch" class="btn" tabindex="0" onclick="fnExecutiveSearch(1);" type="button"
+                                                            value="..." runat="server" />
+                                                        <input id="btnnew" class="btn" tabindex="0" onclick="fnExecutiveSearch(2);" type="button"
+                                                            value="New" runat="server" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">Stock Point</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <asp:UpdatePanel ID="pnlStockPoint" runat="server" UpdateMode="Conditional">
+                                                        <ContentTemplate>
+                                                            <asp:DropDownList ID="cboStockPoint" runat="server" onChange="fnDDSessClear();" CssClass="txtbox"
+                                                                TabIndex="12">
+                                                            </asp:DropDownList>
+                                                        </ContentTemplate>
+                                                    </asp:UpdatePanel>
+                                                </div>
+                                            </div>
+                                            <!--<tr><td class="lbl"></td>
 <td colSpan=3>
 <asp:updatepanel id="pnlBranch" runat="server" updatemode="conditional"><contenttemplate>
 <asp:DropDownList id="cboBranch" tabIndex=11 runat="server" CssClass="txtbox" onChange="fnStockPoint();fnDDSessClear();"></asp:DropDownList>
 </contenttemplate> </asp:updatepanel>
 </td>
 </tr>-->
-                                                    </tbody>
-                                                </table>
-                                            </td>
-                                            <!--end left-->
-                                            <!--right-->
-                                            <td valign="top" width="426">
-                                                <table cellspacing="0" cellpadding="0" width="426" border="0">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td class="lbl">Reference</td>
-                                                            <td>
-                                                                <asp:TextBox ID="txtReference" TabIndex="4" runat="server" CssClass="txtbox" MaxLength="50"
-                                                                    Width="285"></asp:TextBox>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="2" height="5"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="lbl">As on</td>
-                                                            <td>
-                                                                <asp:UpdatePanel ID="UpdatePanelAsOndate" runat="server" UpdateMode="Conditional">
-                                                                    <ContentTemplate>
-                                                                        <table>
-                                                                            <tr>
-                                                                                <td>
-                                                                                    <asp:TextBox ID="txtAsOnDate" TabIndex="9" runat="server" Enabled="false" CssClass="txtbox_date"
-                                                                                        MaxLength="50" BorderWidth="1px"></asp:TextBox>&nbsp;
-                                                                                </td>
-                                                                                <td style="padding-bottom: 20px;">
-                                                                                    <div style="position: absolute" id="divdate" onclick="fnDDSessClear();" runat="server">
-                                                                                        <input id="btnAsOndt" class="btn" tabindex="10" type="button" value="..." causesvalidation="false" />
-                                                                                        <button id="btnAsOndt1" class="hiddencol" tabindex="10" type="reset" causesvalidation="false">
-                                                                                            ...</button>
-                                                                                    </div>
-                                                                                </td>
-                                                                            </tr>
-                                                                        </table>
-
-
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="2" height="5"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="lbl">Stock Point</td>
-                                                            <td>
-                                                                <asp:UpdatePanel ID="pnlStockPoint" runat="server" UpdateMode="Conditional">
-                                                                    <ContentTemplate>
-                                                                        <asp:DropDownList ID="cboStockPoint" runat="server" onChange="fnDDSessClear();" CssClass="txtbox"
-                                                                            TabIndex="12">
-                                                                        </asp:DropDownList>
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </td>
-                                            <!--end right-->
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                        </div>
+                                        <!--End Right-->
+                                    </div><%-- /qsx-head-grid --%>
+                                    </div><%-- /qs-card__body --%>
+                                </div><%-- /qs-card Header Details --%>
                             </td>
                         </tr>
                         <!--end top-->
                         <!--middle-->
                         <tr>
                             <td>
-                                <table cellspacing="0" cellpadding="0" width="853" border="0">
-                                    <tbody>
-                                        <tr>
-                                            <td height="20">
-                                                <asp:UpdatePanel ID="pnlQtyErr" runat="server" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <asp:Label ID="lblQtyError" align="center" CssClass="error_msg" runat="server"></asp:Label>
-                                                    </ContentTemplate>
-                                                </asp:UpdatePanel>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td align="center">
-                                                <usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td height="20"></td>
-                                        </tr>
-                                    </tbody>
+                                <table class="qsx-gridwrap" cellspacing="0" cellpadding="0" border="0">
+                                    <tr>
+                                        <td>
+                                            <div class="qs-card qs-gap qsx-gridcard">
+                                                <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Stock Items</div>
+                                                <div class="qs-card__body" id="qsxLineBody" style="padding: 10px 12px; overflow-x: auto; max-width: 100%;">
+                                                    <asp:UpdatePanel ID="pnlQtyErr" runat="server" UpdateMode="Conditional">
+                                                        <ContentTemplate>
+                                                            <asp:Label ID="lblQtyError" align="center" CssClass="error_msg" runat="server"></asp:Label>
+                                                        </ContentTemplate>
+                                                    </asp:UpdatePanel>
+                                                    <usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
                                 </table>
                             </td>
                         </tr>
                         <!--end middle-->
-                        <tr>
-                            <!--bottom-->
-                        </tr>
+                        <!--bottom-->
                         <tr>
                             <td>
-                                <table cellspacing="0" cellpadding="0" width="853" border="0">
-                                    <tbody>
-                                        <tr>
-                                            <!--left-->
-                                            <td valign="top" width="427">
-                                                <table cellspacing="0" cellpadding="0" width="427" border="0">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td class="lbl" width="60">Purpose</td>
-                                                            <td>
-                                                                <asp:DropDownList ID="cbopurpose" TabIndex="35" runat="server" CssClass="txtbox">
-                                                                </asp:DropDownList>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </td>
-                                            <!--end left-->
-                                            <!--right-->
-                                            <td valign="top" width="426">
-                                                <table cellspacing="0" cellpadding="0" width="426" border="0">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td class="lbl" width="75">Narration</td>
-                                                            <td>
-                                                                <asp:UpdatePanel ID="uplNarration" runat="server" UpdateMode="Conditional">
-                                                                    <ContentTemplate>
-                                                                        <asp:TextBox ID="txtNarration" TabIndex="36" runat="server" CssClass="txtbox" MaxLength="1000"
-                                                                            Width="285" Height="40" TextMode="MultiLine"></asp:TextBox>
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </td>
-                                            <!--end right-->
-                                        </tr>
-                                        <tr>
-                                            <td height="10"></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <div class="qs-card qs-gap qsx-headcard">
+                                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Additional Details</div>
+                                    <div class="qs-card__body">
+                                    <div class="qsx-head-grid">
+                                        <!--Left-->
+                                        <div class="qsx-col">
+                                            <div class="qs-form-row">
+                                                <div class="qs-form-row__label"><span class="qs-label">Purpose</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <asp:DropDownList ID="cbopurpose" TabIndex="35" runat="server" CssClass="txtbox">
+                                                    </asp:DropDownList>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--End Left-->
+                                        <!--Right-->
+                                        <div class="qsx-col">
+                                            <div class="qs-form-row qs-form-row--top">
+                                                <div class="qs-form-row__label"><span class="qs-label">Narration</span></div>
+                                                <div class="qs-form-row__ctrl">
+                                                    <asp:UpdatePanel ID="uplNarration" runat="server" UpdateMode="Conditional">
+                                                        <ContentTemplate>
+                                                            <asp:TextBox ID="txtNarration" TabIndex="36" runat="server" CssClass="txtbox" MaxLength="1000"
+                                                                Width="285" Height="40" TextMode="MultiLine"></asp:TextBox>
+                                                        </ContentTemplate>
+                                                    </asp:UpdatePanel>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--End Right-->
+                                    </div><%-- /qsx-head-grid --%>
+                                    </div><%-- /qs-card__body --%>
+                                </div><%-- /qs-card Additional Details --%>
                             </td>
                         </tr>
-                        <tr>
-                            <td height="20"></td>
-                        </tr>
+                        <!--Serial No popup-->
                         <tr>
                             <td>
                                 <asp:UpdatePanel ID="upnlSerialNo" runat="server" UpdateMode="Conditional">
@@ -563,10 +631,8 @@
                             </td>
                         </tr>
                         <tr>
-                            <td height="20"></td>
-                        </tr>
-                        <tr>
                             <td align="center">
+                                <%-- Serial-number summary (kept as before). --%>
                                 <asp:UpdatePanel ID="upnlSNOSummary" runat="server" Visible="true" UpdateMode="Conditional">
                                     <ContentTemplate>
                                         <asp:GridView ID="grdSNOSummary" AutoGenerateColumns="False" runat="server">
@@ -622,7 +688,7 @@
                                 </asp:UpdatePanel>
                             </td>
                         </tr>
-                        <!--Part Number Panel-->
+                        <!--Part Number Panel (modal popup)-->
                         <tr>
                             <td>
                                 <asp:UpdatePanel ID="upnlPartNumber" runat="server" ChildrenAsTriggers="false" UpdateMode="Conditional">
@@ -663,7 +729,6 @@
                                                                     <asp:Label ID="lblItemStock" runat="server" CssClass="msg_Green"></asp:Label>
                                                                 </td>
                                                             </tr>
-
                                                             <tr>
                                                                 <td height="20"></td>
                                                             </tr>
@@ -691,25 +756,13 @@
                                 </asp:UpdatePanel>
                             </td>
                         </tr>
-                        <!--Part Number Panel-->
-
                         <tr>
-                            <td align="center">
-                                <asp:Panel ID="pnlAMDVC" runat="server">
-                                    <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="Conditional">
-                                        <ContentTemplate>
-                                            <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
-                                        </ContentTemplate>
-                                    </asp:UpdatePanel>
-                                </asp:Panel>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td height="20"></td>
+                            <td height="10"></td>
                         </tr>
                         <!--end bottom-->
                     </tbody>
                 </table>
+                </div></div><%-- /qsx-page /qsxFitRoot --%>
                 <uc1:FocusColoring ID="CtrlFocus" runat="server"></uc1:FocusColoring>
                 <usrctrl:SeraialNOGRID ID="IDSerialNoGrid" runat="server" />
             </ContentTemplate>

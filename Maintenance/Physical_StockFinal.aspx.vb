@@ -39,8 +39,11 @@ Partial Class Maintenance_Physical_StockFinal
             Dim btnsearch As HtmlInputButton = CType(AMDVC.FindControl("btnsearch"), HtmlInputButton)
             btnsearch.Value = "List"
 
+            ' Same button saves a new count or updates one opened from List:
+            ' label it "Update" for an existing entry, "Save" for a new one.
             Dim btnupdate As HtmlInputButton = CType(AMDVC.FindControl("btnMod"), HtmlInputButton)
-            btnupdate.Value = "Save"
+            Dim bolEditMode As Boolean = (Session("Physicalstockflag") IsNot Nothing AndAlso Not String.IsNullOrEmpty(Request.QueryString("id")))
+            btnupdate.Value = If(bolEditMode, "Update", "Save")
             Dim btnPrint As HtmlInputButton = CType(AMDVC.FindControl("btnPrint"), HtmlInputButton)
             btnPrint.Style.Add("display", "none")
             'txtreqdt.Text = DBAC.fn_LocalDt(Session("timeoffset"))

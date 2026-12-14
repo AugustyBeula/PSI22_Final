@@ -23,6 +23,93 @@
 
     <script language='javascript' src="../js/Grid_Item_Conversion.js?v=1.6"></script>
 
+    <!-- Redesign (matches Invoice / Purchase Order). Global look comes from
+         css/psi-redesign.css (injected by the master for pages listed in
+         App_Code/PSIRedesign.vb); this page-scoped sheet adds the card layout.
+         Markup-only change: every server control ID, UpdatePanel and JS hook
+         is the same as the 2013 page (backup: AM_Item_Conversion.aspx.bak_predesign_20261130). -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <style type="text/css">
+        /* Legacy 950 frame stretches to full width; drop the bor_table chrome so only the cards show. */
+        .qtn-app table.bor_table[width="950"] {
+            table-layout: fixed; width: 100% !important;
+            background: transparent !important; border: none !important; box-shadow: none !important;
+            -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+        }
+        /* The wide item grid scrolls inside its own card, never the page. */
+        .qtn-app table.qsx-gridwrap { table-layout: fixed; width: 100% !important; }
+        .qtn-app table.qsx-gridwrap > tbody > tr > td { max-width: 100%; }
+        #qsxLineBody { overflow-x: auto; overflow-y: hidden; max-width: 100%; width: 100%; }
+        .qtn-app .qsx-gridcard { overflow-x: auto; max-width: 100%; }
+        /* Header / footer fields fill their column. */
+        .qtn-app .qsx-headcard .qs-form-row__ctrl input,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl select,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl textarea { max-width: 100%; box-sizing: border-box; }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > input.txtbox,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl > textarea { width: 100% !important; }
+        .qtn-app .qsx-igrp { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+        .qtn-app .qsx-igrp > input { flex: 1 1 auto; min-width: 0; }
+        .qtn-app .qsx-igrp .btn, .qtn-app .qsx-igrp > div[id$="divdt"] { flex: 0 0 auto; }
+        /* divdt is shown/hidden from VB (display none / table-cell); only fix its position. */
+        .qtn-app div[id$="divdt"] { position: static !important; }
+        /* V.No is read-only (system-generated) → keep it visually muted. */
+        .qtn-app input[id$="textVNo"] { font-weight: 600; }
+        /* SearchList (Incharge) fills its column like the textboxes. */
+        .qtn-app .qsx-headcard .qsx-sl > div,
+        .qtn-app .qsx-headcard .qsx-sl table { width: 100% !important; }
+        .qtn-app .qsx-headcard .qsx-sl input[id*="txtsearch"] { width: 100% !important; box-sizing: border-box; }
+        /* Header Details: every row the same height so left/right rows line up,
+           and every field (incl. Stock Point dropdown inside its UpdatePanel) fills its column. */
+        .qtn-app .qsx-headcard .qs-form-row { min-height: 44px; align-items: center; }
+        .qtn-app .qsx-headcard .qs-form-row__ctrl select,
+        .qtn-app .qsx-headcard .qs-form-row__ctrl input[id$="textVNo"] { width: 100% !important; box-sizing: border-box; }
+        .qtn-app .qsx-headcard .qsx-igrp > input[id$="txtDate"] { flex: 1 1 auto; width: auto !important; }
+        .qtn-app .qsx-headcard button#btndt { height: 28px; min-width: 38px; padding: 0 10px; }
+        /* Item grid column headings. Each header <th> rendered by IdeaGrid_deploy.dll is
+           <span.lable>Heading</span><br><hr>[entry control]. Part Number / Item wrap their
+           box in a SearchList table, PKG in a nested table, SNo has no control — so with the
+           shared top/middle rules the headings and boxes landed at different heights.
+           Normalise: every cell top-aligned, heading = fixed-height line, one rule (hr),
+           then the box; nested tables add no extra spacing; all boxes one height. */
+        html body .qtn-app #qsxLineBody [id*="GV_IdeaGrid"] > tbody > tr.grd_head > th {
+            vertical-align: top !important;
+            padding-top: 8px !important; padding-bottom: 8px !important;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th > span.lable {
+            display: block; height: 18px; line-height: 18px; white-space: nowrap; text-align: center;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th > br { display: none; }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th > hr {
+            margin: 4px 0 6px !important; height: 0; border: 0; border-top: 1px solid rgba(255,255,255,.55);
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th table {
+            margin: 0 !important; border-spacing: 0 !important; border-collapse: collapse !important;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th table td {
+            padding: 0 2px !important; vertical-align: top !important; border: 0 !important;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th input[type="text"],
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th select {
+            height: 26px !important; box-sizing: border-box; margin: 0 !important; vertical-align: top;
+        }
+        #qsxLineBody [id*="GV_IdeaGrid"] tr.grd_head > th input[type="submit"] {
+            height: 26px !important; min-width: 26px; padding: 0 6px !important; margin: 0 !important;
+        }
+        /* Flat blue grid headers (no legacy gradient), same as Invoice. */
+        .qtn-app .grd_head,
+        .qtn-app td.grd_head,
+        .qtn-app th.grd_head { background: #2563eb !important; background-image: none !important; }
+        /* Serial No popups → modern card look (VB toggles display, so never set it here). */
+        .qtn-app .serialno > table.bor_table {
+            background: #ffffff !important; border: none !important; border-radius: 12px !important;
+            box-shadow: 0 18px 48px rgba(2, 20, 60, .30) !important; overflow: hidden;
+        }
+        .qtn-app .serialno td.head {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important; color: #fff !important;
+            font-weight: 600; padding: 10px 16px !important; border: none !important;
+        }
+    </style>
+
     <div>
         <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
             <Services>
@@ -32,13 +119,38 @@
         </asp:ScriptManager>
         <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
             <ContentTemplate>
-                <table border="0" cellpadding="0" cellspacing="0" width="900" class="bor_table" align="center">
-                    <tr>
+                <div id="qsxFitRoot"><div class="qsx-page qtn-app">
+                <%-- Blue page-header card (matches the Invoice redesign) --%>
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#128260;</div>
+                        <div>
+                            <div class="qs-title">Item Conversion</div>
+                            <div class="qs-subtitle">Stock / Transaction Entry</div>
+                        </div>
+                    </div>
+                    <div class="qsx-header__right">
+                        <%-- Action bar (AMDVC) relocated from the old bottom bar. pnlAMDVC is
+                             hidden server-side for other-year / other-branch vouchers. --%>
+                        <asp:Panel ID="pnlAMDVC" runat="server">
+                            <div class="qsx-header__actions">
+                                <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="conditional">
+                                    <ContentTemplate>
+                                        <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
+                                    </ContentTemplate>
+                                </asp:UpdatePanel>
+                            </div>
+                        </asp:Panel>
+                    </div>
+                </div>
+                <table border="0" cellpadding="0" cellspacing="0" width="950" class="bor_table" align="center">
+                    <tbody>
+                    <tr style="display: none;">
                         <td class="head">Item Conversion
                         </td>
                     </tr>
                     <tr>
-                        <td height="20">
+                        <td height="15">
                             <asp:HiddenField ID="hid_GridFormat" runat="server" />
                             <asp:HiddenField ID="hidid" runat="server" />
                             <asp:HiddenField ID="hid_Date" runat="server" />
@@ -58,12 +170,7 @@
                             <asp:HiddenField ID="Hid_SNoType" runat="Server"></asp:HiddenField>
                             <asp:HiddenField ID="hidShowAllItems" runat="server"></asp:HiddenField>
                             <asp:HiddenField ID="HidSNoSessionClear" runat="server"></asp:HiddenField>
-                               <asp:HiddenField ID="hidGID" runat="Server"></asp:HiddenField>
-
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
+                            <asp:HiddenField ID="hidGID" runat="Server"></asp:HiddenField>
                             <asp:UpdatePanel ID="pnlHidden" runat="server" UpdateMode="Conditional">
                                 <ContentTemplate>
                                     <asp:HiddenField ID="HidSerialType" runat="Server"></asp:HiddenField>
@@ -71,137 +178,122 @@
                             </asp:UpdatePanel>
                         </td>
                     </tr>
+                    <!--top-->
                     <tr>
                         <td>
-                            <table border="0" cellpadding="0" cellspacing="0" width="900">
-                                <!--Top-->
+                            <div class="qs-card qs-gap qsx-headcard">
+                                <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Header Details</div>
+                                <div class="qs-card__body">
+                                <div class="qsx-head-grid">
+                                    <%-- Two columns with the SAME number of rows so each row lines up:
+                                         row 1 = V.No | Date, row 2 = Stock Point | Purpose. --%>
+                                    <!--Left-->
+                                    <div class="qsx-col">
+                                        <div class="qs-form-row">
+                                            <div class="qs-form-row__label"><span class="qs-label">V.No</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <asp:TextBox ID="textVNo" runat="server" CssClass="txtbox" ReadOnly="true" Width="100"
+                                                    TabIndex="1" Enabled="false"></asp:TextBox>
+                                            </div>
+                                        </div>
+                                        <div class="qs-form-row">
+                                            <div class="qs-form-row__label"><span class="qs-label">Stock Point</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <asp:UpdatePanel ID="pnlstockpoint" runat="server" UpdateMode="conditional">
+                                                    <ContentTemplate>
+                                                        <asp:DropDownList ID="cboStockPoint" onchange="fnStockPointchange()" TabIndex="5"
+                                                            runat="server" Width="249" CssClass="txtbox">
+                                                        </asp:DropDownList>
+                                                    </ContentTemplate>
+                                                </asp:UpdatePanel>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Left-->
+                                    <!--Right-->
+                                    <div class="qsx-col">
+                                        <div class="qs-form-row">
+                                            <div class="qs-form-row__label"><span class="qs-label">Date</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <div class="qsx-igrp">
+                                                    <asp:TextBox ID="txtDate" TabIndex="2" runat="server" ReadOnly="True" CssClass="txtbox_date"
+                                                        MaxLength="50" BorderWidth="1px" Enabled="false"></asp:TextBox>
+                                                    <div style="display: inline-block;" id="divdt" runat="server">
+                                                        <button id="btndt" class="btn" tabindex="3" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="qs-form-row">
+                                            <div class="qs-form-row__label"><span class="qs-label">Purpose</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <asp:TextBox ID="txtPurpose" runat="server" CssClass="txtbox" Width="250" TabIndex="4"></asp:TextBox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Right-->
+                                </div><%-- /qsx-head-grid --%>
+                                </div><%-- /qs-card__body --%>
+                            </div><%-- /qs-card Header Details --%>
+                        </td>
+                    </tr>
+                    <!--end top-->
+                    <!--middle-->
+                    <tr>
+                        <td>
+                            <table class="qsx-gridwrap" cellspacing="0" cellpadding="0" border="0">
                                 <tr>
                                     <td>
-                                        <table border="0" cellpadding="0" cellspacing="0" width="900">
-                                            <tr>
-                                                <!--lefr-->
-                                                <td width="400">
-                                                    <table border="0" cellpadding="0" cellspacing="0" width="400">
-                                                        <tr>
-                                                            <td class="lbl" width="80">V.No
-                                                            </td>
-                                                            <td width="90">
-                                                                <asp:TextBox ID="textVNo" runat="server" CssClass="txtbox" ReadOnly="true" Width="75"
-                                                                    TabIndex="1" Enabled="false"></asp:TextBox>
-                                                            </td>
-                                                            <td class="lbl" width="50">Date
-                                                            </td>
-                                                            <td width="180">
-                                                                <table>
-                                                                    <tr>
-                                                                        <td>
-                                                                            <asp:TextBox ID="txtDate" TabIndex="2" runat="server" ReadOnly="True" CssClass="txtbox_date"
-                                                                                MaxLength="50" BorderWidth="1px" Enabled="false"></asp:TextBox>&nbsp;
-                                                                        </td>
-                                                                        <td style="padding-bottom: 20px;">
-                                                                            <div style="position: absolute" id="divdt" runat="server">
-                                                                                <button id="btndt" class="btn" tabindex="3" type="reset" causesvalidation="false">
-                                                                                    ...</button>
-                                                                            </div>
-                                                                        </td>
-                                                                    </tr>
-                                                                </table>
-
-
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td height="5" colspan="4"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="lbl" width="80">Stock Point
-                                                            </td>
-                                                            <td width="320" colspan="3">
-                                                                <asp:UpdatePanel ID="pnlstockpoint" runat="server" UpdateMode="conditional">
-                                                                    <ContentTemplate>
-                                                                        <asp:DropDownList ID="cboStockPoint" onchange="fnStockPointchange()" TabIndex="5"
-                                                                            runat="server" Width="249" CssClass="txtbox" Height="20">
-                                                                        </asp:DropDownList>
-                                                                    </ContentTemplate>
-                                                                </asp:UpdatePanel>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </td>
-                                                <!--End Left-->
-                                                <!--Right-->
-                                                <td width="500" valign="top">
-                                                    <table border="0" cellpadding="0" cellspacing="0" width="500">
-                                                        <tr>
-                                                            <td class="lbl" width="150">Purpose
-                                                            </td>
-                                                            <td width="350">
-                                                                <asp:TextBox ID="txtPurpose" runat="server" CssClass="txtbox" Width="250" TabIndex="4"></asp:TextBox>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </td>
-                                                <!--End Right-->
-                                            </tr>
-                                        </table>
+                                        <div class="qs-card qs-gap qsx-gridcard">
+                                            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Conversion Items</div>
+                                            <div class="qs-card__body" id="qsxLineBody" style="padding: 10px 12px; overflow-x: auto; max-width: 100%;">
+                                                <usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID>
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
-                                <!--End Top-->
-                                <tr>
-                                    <td height="20"></td>
-                                </tr>
-                                <!--Middle-->
-                                <tr>
-                                    <td align="center">
-                                        <usrctrl:GRID ID="THIRDLEVEL" runat="server"></usrctrl:GRID>
-                                    </td>
-                                </tr>
-                                <!--End Middle-->
-                                <!--Bottom-->
-                                <tr>
-                                    <td height="20"></td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <table border="0" cellpadding="0" cellspacing="0" width="900">
-                                            <tr>
-                                                <!--Left-->
-                                                <td width="400" valign="top">
-                                                    <table border="0" cellpadding="0" cellspacing="0" width="400">
-                                                        <tr>
-                                                            <td class="lbl" width="150">Incharge
-                                                            </td>
-                                                            <td width="350">
-                                                                <usrctrl:SearchList ID="InchargeSearch" TabIndex="30" runat="server" UsrCtrlWidth="240"
-                                                                    ListHeight="200" DelayTime="250" ItemSelectedJsFn="fnExecutiveselected();" WebServiceName="Item_ConversionService"
-                                                                    WebFunctionName="fnGetExeData" UsrCtrlMaxLength="50"></usrctrl:SearchList>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </td>
-                                                <!--End Left-->
-                                                <!--Right-->
-                                                <td width="500">
-                                                    <table border="0" cellpadding="0" cellspacing="0" width="500">
-                                                        <tr>
-                                                            <td class="lbl" width="150" valign="top" style="padding-top: 2px;">Remarks
-                                                            </td>
-                                                            <td width="350">
-                                                                <asp:TextBox ID="txtRemarks" TabIndex="31" runat="server" CssClass="txtbox" Width="250"
-                                                                    TextMode="MultiLine" Height="50"></asp:TextBox>
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </td>
-                                                <!--End Right-->
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
-                                <!--End Bottom-->
                             </table>
                         </td>
                     </tr>
+                    <!--end middle-->
+                    <!--bottom-->
+                    <tr>
+                        <td>
+                            <div class="qs-card qs-gap qsx-headcard">
+                                <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Additional Details</div>
+                                <div class="qs-card__body">
+                                <div class="qsx-head-grid">
+                                    <!--Left-->
+                                    <div class="qsx-col">
+                                        <div class="qs-form-row">
+                                            <div class="qs-form-row__label"><span class="qs-label">Incharge</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <div class="qsx-sl">
+                                                    <usrctrl:SearchList ID="InchargeSearch" TabIndex="30" runat="server" UsrCtrlWidth="240"
+                                                        ListHeight="200" DelayTime="250" ItemSelectedJsFn="fnExecutiveselected();" WebServiceName="Item_ConversionService"
+                                                        WebFunctionName="fnGetExeData" UsrCtrlMaxLength="50"></usrctrl:SearchList>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Left-->
+                                    <!--Right-->
+                                    <div class="qsx-col">
+                                        <div class="qs-form-row qs-form-row--top">
+                                            <div class="qs-form-row__label"><span class="qs-label">Remarks</span></div>
+                                            <div class="qs-form-row__ctrl">
+                                                <asp:TextBox ID="txtRemarks" TabIndex="31" runat="server" CssClass="txtbox" Width="250"
+                                                    TextMode="MultiLine" Height="50"></asp:TextBox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Right-->
+                                </div><%-- /qsx-head-grid --%>
+                                </div><%-- /qs-card__body --%>
+                            </div><%-- /qs-card Additional Details --%>
+                        </td>
+                    </tr>
+                    <!--end bottom-->
                     <tr>
                         <td height="20"></td>
                     </tr>
@@ -446,10 +538,8 @@
                         </td>
                     </tr>
                     <tr>
-                        <td height="20"></td>
-                    </tr>
-                    <tr>
                         <td>
+                            <%-- Serial-number working table (hidden helper columns; kept as in 2013 page) --%>
                             <asp:UpdatePanel ID="upnlSNOSummary" runat="server" Visible="true" UpdateMode="Conditional">
                                 <ContentTemplate>
                                     <asp:GridView ID="grdSNOSummary" AutoGenerateColumns="False" runat="server">
@@ -506,22 +596,13 @@
                         </td>
                     </tr>
                     <tr>
-                        <td align="center">
-                            <asp:Panel ID="pnlAMDVC" runat="server">
-                                <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="conditional">
-                                    <ContentTemplate>
-                                        <usrctrl:AMDVC ID="AMDVC" runat="server"></usrctrl:AMDVC>
-                                    </ContentTemplate>
-                                </asp:UpdatePanel>
-                            </asp:Panel>
-                        </td>
-                    </tr>
-                    <tr>
                         <td height="10"></td>
                     </tr>
-                    <usrctrl:Color ID="GridColor" runat="server"></usrctrl:Color>
-                    <usrctrl:SeraialNOGRID ID="IDSerialNoGrid" runat="server" />
+                    </tbody>
                 </table>
+                <usrctrl:Color ID="GridColor" runat="server"></usrctrl:Color>
+                <usrctrl:SeraialNOGRID ID="IDSerialNoGrid" runat="server" />
+                </div></div><%-- /qsx-page /qsxFitRoot --%>
             </ContentTemplate>
         </asp:UpdatePanel>
     </div>

@@ -7,21 +7,20 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "PSI22", ".", "{7558A339-AA4
 	ProjectSection(WebsiteProperties) = preProject
 		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
 		Debug.AspNetCompiler.VirtualPath = "/localhost_52504"
-		Debug.AspNetCompiler.PhysicalPath = "..\PSI22\"
+		Debug.AspNetCompiler.PhysicalPath = "..\..\..\..\..\Augusty\.Net Project - Work\PSI22\"
 		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_52504\"
 		Debug.AspNetCompiler.Updateable = "true"
 		Debug.AspNetCompiler.ForceOverwrite = "true"
 		Debug.AspNetCompiler.FixedNames = "false"
 		Debug.AspNetCompiler.Debug = "True"
 		Release.AspNetCompiler.VirtualPath = "/localhost_52504"
-		Release.AspNetCompiler.PhysicalPath = "..\PSI22\"
+		Release.AspNetCompiler.PhysicalPath = "..\..\..\..\..\Augusty\.Net Project - Work\PSI22\"
 		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_52504\"
 		Release.AspNetCompiler.Updateable = "true"
 		Release.AspNetCompiler.ForceOverwrite = "true"
 		Release.AspNetCompiler.FixedNames = "false"
 		Release.AspNetCompiler.Debug = "False"
 		VWDPort = "52504"
-		SlnRelativePath = "..\PSI22\"
 	EndProjectSection
 EndProject
 Global
@@ -36,6 +35,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {1595EFD4-780B-4B31-A481-BAB681BFF35F}
+		SolutionGuid = {18C88EAB-4AE3-41BB-A88A-F644056D8900}
 	EndGlobalSection
 EndGlobal

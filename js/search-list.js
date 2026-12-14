@@ -175,7 +175,9 @@
         if (emptyEl) emptyEl.hidden = hasData;
         if (!hasData) return;
 
-        var head = rows[0], map = sortMap();
+        // Search2005_NoSort.aspx (data-nosort="1"): the old list had no sortable headers — keep it that way.
+        var app = $('srchApp'), noSort = !!(app && app.getAttribute('data-nosort') === '1');
+        var head = rows[0], map = noSort ? {} : sortMap();
         var sortBy = $('SortBy'), sortDir = $('SortDir');
         var curSort = sortBy ? sortBy.value : null, desc = sortDir && sortDir.value === 'DESC';
         var snoCol = -1, centerCols = {};
@@ -186,7 +188,7 @@
             else if (/(^|[\s.])(no|no\.|nos|number)$/.test(tl) || /date/.test(tl) || /(^|\s)dt\.?$/.test(tl)) {
                 centerCols[i] = true; th.classList.add('srch-center');
             }
-            var v = matchSort(t, map);
+            var v = noSort ? null : matchSort(t, map);
             if (!v) return;
             th.classList.add('is-sortable');
             th.setAttribute('data-sort', v);

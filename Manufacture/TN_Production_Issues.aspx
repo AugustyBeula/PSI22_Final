@@ -1,4 +1,4 @@
-<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
+﻿<%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
     CodeFile="TN_Production_Issues.aspx.vb" Inherits="Service_TN_Production_Issues"
     Title="Production Issues" %>
 
@@ -95,25 +95,90 @@
         .qtn-app .qsx-headcard .qsx-igrp > .btn,
         .qtn-app .qsx-headcard .qsx-igrp .btn,
         .qtn-app .qsx-headcard .qsx-igrp > div[id*="divdt"] { flex: 0 0 auto; }
-        /* Serial No popup → modern modal card */
-        .qtn-app .serialno {
-            position: fixed !important;
-            left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important;
-            transform: translate(-50%, -50%);
-            z-index: 10000 !important; max-width: 94vw;
+        /* Grid column headers (04-12-2026): each header cell holds caption + <hr> +
+           entry box. Centred vertically they were staggered (SNo./Qty low, Part
+           Number/UOM high) — pin every cell to the top so captions, lines and
+           entry boxes form straight rows. */
+        .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] tr:first-child > th {
+            vertical-align: top !important; padding-top: 6px !important; height: auto !important;
         }
-        .qtn-app .serialno::before {
-            content: ""; position: fixed; inset: 0;
-            background: rgba(15, 23, 42, .45); z-index: -1;
+        .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] tr:first-child > th > span.lable {
+            display: block; height: 16px; line-height: 16px; white-space: nowrap;
         }
-        .qtn-app .serialno > table.bor_table {
-            background: #ffffff !important; border: none !important;
-            border-radius: 14px !important; box-shadow: 0 24px 60px rgba(2, 20, 60, .35) !important;
+        .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] tr:first-child > th > br { display: none; }
+        .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] tr:first-child > th > hr {
+            margin: 4px 0 6px !important; border: 0; border-top: 1px solid rgba(255,255,255,.55); height: 0;
         }
-        .qtn-app .serialno td.head {
-            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
-            color: #fff !important; font-weight: 600; font-size: 15px;
-            padding: 13px 20px !important; border: none !important; border-radius: 14px 14px 0 0;
+        .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] tr:first-child > th table { margin: 0 !important; }
+        .qtn-app #qsxLineBody table[id*="GV_IdeaGrid"] tr:first-child > th table td { padding: 0 !important; vertical-align: top !important; }
+        /* Header alignment (04-12-2026): every header row has the same height so the
+           left and right columns line up row-for-row, and every control ends on
+           the same right edge. */
+        .qtn-app .qsx-headcard .qsx-head-grid > .qsx-col > .qs-form-row,
+        .qtn-app .qsx-headcard .qsx-head-grid > .qsx-col > div > .qs-form-row,
+        .qtn-app .qsx-headcard .qsx-topgrid {
+            min-height: 40px; box-sizing: border-box; align-items: center;
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid { padding-bottom: 0; margin-bottom: 0; height: 40px; grid-template-columns: 1fr 1fr; }
+        .qtn-app .qsx-headcard .qsx-topgrid .qs-form-row { padding: 0; min-height: 0; height: 40px; }
+        /* V.No keeps the normal label column; Date gets a short label so its box has room. */
+        .qtn-app .qsx-headcard .qsx-topgrid .qs-form-row + .qs-form-row { grid-template-columns: 44px 1fr; }
+        .qtn-app .qsx-headcard .qsx-topgrid input[id$="txtVNo"] { width: 100% !important; height: 28px; box-sizing: border-box; }
+        .qtn-app .qsx-headcard .qsx-topgrid input[id$="txtreqdt"] {
+            flex: 1 1 auto; width: auto !important; min-width: 90px; height: 28px !important;
+            box-sizing: border-box; padding: 2px 8px !important; font-size: 12px !important;
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid div[id$="divdt"] { display: inline-block !important; }
+        .qtn-app .qsx-headcard input[id$="txtJobNo_txtsearch"] { width: 110px !important; height: 28px !important; box-sizing: border-box; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] table td[width="100"] { width: 110px !important; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] table td[width="55"] { width: auto !important; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] table td[width="82"] { width: auto !important; }
+        .qtn-app .qsx-headcard .qsx-igrp[style*="wrap"] { gap: 4px; overflow: hidden; }
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl > select,
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl div[id*="pnl"] select,
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl div[id*="Panel"] select {
+            width: 100% !important;
+        }
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl > div[id*="pnl"],
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl > div[id*="Panel"] { width: 100%; }
+        /* Against: dropdown + Job No + Show All stay on one line (no taller row). */
+        .qtn-app .qsx-headcard .qsx-igrp[style*="wrap"] { flex-wrap: nowrap !important; gap: 8px; }
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl .qsx-igrp div[id*="pnl"] select[id$="cboIssueAgainst"] { width: 95px !important; min-width: 0 !important; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] > table { width: auto !important; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] table td { width: auto !important; }
+        .qtn-app .qsx-headcard .qsx-head-grid .qs-form-row__ctrl .qsx-igrp > div[id*="pnl"] { flex: 0 0 auto; width: auto; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] { flex: 1 1 auto; width: auto !important; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] table td { padding: 0 4px !important; vertical-align: middle; white-space: nowrap; }
+        .qtn-app .qsx-headcard div[id$="UpdatePaneljobno"] table tr:has(span[id$="lblmsg"]:empty) { display: none; }
+        /* Serial No popup: no page-specific modal styling any more — it uses the
+           same global .serialno look as the Invoice page (04-12-2026). */
+        /* Fix 04-12-2026: bottom-right cell (Serial No popup + summary) no longer
+           reserves a fixed 426px column, so the Remarks card uses the full width.
+           It only grows when the Serial No summary grid has rows. */
+        .qtn-app td.qsx-snohost { width: 1px; padding-left: 0; }
+        .qtn-app td.qsx-snohost > table { width: auto !important; }
+        .qtn-app td.qsx-snohost > table td[align="center"] { padding-left: 12px; }
+        /* Grid entry-row Add → green like the other pages. */
+        .qtn-app #qsxLineBody input[id$="GridView_btnAdd"],
+        .qtn-app #qsxLineBody input[id$="GridView_btnUpdate"] {
+            background: linear-gradient(135deg, #15803d 0%, #16a34a 100%) !important;
+            color: #ffffff !important; border-color: #15803d !important;
+        }
+        .qtn-app #qsxLineBody input[id$="GridView_btnAdd"]:hover,
+        .qtn-app #qsxLineBody input[id$="GridView_btnUpdate"]:hover {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%) !important;
+        }
+        /* Serial No button beside PKG has no caption → was a tiny dot. Make it a
+           proper clickable button with a "…" look. */
+        .qtn-app #qsxLineBody input[id$="btn_SerialNo"],
+        .qtn-app #qsxLineBody button[id$="btn_SerialNo"] {
+            /* Same look as the Invoice grid's Serial No button (blue gradient, thin
+               white border, 3px corners, 20px tall), same 14px width as Invoice. */
+            min-width: 0 !important; width: 14px !important; height: 20px !important;
+            padding: 0 !important; margin-left: 3px !important; vertical-align: middle;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='2'%3E%3Ccircle cx='1' cy='1' r='1' fill='white'/%3E%3Ccircle cx='4' cy='1' r='1' fill='white'/%3E%3Ccircle cx='7' cy='1' r='1' fill='white'/%3E%3C/svg%3E") no-repeat center,
+                        linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important;
+            border: 1px solid #ffffff !important; border-radius: 3px !important; cursor: pointer;
         }
     </style>
 
@@ -501,7 +566,7 @@
                                     </td>
                                     <!--End Left-->
                                     <!--Right (Serial No is a fixed modal → no layout width)-->
-                                    <td style="width: 0;">
+                                    <td class="qsx-snohost" valign="top">
                                         <table border="0" cellpadding="0" cellspacing="0" width="426">
                                             <tr>
                                                 <td>
@@ -510,7 +575,7 @@
                                                             <asp:HiddenField ID="HidAllowedSoQty" runat="Server"></asp:HiddenField>
                                                             <asp:HiddenField ID="HidPackCount" runat="Server"></asp:HiddenField>
                                                             <asp:Panel ID="pnlSerialNo" runat="server" CssClass="serialno">
-                                                                <table class="bor_table" cellspacing="0" cellpadding="0" width="250" border="0" align="left">
+                                                                <table class="bor_table" cellspacing="0" cellpadding="0" width="300" border="0" align="right">
                                                                     <tbody>
                                                                         <tr>
                                                                             <td class="head">

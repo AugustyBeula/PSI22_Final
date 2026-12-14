@@ -159,7 +159,13 @@ var strService="LedgerBindingService";
         function fnclear()
         {
             if(ModeFlag==false)
-                location.href="../General/Welcome.aspx";
+            {
+                // Exit = same as the header Home button: back to Smart Navigation (WelcomMenu.aspx)
+                if (typeof psiGoHome == "function")
+                    psiGoHome();
+                else
+                    location.href="../WelcomMenu.aspx";
+            }
         }
 
               
