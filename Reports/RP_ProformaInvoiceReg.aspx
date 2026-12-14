@@ -4,153 +4,156 @@
 <%@ Register TagPrefix="usrctrl" TagName="SearchList" Src="~/Usr_Ctrl/UsrCtrl_SearchListVer2.ascx" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 
-<script language='javascript' src="../js/RP_Date_RequestHandler.js" type="text/javascript"></script>
-<script language='javascript' src="../js/calendar.js" type="text/javascript"></script>
-<script language='javascript' src="../js/calendar-en.js" type="text/javascript"></script>
-<script language='javascript' src="../js/calendar-setup.js" type="text/javascript" ></script>
-<script language='javascript' src="../js/calendar1.js" type="text/javascript" ></script>
-<%--<script language='javascript' src="../js/RP_DateCompare.js" type="text/javascript" ></script>--%>
-<script language='javascript' src="../js/ideavalidation.js" type="text/javascript" ></script>
-<%--<script language="javascript" src="../js/RP_ProformaInvoiceReg.js" type="text/javascript"></script>--%>
-<asp:HiddenField ID="hidCurrDt" runat="server" />
- <asp:HiddenField ID="hidFinStartDate" runat="server" />
- <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
- <asp:HiddenField ID="hidFinEndDate" runat="server" />
- <asp:HiddenField ID="hidFromDte" runat="server" />
-<asp:HiddenField ID="hidToDte" runat="server" />
-<script language="javascript" src="../js/ProformainvolddateNo.js" type="text/javascript"></script>
+    <script language='javascript' src="../js/RP_Date_RequestHandler.js" type="text/javascript"></script>
+    <script language='javascript' src="../js/calendar.js" type="text/javascript"></script>
+    <script language='javascript' src="../js/calendar-en.js" type="text/javascript"></script>
+    <script language='javascript' src="../js/calendar-setup.js" type="text/javascript"></script>
+    <script language='javascript' src="../js/calendar1.js" type="text/javascript"></script>
+    <script language='javascript' src="../js/ideavalidation.js" type="text/javascript"></script>
+    <asp:HiddenField ID="hidCurrDt" runat="server" />
+    <asp:HiddenField ID="hidFinStartDate" runat="server" />
+    <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
+    <asp:HiddenField ID="hidFinEndDate" runat="server" />
+    <asp:HiddenField ID="hidFromDte" runat="server" />
+    <asp:HiddenField ID="hidToDte" runat="server" />
+    <script language="javascript" src="../js/ProformainvolddateNo.js" type="text/javascript"></script>
 
-<br/>
-<asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
- <services>
-             <asp:ServiceReference Path="~/webservice/SearchList.asmx">
-             </asp:ServiceReference>
-        </services>
-        </asp:ScriptManager>        
-        
-<table border="0" cellpadding="0" cellspacing="0" width="85%" align="center" bgcolor="#ebf3fb" class="bor_table">
-<tr>
-<td class="head" bgcolor="#3c7eae" style="height: 20px">
-    Proforma Invoice Register Reports</td>
-</tr>
-<tr>
-<td height="20"></td>
-</tr>
-<tr>
-<td align="center"><asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label></td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="70%" align="center">
-<tr>
-<td class="lbl">Customer</td>
-<td style="width: 220px">
-                            <usrctrl:SearchList ID="usrctrlCustomer" runat="server"  ValidateJsFn="fnCustomerValidate();"
-                                WebServiceName="SearchList" WebFunctionName="fnCustomers" ItemSelectedJsFn="fnCustSelected();"
-                                DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="230"></usrctrl:SearchList>
-                            <asp:HiddenField ID="hidCustomer" runat="server" />
-                            <%-- <asp:TextBox ID="txtCustomer" runat="server" CssClass="txtbox"></asp:TextBox>--%>
-                        </td>
+    <!-- Redesign: same look as Reports/RP_SalesOrderReg.aspx (qsx header, Filter card,
+         Report card shown only while a report is loaded).
+         Original markup: RP_ProformaInvoiceReg.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible.
+           Customer / Part Number suggestion lists open over the Report card below. */
+        .qtn-app .qsx-filtercard { display: block !important; position: relative; z-index: 20; overflow: visible !important; }
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
+        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+        /* Report card only while a report is shown: once loaded, the viewer renders child
+           elements whose IDs start with "...crvProformaInvoiceReg_" (toolbar, pages). Before
+           Search and after Clear it renders none, so the card stays hidden. */
+        .qtn-app .qrg-rptcard:not(:has([id*="crvProformaInvoiceReg_"])) { display: none; }
+    </style>
 
-<td class="lbl">Status</td>
-<td  style="height: 23px" colspan="3"><asp:DropDownList runat="server" ID="cboStatus" CssClass="txtbox">
-<asp:ListItem Value="-1">All</asp:ListItem>
-              <asp:ListItem Value="1">Active</asp:ListItem>
-            <asp:ListItem Value="0">InActive</asp:ListItem>
-</asp:DropDownList></td>
+    <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
+        <Services>
+            <asp:ServiceReference Path="~/webservice/SearchList.asmx"></asp:ServiceReference>
+        </Services>
+    </asp:ScriptManager>
 
-</tr>
-<tr>
-<td height="5" colspan="4"></td>
-</tr>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#129534;</div>
+                <div>
+                    <div class="qs-title">Proforma Invoice Register Reports</div>
+                    <div class="qs-subtitle">Sales / Reports</div>
+                </div>
+            </div>
+        </div>
 
-<tr>
-<td class="lbl">Voucher Date From</td>
-
-<td style="width: 220px">
-<input id="txtDateFrom" runat="server" Class="txtbox_date" enabled="false" Width="81px" MaxLength="50" BorderWidth="1px" type="text" readonly="readOnly" />&nbsp
-
-<BUTTON style="WIDTH: 21px; HEIGHT: 17px" id="btndtfrm" type=reset causesvalidation="false" class="btn">...</BUTTON> 
-</td>
-<td class="lbl">Voucher Date To</td>  
-<td>    
-<input id="txtDateTo" runat="server" BorderWidth="1px" MaxLength="50" Width="81px" enabled="false" Class="txtbox_date" type ="text" readonly="readOnly">&nbsp
-
-<BUTTON style="WIDTH: 21px; HEIGHT: 17px" id="btnreqdt" type=reset causesvalidation="false" class="btn">...</BUTTON> 
-        
-</td> 
-</tr>
-<tr>
-<td height="5" colspan="4"></td>
-</tr>
-<tr>
-<td class="lbl">Voucher No From</td>
-<td style="width: 220px" onkeypress="if ( isNaN( String.fromCharCode(event.keyCode) )) return false;"><asp:TextBox runat="server" ID="txtVoucherFrom" CssClass="txtbox"></asp:TextBox></td>
-<td class="lbl">Voucher No To</td>
-<td onkeypress="if ( isNaN( String.fromCharCode(event.keyCode) )) return false;"><asp:TextBox runat="server" ID="txtVoucherTo" CssClass="txtbox"></asp:TextBox></td>
-</tr>
-<tr>
-<td class="lbl">PartNumber</td>
-  <td style="width: 220px">
-                            <usrctrl:SearchList ID="usrctrlPartNumber" runat="server" MaxLength="50" UsrCtrlWidth="280"
-                                ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnItemselectedPartNumber();"
-                                WebServiceName="SearchList" WebFunctionName="GetItemData" UsrCtrlListWidth="275"
-                                TabIndex="10" ValidateJsFn="fnPartNumberValidate();"></usrctrl:SearchList>
-                            <asp:HiddenField ID="hidPartNumber" runat="server" />
-                        </td>         
-<td class="lbl">Item</td>
-<td><asp:TextBox ID="txtItem" Enabled="false" CssClass="txtbox" runat="server"></asp:TextBox><asp:HiddenField ID="hiditem" runat="server" />
-                            <asp:HiddenField ID="hidItemId" runat="server" /></td>
-
-</tr>
-<tr>
-<td height="5" colspan="4"></td>
-</tr>
-<tr>
-<td class="lbl">Order By</td>
-<td colspan="2"><asp:DropDownList ID="cboOrderBy" runat="server" CssClass="txtbox">
-    <asp:ListItem>Voucher No</asp:ListItem>
-    <asp:ListItem>Voucher Date</asp:ListItem>
-    <asp:ListItem>Customer</asp:ListItem>
-</asp:DropDownList></td>
-<td><asp:CheckBox ID="chkReportType" runat="server" onClick="fnchkDetail();" CssClass ="" Text="Detailed" />
-</td>
-</tr>
-<tr>
-<td height="15" colspan="4"></td>
-</tr>
-<tr>
-<td colspan="4" align="center" style="height: 19px"><asp:Button  ID="btnSearch" CssClass="btn" runat="server" Text="Search" OnClientClick="return fndateandNo();" ></asp:Button>&nbsp;<asp:Button runat="server" CssClass="btn" ID="btnClear" Text="Clear" UseSubmitBehavior="False"></asp:Button>
-</td>
-</tr>
-<tr>
-<td height="15" colspan="4"></td>
-</tr>
-</table>
-</td>
-</tr>
-<!---Report-->
-
-
-<tr>
-<td colspan="3">
-  <table  cellpadding="0" cellspacing="0" width="100%" border="0" align=center>
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table qsx-maintable">
+        <!--Filter-->
         <tr>
-            <td width="120px"> </td>
-            <td align="left">
-            
-                <CR:CrystalReportViewer ID="crvProformaInvoiceReg" runat="server" AutoDataBind="true"
-                    CssFilename="../css/stylz_rept.css"  HasSearchButton="False"
-                    HasToggleGroupTreeButton="False" CodeFile="RP_ProformaInvoiceReg.aspx" ToolPanelView ="None" />
-           </td>
+            <td>
+                <div class="qrg-err">
+                    <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label>
+                </div>
+                <div class="qs-card qs-gap qsx-filtercard">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                    <div class="qs-card__body">
+                        <div class="qrg-fgrid" style="--qrg-cols:2; --qrg-fw:290px;">
+                            <span class="qs-label">Customer</span>
+                            <div class="qrg-cust">
+                                <usrctrl:SearchList ID="usrctrlCustomer" runat="server" ValidateJsFn="fnCustomerValidate();"
+                                    WebServiceName="SearchList" WebFunctionName="fnCustomers" ItemSelectedJsFn="fnCustSelected();"
+                                    DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="280"></usrctrl:SearchList>
+                                <asp:HiddenField ID="hidCustomer" runat="server" />
+                            </div>
+                            <span class="qs-label">Status</span>
+                            <div>
+                                <asp:DropDownList runat="server" ID="cboStatus" CssClass="txtbox">
+                                    <asp:ListItem Value="-1">All</asp:ListItem>
+                                    <asp:ListItem Value="1">Active</asp:ListItem>
+                                    <asp:ListItem Value="0">InActive</asp:ListItem>
+                                </asp:DropDownList>
+                            </div>
+
+                            <span class="qs-label">Voucher Date From</span>
+                            <div class="qrg-date">
+                                <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="81px"
+                                    maxlength="50" borderwidth="1px" type="text" readonly="readOnly" />
+                                <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" title="Pick date">&#128197;</button>
+                            </div>
+                            <span class="qs-label">Voucher Date To</span>
+                            <div class="qrg-date">
+                                <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" width="81px"
+                                    enabled="false" class="txtbox_date" type="text" readonly="readOnly" />
+                                <button id="btnreqdt" type="reset" causesvalidation="false" class="btn" title="Pick date">&#128197;</button>
+                            </div>
+
+                            <span class="qs-label">Voucher No From</span>
+                            <div onkeypress="if ( isNaN( String.fromCharCode(event.keyCode) )) return false;">
+                                <asp:TextBox runat="server" ID="txtVoucherFrom" CssClass="txtbox"></asp:TextBox>
+                            </div>
+                            <span class="qs-label">Voucher No To</span>
+                            <div onkeypress="if ( isNaN( String.fromCharCode(event.keyCode) )) return false;">
+                                <asp:TextBox runat="server" ID="txtVoucherTo" CssClass="txtbox"></asp:TextBox>
+                            </div>
+
+                            <span class="qs-label">Part Number</span>
+                            <div class="qrg-cust">
+                                <usrctrl:SearchList ID="usrctrlPartNumber" runat="server" MaxLength="50" UsrCtrlWidth="280"
+                                    ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnItemselectedPartNumber();"
+                                    WebServiceName="SearchList" WebFunctionName="GetItemData" UsrCtrlListWidth="275"
+                                    TabIndex="10" ValidateJsFn="fnPartNumberValidate();"></usrctrl:SearchList>
+                                <asp:HiddenField ID="hidPartNumber" runat="server" />
+                            </div>
+                            <span class="qs-label">Item</span>
+                            <div>
+                                <asp:TextBox ID="txtItem" Enabled="false" Width="280" CssClass="txtbox" runat="server"></asp:TextBox>
+                                <asp:HiddenField ID="hiditem" runat="server" />
+                                <asp:HiddenField ID="hidItemId" runat="server" />
+                            </div>
+
+                            <span class="qs-label">Order By</span>
+                            <div>
+                                <asp:DropDownList ID="cboOrderBy" runat="server" CssClass="txtbox">
+                                    <asp:ListItem>Voucher No</asp:ListItem>
+                                    <asp:ListItem>Voucher Date</asp:ListItem>
+                                    <asp:ListItem>Customer</asp:ListItem>
+                                </asp:DropDownList>
+                            </div>
+                            <span class="qs-label"></span>
+                            <div>
+                                <asp:CheckBox ID="chkReportType" runat="server" onClick="fnchkDetail();" CssClass="lbl_chk" Text="Detailed" />
+                            </div>
+                        </div>
+                        <div class="qrg-actions">
+                            <asp:Button ID="btnSearch" CssClass="btn" runat="server" Text="Search" OnClientClick="return fndateandNo();"></asp:Button>
+                            <asp:Button runat="server" CssClass="btn" ID="btnClear" Text="Clear" UseSubmitBehavior="False"></asp:Button>
+                        </div>
+                    </div>
+                </div>
+            </td>
         </tr>
-    </table>            
-</td>   
-</tr>
-
-
-<!--End Report-->
-</table>
-<br />
+        <!--Report-->
+        <tr>
+            <td>
+                <div class="qs-card qs-gap qrg-rptcard">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+                    <div class="qs-card__body qrg-crystal">
+                        <CR:CrystalReportViewer ID="crvProformaInvoiceReg" runat="server" AutoDataBind="true"
+                            CssFilename="../css/stylz_rept.css" HasSearchButton="False"
+                            HasToggleGroupTreeButton="False" ToolPanelView="None" />
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <!--End Report-->
+    </table>
+    </div>
+    </div>
 </asp:Content>
-

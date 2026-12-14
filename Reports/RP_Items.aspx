@@ -2,74 +2,74 @@
 <%@ Register Assembly="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304"
     Namespace="CrystalDecisions.Web" TagPrefix="CR" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-    <script language="javascript" type="text/javascript">
-// <!CDATA[
+    <!-- Redesign: same look as Reports/RP_UOM.aspx (qsx header, Filter card, Report card).
+         Original markup: RP_Items.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+    </style>
 
-function TABLE1_onclick() {
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128230;</div>
+                <div>
+                    <div class="qs-title">Item Report</div>
+                    <div class="qs-subtitle">Masters / Reports</div>
+                </div>
+            </div>
+        </div>
 
-}
-
-// ]]>
-    </script>
-<br />
-    <table id="TABLE1" align="center" bgcolor="#ebf3fb" border="0" cellpadding="0" cellspacing="0"
-        class="bor_table" onclick="return TABLE1_onclick()" width="85%">
+    <table id="TABLE1" border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table qsx-maintable">
+        <!--Filter-->
         <tr>
-            <td bgcolor="#3c7eae" class="head" colspan="4" style="height: 20px">
-                Item Report</td>
-        </tr>
-        <tr>
-            <td colspan="4" height="20">
-            </td>
-        </tr>
-        <tr>
-            <td class="lbl" > Item Code</td>
-            <td><asp:TextBox ID="txtItemCode" runat="server" CssClass="txtbox"></asp:TextBox></td>
-            <td class="lbl"> Item Name</td>
-            <td><asp:TextBox ID="txtItemName" runat="server" CssClass="txtbox"></asp:TextBox> </td>
-        </tr>
-        <tr>
-            <td colspan="4" height = "5">
-            </td>
-        </tr>
-        <tr>
-            <td class ="lbl" style="height: 19px"> Property Group</td>
-            <td style="height: 19px"><asp:DropDownList runat="server"  ID="cboPropertyGroup" CssClass="txtbox" AutoPostBack="True" > </asp:DropDownList>  </td>
-        </tr>
-        <tr>
-            <td colspan="4" style="height: 20px">
-            </td>
-        </tr>
-        <tr>
-            <td align="center" colspan="4" style="height: 19px">
-                <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search" />&nbsp;<asp:Button
-                    ID="btnClear" runat="server" CssClass="btn" Text="Clear" /></td>
-        </tr>
-        <tr>
-            <td colspan="4" style="height: 25px">
+            <td>
+                <div class="qrg-err">
+                    <asp:Label ID="lblerrmsg" runat="server"></asp:Label>
+                </div>
+                <div class="qs-card qs-gap qsx-filtercard">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                    <div class="qs-card__body">
+                        <div class="qrg-fgrid" style="--qrg-cols:2;">
+                            <span class="qs-label">Item Code</span>
+                            <div>
+                                <asp:TextBox ID="txtItemCode" runat="server" CssClass="txtbox"></asp:TextBox>
+                            </div>
+                            <span class="qs-label">Item Name</span>
+                            <div>
+                                <asp:TextBox ID="txtItemName" runat="server" CssClass="txtbox"></asp:TextBox>
+                            </div>
+                            <span class="qs-label">Property Group</span>
+                            <div>
+                                <asp:DropDownList runat="server" ID="cboPropertyGroup" CssClass="txtbox" AutoPostBack="True"></asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="qrg-actions">
+                            <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search" />
+                            <asp:Button ID="btnClear" runat="server" CssClass="btn" Text="Clear" />
+                        </div>
+                    </div>
+                </div>
             </td>
         </tr>
         <!--Report-->
         <tr>
-                <td colspan="4" align="center" > 
-                   <table cellpadding="0" cellspacing="0">
-                   <tr>
-                      <td width="10px"></td>
-                      <td align = "left">
-                        <cr:crystalreportviewer id="CustomerReportViewer" runat="server"  autodatabind="true" HasGotoPageButton="False" ToolPanelView="None" HasSearchButton="False" HasToggleGroupTreeButton="False">
-                    </cr:crystalreportviewer>
-                  </td>
-               </tr>
-               </table>
+            <td>
+                <div class="qs-card qs-gap">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+                    <div class="qs-card__body qrg-crystal">
+                        <CR:CrystalReportViewer ID="CustomerReportViewer" runat="server" AutoDataBind="true" HasGotoPageButton="False" ToolPanelView="None" HasSearchButton="False" HasToggleGroupTreeButton="False" />
+                    </div>
+                </div>
             </td>
         </tr>
         <!--End Report-->
-        <tr>
-            <td colspan="4" height="25" align="center" >
-                <asp:Label ID="lblerrmsg" runat="server" ></asp:Label>
-            </td>
-        </tr>
     </table>
-	<br />
+    </div>
+    </div>
 </asp:Content>
-

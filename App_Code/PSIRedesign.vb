@@ -187,7 +187,31 @@ Public NotInheritable Class PSIRedesign
         "~/Reports/RP_Machinegroup.aspx",
         "~/Reports/RP_Machinemodal.aspx",
         "~/Reports/RP_DDLReg.aspx",
-        "~/Reports/RP_Complaint.aspx"
+        "~/Reports/RP_Complaint.aspx",
+        "~/Reports/RP_ServiceStatus.aspx",
+        "~/Reports/RP_OtherCharge.aspx",
+        "~/Reports/RP_UOM.aspx",
+        "~/Reports/RP_Items.aspx",
+        "~/Reports/RP_Itemlist.aspx",
+        "~/Reports/RP_ItemList_Properties.aspx",
+        "~/Reports/RP_Bank.aspx",
+        "~/Reports/RP_Country.aspx",
+        "~/Reports/RP_Ports.aspx",
+        "~/Reports/RP_StockPoint.aspx",
+        "~/Reports/RP_PurchaseOrderReg.aspx",
+        "~/Reports/RP_DcPurchaseReg.aspx",
+        "~/Reports/RP_PurchaseRegister.aspx",
+        "~/Reports/RP_PurchaseBillReg.aspx",
+        "~/Reports/RP_PurchaseReceiptReg.aspx",
+        "~/Reports/RP_DcPurchaseReturnReg.aspx",
+        "~/Reports/RP_PurchaseReturnReg.aspx",
+        "~/General/pageunderconstruction.aspx",
+        "~/Reports/RP_DCPurchaseBillStatus.aspx",
+        "~/Reports/RP_SalesOrderReg.aspx",
+        "~/Reports/RP_SalesDeliveryReg.aspx",
+        "~/Reports/RP_DcSalesReturnReg.aspx",
+        "~/Reports/RP_ProformaInvoiceReg_new.aspx",
+        "~/Reports/RP_ProformaInvoiceReg.aspx"
     }
 
     Private Sub New()

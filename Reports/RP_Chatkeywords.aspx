@@ -6,6 +6,30 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
     <script language='JavaScript' src='../js/Chatkeyword.js?ver=1.6' type='text/javascript'></script>
     <script language='javascript' src="../js/UsrCtrl.js" type='text/javascript'></script>
+    <%-- Layout: Filter card (Form/Report Name + Search/Clear) and Report card (grid), same as
+         Reports/RP_StockPoint.aspx. Export stays in the header.
+         Previous markup: RP_Chatkeywords.aspx.bak_split. All control IDs unchanged. --%>
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Form/Report Name label + box centred in the Filter card. */
+        .qtn-app .ckw-namerow { display: flex !important; justify-content: center; align-items: center; gap: 10px; padding: 0 !important; }
+        .qtn-app .ckw-namerow .qs-form-row__label { width: auto !important; flex: 0 0 auto; }
+        .qtn-app .ckw-namerow .qs-form-row__ctrl { flex: 0 0 auto; }
+        /* Grid centred in the Report card. */
+        .qtn-app .ckw-report .rpt-gridwrap { margin: 0 !important; padding: 4px 0 !important; display: flex !important; justify-content: center !important; }
+        /* The grid frame was stretching to the full card width (grey band to the right of
+           the columns). Size it to the 500px grid and centre it. */
+        .qtn-app .ckw-report [id$="PnlMaster"],
+        .qtn-app .ckw-report table[class*="dxgvControl"] { width: 500px !important; max-width: 100%; margin: 0 auto !important; }
+        /* Form/Report Name suggestion list: let it open over the Report card instead of
+           being clipped by / hidden behind it. */
+        .qtn-app .qsx-filtercard,
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
+        .qtn-app .qsx-filtercard { position: relative; z-index: 40; } /* below the sticky header (50) */
+    </style>
 
     <asp:ScriptManager ID="ScriptManager1" runat="server">
         <Services>
@@ -31,22 +55,11 @@
                                     <div class="qsx-header__actions-row">
                                         <asp:UpdatePanel ID="UpdatePanelCtrl" runat="server" UpdateMode="conditional">
                                             <ContentTemplate>
-                                                <asp:Button ID="btnSearch" Text="Search" TabIndex="2" runat="server" Class="btn" />
-                                                <asp:Button ID="BtnClear" Text="Clear" TabIndex="3" runat="server" Class="btn" />
-
-                                              <%--  <td class="lbl">&nbsp;
-     <asp:Label ID="lblEType" runat="server" Width="751px" Text="Export" Height="16px"></asp:Label>
-                                                </td>--%>
-                                                <td>
-
-                                                    <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="19">
-                                                        <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
-                                                        <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
-                                                    </asp:DropDownList>
-                                                    <asp:Button ID="btn_Export" TabIndex="20" runat="server" CssClass="btn" Text="Export"></asp:Button>
-
-                                           
-                                                </td>
+                                                <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="19">
+                                                    <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
+                                                    <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
+                                                </asp:DropDownList>
+                                                <asp:Button ID="btn_Export" TabIndex="20" runat="server" CssClass="btn" Text="Export"></asp:Button>
                                             </ContentTemplate>
                                             <Triggers>
                                                 <%-- Export streams a file to the response, so it must be a FULL postback, not an async UpdatePanel one. --%>
@@ -60,25 +73,18 @@
                         </div>
                     </div>
 
-                    <tr>
-                        <td height="20">
-                            <asp:HiddenField ID="hidFormReport" runat="server" />
-                            <asp:HiddenField ID="hidFormReportID" runat="server" />
-                            <asp:HiddenField ID="hidSessionId" runat="server" />
-                            <asp:HiddenField ID="hid_id" runat="server" />
-                        </td>
-                    </tr>
-                    <br />
+                    <div style="display: none;">
+                        <asp:HiddenField ID="hidFormReport" runat="server" />
+                        <asp:HiddenField ID="hidFormReportID" runat="server" />
+                        <asp:HiddenField ID="hidSessionId" runat="server" />
+                        <asp:HiddenField ID="hid_id" runat="server" />
+                    </div>
 
-                    <br />
-                    <br />
-                    <tr>
-
-                        <td height="20"></td>
-                    </tr>
-                    <tr>
-                        <td colspan="8">
-                            <div class="qs-form-row" style="padding-left: 400px">
+                    <!--Filter-->
+                    <div class="qs-card qs-gap qsx-filtercard">
+                        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                        <div class="qs-card__body">
+                            <div class="qs-form-row ckw-namerow">
                                 <div class="qs-form-row__label"><span class="qs-label">Form/Report Name</span></div>
                                 <div class="qs-form-row__ctrl">
                                     <div class="qsx-igrp">
@@ -90,10 +96,17 @@
                                     </div>
                                 </div>
                             </div>
-                        </td>
-                    </tr>
-                </div>
-                <br />
+                            <div class="qrg-actions">
+                                <asp:Button ID="btnSearch" Text="Search" TabIndex="2" runat="server" CssClass="btn" />
+                                <asp:Button ID="BtnClear" Text="Clear" TabIndex="3" runat="server" CssClass="btn" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Report-->
+                    <div class="qs-card qs-gap ckw-report">
+                        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+                        <div class="qs-card__body">
                 <div class="rpt-gridwrap">
                     <asp:UpdatePanel ID="UpnlgrdMaster" runat="server" UpdateMode="Conditional">
                         <ContentTemplate>
@@ -150,6 +163,9 @@
                             </asp:Panel>
                         </ContentTemplate>
                     </asp:UpdatePanel>
+                </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </ContentTemplate>

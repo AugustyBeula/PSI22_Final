@@ -2,49 +2,76 @@
 
 <%@ Register Assembly="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304"
     Namespace="CrystalDecisions.Web" TagPrefix="CR" %>
-  
+
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-  
-<br />
-<table border="0" cellpadding="0" cellspacing="0" width="75%" bgcolor="#EBF3FB" class="bor_table" align="center">
-<tr>
-<td bgcolor="#3C7EAE" colspan="4" class="head">Bank Report</td>
-</tr>
-<tr>
-<td height="20" colspan="4"></td>
-</tr>
-<tr>
-<td class="lbl" width="20%">Bank Name</td>
-<td width="7%"><asp:TextBox runat="server" ID="txtBankname" CssClass="txtbox"></asp:TextBox></td>
-<td class="lbl" width="7%"> Status</td>
-<td width="25%"><asp:DropDownList runat="server" ID="cboStatus" CssClass="txtbox">
-<asp:ListItem Value="-1">All</asp:ListItem>
-<asp:ListItem Value="1">Active</asp:ListItem>
-<asp:ListItem Value="0">InActive</asp:ListItem>
+    <!-- Redesign: same look as Reports/RP_OtherCharge.aspx (qsx header, Filter card, Report card).
+         Original markup: RP_Bank.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+    </style>
 
-</asp:DropDownList></td>
-</tr>
-<tr>
-<td height="20" colspan="4"></td>
-</tr>
-<tr>
-<td colspan="4" align="center" style="height: 19px"><asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search"></asp:Button>&nbsp;<asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear"></asp:Button>&nbsp;</td>
-</tr>
-<tr>
-<td height="25" colspan="4" align=center>
-    <asp:Label ID="lblerrmsg" runat="server"></asp:Label></td>
-</tr>
-<!--Report-->
-<tr>
-<td colspan="4"><CR:CrystalReportViewer ID="BankReportViewer"  runat="server" AutoDataBind="true" ToolPanelView="None" HasToggleGroupTreeButton="False"/>
-</td>
-</tr>
-<!--End Report-->
-<tr>
-<td height="10" colspan="4">
-    </td>
-</tr>
-</table>
-<br />
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#127974;</div>
+                <div>
+                    <div class="qs-title">Bank Report</div>
+                    <div class="qs-subtitle">Masters / Reports</div>
+                </div>
+            </div>
+        </div>
+
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table qsx-maintable">
+        <!--Filter-->
+        <tr>
+            <td>
+                <div class="qrg-err">
+                    <asp:Label ID="lblerrmsg" runat="server"></asp:Label>
+                </div>
+                <div class="qs-card qs-gap qsx-filtercard">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                    <div class="qs-card__body">
+                        <div class="qrg-fgrid" style="--qrg-cols:2;">
+                            <span class="qs-label">Bank Name</span>
+                            <div>
+                                <asp:TextBox runat="server" ID="txtBankname" CssClass="txtbox"></asp:TextBox>
+                            </div>
+                            <span class="qs-label">Status</span>
+                            <div>
+                                <asp:DropDownList runat="server" ID="cboStatus" CssClass="txtbox">
+                                    <asp:ListItem Value="-1">All</asp:ListItem>
+                                    <asp:ListItem Value="1">Active</asp:ListItem>
+                                    <asp:ListItem Value="0">InActive</asp:ListItem>
+                                </asp:DropDownList>
+                            </div>
+                        </div>
+                        <div class="qrg-actions">
+                            <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search"></asp:Button>
+                            <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear"></asp:Button>
+                        </div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <!--Report-->
+        <tr>
+            <td>
+                <div class="qs-card qs-gap">
+                    <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+                    <div class="qs-card__body qrg-crystal">
+                        <CR:CrystalReportViewer ID="BankReportViewer" runat="server" AutoDataBind="true" ToolPanelView="None" HasToggleGroupTreeButton="False" />
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <!--End Report-->
+    </table>
+    </div>
+    </div>
 </asp:Content>
-
