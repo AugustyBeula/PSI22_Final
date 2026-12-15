@@ -15,10 +15,30 @@
     Namespace="DevExpress.Web" TagPrefix="dx" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
-    <br />
-
     <script type="text/javascript" language="javascript" src="../js/RP_SerialNoTracking.js?v=1.1"></script>
 
+    <!-- Redesign: qsx header, Filter card, Result card with Export in its heading and the grid in the
+         shared qfu-grid skin. Original markup: RP_SerialNoTracking.aspx.bak_predesign. All control IDs unchanged. -->    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Result card: Export tools on the right of the card heading; grid scrolls sideways. */
+        .qtn-app .rx-rescard .qs-section-hd { display: flex; align-items: center; }
+        .qtn-app .rx-export { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+        .qtn-app .rx-export span { color: #fff; width: auto !important; }
+        .qtn-app .rx-export select { height: 24px !important; width: auto !important; min-width: 90px; border-radius: 4px; border: 1px solid #c9d7e5; color: #1d3b5a; }
+        .qtn-app .rx-export input.btn { height: 24px; padding: 0 14px; width: auto !important; border-radius: 6px;
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important; font-weight: 600; cursor: pointer; }
+        .qtn-app .rx-body { overflow-x: auto; }
+        /* Filter: Serial No, Item and the Part No read-out on one row, as on the old page. */
+        .qtn-app .snt-grid.qrg-fgrid { grid-template-columns: max-content 200px max-content 330px max-content 300px; }
+        /* Grid title row ("SerialNo Tracking Report For Item ..."): light blue with dark, readable text. */
+        .qtn-app .qfu-grid [class*="dxgvTitlePanel"] { background: #e8f1fb !important; background-image: none !important;
+            color: #10324f !important; font-weight: 700; font-size: 14px; padding: 8px 10px !important;
+            border-bottom: 1px solid #c9d7e5 !important; text-align: center; }
+        .qtn-app .snt-grid .lbl_dis { display: inline-block; min-height: 26px; line-height: 26px; font-weight: 600; color: #1d3b5a; width: auto !important; }
+    </style>
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
     </asp:ScriptManager>
     <dx:ASPxCallback ID="ASPxCallback1" runat="server" ClientInstanceName="Callback">
@@ -27,7 +47,7 @@
     <dx:ASPxLoadingPanel ID="LoadingPanel" ClientInstanceName="LoadingPanel" Text="Process going on..."
         runat="server" Modal="true">
     </dx:ASPxLoadingPanel>
-    <div style="padding-right: 500px; padding-left: 500px" class="divRow">
+    <div style="text-align: center;" class="divRow">
         <asp:UpdatePanel ID="UplProgImg" runat="server" UpdateMode="conditional">
             <ContentTemplate>
                 <asp:UpdateProgress ID="Upimg" runat="server">
@@ -38,97 +58,90 @@
             </ContentTemplate>
         </asp:UpdatePanel>
     </div>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
     <asp:UpdatePanel ID="uplMain" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
-        <ContentTemplate>
-            <table border="0" cellpadding="0" cellspacing="0" width="85%" align="center" bgcolor="#ebf3fb"
-                class="bor_table">
-                <tr>
-                    <td class="head" bgcolor="#3c7eae" colspan="4">Serial Number Tracking Report</td>
-                </tr>
-                <tr>
-                    <td height="20">
-                        <asp:HiddenField ID="hidSerialLostfocus" runat="server" />
-                        <asp:HiddenField ID="hidItemChanged" runat="server" />
-                        <asp:HiddenField ID="hidExportclick" runat="server" />
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table border="0" cellpadding="0" cellspacing="0" width="100%" >
-                            <tr>
-                                <td>
-                                    <table border="0" cellpadding="0" cellspacing="0" width="600" align="left" style="width: 1000px">
-                                        <tr>
-                                            <td class="lbl">Serial No</td>
-                                            <td>
-                                                <asp:TextBox ID="txtSerialNo" runat="server" onblur="fnSerialNoItemSearch();" Class="txtbox"
-                                                    Width="150" MaxLength="50" BorderWidth="1px" TabIndex="1"></asp:TextBox></td>
-                                            <td class="lbl">Item</td>
-                                            <td>
-                                                <asp:UpdatePanel ID="updcbo" runat="server" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                        <asp:DropDownList ID="cboItem" runat="server" Width="330" CssClass="txtbox" onchange="fncboItemSelectedIndexChanged();"
-                                                            TabIndex="2">
-                                                        </asp:DropDownList>
-                                                    </ContentTemplate>
-                                                </asp:UpdatePanel>
-                                            </td>
-                                            <td class="lbl">
-                                                Part No : 
-                                            </td>
-                                            <td>
-                                            <asp:UpdatePanel ID="upnllblpartno" runat="server" UpdateMode="Conditional">
-                                                    <ContentTemplate>
-                                                <asp:Label ID="lblPartNo" runat="server" Width="300" Text="" Font-Size="Small" CssClass="lbl_dis"></asp:Label>
-                                                 </ContentTemplate>
-                                                </asp:UpdatePanel>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td height="10" colspan="4"></td>
-                                        </tr>
-                                        <tr>
-                                            <td align="center" colspan="4">
-                                                <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label></td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="4">
-                                                <table border="0" cellpadding="0" cellspacing="0" width="600" align="center">
-                                                    <tr>
-                                                        <td height="5"></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td align="center">
-                                                            <asp:Button ID="btnSearch" CssClass="btn" runat="server" Text="Search" TabIndex="4"
-                                                                OnClientClick="return fnSearchValidate();"></asp:Button>&nbsp;
-                                                            <asp:Button ID="btnClear" runat="server" CssClass="btn" Text="Clear" TabIndex="5"
-                                                                OnClientClick="return fnClear();"></asp:Button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td height="15"></td>
-                                                    </tr>
-                                                </table>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <asp:UpdatePanel ID="updGrid" runat="server" UpdateMode="Conditional">
-                            <ContentTemplate>
-                                <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                                    <tr>
-                                        <td>
-                                            <dxwgv:ASPxGridView ID="gvwSerialNo" Settings-ShowTitlePanel="true" runat="server"
-                                                DataSourceID="SerialNoSqlDataSource" ClientInstanceName="gvwSerialNo" Settings-ShowVerticalScrollBar="true"
-                                                Settings-VerticalScrollableHeight="300" SettingsPager-Mode="ShowAllRecords" AutoGenerateColumns="true"
-                                                KeyFieldName="ItemID" class="bor_table" align="center">
-                                                <Columns>
+        <ContentTemplate>        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128270;</div>
+                <div>
+                    <div class="qs-title">Serial Number Tracking Report</div>
+                    <div class="qs-subtitle">Stock / Reports</div>
+                </div>
+            </div>
+        </div>
+            <div style="display: none;">
+                <asp:HiddenField ID="hidSerialLostfocus" runat="server" />
+                <asp:HiddenField ID="hidItemChanged" runat="server" />
+                <asp:HiddenField ID="hidExportclick" runat="server" />
+            </div>
+
+            <div class="qrg-err">
+                <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label>
+            </div>
+
+            <!--Filter-->
+            <div class="qs-card qs-gap qsx-filtercard">
+                <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                <div class="qs-card__body">
+                    <div class="qrg-fgrid snt-grid">
+                        <span class="qs-label">Serial No</span>
+                        <div>
+                            <asp:TextBox ID="txtSerialNo" runat="server" onblur="fnSerialNoItemSearch();" CssClass="txtbox"
+                                MaxLength="50" TabIndex="1"></asp:TextBox>
+                        </div>
+                        <span class="qs-label">Item</span>
+                        <div>
+                            <asp:UpdatePanel ID="updcbo" runat="server" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <asp:DropDownList ID="cboItem" runat="server" CssClass="txtbox" onchange="fncboItemSelectedIndexChanged();" TabIndex="2">
+                                    </asp:DropDownList>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+                        </div>
+                        <span class="qs-label">Part No :</span>
+                        <div>
+                            <asp:UpdatePanel ID="upnllblpartno" runat="server" UpdateMode="Conditional">
+                                <ContentTemplate>
+                                    <asp:Label ID="lblPartNo" runat="server" Text="" CssClass="lbl_dis"></asp:Label>
+                                </ContentTemplate>
+                            </asp:UpdatePanel>
+                        </div>
+                    </div>
+                    <div class="qrg-actions">
+                        <asp:Button ID="btnSearch" CssClass="btn" runat="server" Text="Search" TabIndex="4"
+                            OnClientClick="return fnSearchValidate();"></asp:Button>
+                        <asp:Button ID="btnClear" runat="server" CssClass="btn" Text="Clear" TabIndex="5"
+                            OnClientClick="return fnClear();"></asp:Button>
+                    </div>
+                </div>
+            </div>
+
+            <!--Result-->
+            <div class="qs-card qs-gap rx-rescard">
+                <div class="qs-section-hd">
+                    <div class="qs-section-hd__dot"></div>Result
+                    <div class="rx-export">
+                        <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
+                        <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" TabIndex="6">
+                            <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                            <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
+                            <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
+                            <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
+                            <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
+                        </asp:DropDownList>
+                        <asp:Button runat="server" ID="btn_Export" CssClass="btn" OnClientClick="return fnExportclick();"
+                            TabIndex="7" Text="Export"></asp:Button>
+                    </div>
+                </div>
+                <div class="qs-card__body rx-body">
+                    <asp:UpdatePanel ID="updGrid" runat="server" UpdateMode="Conditional">
+                        <ContentTemplate>
+                            <dxwgv:ASPxGridView ID="gvwSerialNo" Settings-ShowTitlePanel="true" runat="server"
+                                DataSourceID="SerialNoSqlDataSource" ClientInstanceName="gvwSerialNo" Settings-ShowVerticalScrollBar="true"
+                                Settings-VerticalScrollableHeight="300" SettingsPager-Mode="ShowAllRecords" AutoGenerateColumns="true"
+                                KeyFieldName="ItemID" Width="100%" CssClass="qfu-grid">                                                <Columns>
                                                     <dxwgv:GridViewDataDateColumn FieldName="Date" Caption="Date" Width="100px" VisibleIndex="0" Settings-AllowAutoFilter="False">
                                                         <PropertiesDateEdit DisplayFormatString="dd-MMM-yyyy">
                                                         </PropertiesDateEdit>
@@ -162,72 +175,27 @@
                                                 <settingscustomizationwindow enabled="true" />
                                                 <SettingsBehavior ColumnResizeMode="Control" />
                                                 <SettingsDetail ExportMode="None" />
-                                            </dxwgv:ASPxGridView>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </ContentTemplate>
-                        </asp:UpdatePanel>
-                    </td>
-                </tr>
-                <tr>
-                    <td height="20"></td>
-                </tr>
-                <tr>
-                    <td>
-                        <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                            <tr>
-                                <td>
-                                    <dxwgv:ASPxGridViewExporter ID="gweSerialNo" GridViewID="gvwSerialNo" runat="server">
-                                    </dxwgv:ASPxGridViewExporter>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <table border="0" cellpadding="0" cellspacing="0" width="600" align="center">
-                                        <tr>
-                                            <td class="lbl" width="100">
-                                                <asp:Label ID="lblEType" runat="server" Text="Export Type" Width="80"></asp:Label></td>
-                                            <td width="130">
-                                                <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" TabIndex="6" Width="125">
-                                                    <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                                    <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
-                                                    <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
-                                                    <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
-                                                    <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
-                                                </asp:DropDownList>
-                                            </td>
-                                            <td width="370">
-                                                <asp:Button runat="server" ID="btn_Export" CssClass="btn" OnClientClick="return fnExportclick();"
-                                                    TabIndex="7" Text="Export"></asp:Button>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <asp:SqlDataSource ID="SerialNoSqlDataSource" ProviderName="System.Data.OleDb" SelectCommand="USP_S_10040_S_SerialNoTracking"
-                            SelectCommandType="StoredProcedure" ConnectionString="<%$  appSettings:ConnectionInfo %>"
-                            runat="server">
-                            <SelectParameters>
-                                <asp:Parameter Name="SerialNo" Type="STRING" DefaultValue="" />
-                                <asp:Parameter Name="ItemID" Type="Int16" DefaultValue="0" />
-                            </SelectParameters>
-                        </asp:SqlDataSource>
-                    </td>
-                </tr>
-                <tr>
-                    <td height="20"></td>
-                </tr>
-            </table>
+                            </dxwgv:ASPxGridView>
+                        </ContentTemplate>
+                    </asp:UpdatePanel>
+                    <dxwgv:ASPxGridViewExporter ID="gweSerialNo" GridViewID="gvwSerialNo" runat="server">
+                    </dxwgv:ASPxGridViewExporter>
+                </div>
+            </div>
+
+            <asp:SqlDataSource ID="SerialNoSqlDataSource" ProviderName="System.Data.OleDb" SelectCommand="USP_S_10040_S_SerialNoTracking"
+                SelectCommandType="StoredProcedure" ConnectionString="<%$  appSettings:ConnectionInfo %>"
+                runat="server">
+                <SelectParameters>
+                    <asp:Parameter Name="SerialNo" Type="STRING" DefaultValue="" />
+                    <asp:Parameter Name="ItemID" Type="Int16" DefaultValue="0" />
+                </SelectParameters>
+            </asp:SqlDataSource>
         </ContentTemplate>
         <Triggers>
             <asp:PostBackTrigger ControlID="btn_Export" />
         </Triggers>
     </asp:UpdatePanel>
-    <br />
+    </div>
+    </div>
 </asp:Content>

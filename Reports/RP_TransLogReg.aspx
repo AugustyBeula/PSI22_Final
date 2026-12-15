@@ -10,133 +10,123 @@
 <script language='javascript' src="../js/RP_DateCompare.js" type="text/javascript" ></script>
 <script language='javascript' src="../js/ideavalidation.js" type="text/javascript" ></script>
 <script language='javascript' src="../js/RP_ReportSearch.js" type="text/javascript" ></script>
-<br />
-<asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat=server>
-<services>
-<asp:ServiceReference Path="~/webservice/SearchList.asmx">
-</asp:ServiceReference>
-</services>
-</asp:ScriptManager>        
-<table border="0" cellpadding="0" cellspacing="0" width="800" align="center" class="bor_table">
-<tr>
-<td class="head">Transaction Log Report</td>
-</tr>
-<tr>
-<td height="20">
-<asp:HiddenField ID="hidCurrDt" runat="server" />
-<asp:HiddenField ID ="hidExecname" runat ="server" />
-<asp:HiddenField ID ="hidExec" runat ="server" />
-<asp:HiddenField ID ="hidFormID" runat ="server" />
-<asp:HiddenField ID ="hidForm" runat ="server" />
-</td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="800">
-<tr>
-<!--left-->
-<td width="400" valign="top">
-<table border="0" cellpadding="0" cellspacing="0" width="400">
-<tr>
-<td class="lbl">Date From</td>
-<td><input id="txtDateFrom" runat="server" Width="90px" MaxLength="50" readonly="readonly" BorderWidth="1px" class="txtbox_date" type="text" tabindex="1"/>&nbsp;<BUTTON id="btndtfrm" type=reset causesvalidation="false" class="btn" tabindex="2">...</BUTTON></td>
-<td class="lbl">To</td>
-<td><input id="txtDateTo" runat="server" Width="90px" MaxLength="50" readonly="readonly" BorderWidth="1px" class="txtbox_date" type="text" tabindex="3" />&nbsp;<BUTTON id="btnreqdt" type=reset causesvalidation="false" class="btn" tabindex="4">...</BUTTON></td>
-</tr>
-<tr>
-<td height="3" colspan="4"></td>
-</tr>
-<tr>
-<td class="lbl">Transaction</td>
-<td><usrctrl:SearchList id="usrctrlForm" runat="server" MaxLength="50" UsrCtrlWidth="100" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnFormSelected();" WebServiceName="SearchList" WebFunctionName="fnFormName" UsrCtrlListWidth="275" TabIndex="7"></usrctrl:SearchList></td>
-<td class="lbl">Activity</td>
-<td>
-<asp:DropDownList ID="cboActivity" runat="server" CssClass="txtbox" TabIndex="8" Width="104">
-<asp:ListItem Text ="All" Value ="0"></asp:ListItem>
-<asp:ListItem Text ="ADD" Value ="1"></asp:ListItem>
-<asp:ListItem Text ="UPDATE" Value ="2"></asp:ListItem>
-<asp:ListItem Text ="DELETE" Value ="3"></asp:ListItem>
-</asp:DropDownList>
-</td>
-</tr>
-<tr>
-<td height="2" colspan="4"></td>
-</tr>
-<tr>
-<td class="lbl">Executive</td>
-<td colspan="3"><usrctrl:SearchList id="usrctrlExec" runat="server" MaxLength="50" UsrCtrlWidth="286" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnExecutiveSelected();" WebServiceName="SearchList" WebFunctionName="fnBranchExecutiveName" UsrCtrlListWidth="280" TabIndex="9" ValidateJsFn ="fnBrExecutiveSelected();" ></usrctrl:SearchList></td>
-</tr>
 
-</table>
-</td>
-<!--end left-->
-<!--right-->
-<td width="400" valign="top">
-<table border="0" cellpadding="0" cellspacing="0" width="400">
-<tr>
-<td class="lbl" width="100">V.No From</td>
-<td width="110"><asp:TextBox runat="server" ID="txtVoucherFrom" CssClass="txtbox" TabIndex="5" Width="100"></asp:TextBox></td>
-<td class="lbl" width="60">To</td>
-<td width="146"><asp:TextBox runat="server" ID="txtVoucherTo" CssClass="txtbox" TabIndex="6" Width="100"></asp:TextBox></td>
-</tr>
-<tr>
-<td height="6" colspan="4"></td>
-</tr>
-<tr>
-<td></td>
-<td class="error_msg">Ex:12/2008</td>
-<td></td>
-<td class="error_msg">Ex:12/2008</td>
-</tr>
-<tr>
-<td height="11" colspan="4"></td>
-</tr>
-<tr>
-<td class="lbl">Branch</td>
-<td colspan="3"><asp:DropDownList ID="cboBranch" runat="server" CssClass="txtbox" TabIndex="10" Width="272" onchange="fnbrchange();"></asp:DropDownList></td>
-</tr>
-<tr>
-<td height="5" colspan="4"></td>
-</tr>
-</table>
-</td>
-<!--end right-->
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td height="15"></td>
-</tr>
-<tr>
-<td align="center"><asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label></td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="120" align="center">
-<tr>
-<td><asp:Button id="btnSearch" runat="server" CssClass="btn" Text="Search" Width="55" TabIndex="11"></asp:Button></td>
-<td><asp:Button runat="server" CssClass="btn" ID="btnClear" Text="Clear" UseSubmitBehavior="False" Width="55" TabIndex="12"></asp:Button></td>
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td height="15"></td>
-</tr>
-<tr>
-<td>
-<table border="0" cellpadding="0" cellspacing="0" width="800">
-<tr>
-<td width="100"></td>
-<td><CR:CrystalReportViewer id="TransLog" runat="server" AutoDataBind="true"  HasSearchButton="False" HasToggleGroupTreeButton="False" CssFilename="../css/stylz_rept.css" EnableDrillDown="False" ToolPanelView="None" ></CR:CrystalReportViewer></td>
-</tr>
-</table>
-</td>
-</tr>
-<tr>
-<td height="15"></td>
-</tr>
-</table>
-<br />
+    <!-- Redesign: qsx header, Filter card laid out like the old page, Report card shown only while a
+         report is loaded. Original markup: RP_TransLogReg.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible.
+           Search lists open over the Report card below. */
+        .qtn-app .qsx-filtercard { display: block !important; position: relative; z-index: 20; overflow: visible !important; }
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }        /* Filter laid out like the old page:
+             Date From [..] To [..]          V.No From [..] To [..]
+             Transaction [..] Activity [..]            Ex:12/2008      Ex:12/2008
+             Executive [...............]     Branch [...............] */
+        .qtn-app .tlg-grid.qrg-fgrid { grid-template-columns: max-content 150px max-content 150px max-content 130px max-content 130px; }
+        .qtn-app .tlg-grid > .tlg-right { padding-left: 40px; }
+        .qtn-app .tlg-grid > .tlg-to { padding-left: 0; }
+        .qtn-app .tlg-wide { grid-column: span 3; min-width: 0; }
+        .qtn-app .tlg-wide > select.txtbox { width: 100% !important; }
+        .qtn-app .tlg-hint { color: #dc2626; font-size: 11px; font-weight: 700; margin-top: -6px; }
+        .qtn-app .qrg-cust select[id$="lstitems"] { min-width: 275px; box-sizing: border-box; background: #fff; }        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+        /* Report card only while a report is shown (viewer child IDs start with "...TransLog_"). */
+        .qtn-app .qrg-rptcard:not(:has([id*="TransLog_"])) { display: none; }
+    </style>
+
+    <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
+        <Services>
+            <asp:ServiceReference Path="~/webservice/SearchList.asmx"></asp:ServiceReference>
+        </Services>
+    </asp:ScriptManager>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128221;</div>
+                <div>
+                    <div class="qs-title">Transaction Log Report</div>
+                    <div class="qs-subtitle">Stock / Reports</div>
+                </div>
+            </div>
+        </div>
+        <div style="display: none;">
+            <asp:HiddenField ID="hidCurrDt" runat="server" />
+            <asp:HiddenField ID="hidExecname" runat="server" />
+            <asp:HiddenField ID="hidExec" runat="server" />
+            <asp:HiddenField ID="hidFormID" runat="server" />
+            <asp:HiddenField ID="hidForm" runat="server" />
+        </div>
+
+        <div class="qrg-err">
+            <asp:Label ID="lblErrMsg" runat="server" CssClass="error_msg"></asp:Label>
+        </div>
+
+        <!--Filter-->
+        <div class="qs-card qs-gap qsx-filtercard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+            <div class="qs-card__body">                <div class="qrg-fgrid tlg-grid">
+                    <span class="qs-label">Date From</span>
+                    <div class="qrg-date">
+                        <input id="txtDateFrom" runat="server" width="90px" maxlength="50" readonly="readonly" borderwidth="1px" class="txtbox_date" type="text" tabindex="1" />
+                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="2" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label tlg-to">To</span>
+                    <div class="qrg-date">
+                        <input id="txtDateTo" runat="server" width="90px" maxlength="50" readonly="readonly" borderwidth="1px" class="txtbox_date" type="text" tabindex="3" />
+                        <button id="btnreqdt" type="reset" causesvalidation="false" class="btn" tabindex="4" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label tlg-right">V.No From</span>
+                    <div>
+                        <asp:TextBox runat="server" ID="txtVoucherFrom" CssClass="txtbox" TabIndex="5"></asp:TextBox>
+                    </div>
+                    <span class="qs-label tlg-to">To</span>
+                    <div>
+                        <asp:TextBox runat="server" ID="txtVoucherTo" CssClass="txtbox" TabIndex="6"></asp:TextBox>
+                    </div>
+
+                    <span class="qs-label">Transaction</span>
+                    <div class="qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlForm" runat="server" MaxLength="50" UsrCtrlWidth="150" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnFormSelected();" WebServiceName="SearchList" WebFunctionName="fnFormName" UsrCtrlListWidth="275" TabIndex="7"></usrctrl:SearchList>
+                    </div>
+                    <span class="qs-label tlg-to">Activity</span>
+                    <div>
+                        <asp:DropDownList ID="cboActivity" runat="server" CssClass="txtbox" TabIndex="8">
+                            <asp:ListItem Text="All" Value="0"></asp:ListItem>
+                            <asp:ListItem Text="ADD" Value="1"></asp:ListItem>
+                            <asp:ListItem Text="UPDATE" Value="2"></asp:ListItem>
+                            <asp:ListItem Text="DELETE" Value="3"></asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <span></span>
+                    <div class="tlg-hint">Ex:12/2008</div>
+                    <span></span>
+                    <div class="tlg-hint">Ex:12/2008</div>
+
+                    <span class="qs-label">Executive</span>
+                    <div class="tlg-wide qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlExec" runat="server" MaxLength="50" UsrCtrlWidth="370" ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnExecutiveSelected();" WebServiceName="SearchList" WebFunctionName="fnBranchExecutiveName" UsrCtrlListWidth="370" TabIndex="9" ValidateJsFn="fnBrExecutiveSelected();"></usrctrl:SearchList>
+                    </div>
+                    <span class="qs-label tlg-right">Branch</span>
+                    <div class="tlg-wide">
+                        <asp:DropDownList ID="cboBranch" runat="server" CssClass="txtbox" TabIndex="10" onchange="fnbrchange();"></asp:DropDownList>
+                    </div>
+                </div>                <div class="qrg-actions">
+                    <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search" TabIndex="11"></asp:Button>
+                    <asp:Button runat="server" CssClass="btn" ID="btnClear" Text="Clear" UseSubmitBehavior="False" TabIndex="12"></asp:Button>
+                </div>
+            </div>
+        </div>
+
+        <!--Report-->
+        <div class="qs-card qs-gap qrg-rptcard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+            <div class="qs-card__body qrg-crystal">
+                <CR:CrystalReportViewer ID="TransLog" runat="server" AutoDataBind="true" HasSearchButton="False" HasToggleGroupTreeButton="False"
+                    CssFilename="../css/stylz_rept.css" EnableDrillDown="False" ToolPanelView="None"></CR:CrystalReportViewer>
+            </div>
+        </div>
+    </div>
+    </div>
 </asp:Content>

@@ -30,6 +30,18 @@
         .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
         /* Customer search box and its "..." popup button side by side. */
         .qtn-app .qrg-custbtn { display: flex; align-items: center; gap: 6px; }
+        /* The search box grows so its "..." button ends at the same right edge as the other fields. */
+        .qtn-app .qrg-custbtn > div { flex: 1 1 auto; min-width: 0; }
+        .qtn-app .qrg-custbtn > input.btn { flex: 0 0 auto; width: 36px !important; height: 26px; padding: 0; }
+        /* Filter fields span the same width as the Customer Property Search box (853px):
+           left labels start at its left edge, right fields end at its right edge, and the
+           flexible third column leaves the free space between the two halves. */
+        .qtn-app .prf-fgrid {
+            width: 853px; max-width: 100%; margin: 0 auto;
+            grid-template-columns: max-content minmax(0, 290px) 1fr minmax(0, 290px);
+            justify-content: stretch;
+        }
+        .qtn-app .prf-fgrid > .qs-label { padding-left: 0; }
         /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
         .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
         /* Report card only while a report is shown: once loaded, the viewer renders child
@@ -96,7 +108,7 @@
                 <div class="qs-card qs-gap qsx-filtercard">
                     <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
                     <div class="qs-card__body">
-                        <div class="qrg-fgrid" style="--qrg-cols:2; --qrg-fw:300px;">
+                        <div class="qrg-fgrid prf-fgrid">
                             <span class="qs-label">V.Date From</span>
                             <div class="qrg-date">
                                 <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="80px"

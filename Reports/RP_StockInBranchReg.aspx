@@ -23,174 +23,138 @@
 
     <script language='javascript' src="../js/RP_StockReportsSearch.js" type="text/javascript" ></script>
 
-    <asp:HiddenField ID="hidCurrDt" runat="server" />
-    
+    <!-- Redesign: same look as Reports/RP_SalesOrderReg.aspx (qsx header, Filter card,
+         Report card shown only while a report is loaded).
+         Original markup: RP_StockInBranchReg.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible.
+           Search lists drop down over the Report card instead of being clipped. */
+        .qtn-app .qsx-filtercard { display: block !important; position: relative; z-index: 20; overflow: visible !important; }
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
+        .qtn-app .qrg-cust select[id$="lstitems"] { width: 290px !important; box-sizing: border-box; background: #fff; }
+        .qtn-app .ssp-item input.txtbox { width: 100% !important; height: 26px; box-sizing: border-box; }
+        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+        /* Report card only while a report is shown: once loaded, the viewer renders child
+           elements whose IDs start with "...crvStockInBranch_" (toolbar, pages). */
+        .qtn-app .qrg-rptcard:not(:has([id*="crvStockInBranch_"])) { display: none; }
+    </style>
+
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
         <services>
              <asp:ServiceReference Path="~/webservice/SearchList.asmx">
              </asp:ServiceReference>
         </services>
     </asp:ScriptManager>
-    
-    <br />
-    <table border="0" cellpadding="0" cellspacing="0" width="85%" class="bor_table" align="center"
-        bgcolor="#ebf3fb">
-        <tr>
-            <td class="head" bgcolor="#3c7eae">
-                Stock Transfer Inward Register</td>
-        </tr>
-        <tr>
-            <td height="20">
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                    <tr>
-                        <td align="center">
-                            <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label></td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="20%">
-                            V.No From</td>
-                        <td style="width: 30%">
-                            <asp:TextBox ID="txtVNOFrom" runat="server" CssClass="txtbox"></asp:TextBox></td>
-                        <td class="lbl" width="20%">
-                            V.No To</td>
-                        <td width="30%">
-                            <asp:TextBox ID="txtVNOTo" runat="server" CssClass="txtbox"></asp:TextBox></td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="20%">
-                            Date From</td>
-                        <td style="width: 30%">
-                            <input type="text" id="txtDateFrom" runat="server" class="txtbox_date" readonly="readOnly" />&nbsp;
-                            <button id="btnFromDt" class="btn" type="reset" causesvalidation="false">
-                                ...</button></td>
-                        <td class="lbl" width="20%">
-                            Date To</td>
-                        <td width="30%">
-                            <input type="text" id="txtDateTo" runat="server" class="txtbox_date" readonly="readOnly" />&nbsp;
-                            <button id="btntoDt" class="btn" type="reset" causesvalidation="false">
-                                ...</button></td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="lbl" width="20%">
-                            Stock Point
-                        </td>
-                        <td style="width: 30%">
-                            <asp:DropDownList ID="cboSPFrom" CssClass="txtbox" runat="server" Width="158">
-                            </asp:DropDownList></td>
-                        <td class="lbl" width="20%">
-                            Branch From</td>
-                        <td width="30%">
-                            <asp:DropDownList ID="cboBranchFrom" CssClass="txtbox" runat="server" Width="158">
-                            </asp:DropDownList></td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                       <td class="lbl">
-                            Incharge</td>
-                        <td style="width: 178px">
-                            <usrctrl:SearchList ID="usrctrlIncharge" runat="server" WebServiceName="SearchList"
-                                WebFunctionName="fnExecutives_GenDlyReg" ValidateJsFn="fnInchargeVal();" ItemSelectedJsFn="fnInchargeSelected();"
-                                DelayTime="250" ListHeight="150" MaxLength="50" UsrCtrlWidth="230"></usrctrl:SearchList>
-                                <asp:HiddenField ID="hidIncharge" runat="server"></asp:HiddenField>
-                                <asp:HiddenField ID="hidInchargeID" runat="server"></asp:HiddenField>
-                        </td>
-                        <td class="lbl" width="20%">
-                            Order By</td>
-                        <td style="width: 30%">
-                            <asp:DropDownList ID="cboOrderBy" CssClass="txtbox" runat="server" Width="158">
-                                <asp:ListItem Value="0">VNo</asp:ListItem>
-                                <asp:ListItem Value="1">Date</asp:ListItem>
-                                <asp:ListItem Value="2">StockPoint</asp:ListItem>
-                            </asp:DropDownList></td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="lbl">
-                            Part Number</td>
-                        <td style="width: 220px">
-                            <usrctrl:SearchList ID="usrctrlPartNumber" runat="server" maxlength="50" UsrCtrlWidth="280"
-                                ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnItemselectedPartNumber();"
-                                WebServiceName="SearchList" WebFunctionName="GetItemData" UsrCtrlListWidth="275"
-                                TabIndex="10" ValidateJsFn="fnPartNumberValidate();"></usrctrl:SearchList>
-                            <asp:HiddenField ID="hidPartNumber" runat="server" />
-                        </td>
-                        <td class="lbl">
-                            Item</td>
-                        <td>
-                            <asp:TextBox ID="txtItem" Enabled="false" Width="280" CssClass="txtbox" runat="server"></asp:TextBox>
-                            <asp:HiddenField ID="hiditem" runat="server" />
-                            <asp:HiddenField ID="hidItemId" runat="server" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="5" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="3">
-                        </td>
-                        <td width="30%">
-                            <asp:CheckBox ID="chkDetailed" runat="server" onClick="fnchkDetail();" Text="Detailed"
-                                CssClass="lbl_chk"></asp:CheckBox></td>
-                    </tr>
-                    <tr>
-                        <td height="10" colspan="4">
-                        </td>
-                    </tr>
-                    <tr>
-                        <td align="center" colspan="4">
-                            <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search"></asp:Button>&nbsp;<asp:Button
-                                ID="btnClear" runat="server" CssClass="btn" Text="Clear"></asp:Button></td>
-                    </tr>
-                    <tr>
-                        <td height="20" colspan="4">
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table>
-                    <tr>
-                        <td width="50">
-                        </td>
-                        <td>
-                            <CR:CrystalReportViewer ID="crvStockInBranch" runat="server" AutoDataBind="true"
-                                 EnableDrillDown="False" HasToggleGroupTreeButton="False" ToolPanelView="None" />
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td>
-            </td>
-        </tr>
-    </table>
-    <br />
 
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128229;</div>
+                <div>
+                    <div class="qs-title">Stock Transfer Inward Register</div>
+                    <div class="qs-subtitle">Stock / Reports</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: none;">
+            <asp:HiddenField ID="hidCurrDt" runat="server" />
+        </div>
+
+        <div class="qrg-err">
+            <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+        </div>
+
+        <!--Filter-->
+        <div class="qs-card qs-gap qsx-filtercard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+            <div class="qs-card__body">
+                <div class="qrg-fgrid" style="--qrg-cols:2; --qrg-fw:290px;">
+                    <span class="qs-label">V.No From</span>
+                    <div><asp:TextBox ID="txtVNOFrom" runat="server" CssClass="txtbox"></asp:TextBox></div>
+                    <span class="qs-label">V.No To</span>
+                    <div><asp:TextBox ID="txtVNOTo" runat="server" CssClass="txtbox"></asp:TextBox></div>
+
+                    <span class="qs-label">Date From</span>
+                    <div class="qrg-date">
+                        <input type="text" id="txtDateFrom" runat="server" class="txtbox_date" readonly="readOnly" />
+                        <button id="btnFromDt" class="btn" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label">Date To</span>
+                    <div class="qrg-date">
+                        <input type="text" id="txtDateTo" runat="server" class="txtbox_date" readonly="readOnly" />
+                        <button id="btntoDt" class="btn" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                    </div>
+
+                    <span class="qs-label">Stock Point</span>
+                    <div>
+                        <asp:DropDownList ID="cboSPFrom" CssClass="txtbox" runat="server">
+                        </asp:DropDownList>
+                    </div>
+                    <span class="qs-label">Branch From</span>
+                    <div>
+                        <asp:DropDownList ID="cboBranchFrom" CssClass="txtbox" runat="server">
+                        </asp:DropDownList>
+                    </div>
+
+                    <span class="qs-label">Incharge</span>
+                    <div class="qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlIncharge" runat="server" WebServiceName="SearchList"
+                            WebFunctionName="fnExecutives_GenDlyReg" ValidateJsFn="fnInchargeVal();" ItemSelectedJsFn="fnInchargeSelected();"
+                            DelayTime="250" ListHeight="150" MaxLength="50" UsrCtrlWidth="290"></usrctrl:SearchList>
+                        <asp:HiddenField ID="hidIncharge" runat="server"></asp:HiddenField>
+                        <asp:HiddenField ID="hidInchargeID" runat="server"></asp:HiddenField>
+                    </div>
+                    <span class="qs-label">Order By</span>
+                    <div>
+                        <asp:DropDownList ID="cboOrderBy" CssClass="txtbox" runat="server">
+                            <asp:ListItem Value="0">VNo</asp:ListItem>
+                            <asp:ListItem Value="1">Date</asp:ListItem>
+                            <asp:ListItem Value="2">StockPoint</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+
+                    <span class="qs-label">Part Number</span>
+                    <div class="qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlPartNumber" runat="server" maxlength="50" UsrCtrlWidth="290"
+                            ListHeight="170" DelayTime="250" ItemSelectedJsFn="fnItemselectedPartNumber();"
+                            WebServiceName="SearchList" WebFunctionName="GetItemData" UsrCtrlListWidth="290"
+                            TabIndex="10" ValidateJsFn="fnPartNumberValidate();"></usrctrl:SearchList>
+                        <asp:HiddenField ID="hidPartNumber" runat="server" />
+                    </div>
+                    <span class="qs-label">Item</span>
+                    <div class="ssp-item">
+                        <asp:TextBox ID="txtItem" Enabled="false" CssClass="txtbox" runat="server"></asp:TextBox>
+                        <asp:HiddenField ID="hiditem" runat="server" />
+                        <asp:HiddenField ID="hidItemId" runat="server" />
+                    </div>
+
+                    <span></span>
+                    <div></div>
+                    <span></span>
+                    <div>
+                        <asp:CheckBox ID="chkDetailed" runat="server" onClick="fnchkDetail();" Text="Detailed" CssClass="lbl_chk"></asp:CheckBox>
+                    </div>
+                </div>
+                <div class="qrg-actions">
+                    <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search"></asp:Button>
+                    <asp:Button ID="btnClear" runat="server" CssClass="btn" Text="Clear"></asp:Button>
+                </div>
+            </div>
+        </div>
+
+        <!--Report-->
+        <div class="qs-card qs-gap qrg-rptcard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+            <div class="qs-card__body qrg-crystal">
+                <CR:CrystalReportViewer ID="crvStockInBranch" runat="server" AutoDataBind="true"
+                    EnableDrillDown="False" HasToggleGroupTreeButton="False" ToolPanelView="None" />
+            </div>
+        </div>
+    </div>
+    </div>
 </asp:Content>
-<%--<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">--%>
-
-
-    
-<%--</asp:Content>--%>

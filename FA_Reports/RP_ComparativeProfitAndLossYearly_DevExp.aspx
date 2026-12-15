@@ -708,7 +708,35 @@ tr[data-parent-id] {
         }
     </style>
 
-    <br />
+
+    <!-- Redesign: qsx header, Filter card and a Result card holding the year-wise grid, with
+         Export at the card's top right. The grid keeps its tree-row colours/indents (page styles
+         above); only its header, footer and border get the current theme (cpl-grid below).
+         Original markup: RP_ComparativeProfitAndLossYearly_DevExp.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Result card: Export tools on the right of the card heading; grid scrolls sideways. */
+        .qtn-app .cpl-rescard .qs-section-hd { display: flex; align-items: center; }
+        .qtn-app .cpl-export { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+        .qtn-app .cpl-export span { color: #fff; width: auto !important; height: auto !important; }
+        .qtn-app .cpl-export select { height: 24px; width: auto !important; min-width: 90px; border-radius: 4px; border: 1px solid #c9d7e5; color: #1d3b5a; }
+        .qtn-app .cpl-export input.btn { height: 24px; padding: 0 14px; width: auto !important; border-radius: 6px;
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important; font-weight: 600; cursor: pointer; }
+        .qtn-app .cpl-body { overflow-x: auto; }
+        /* Grid: header / footer / border in the current theme; rows untouched (tree colours). */
+        .qtn-app .cpl-body table[id$="grd_year"] { border: 1px solid #d6e2ee !important; border-radius: 8px; overflow: hidden; font-size: 13px;
+            margin-left: auto !important; margin-right: auto !important; /* centred in the Result card */ }
+        .qtn-app .cpl-body table[id$="grd_year"] td[class*="dxgvHeader"] {
+            background: #24598c !important; background-image: none !important; color: #fff !important;
+            font-weight: 600; border-color: #3a6d9e !important; padding: 5px 6px !important; white-space: nowrap;
+        }
+        .qtn-app .cpl-body table[id$="grd_year"] td[class*="dxgvHeader"] * { color: #fff !important; }
+        .qtn-app .cpl-body table[id$="grd_year"] tr[class*="dxgvFooter"] > td { background: #1d4e7e !important; background-image: none !important; color: #fff !important; font-weight: 700; }
+    </style>
+
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
     </asp:ScriptManager>
     <div id="blur" style="display: none;">
@@ -719,213 +747,109 @@ tr[data-parent-id] {
             </div>
         </div>
     </div>
-    <table border="0" cellpadding="0" cellspacing="0" width="100%" align="center" class="bor_table">
-        <tr>
-            <td class="head">Comparitive Profit and Loss Account Year Wise DevExp
-            </td>
-        </tr>
-        <tr>
-            <td height="20">
-                <asp:HiddenField ID="hidFinStartDate" runat="server" />
-                <asp:HiddenField ID="hidFinEndDate" runat="server" />
-                <asp:HiddenField ID="hidCurrDt" runat="server" />
-                <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
 
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="1200" align="center">
-                    <tr>
-                        <td class="lbl">Branch
-                        </td>
-                        <td style="margin-left: 120px; width: 160px;">
-                            <asp:DropDownList ID="cboBranch" runat="server" CssClass="txtbox" TabIndex="1">
-                                <asp:ListItem Text="All" Value="-1"></asp:ListItem>
-                            </asp:DropDownList>
-                        </td>
-                        <%-- <td height="15">
-                        </td>
-                        --%>
-                        <td class="lbl" width="30">From
-                        </td>
-                        <td width="130">
-                            <table>
-                                <tr>
-                                    <td style="padding-top: 20px;padding-left:2px;">
-                                        <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" maxlength="50"
-                                            borderwidth="1px" type="text" readonly="readOnly" tabindex="2" />&nbsp;
-                                    </td>
-                                    <td>
-                                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="3">...</button>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                        <td class="lbl" width="30">To
-                        </td>
-                        <td width="130">
-                            <table>
-                                <tr>
-                                    <td style="padding-top: 20px; padding-left:2px;">
-                                        <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" enabled="false"
-                                            class="txtbox_date" type="text" readonly="readOnly" tabindex="4">&nbsp;
-                                    </td>
-                                    <td>
-                                        <button id="btnreqdt" type="reset" causesvalidation="false" class="btn" tabindex="5">...</button>
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                        <td height="15"></td>
-                        <td class="lbl" width="80">Ledger Group
-                        </td>
-                        <td style="margin-left: 120px; width: 160px;">
-                            <asp:DropDownList ID="cboLedgerGroup" runat="server" CssClass="txtbox" TabIndex="6">
-                                <asp:ListItem Text="All" Value="-1"></asp:ListItem>
-                            </asp:DropDownList>
-                        </td>
-                        <td>
-                            <asp:CheckBox ID="chkHideZeroValues" runat="server" Text="Hide Zero Values" TabIndex="7"
-                                CssClass="lbl_chk" />
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="15"></td>
-        </tr>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128200;</div>
+                <div>
+                    <div class="qs-title">Comparitive Profit and Loss Account Year Wise DevExp</div>
+                    <div class="qs-subtitle">Finance / Reports</div>
+                </div>
+            </div>
+        </div>
 
-        <tr>
-            <td height="15"></td>
-        </tr>
-        <tr>
-            <td style="height: 19px">
-                <table border="0" cellpadding="0" cellspacing="0" width="120" align="center">
-                    <tr>
-                        <td>
-                            <asp:Button ID="btnSearch" runat="server"  Text="Search" CssClass="btn" Width="55"
-                                TabIndex="8" />
-                        </td>
-                        <td>
-                            <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="btn" Width="55" TabIndex="9" />
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="15" colspan="4"></td>
-        </tr>
-        <tr>
-            <td style="height: 15px"></td>
-        </tr>
-        <tr>
-            <td align="center">
-                <asp:Label ID="lblerrmsg" runat="server" CssClass="error_msg"></asp:Label>
-            </td>
-        </tr>
-        <tr>
-            <td style="padding-right: 20px">
-                <table border="0" cellpadding="0" cellspacing="0" width="100%">
-                    <tr>
-                        <td width="60"></td>
-                        <td>
-                        <td align="left" style="padding-left: 30px">
-                            <asp:UpdatePanel ID="UpnlgrdMaster" runat="server" UpdateMode="Conditional">
-                                <ContentTemplate>
-                                    <asp:Panel ID="PnlMaster" runat="server" Wrap="False"  Visible="false">
-                                        <dx:ASPxGridView ID="grd_year" runat="server" KeyFieldName="FA_LedgerID" Width="500px" EnableCallBacks="true" ClientInstanceName="grd_year" AutoGenerateColumns="true">
-                                            <SettingsPager Mode="ShowAllRecords">
-                                            </SettingsPager>
-                                            <SettingsBehavior AllowSort="False" />
-                                        </dx:ASPxGridView>
-                                    </asp:Panel>
-                                </ContentTemplate>
-                            </asp:UpdatePanel>
+        <div style="display: none;">
+            <asp:HiddenField ID="hidFinStartDate" runat="server" />
+            <asp:HiddenField ID="hidFinEndDate" runat="server" />
+            <asp:HiddenField ID="hidCurrDt" runat="server" />
+            <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
+        </div>
 
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20"></td>
-        </tr>
-       <%-- <tr>
-            <td>
-                   <div id="tree-grid"></div>
-            </td>
-         
-        </tr>--%>
+        <div class="qrg-err">
+            <asp:Label ID="lblerrmsg" runat="server" CssClass="error_msg"></asp:Label>
+        </div>
 
+        <!--Filter-->
+        <div class="qs-card qs-gap qsx-filtercard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+            <div class="qs-card__body">
+                <div class="qrg-fgrid" style="--qrg-cols:2; --qrg-fw:240px;">
+                    <span class="qs-label">Branch</span>
+                    <div>
+                        <asp:DropDownList ID="cboBranch" runat="server" CssClass="txtbox" TabIndex="1">
+                            <asp:ListItem Text="All" Value="-1"></asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <span class="qs-label">Ledger Group</span>
+                    <div>
+                        <asp:DropDownList ID="cboLedgerGroup" runat="server" CssClass="txtbox" TabIndex="6">
+                            <asp:ListItem Text="All" Value="-1"></asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
 
-    </table>
+                    <span class="qs-label">Date From</span>
+                    <div class="qrg-date">
+                        <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" maxlength="50"
+                            borderwidth="1px" type="text" readonly="readOnly" tabindex="2" />
+                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="3" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label">Date To</span>
+                    <div class="qrg-date">
+                        <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" enabled="false"
+                            class="txtbox_date" type="text" readonly="readOnly" tabindex="4" />
+                        <button id="btnreqdt" type="reset" causesvalidation="false" class="btn" tabindex="5" title="Pick date">&#128197;</button>
+                    </div>
 
+                    <span class="qs-label"></span>
+                    <div>
+                        <asp:CheckBox ID="chkHideZeroValues" runat="server" Text="Hide Zero Values" TabIndex="7" CssClass="lbl_chk" />
+                    </div>
+                </div>
+                <div class="qrg-actions">
+                    <asp:Button ID="btnSearch" runat="server" Text="Search" CssClass="btn" TabIndex="8" />
+                    <asp:Button ID="btnClear" runat="server" Text="Clear" CssClass="btn" TabIndex="9" />
+                </div>
+            </div>
+        </div>
 
-
-    <%--    <center>
-        <table>
-             <tr>
-                <td>
-                    <asp:UpdateProgress ID="udpMsg" runat="server" AssociatedUpdatePanelID="UpnlgrdMaster" >
-                        <ProgressTemplate>
-                            <div id="blur">                          
-                                <div id="loader" >
-                                             <div class="circle">
-                                                   <div class="percent" id="percent">0%</div>
-                                                       <div class="wave" id="wave"></div>
-                                                     </div>
-                                              </div>
-                                                                        </div>
-                        </ProgressTemplate>
-                    </asp:UpdateProgress>
-                    &nbsp;
-                </td>
-            </tr>
-        </table>
-    </center>--%>
-    <br />
-
-    <table cellspacing="0" cellpadding="0" border="0" align="center" width="1100">
-        <tr>
-            <td style="width: 1300px">
-                <table cellspacing="0" cellpadding="0" border="0">
-                    <tr>
-                        <td>
-                            <dx:ASPxGridViewExporter ID="gvExport_DCPurchase" TopMargin="19" LeftMargin="19"
-                                RightMargin="19" BottomMargin="19" runat="server">
-                                <PageHeader>
-                                    <Font Size="Smaller"></Font>
-                                </PageHeader>
-                                <PageFooter>
-                                    <Font Size="Smaller"></Font>
-                                </PageFooter>
-                            </dx:ASPxGridViewExporter>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td height="10"></td>
-                    </tr>
-                    <tr align="left">
-                        <td class="lbl">&nbsp;
-                            <asp:Label ID="lblEType" runat="server" Width="450px" Text="Export" Height="16px"></asp:Label>
-                        </td>
-                        <td>
-                            <asp:DropDownList ID="cboExport" runat="server" Width="125" CssClass="txtbox" TabIndex="18">
-                                <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
-                                <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
-                            </asp:DropDownList>
-                            &nbsp;
-                            <asp:Button ID="btn_Export" TabIndex="19" runat="server" CssClass="btn" Text="Export"></asp:Button>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td height="20"></td>
-                    </tr>
-                </table>
-                <br />
-
+        <!--Result-->
+        <div class="qs-card qs-gap cpl-rescard">
+            <div class="qs-section-hd">
+                <div class="qs-section-hd__dot"></div>Result
+                <div class="cpl-export">
+                    <asp:Label ID="lblEType" runat="server" Text="Export"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" TabIndex="18">
+                        <asp:ListItem Text="Pdf" Value="1"></asp:ListItem>
+                        <asp:ListItem Text="Xls" Value="2"></asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button ID="btn_Export" TabIndex="19" runat="server" CssClass="btn" Text="Export"></asp:Button>
+                </div>
+            </div>
+            <div class="qs-card__body cpl-body">
+                <asp:UpdatePanel ID="UpnlgrdMaster" runat="server" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <asp:Panel ID="PnlMaster" runat="server" Wrap="False" Visible="false">
+                            <dx:ASPxGridView ID="grd_year" runat="server" KeyFieldName="FA_LedgerID" Width="500px" EnableCallBacks="true" ClientInstanceName="grd_year" AutoGenerateColumns="true">
+                                <SettingsPager Mode="ShowAllRecords">
+                                </SettingsPager>
+                                <SettingsBehavior AllowSort="False" />
+                            </dx:ASPxGridView>
+                        </asp:Panel>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+                <dx:ASPxGridViewExporter ID="gvExport_DCPurchase" TopMargin="19" LeftMargin="19"
+                    RightMargin="19" BottomMargin="19" runat="server">
+                    <PageHeader>
+                        <Font Size="Smaller"></Font>
+                    </PageHeader>
+                    <PageFooter>
+                        <Font Size="Smaller"></Font>
+                    </PageFooter>
+                </dx:ASPxGridViewExporter>
+            </div>
+        </div>
+    </div>
+    </div>
 </asp:Content>
-

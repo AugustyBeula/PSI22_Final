@@ -1,4 +1,4 @@
-﻿
+
 <%@ Page Language="VB" MasterPageFile="~/General/Transaction.master" AutoEventWireup="false"
     CodeFile="RP_GSTValidationReport.aspx.vb" Inherits="Reports_RP_GSTValidationReport"
     Title="GST Validation Report" %>
@@ -26,8 +26,24 @@
     <script language='javascript' src="../js/RP_GSTValidationReport.js" type="text/javascript"></script>
     <link href="../css/stylz.css" rel="stylesheet" type="text/css" />
 
-
-<br />
+    <!-- Redesign: qsx header, Filter card, Result card with Export in its heading and the grid in the
+         shared qfu-grid skin. Original markup: RP_GSTValidationReport.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        /* Result card: Export tools on the right of the card heading; grid scrolls sideways. */
+        .qtn-app .gsv-rescard .qs-section-hd { display: flex; align-items: center; }
+        .qtn-app .gsv-export { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+        .qtn-app .gsv-export span { color: #fff; width: auto !important; }
+        .qtn-app .gsv-export select { height: 24px !important; width: auto !important; min-width: 90px; border-radius: 4px; border: 1px solid #c9d7e5; color: #1d3b5a; }
+        .qtn-app .gsv-export input.btn { height: 24px; padding: 0 14px; width: auto !important; border-radius: 6px;
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important; font-weight: 600; cursor: pointer; }
+        .qtn-app .gsv-body { overflow-x: auto; }
+        /* Grid as wide as its columns (they add up to 1505px), centred when the card is wider. */
+        .qtn-app .gsv-body [id$="gvwGSTValidationViewer"] { margin-left: auto !important; margin-right: auto !important; }
+    </style>
 
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
         <Services>
@@ -35,103 +51,72 @@
         </Services>
     </asp:ScriptManager>
 
-<table class="bor_table" cellspacing="0" cellpadding="0" border="0" width="850px" align="center">
-        <tbody>
-            <tr>
-                <td class="head">
-                    <table cellspacing="0" cellpadding="0" width="100%" border="0">
-                        <tbody>
-                            <tr>
-                                <td align="center">
-                                    GST Validation Report
-                                </td>
-                                <td align="left">
-                                    &nbsp;
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </td>
-            </tr>
-            <tr>
-                <td height="20">
-                    <asp:HiddenField ID="hidCurrDt" runat="server" />
-                    <asp:HiddenField ID="hidDate" runat="server"></asp:HiddenField>
-                </td>
-            </tr>
-            <tr>
-                <td align="center">
-                        <table align="center" width="900">
-                            <tr>
-                                <td width="450" valign="top" align="center">
-                                    <table border="0" cellpadding="0" cellspacing="0" width="900" align="center">
-                                    <tr>
-                                    
-                                    <td class="lbl" style="width: 175px" >
-                                        &nbsp;</td>
-                                    
-                                    <td class="lbl" style="width: 71px" >
-                                        <asp:Label id="lblDateFrom" BorderStyle="none" runat="server">Date From</asp:Label>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#9989;</div>
+                <div>
+                    <div class="qs-title">GST Validation Report</div>
+                    <div class="qs-subtitle">Stock / Reports</div>
+                </div>
+            </div>
+        </div>
 
-                                    </td>
-                                    <td width="150">
-                                        <input id="txtDateFrom" runat="server"  Width="80px" enabled="false" Class="txtbox_date" type ="text" readonly="readOnly" />&nbsp;
-                                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" >...</button>
-                                    </td>
+        <div style="display: none;">
+            <asp:HiddenField ID="hidCurrDt" runat="server" />
+            <asp:HiddenField ID="hidDate" runat="server"></asp:HiddenField>
+        </div>
 
-                                    <td class="lbl" width="50"><asp:Label id="lblDateTo" BorderStyle="none" runat="server">Date To</asp:Label></td>
-                                    <td style="width: 146px">
-                                        <input id="txtDateTo" class="txtbox_date" type="text" runat="server" enabled="false" readonly="readOnly" width="80px"/>&nbsp;
-                                        <button id="btndtto" class="btn"  type="reset" causesvalidation="false">...</button>
+        <div class="qrg-err">
+            <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+        </div>
 
-                                    </td>
-                                    <td width="150">
-                                        &nbsp;</td>
-                                    </tr>
-                                    </table>
+        <!--Filter-->
+        <div class="qs-card qs-gap qsx-filtercard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+            <div class="qs-card__body">
+                <div class="qrg-fgrid" style="--qrg-cols:2; --qrg-fw:200px;">
+                    <asp:Label ID="lblDateFrom" runat="server" CssClass="qs-label">Date From</asp:Label>
+                    <div class="qrg-date">
+                        <input id="txtDateFrom" runat="server" width="80px" enabled="false" class="txtbox_date" type="text" readonly="readOnly" />
+                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" title="Pick date">&#128197;</button>
+                    </div>
+                    <asp:Label ID="lblDateTo" runat="server" CssClass="qs-label">Date To</asp:Label>
+                    <div class="qrg-date">
+                        <input id="txtDateTo" class="txtbox_date" type="text" runat="server" enabled="false" readonly="readOnly" width="80px" />
+                        <button id="btndtto" class="btn" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                    </div>
+                </div>
+                <div class="qrg-actions">
+                    <asp:Button ID="btnSearch" runat="server" CssClass="btn" OnClientClick=" return fnFromToDateCompare();" TabIndex="14" Text="Search" />
+                    <asp:Button ID="btnClear" runat="server" CssClass="btn" OnClientClick="return  fnCustomizationWindowClear();" TabIndex="15" Text="Clear" />
+                </div>
+            </div>
+        </div>
 
-                            </tr>
-                            <tr>
-                                <td height="20">
-
-                                </td>
-
-                            </tr>
-                            <tr>
-                                <td align="center" style="height: 27px" width="850px">
-                                    <table align="center"  border="0" cellpadding="0" cellspacing="0" style="width: 884px">
-                                        <tr>
-                                            <td align="center" width="900px">
-                                                <asp:Button ID="btnSearch" runat="server" CssClass="btn" OnClientClick=" return fnFromToDateCompare();" TabIndex="14" Text="Search" Width="55" />
-                                                &nbsp;
-                                                <asp:Button ID="btnClear" runat="server" CssClass="btn" OnClientClick="return  fnCustomizationWindowClear();" TabIndex="15" Text="Clear" Width="55" />
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                </td>
-            </tr>
-            <tr>
-                <td style="height: 10px">
-                </td>
-            </tr>
-            
-            <tr>
-                <td align="center">
-                    <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
-                </td>
-            </tr>
-
-            <tr>
-                <td>
-                    <asp:UpdatePanel ID="uplGrid" runat="server" UpdateMode="Conditional">
-                        <ContentTemplate>
-                            <asp:Panel ID="pnlGridsales" runat="server" Style="padding: 0 0 0 5px" ScrollBars="Horizontal">
-                                <dxwgv:ASPxGridView ID="gvwGSTValidationViewer" runat="server" AutoGenerateColumns="False"
-                                    Width="1300px" KeyFieldName="GSTVerID" ClientInstanceName="sbGSTVerID">
-                                    <Columns>
+        <!--Result-->
+        <div class="qs-card qs-gap gsv-rescard">
+            <div class="qs-section-hd">
+                <div class="qs-section-hd__dot"></div>Result
+                <div class="gsv-export">
+                    <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" TabIndex="17">
+                        <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                        <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
+                        <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
+                        <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
+                        <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Button ID="btn_Export" runat="server" Text="Export" TabIndex="18" OnClientClick="return fnExport();" CssClass="btn" />
+                </div>
+            </div>
+            <div class="qs-card__body gsv-body">
+                <asp:UpdatePanel ID="uplGrid" runat="server" UpdateMode="Conditional">
+                    <ContentTemplate>
+                        <asp:Panel ID="pnlGridsales" runat="server">
+                            <dxwgv:ASPxGridView ID="gvwGSTValidationViewer" runat="server" AutoGenerateColumns="False"
+                                Width="1507px" KeyFieldName="GSTVerID" ClientInstanceName="sbGSTVerID" CssClass="qfu-grid">                                    <Columns>
 
                                         <dxwgv:GridViewDataColumn FieldName="GSTVerID" Caption="GSTVerID" Visible="false" Width="120">
                                             <HeaderStyle HorizontalAlign="Center" />
@@ -234,70 +219,29 @@
                                     <Settings ShowFooter="True" ShowFilterRow="True" ShowFilterBar="Visible" ShowFilterRowMenu="True"
                                         ShowGroupPanel="True" ShowHeaderFilterButton="True" />
 
-                                    <Styles>
-                                        <Header BackColor="#3C7FAF" Font-Bold="True" ForeColor="White">
-                                        </Header>
-                                        <AlternatingRow BackColor="#B1D6FA">
-                                        </AlternatingRow>
-                                        <Footer BackColor="#3C7FAF" ForeColor="White" HorizontalAlign="Right">
-                                        </Footer>
-                                    </Styles>
-
-                                    <SettingsPager AlwaysShowPager="true" Position="Bottom" AllButton-Visible="True">
-                                    </SettingsPager>
-
-                                    <SettingsBehavior ColumnResizeMode="Control" />
-                                </dxwgv:ASPxGridView>
-                            </asp:Panel>
-                        </ContentTemplate>
-                    </asp:UpdatePanel>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <table cellspacing="0" cellpadding="0" width="500" align="center">
-                        <tr>
-                            <td colspan="6">
-                                <dxwgv:ASPxGridViewExporter ID="gweGSTValidation" GridViewID="gvwGSTValidationViewer" TopMargin="19"
-                                    runat="server" Landscape="True">
-                                    <PageHeader>
-                                        <Font Size="Smaller"></Font>
-                                    </PageHeader>
-                                    <PageFooter>
-                                        <Font Size="Smaller"></Font>
-                                    </PageFooter>
-                                </dxwgv:ASPxGridViewExporter>
-                            </td>
-                        </tr>
-                        <tr style="padding-left: 10px">
-                            <td width="100" class="lbl">
-                                &nbsp;</td>
-                           
-                            <td width="100" class="lbl">
-                                <asp:Label ID="lblEType" runat="server" Text="Export Type" Width="80"></asp:Label>
-                            </td>
-                            <td width="90">
-                                <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" Width="125" TabIndex="17">
-                                    <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                    <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
-                                    <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
-                                    <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
-                                    <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
-                                </asp:DropDownList>
-                            </td>
-                            <td>
-                                <asp:Button ID="btn_Export" runat="server" Text="Export" TabIndex="18" OnClientClick="return fnExport();"
-                                    CssClass="btn" />
-                            </td>
-                        </tr>
-                    </table>
-                </td>
-            </tr>
-            <tr>
-                <td height="10">
-                </td>
-            </tr>
-    </table>
-    <br />
-  
+                                <Settings ShowFooter="True" ShowFilterRow="True" ShowFilterBar="Visible" ShowFilterRowMenu="True"
+                                    ShowGroupPanel="True" ShowHeaderFilterButton="True" />
+                                <Styles>
+                                    <Footer HorizontalAlign="Right"></Footer>
+                                </Styles>
+                                <SettingsPager AlwaysShowPager="true" Position="Bottom" AllButton-Visible="True">
+                                </SettingsPager>
+                                <SettingsBehavior ColumnResizeMode="Control" />
+                            </dxwgv:ASPxGridView>
+                        </asp:Panel>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+                <dxwgv:ASPxGridViewExporter ID="gweGSTValidation" GridViewID="gvwGSTValidationViewer" TopMargin="19"
+                    runat="server" Landscape="True">
+                    <PageHeader>
+                        <Font Size="Smaller"></Font>
+                    </PageHeader>
+                    <PageFooter>
+                        <Font Size="Smaller"></Font>
+                    </PageFooter>
+                </dxwgv:ASPxGridViewExporter>
+            </div>
+        </div>
+    </div>
+    </div>
 </asp:Content>

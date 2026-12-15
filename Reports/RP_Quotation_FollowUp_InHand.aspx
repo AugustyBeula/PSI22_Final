@@ -208,37 +208,112 @@
         .qfu-grid ::-webkit-scrollbar-thumb { background: #9bb7d3; border-radius: 6px; border: 2px solid #f2f6fa; }
         .qfu-grid ::-webkit-scrollbar-thumb:hover { background: #6f97bf; }
         .qfu-grid ::-webkit-scrollbar-track { background: #f2f6fa; }
+
+        /* ===== Redesign: standard blue page header (psi-redesign .qsx-header) ===== */
+        /* Reports get a horizontally scrolling content region, which pushes the sticky header
+           down by the app-bar offset (empty band above it); same fix as report-redesign.css. */
+        html.qsx-report body #qsxContent { overflow: visible !important; }
+        .qfu-page .qsx-page { padding: 0 !important; }
+        .qfu-page .qsx-header__right { flex-wrap: wrap; }
+        .qfu-page .qsx-header .qfu-tools select { height: 26px !important; width: auto !important; }
+        .qfu-page .qfu-card.qs-gap { margin-top: 10px; }
+
+        /* ===== Detail-row tabs (Item Details / Other Details / Contacts / FollowUp History) =====
+           Restyled to the grid's look: inactive tabs light blue with steel-blue text, the active
+           tab the grid-header blue (#24598c) with white text, thin header-blue line under the
+           strip. Covers both DevExpress renders (lightweight li.dxtc-* and classic td.dxtc*). */
+        .qfu-grid [class*="dxtc"] li.dxtc-tab,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]) {
+            background: #eef4fa !important; background-image: none !important;
+            border: 1px solid #c9d7e5 !important; border-bottom: 0 !important;
+            border-radius: 6px 6px 0 0 !important; margin-right: 3px !important;
+        }
+        .qfu-grid [class*="dxtc"] li.dxtc-tab a, .qfu-grid [class*="dxtc"] li.dxtc-tab span,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]),
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]) a,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]) span {
+            color: #24598c !important; font-weight: 600; font-size: 12px; text-decoration: none !important;
+        }
+        .qfu-grid [class*="dxtc"] li.dxtc-tab:hover,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTabHover"] { background: #dbe9f8 !important; }
+        .qfu-grid [class*="dxtc"] li.dxtc-activeTab,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"] {
+            background: #24598c !important; background-image: none !important;
+            border: 1px solid #24598c !important; border-bottom: 0 !important;
+            border-radius: 6px 6px 0 0 !important; margin-right: 3px !important;
+        }
+        .qfu-grid [class*="dxtc"] li.dxtc-activeTab a, .qfu-grid [class*="dxtc"] li.dxtc-activeTab span,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"],
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"] a,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"] span {
+            color: #fff !important; font-weight: 600; font-size: 12px; text-decoration: none !important;
+        }
+        /* the dark band under the strip -> thin grid-header-blue line; content box light border */
+        .qfu-grid [class*="dxtc"] .dxtc-content,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcPageContent"],
+        .qfu-grid [class*="dxtc"] td[class*="dxtcContent"] {
+            border: 1px solid #c9d7e5 !important; border-top: 2px solid #24598c !important;
+            border-radius: 0 6px 6px 6px; background: #fff !important;
+        }
+        .qfu-grid [class*="dxtc"] .dxtc-strip, .qfu-grid [class*="dxtc"] .dxtc-stripContainer,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTabsCell"], .qfu-grid [class*="dxtc"] [class*="dxtcLeftAlignCell"],
+        .qfu-grid [class*="dxtc"] td[class*="dxtcSpacer"], .qfu-grid [class*="dxtc"] td[class*="dxtcTabSpacer"] {
+            background: transparent !important; background-image: none !important; border-color: transparent !important;
+        }
+
+        /* ===== Pager "Page size" drop-down button =====
+           The theme's dark-blue square with a white arrow -> light box with a steel-blue chevron,
+           matching the grid's filter inputs. */
+        .qfu-grid [class*="dxgvPagerBottomPanel"] table[class*="dxeButtonEdit"],
+        .qfu-grid [class*="dxgvPagerTopPanel"] table[class*="dxeButtonEdit"] {
+            border: 1px solid #c9d7e5 !important; border-radius: 4px; background: #fff !important; overflow: hidden;
+        }
+        .qfu-grid [class*="dxgvPagerBottomPanel"] td[class*="dxeButtonEditButton"],
+        .qfu-grid [class*="dxgvPagerTopPanel"] td[class*="dxeButtonEditButton"] {
+            width: 20px !important; padding: 0 !important; border: 0 !important; border-left: 1px solid #c9d7e5 !important;
+            background: #eef4fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2324598c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center !important;
+        }
+        .qfu-grid [class*="dxgvPagerBottomPanel"] td[class*="dxeButtonEditButton"]:hover,
+        .qfu-grid [class*="dxgvPagerTopPanel"] td[class*="dxeButtonEditButton"]:hover { background-color: #dbe9f8 !important; }
+        .qfu-grid [class*="dxgvPagerBottomPanel"] td[class*="dxeButtonEditButton"] img,
+        .qfu-grid [class*="dxgvPagerTopPanel"] td[class*="dxeButtonEditButton"] img { opacity: 0 !important; }
+        .qfu-grid [class*="dxgvPagerBottomPanel"] input[class*="dxeEditArea"],
+        .qfu-grid [class*="dxgvPagerTopPanel"] input[class*="dxeEditArea"] { color: #1d3b5a !important; background: #fff !important; }
     </style>
 
     <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
         <ContentTemplate>
             <asp:Panel runat="server" ID="pnl1" CssClass="qfu-page">
-              <div class="qfu-card">
-                <div class="qfu-head">
-                    <div class="qfu-title">
-                        <span class="qfu-title-icon">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        </span>
+            <%-- Redesign: standard blue page header (same as the other redesigned reports), with the
+                 Export controls on its right. The card and grid below are unchanged.
+                 Original markup: RP_Quotation_FollowUp_InHand.aspx.bak_predesign. --%>
+            <div class="qsx-page qtn-app">
+                <div class="qsx-header">
+                    <div class="qsx-header__left">
+                        <div class="qsx-header__icon">&#9989;</div>
                         <div>
-                            Quotation Followup
-                            <div class="qfu-sub">Quotations in hand &middot; feedback, escalation &amp; completion</div>
+                            <div class="qs-title">Quotation Followup</div>
+                            <div class="qs-subtitle">Quotations in hand &middot; feedback, escalation &amp; completion</div>
                         </div>
                     </div>
-                    <div class="qfu-tools">
-                        <asp:Label ID="lblExport" runat="server" Text="Export Mode" CssClass="lbl"></asp:Label>
-                        <asp:DropDownList ID="ddlMode" runat="server" TabIndex="8">
-                            <asp:ListItem Value="1">Master</asp:ListItem>
-                            <asp:ListItem Value="2">Master &amp; Detail</asp:ListItem>
-                        </asp:DropDownList>
-                        <asp:Label ID="lblEType" runat="server" Text="Export Type" CssClass="lbl"></asp:Label>
-                        <asp:DropDownList ID="ddlType" runat="server" TabIndex="9">
-                            <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                            <asp:ListItem Value="1">Pdf</asp:ListItem>
-                            <asp:ListItem Value="2">Xls</asp:ListItem>
-                        </asp:DropDownList>
-                        <asp:Button ID="btnExport" runat="server" Text="Export" TabIndex="10" CssClass="qfu-btn" OnClientClick="return fnexporttype()" />
+                    <div class="qsx-header__right">
+                        <div class="qfu-tools">
+                            <asp:Label ID="lblExport" runat="server" Text="Export Mode" CssClass="lbl"></asp:Label>
+                            <asp:DropDownList ID="ddlMode" runat="server" TabIndex="8">
+                                <asp:ListItem Value="1">Master</asp:ListItem>
+                                <asp:ListItem Value="2">Master &amp; Detail</asp:ListItem>
+                            </asp:DropDownList>
+                            <asp:Label ID="lblEType" runat="server" Text="Export Type" CssClass="lbl"></asp:Label>
+                            <asp:DropDownList ID="ddlType" runat="server" TabIndex="9">
+                                <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                                <asp:ListItem Value="1">Pdf</asp:ListItem>
+                                <asp:ListItem Value="2">Xls</asp:ListItem>
+                            </asp:DropDownList>
+                            <asp:Button ID="btnExport" runat="server" Text="Export" TabIndex="10" CssClass="qfu-btn" OnClientClick="return fnexporttype()" />
+                        </div>
                     </div>
                 </div>
+              <div class="qfu-card qs-gap">
                 <div class="qfu-body">
                     <div class="qfu-err">
                         <dx:ASPxLabel ID="lblErrMsg" runat="server" Style="color: Red;" CssClass="lbl" Font-Size="Medium">
@@ -716,6 +791,7 @@
                             </asp:UpdatePanel>
                 </div>
               </div>
+            </div><%-- /qsx-page --%>
             </asp:Panel>
         </ContentTemplate>
         <Triggers>
