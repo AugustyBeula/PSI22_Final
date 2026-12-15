@@ -181,6 +181,22 @@
                 z-index: -1;
             }
 
+            /* Long serial lists: keep the popup inside the window and scroll it.
+               The code-behind shows it with display:table-cell (or block), and
+               table-cell ignores max-height, so turn that into block while showing. */
+            .qtn-app .serialno[style*="table-cell"] { display: block !important; }
+            .qtn-app .serialno {
+                max-height: 90vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                border-radius: 14px;
+                background: #ffffff;
+            }
+            /* "Serial No" title stays visible while scrolling. Square corners: the
+               popup itself rounds them, and a rounded title let the scrolled rows show
+               through its corner. */
+            .qtn-app .serialno td.head { position: sticky; top: 0; z-index: 3; border-radius: 0 !important; }
+
             .qtn-app .serialno > table.bor_table {
                 background: #ffffff !important;
                 border: none !important;

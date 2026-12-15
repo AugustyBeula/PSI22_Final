@@ -150,6 +150,17 @@
         .qtn-app .qsx-headcard .qsx-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
         .qtn-app .qsx-headcard .qsx-inline table { width: auto !important; }
 
+        /* Supplier suggestion list (same fix as DC Purchase): cards clip their content
+           (psi-redesign.css), which cut the list off at the bottom of Header Details.
+           Let it hang out over the Line Items card below. z-index 40 because
+           psi-redesign.css lifts the Line Items card to 30. Only Header Details is
+           raised; the lower qsx-headcard must stay under Line Items so the item-search
+           list isn't hidden. */
+        .qtn-app .qsx-headcard { overflow: visible !important; }
+        .qtn-app .qsx-headcard .qs-card__body { overflow: visible !important; }
+        .qtn-app .qsx-headcard > .qs-section-hd { border-radius: var(--qs-r, 14px) var(--qs-r, 14px) 0 0; }
+        .qtn-app .qsx-headcard.qsx-suppcard { position: relative; z-index: 40 !important; }
+
         /* No image/PDF media column: two equal columns. */
         @media (min-width: 600px) {
             .qtn-app .qsx-headcard .qsx-head-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -306,7 +317,7 @@
                         <!--top-->
                         <tr>
                             <td>
-                                <div class="qs-card qs-gap qsx-headcard">
+                                <div class="qs-card qs-gap qsx-headcard qsx-suppcard">
                                     <div class="qs-section-hd">
                                         <div class="qs-section-hd__dot"></div>
                                         Header Details</div>

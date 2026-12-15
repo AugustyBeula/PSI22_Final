@@ -2008,8 +2008,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessOnBehalfReceipt</SessionDtName>
-      <SessionDelIdName>SessOnBehalfReceiptID</SessionDelIdName>
+      <SessionDtName>SessOnBehalfReceipt_87accc52-fe1e-48df-b28c-f4e3bed47440</SessionDtName>
+      <SessionDelIdName>SessOnBehalfReceiptID_87accc52-fe1e-48df-b28c-f4e3bed47440</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>ReceiptOnBehalfID</KeyColumn>
       <DisHead>
@@ -4675,8 +4675,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessReceipt</SessionDtName>
-      <SessionDelIdName>SessReceiptID</SessionDelIdName>
+      <SessionDtName>SessReceipt_87accc52-fe1e-48df-b28c-f4e3bed47440</SessionDtName>
+      <SessionDelIdName>SessReceiptID_87accc52-fe1e-48df-b28c-f4e3bed47440</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>ReceiptDetailID</KeyColumn>
       <DisHead>0_BillNo,1_BillId,2_BillAmount,3_PrevCollected,4_PrevBalance,5_CurrCollected,6_NewBalance,7_AllowDeletion</DisHead>

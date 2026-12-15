@@ -181,6 +181,48 @@
                     width: 20px;
                     height: 20px;
                 }
+
+        /* Q.No / Date row, same sizes as Sales Delivery's SD No / Date: Q.No box 110px
+           right after its label; "Date" + 150px date box + calendar button at the right
+           end of the row (the right edge of the Customer box below).
+           This column is a little narrower than Sales Delivery's (the PDF box takes
+           space), so at high zoom both boxes may shrink a little (Q.No to 80px, Date
+           to 115px) to keep Date on the same line. Each half has a minimum as wide as its smallest
+           boxes (80px Q.No; 115px date + calendar button), so the halves can no longer
+           shrink below their contents and overlap (that happened on saved vouchers,
+           where the PDF box makes this column narrower). */
+        .qtn-app .qsx-headcard .qsx-topgrid {
+            display: flex !important;
+            flex-wrap: nowrap;
+            align-items: center;
+            column-gap: 8px;
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid > .qs-form-row { flex: 0 1 auto; min-width: 0; }
+        .qtn-app .qsx-headcard .qsx-topgrid > .qs-form-row:first-child { grid-template-columns: var(--qs-col-label) minmax(80px, auto); }
+        .qtn-app .qsx-headcard .qsx-topgrid > .qs-form-row + .qs-form-row {
+            margin-left: auto;
+            grid-template-columns: auto minmax(170px, auto);
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid .qs-form-row__ctrl { flex-wrap: nowrap; min-width: 0; }
+        .qtn-app .qsx-headcard .qsx-topgrid input[id$="txtQuotationNo"] {
+            width: 110px !important;
+            min-width: 80px;
+            flex: 0 1 110px;
+            box-sizing: border-box;
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid > .qs-form-row + .qs-form-row .qsx-igrp {
+            width: auto;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+        .qtn-app .qsx-headcard .qsx-topgrid .qsx-igrp > input[id$="txtDate"] {
+            flex: 0 1 150px;
+            width: 150px !important;
+            min-width: 115px;
+            height: 26px;
+            padding: 0 8px;
+            box-sizing: border-box;
+        }
     </style>
     <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
         <Services>

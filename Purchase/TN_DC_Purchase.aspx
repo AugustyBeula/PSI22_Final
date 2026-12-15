@@ -90,6 +90,22 @@
                 z-index: -1;
             }
 
+            /* Long serial lists: keep the popup inside the window and scroll it.
+               The code-behind shows it with display:table-cell, which ignores
+               max-height, so turn that into block while it's showing. */
+            .qtn-app .serialno[style*="table-cell"] { display: block !important; }
+            .qtn-app .serialno {
+                max-height: 90vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+                border-radius: 14px;
+                background: #ffffff;
+            }
+            /* "Serial No" title stays visible while scrolling. Square corners: the
+               popup itself rounds them, and a rounded title let the scrolled rows show
+               through its corner. */
+            .qtn-app .serialno td.head { position: sticky; top: 0; z-index: 3; border-radius: 0 !important; }
+
             .qtn-app .serialno > table.bor_table, .qtn-app .ANewPartNo > table.bor_table {
                 background: #ffffff !important;
                 border: none !important;
@@ -106,6 +122,15 @@
                 border: none !important;
                 border-radius: 14px 14px 0 0;
             }
+
+        /* Supplier suggestion list: cards clip their content (psi-redesign.css), which
+           cut the list off at the bottom of Header Details. Let it hang out over the
+           Line Items card below. */
+        /* z-index 40: psi-redesign.css lifts the Line Items card to 30, so 20 still lost. */
+        .qtn-app .qsx-headcard { overflow: visible !important; }
+        .qtn-app .qsx-headcard.qsx-suppcard { position: relative; z-index: 40 !important; }
+        .qtn-app .qsx-headcard .qs-card__body { overflow: visible !important; }
+        .qtn-app .qsx-headcard > .qs-section-hd { border-radius: var(--qs-r, 14px) var(--qs-r, 14px) 0 0; }
 
         /* Reference field fills its column. */
         .qtn-app .qsx-headcard .qs-form-row__ctrl > input.txtbox_big {
@@ -399,7 +424,7 @@
                         <!--top-->
                         <tr>
                             <td>
-                                <div class="qs-card qs-gap qsx-headcard">
+                                <div class="qs-card qs-gap qsx-headcard qsx-suppcard">
                                     <div class="qs-section-hd">
                                         <div class="qs-section-hd__dot"></div>
                                         Header Details</div>
