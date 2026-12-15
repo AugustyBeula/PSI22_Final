@@ -125,13 +125,41 @@
             <div id="soDocPane">
                 <div class="so-doc-hd">
                     <asp:Literal ID="litUploadName" runat="server"></asp:Literal>
-                    <a onclick="document.body.classList.remove('so-doc-open');">Hide</a>
+                    <a onclick="document.body.classList.remove('so-doc-open');soDocLayout();">Hide</a>
                 </div>
                 <asp:Literal ID="litUploadInfo" runat="server"></asp:Literal>
                 <asp:Literal ID="litUploadDoc" runat="server"></asp:Literal>
             </div>
-            <button type="button" id="soDocTab" onclick="document.body.classList.add('so-doc-open');">Show document</button>
-            <script type="text/javascript">document.body.classList.add('so-doc-open');</script>
+            <button type="button" id="soDocTab" onclick="document.body.classList.add('so-doc-open');soDocLayout();">Show document</button>
+            <script type="text/javascript">
+                document.body.classList.add('so-doc-open');
+                // Keep the document panel lined up with the form. The page shrinks itself with CSS zoom
+                // (Header.ascx qsxFit), so measured positions are divided by the zoom before use.
+                //  top  : the blue Sales Order header's top; once that header is pinned while scrolling,
+                //         its pinned position (just under the frozen app bar)
+                //  width: from the left edge up to 12px before the form
+                function soDocLayout() {
+                    var pane = document.getElementById('soDocPane'), tab = document.getElementById('soDocTab');
+                    var hdr = document.querySelector('#qsxFitRoot .qsx-header'), bar = document.querySelector('.qsx-appbar');
+                    if (!pane || !hdr) return;
+                    var z = parseFloat(document.body.style.zoom) || 1;
+                    var barBottom = bar ? bar.getBoundingClientRect().bottom : 0;
+                    var r = hdr.getBoundingClientRect();
+                    var top = Math.max(barBottom + 6, r.top);
+                    var gap = 8, width = r.left - 12 - gap;
+                    if (width < 260) width = 260;
+                    pane.style.top = (top / z) + 'px';
+                    pane.style.left = (gap / z) + 'px';
+                    pane.style.width = (width / z) + 'px';
+                    pane.style.bottom = (gap / z) + 'px';
+                    if (tab) tab.style.top = ((top + 10) / z) + 'px';
+                }
+                window.addEventListener('scroll', soDocLayout, { passive: true });
+                window.addEventListener('resize', function () { setTimeout(soDocLayout, 150); });
+                window.addEventListener('load', function () { soDocLayout(); setTimeout(soDocLayout, 400); });
+                if (window.Sys && Sys.WebForms && Sys.WebForms.PageRequestManager)
+                    Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function () { setTimeout(soDocLayout, 120); });
+            </script>
         </asp:PlaceHolder>
         <asp:UpdatePanel ID="UpdatePanelSecond" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
             <ContentTemplate>

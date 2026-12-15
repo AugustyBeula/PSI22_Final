@@ -205,6 +205,8 @@
         <a class="mn-link" href="../General/Sales_Index.aspx"><i class="ti ti-businessplan"></i> Sales</a>
         <div class="mn-panel mn-panel--cols">
             <a href="../Sales/TN_Quotation.aspx">Quotation</a>
+            <a href="../Admin/A_DuplicationCheck.aspx?Form=130">SO File Upload</a>
+            <a href="../Admin/AM_UploadedFilesaspx.aspx?Form=130">SO Bill Vouching</a>
             <a href="../Sales/TN_Sales_Order.aspx?id=0">Sales Order</a>
             <a href="../Sales/TN_Sales_Delivery.aspx">Sales Delivery</a>
             <a href="../Sales/TN_Delivery_Return.aspx">Delivery Return</a>
@@ -525,7 +527,7 @@
                                 <td>
                                     <script type="text/javascript" src="../Menu/milonic_src.js"></script>
                                     <script type="text/javascript" src="../Menu/mmenudom.js"></script>
-                                    <script type="text/javascript" src="../Menu/menu_data.js?v=2.5"></script>
+                                    <script type="text/javascript" src="../Menu/menu_data.js?v=2.7"></script>
                                 </td>
                             </tr>
                         </table>
