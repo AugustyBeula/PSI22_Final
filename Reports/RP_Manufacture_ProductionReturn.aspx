@@ -5,7 +5,6 @@
 <%@ Register Assembly="DevExpress.Web.v19.2, Version=19.2.5.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web" TagPrefix="dxwgv" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
-    <br />
 
     <script language='javascript' src="../js/RP_Date_RequestHandler.js" type="text/javascript"></script>
 
@@ -23,76 +22,108 @@
 
     <script language='javascript' src="../js/Rp_ProductionReturn.js" type="text/javascript"></script>
 
+    <!-- Redesign: qsx header, Filter card, Result card with the Export tools in its heading and the
+         grid in the shared qfu-grid skin. Original markup: RP_Manufacture_ProductionReturn.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible.
+           Search lists open over the Result card below. */
+        .qtn-app .qsx-filtercard { display: block !important; position: relative; z-index: 20; overflow: visible !important; }
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
+        .qtn-app .xmf-dates.qrg-fgrid { grid-template-columns: max-content 180px max-content 180px; justify-content: center; }
+
+
+        /* Result card: Export tools on the right of the card heading; grid scrolls sideways. */
+        .qtn-app .xmf-rescard .qs-section-hd { display: flex; align-items: center; }
+        .qtn-app .xmf-export { margin-left: auto; display: flex; align-items: center; gap: 8px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+        .qtn-app .xmf-export span { color: #fff; width: auto !important; }
+        .qtn-app .xmf-export select { height: 24px !important; width: auto !important; min-width: 90px; border-radius: 4px; border: 1px solid #c9d7e5; color: #1d3b5a; }
+        .qtn-app .xmf-export input.btn { height: 24px; padding: 0 14px; width: auto !important; border-radius: 6px;
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important; font-weight: 600; cursor: pointer; }
+        .qtn-app .xmf-body { overflow-x: auto; }
+        /* Grid as wide as its columns, centred in the card. */
+        .qtn-app .xmf-body [id$="gv_ProdReturn"] { margin-left: auto !important; margin-right: auto !important; }
+    </style>
+
     <asp:ScriptManager ID="Scrpt_ProdReturn" runat="server">
         <Services>
         </Services>
     </asp:ScriptManager>
 
-    <table border="0" cellpadding="0" cellspacing="0" width="900" align="center" class="bor_table">
-        <tr>
-            <td class="head">Production Return Report</td>
-        </tr>
-        <tr>
-            <td height="20">
-                <asp:HiddenField ID="hidFinStartDate" runat="server" />
-                <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
-                <asp:HiddenField ID="hidFinEndDate" runat="server" />
-                <asp:HiddenField ID="hidCurrDt" runat="server" />
-                <asp:HiddenField ID="hidFromDte" runat="server" />
-                <asp:HiddenField ID="hidToDte" runat="server" />
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#8617;</div>
+                <div>
+                    <div class="qs-title">Production Return Report</div>
+                    <div class="qs-subtitle">Manufacture / Reports</div>
+                </div>
+            </div>
+        </div>
 
-            </td>
-        </tr>
-        <!--Top-->
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="450" align="center">
-                    <tr>
-                        <td class="lbl" width="100">Date From</td>
-                        <td width="150">
-                            <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" width="81px" maxlength="50" borderwidth="1px" type="text" readonly="readOnly" tabindex="1" />&nbsp;
-                            <button id="btndtfrm" value="..." type="reset" causesvalidation="false" class="btn" tabindex="2">...</button>
-                        </td>
-                        <td class="lbl" width="30">To</td>
-                        <td width="190">
-                            <input id="txtDateTo" runat="server" borderwidth="1px" maxlength="50" width="81px" enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3">&nbsp;
-                            <button class="btn" id="btnreqdt" type="reset" value="..." causesvalidation="false" tabindex="4">...</button></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20">
-                <asp:Label ID="lblerrmsg" runat="server"></asp:Label>
-            </td>
+        <div style="display: none;">
+                        <asp:HiddenField ID="hidFinStartDate" runat="server" />
+            <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
+            <asp:HiddenField ID="hidFinEndDate" runat="server" />
+            <asp:HiddenField ID="hidCurrDt" runat="server" />
+            <asp:HiddenField ID="hidFromDte" runat="server" />
+            <asp:HiddenField ID="hidToDte" runat="server" />
+        </div>
 
-        </tr>
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="120" align="center">
-                    <tr>
-                        <td>
-                            <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search" Width="55" TabIndex="5" OnClientClick="return fnDatevalidate();"></asp:Button></td>
-                        <td>
-                            <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" Width="55" TabIndex="6" OnClientClick="clearAll();"></asp:Button></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20"></td>
-        </tr>
-        <!--End Top-->
-        <!--Report-->
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="900">
-                    <tr>
-                        <td>
-                            <asp:Panel ID="pnlGrid" runat="server" Style="padding-left: 10px; padding-right: 10px;"
-                                ScrollBars="Horizontal" Width="980">
-                                <dxwgv:ASPxGridView ID="gv_ProdReturn" AutoGenerateColumns="false" runat="server" KeyFieldName="ProductionReturnID" DataSourceID="SqlDS_ProdReturnMas"
-                                    Width="1470px">
+        <div class="qrg-err">
+            <asp:Label ID="lblerrmsg" runat="server" CssClass="error_msg"></asp:Label>
+        </div>
+
+        <!--Filter-->
+        <div class="qs-card qs-gap qsx-filtercard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+            <div class="qs-card__body">
+                <div class="qrg-fgrid xmf-dates">
+                    <span class="qs-label">Date From</span>
+                    <div class="qrg-date">
+                        <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" maxlength="50" type="text" readonly="readOnly" tabindex="1" />
+                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" tabindex="2" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label">To</span>
+                    <div class="qrg-date">
+                        <input id="txtDateTo" runat="server" maxlength="50" enabled="false" class="txtbox_date" type="text" readonly="readOnly" tabindex="3" />
+                        <button id="btnreqdt" type="reset" causesvalidation="false" class="btn" tabindex="4" title="Pick date">&#128197;</button>
+                    </div>
+                </div>
+                <div class="qrg-actions">
+                    <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search" TabIndex="5" OnClientClick="return fnDatevalidate();"></asp:Button>
+                    <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear" TabIndex="6" OnClientClick="clearAll();"></asp:Button>
+                </div>
+            </div>
+        </div>
+
+        <!--Result-->
+        <div class="qs-card qs-gap xmf-rescard">
+            <div class="qs-section-hd">
+                <div class="qs-section-hd__dot"></div>Result
+                <div class="xmf-export">
+                    <asp:Label ID="lblEMode" runat="server" Text="Export Option"></asp:Label>
+                    <asp:DropDownList ID="cboEMode" runat="server" CssClass="txtbox" TabIndex="8">
+                                <asp:ListItem Value="0">Master</asp:ListItem>
+                                <asp:ListItem Value="1">Master &amp; Detail</asp:ListItem>
+                            </asp:DropDownList>
+                    <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label>
+                    <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" TabIndex="9">
+                                <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
+                                <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
+                                <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
+                                <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
+                                <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
+                            </asp:DropDownList>
+                    <asp:Button ID="btn_export" runat="server" Text="Export" CssClass="btn" TabIndex="10" OnClientClick="return fnExport();" />
+                </div>
+            </div>
+            <div class="qs-card__body xmf-body">
+                <asp:Panel ID="pnlGrid" runat="server">
+                <dxwgv:ASPxGridView ID="gv_ProdReturn" AutoGenerateColumns="false" runat="server" KeyFieldName="ProductionReturnID" DataSourceID="SqlDS_ProdReturnMas"
+                                    Width="1492px" CssClass="qfu-grid">
                                     <Columns>
                                         <dxwgv:GridViewDataColumn Caption="S.No" Width="50Px" VisibleIndex="1">
                                             <HeaderStyle HorizontalAlign="Center" />
@@ -159,7 +190,7 @@
                                     </Columns>
                                     <Templates>
                                         <DetailRow>
-                                            <dxwgv:ASPxGridView ID="gv_ProdReturnItem" AutoGenerateColumns="false" runat="server" DataSourceID="SqlDS_ProdReturnItem"
+                                            <dxwgv:ASPxGridView ID="gv_ProdReturnItem" AutoGenerateColumns="false" runat="server" CssClass="qfu-grid" DataSourceID="SqlDS_ProdReturnItem"
                                                 OnBeforePerformDataSelect="sb_ProdReturnItem" Width="700px">
                                                 <Columns>
                                                     <dxwgv:GridViewDataColumn Caption="Part Number" FieldName="PartNumber" Width="150Px" VisibleIndex="1">
@@ -192,55 +223,14 @@
                                     <SettingsBehavior ColumnResizeMode="Control" />
                                     <SettingsDetail ShowDetailRow="True" AllowOnlyOneMasterRowExpanded="True" ExportMode="All" />
                                 </dxwgv:ASPxGridView>
-                            </asp:Panel>
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <!--End Report-->
-        <!--Bottom-->
-        <tr>
-            <td height="20"></td>
-        </tr>
-        <tr>
-            <td>
-                <table cellspacing="0" cellpadding="0" align="center" width="500">
-                    <tr>
-                        <td colspan="6">
-                            <dxwgv:ASPxGridViewExporter runat="server" ID="gvExp_Prodreturn" GridViewID="gv_ProdReturn">
+                </asp:Panel>
+                <dxwgv:ASPxGridViewExporter runat="server" ID="gvExp_Prodreturn" GridViewID="gv_ProdReturn">
                             </dxwgv:ASPxGridViewExporter>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td width="100" height="38" class="lbl">
-                            <asp:Label ID="lblEMode" runat="server" Text="Export Option"></asp:Label></td>
-                        <td width="130">
-                            <asp:DropDownList ID="cboEMode" runat="server" Width="120" CssClass="txtbox" TabIndex="8" Height="20">
-                                <asp:ListItem Value="0">Master</asp:ListItem>
-                                <asp:ListItem Value="1">Master &amp; Detail</asp:ListItem>
-                            </asp:DropDownList>
-                        </td>
-                        <td width="100" class="lbl">
-                            <asp:Label ID="lblEType" runat="server" Text="Export Type"></asp:Label></td>
-                        <td width="90">
-                            <asp:DropDownList ID="cboExport" runat="server" CssClass="txtbox" Width="85" TabIndex="9" Height="20">
-                                <asp:ListItem Text="Select" Value="-1"></asp:ListItem>
-                                <asp:ListItem Text="Csv" Value="1"></asp:ListItem>
-                                <asp:ListItem Text="Pdf" Value="2"></asp:ListItem>
-                                <asp:ListItem Text="Xls" Value="3"></asp:ListItem>
-                                <asp:ListItem Text="Rtf" Value="4"></asp:ListItem>
-                            </asp:DropDownList></td>
-                        <td width="80">
-                            <asp:Button ID="btn_export" runat="server" Text="Export" CssClass="btn" TabIndex="10"
-                                OnClientClick="return fnExport();" /></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-        <tr>
-            <td height="20">
-                <asp:SqlDataSource ID="SqlDS_ProdReturnMas" runat="server" SelectCommand="RP_10495_S_ProductionReturnReport"
+            </div>
+        </div>
+
+        <div style="display: none;">
+            <asp:SqlDataSource ID="SqlDS_ProdReturnMas" runat="server" SelectCommand="RP_10495_S_ProductionReturnReport"
                     SelectCommandType="StoredProcedure" ProviderName="System.Data.OleDb" ConnectionString="<%$ appSettings:ConnectionInfo %>"
                     CancelSelectOnNullParameter="false">
                     <SelectParameters>
@@ -258,10 +248,7 @@
                         <asp:Parameter Name="ProductionReturnID" DbType="int64" />
                     </SelectParameters>
                 </asp:SqlDataSource>
-            </td>
-        </tr>
-        <!--End Bottom-->
-    </table>
-    <br />
+        </div>
+    </div>
+    </div>
 </asp:Content>
-

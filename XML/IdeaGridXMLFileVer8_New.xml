@@ -1698,8 +1698,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>SessSI_f2401597-9a81-4303-bc97-d15654dcb0bf</SessionDtName>
-      <SessionDelIdName>SessSIID_f2401597-9a81-4303-bc97-d15654dcb0bf</SessionDelIdName>
+      <SessionDtName>SessSI_dcdd55c8-4c2c-4d85-8cb9-fc6b22306c7c</SessionDtName>
+      <SessionDelIdName>SessSIID_dcdd55c8-4c2c-4d85-8cb9-fc6b22306c7c</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>InvDetailId</KeyColumn>
       <DisHead>
@@ -1740,8 +1740,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>DT_OthCharge_f2401597-9a81-4303-bc97-d15654dcb0bf</SessionDtName>
-      <SessionDelIdName>DT_OthDelete_f2401597-9a81-4303-bc97-d15654dcb0bf</SessionDelIdName>
+      <SessionDtName>DT_OthCharge_dcdd55c8-4c2c-4d85-8cb9-fc6b22306c7c</SessionDtName>
+      <SessionDelIdName>DT_OthDelete_dcdd55c8-4c2c-4d85-8cb9-fc6b22306c7c</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>SaleOtherID</KeyColumn>
       <DisHead>
@@ -5362,8 +5362,8 @@
       <SelectRequired>1</SelectRequired>
       <DeleteRequired>1</DeleteRequired>
       <FooterRequired>1</FooterRequired>
-      <SessionDtName>InvLabChg_f2401597-9a81-4303-bc97-d15654dcb0bf</SessionDtName>
-      <SessionDelIdName>InvLabChgDel_f2401597-9a81-4303-bc97-d15654dcb0bf</SessionDelIdName>
+      <SessionDtName>InvLabChg_dcdd55c8-4c2c-4d85-8cb9-fc6b22306c7c</SessionDtName>
+      <SessionDelIdName>InvLabChgDel_dcdd55c8-4c2c-4d85-8cb9-fc6b22306c7c</SessionDelIdName>
       <DisGridAllCol>0</DisGridAllCol>
       <KeyColumn>SaleServiceDetailID</KeyColumn>
       <DisHead>

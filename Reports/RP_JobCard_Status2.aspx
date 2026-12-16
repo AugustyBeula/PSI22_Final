@@ -21,107 +21,127 @@
     <script language="javascript" type="text/javascript" src="../js/calendar-en.js"></script>
     <script language="javascript" type="text/javascript" src="../js/calendar-setup.js"></script>
     <script language="javascript" type="text/javascript" src="../js/calendar1.js"></script>
+
+    <!-- Redesign: qsx header, Filter card, Result card with the grid in the shared qfu-grid skin and the
+         detail-row tabs styled like Quotation Followup. Original markup: RP_JobCard_Status2.aspx.bak_predesign.
+         All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible. */
+        .qtn-app .qsx-filtercard { display: block !important; }
+        .qtn-app .xps-grid.qrg-fgrid { justify-content: center; column-gap: 14px; }
+        .qtn-app .qrg-date input.txtbox_disable { height: 30px; box-sizing: border-box; width: 120px; }
+        .qtn-app .xps-body { overflow-x: auto; }
+        .qtn-app .xps-body > div > table.qfu-grid, .qtn-app .xps-body table[id$="gvwJobItems"] { margin-left: auto !important; margin-right: auto !important; }
+        /* ===== Detail-row tabs (Item Details / Other Details / Contacts / FollowUp History) =====
+           Restyled to the grid's look: inactive tabs light blue with steel-blue text, the active
+           tab the grid-header blue (#24598c) with white text, thin header-blue line under the
+           strip. Covers both DevExpress renders (lightweight li.dxtc-* and classic td.dxtc*). */
+        .qfu-grid [class*="dxtc"] li.dxtc-tab,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]) {
+            background: #eef4fa !important; background-image: none !important;
+            border: 1px solid #c9d7e5 !important; border-bottom: 0 !important;
+            border-radius: 6px 6px 0 0 !important; margin-right: 3px !important;
+        }
+        .qfu-grid [class*="dxtc"] li.dxtc-tab a, .qfu-grid [class*="dxtc"] li.dxtc-tab span,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]),
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]) a,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTab"]:not([class*="dxtcTabs"]) span {
+            color: #24598c !important; font-weight: 600; font-size: 12px; text-decoration: none !important;
+        }
+        .qfu-grid [class*="dxtc"] li.dxtc-tab:hover,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTabHover"] { background: #dbe9f8 !important; }
+        .qfu-grid [class*="dxtc"] li.dxtc-activeTab,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"] {
+            background: #24598c !important; background-image: none !important;
+            border: 1px solid #24598c !important; border-bottom: 0 !important;
+            border-radius: 6px 6px 0 0 !important; margin-right: 3px !important;
+        }
+        .qfu-grid [class*="dxtc"] li.dxtc-activeTab a, .qfu-grid [class*="dxtc"] li.dxtc-activeTab span,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"],
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"] a,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcActiveTab"] span {
+            color: #fff !important; font-weight: 600; font-size: 12px; text-decoration: none !important;
+        }
+        /* the dark band under the strip -> thin grid-header-blue line; content box light border */
+        .qfu-grid [class*="dxtc"] .dxtc-content,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcPageContent"],
+        .qfu-grid [class*="dxtc"] td[class*="dxtcContent"] {
+            border: 1px solid #c9d7e5 !important; border-top: 2px solid #24598c !important;
+            border-radius: 0 6px 6px 6px; background: #fff !important;
+        }
+        .qfu-grid [class*="dxtc"] .dxtc-strip, .qfu-grid [class*="dxtc"] .dxtc-stripContainer,
+        .qfu-grid [class*="dxtc"] td[class*="dxtcTabsCell"], .qfu-grid [class*="dxtc"] [class*="dxtcLeftAlignCell"],
+        .qfu-grid [class*="dxtc"] td[class*="dxtcSpacer"], .qfu-grid [class*="dxtc"] td[class*="dxtcTabSpacer"] {
+            background: transparent !important; background-image: none !important; border-color: transparent !important;
+        }
+
+    </style>
+
     <asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
     <asp:UpdatePanel ID="UplWorkOrReg" runat="server" UpdateMode="Conditional" ChildrenAsTriggers="false">
         <ContentTemplate>
-            <table border="0" cellpadding="0" cellspacing="0" width="800" align="center" class="bor_table">
-                <tr>
-                    <td height="15"></td>
-                </tr>
-                <tr>
-                    <td class="head">Production Report</td>
-                </tr>
-                <tr>
-                    <td height="15"></td>
-                </tr>
-                <tr>
-                    <td>
-                        <asp:HiddenField ID="hidSuppName" runat="server" />
-                        <asp:HiddenField ID="hidSuppID" runat="server" />
-                        <asp:HiddenField ID="hidCurrDt" runat="server" />
-                        <asp:HiddenField ID="hidFinStartDate" runat="server" />
-                        <asp:HiddenField ID="hidFinEndDate" runat="server" />
-                        <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
-                        <asp:HiddenField ID="hidClear" runat="server" />
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table border="0" cellpadding="0" cellspacing="0" width="853">
-                            <tr>
-                                <!--Left-->
-                                <td width="427" valign="top">
-                                    <table border="0" cellpadding="0" cellspacing="0" width="427">
-                                        <tr>
-                                            <td height="5" colspan="2"></td>
-                                        </tr>
-                                        <tr>
-                                            <td height="5" colspan="2"></td>
-                                        </tr>
-                                        <tr>
-                                            <%--<td class="lbl">JobStatus</td>
-<td><asp:DropDownList ID="cboJobStatus" TabIndex="12" runat="server" CssClass="txtbox">
-<asp:ListItem Value="-1">All</asp:ListItem>
-<asp:ListItem Value="0" Text="Open"></asp:ListItem>
-<asp:ListItem Value="1" Text="Completed"></asp:ListItem>
-</asp:DropDownList></td>--%>
-                                            <td width="426" valign="top">
-                                                <table border="0" cellpadding="0" cellspacing="0" width="426">
-                                                    <tr>
-                                                        <td height="25" colspan="2"></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td class="lbl">Date From</td>
-                                                        <td>
-                                                            <asp:TextBox ID="txtDtFrom" TabIndex="3" runat="server" CssClass="txtbox_disable" MaxLength="50" Enabled="false"></asp:TextBox>&nbsp;
-                                                            <button id="btnDtFrom" class="btn" tabindex="4" type="reset" causesvalidation="false">...</button>
-                                                        </td>
-                                                        <td class="lbl">Date To</td>
-                                                        <td width="157">
-                                                            <asp:TextBox ID="txtDtTo" TabIndex="5" runat="server" CssClass="txtbox_disable" MaxLength="50" Enabled="false"></asp:TextBox>&nbsp;
-                                                            <button id="btnDtTo" class="btn" tabindex="6" type="reset" causesvalidation="false">...</button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td height="5" colspan="2"></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td align="right">
-                                                            <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search" Width="55" TabIndex="11" OnClientClick="return fnvalidate();"></asp:Button></td>
-                                                        <td>
-                                                            <asp:Button ID="btnClear" runat="server" CssClass="btn" Text="Clear" Width="55" TabIndex="12" OnClientClick="return fnClearProductionReport();"></asp:Button></td>
-                                                    </tr>
-                                                </table>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td height="5" colspan="2"></td>
-                                        </tr>
-                                    </table>
-                                    <table border="0" cellpadding="0" cellspacing="0" width="427">
-                                        <tr>
-                                            <td height="5" colspan="2"></td>
-                                        </tr>
-                                    </table>
-                                </td>
-                                <!--End Left-->
-                                <!--Right-->
-                                <!--End Right-->
-                            </tr>
-                        </table>
+            <div class="qsx-header">
+                <div class="qsx-header__left">
+                    <div class="qsx-header__icon">&#127981;</div>
+                    <div>
+                        <div class="qs-title">Production Report</div>
+                        <div class="qs-subtitle">Manufacture / Reports</div>
+                    </div>
+                </div>
+            </div>
 
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <table border="0" cellpadding="0" cellspacing="0" width="800">
-                            <tr>
-                                <td>
-                                    <td>
-                                        <asp:UpdatePanel ID="UplGrid" runat="server" UpdateMode="Conditional">
+            <div style="display: none;">
+                <asp:HiddenField ID="hidSuppName" runat="server" />
+                <asp:HiddenField ID="hidSuppID" runat="server" />
+                <asp:HiddenField ID="hidCurrDt" runat="server" />
+                <asp:HiddenField ID="hidFinStartDate" runat="server" />
+                <asp:HiddenField ID="hidFinEndDate" runat="server" />
+                <asp:HiddenField ID="hidDefaultEndDate" runat="server" />
+                <asp:HiddenField ID="hidClear" runat="server" />
+            </div>
+
+            <!--Filter-->
+            <div class="qs-card qs-gap qsx-filtercard">
+                <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+                <div class="qs-card__body">
+                    <div class="qrg-fgrid xps-grid" style="grid-template-columns: max-content 170px max-content 170px;">
+                        <span class="qs-label">Date From</span>
+                        <div class="qrg-date">
+                            <asp:TextBox ID="txtDtFrom" TabIndex="3" runat="server" CssClass="txtbox_disable" MaxLength="50" Enabled="false"></asp:TextBox>
+                            <button id="btnDtFrom" class="btn" tabindex="4" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                        </div>
+                        <span class="qs-label">Date To</span>
+                        <div class="qrg-date">
+                            <asp:TextBox ID="txtDtTo" TabIndex="5" runat="server" CssClass="txtbox_disable" MaxLength="50" Enabled="false"></asp:TextBox>
+                            <button id="btnDtTo" class="btn" tabindex="6" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                        </div>
+                    </div>
+                    <div class="qrg-actions">
+                        <asp:Button ID="btnSearch" runat="server" CssClass="btn" Text="Search" TabIndex="11" OnClientClick="return fnvalidate();"></asp:Button>
+                        <asp:Button ID="btnClear" runat="server" CssClass="btn" Text="Clear" TabIndex="12" OnClientClick="return fnClearProductionReport();"></asp:Button>
+                    </div>
+                </div>
+            </div>
+        </ContentTemplate>
+    </asp:UpdatePanel>
+
+    <div class="qrg-err">
+        <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+    </div>
+
+    <!--Result: UplGrid is refreshed by the code-behind (UplGrid.Update()) after Search / Clear. -->
+    <div class="qs-card qs-gap">
+        <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Result</div>
+        <div class="qs-card__body xps-body">
+            <asp:UpdatePanel ID="UplGrid" runat="server" UpdateMode="Conditional">
                                             <ContentTemplate>
-                                                <dxwgv:ASPxGridView ID="gvwJobItems" runat="server" AutoGenerateColumns="false" KeyFieldName="JobID" SettingsPager-PageSize="10" ClientInstanceName="gvwJobItems" Width="100%">
+                                                <dxwgv:ASPxGridView ID="gvwJobItems" runat="server" CssClass="qfu-grid" AutoGenerateColumns="false" KeyFieldName="JobID" SettingsPager-PageSize="10" ClientInstanceName="gvwJobItems" Width="100%">
                                                     <Columns>
                                                         <dxwgv:GridViewDataColumn FieldName="JobType" Caption="JobType" VisibleIndex="0" Width="60">
                                                             <HeaderStyle HorizontalAlign="Center" />
@@ -177,7 +197,7 @@ Settings-AllowAutoFilter="False">
                                                                     <dxtc:TabPage Text="JobItem" Visible="true">
                                                                         <ContentCollection>
                                                                             <dxw:ContentControl runat="server">
-                                                                                <dxwgv:ASPxGridView ID="gvwStages" runat="server" AutoGenerateColumns="true" KeyFieldName="JobID" OnBeforePerformDataSelect="sbStages">
+                                                                                <dxwgv:ASPxGridView ID="gvwStages" runat="server" CssClass="qfu-grid" AutoGenerateColumns="true" KeyFieldName="JobID" OnBeforePerformDataSelect="sbStages">
                                                                                     <%--<Columns>                   
                     <dxwgv:GridViewDataTextColumn FieldName="JobID" Caption="JobID" VisibleIndex="0"  Width="100">
                     <HeaderStyle HorizontalAlign="Center" />
@@ -201,7 +221,7 @@ Settings-AllowAutoFilter="False">
                                                                     <dxtc:TabPage Text="RMItem" Visible="true">
                                                                         <ContentCollection>
                                                                             <dxw:ContentControl runat="server">
-                                                                                <dxwgv:ASPxGridView ID="gvwRMItems" runat="server" AutoGenerateColumns="false" OnBeforePerformDataSelect="sbRMItems" Width="100%">
+                                                                                <dxwgv:ASPxGridView ID="gvwRMItems" runat="server" CssClass="qfu-grid" AutoGenerateColumns="false" OnBeforePerformDataSelect="sbRMItems" Width="100%">
                                                                                     <Columns>
                                                                                         <dxwgv:GridViewDataTextColumn FieldName="Stage" Caption="Stage" VisibleIndex="0" Width="100">
                                                                                             <HeaderStyle HorizontalAlign="Center" />
@@ -252,21 +272,8 @@ Settings-AllowAutoFilter="False">
                                                 </dxwgv:ASPxGridView>
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
-                                    </td>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-                <tr>
-                    <td align="center">
-                        <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label></td>
-                </tr>
-                <tr>
-                    <td height="15"></td>
-                </tr>
-            </table>
-        </ContentTemplate>
-    </asp:UpdatePanel>
+        </div>
+    </div>
+    </div>
+    </div>
 </asp:Content>
-

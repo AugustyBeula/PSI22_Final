@@ -261,7 +261,9 @@ Partial Class Masters_Item
 
 
                 If Session("itemflag") <> "0" And h_PropIds.Value <> "0" Then
-                    Me.THIRDLEVEL.Visible = False
+                    ' Hide the Multiple Items grid only when an existing item is opened (h_PropIds2 = item id);
+                    ' for a new item h_PropIds2 is "0" and h_PropIds is empty, so the grid must stay visible.
+                    If h_PropIds2.Value <> "0" Then Me.THIRDLEVEL.Visible = False
                     If (Not Request.QueryString("id") Is Nothing) Then
                         h_PropIds.Value = Request.QueryString("id").ToString()
                         hidImage_ValueChanged(sender, e)

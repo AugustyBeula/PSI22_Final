@@ -188,6 +188,64 @@
         .qtn-app .qsx-item-card div[id*="_pnlAttribute"] input.txtbox { width: 200px !important; box-sizing: border-box; margin: 0; }
         .qtn-app .qsx-item-card div[id*="_pnlAttribute"] .lbl_property { font-weight: 700; color: var(--qs-text); }
 
+        /* Multiple Items grid (THIRDLEVEL, Item.aspx?SngMltid=2): layout of the Other Expenses grid on
+           Purchase Bill / Receipt (shared psi-redesign grid: blue gradient header holding the caption + entry
+           boxes, hairline borders, 8px corners) in the steel-blue (#24598c) of the other grids on this page. */
+        /* 18px below the grid = same gap as between "Consolidate Item?" and the Properties box */
+        /* Outer wrapper only ([id*="THIRDLEVEL"] alone also matches the nested panels and the grid table,
+           which stacked the margin several times). */
+        .qtn-app .qsx-item-card div[id$="THIRDLEVEL_UpdatePanelSecond"] { display: block; margin: 0 0 18px !important; }
+        /* No extra space around the grid: the control's wrapper tables (default cellspacing 2 / cellpadding 1),
+           its empty error-message row, and the 5px spacer rows around it in uplFI. */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] table:not([id*="GV_IdeaGrid"]) { border-spacing: 0 !important; border-collapse: collapse; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] table:not([id*="GV_IdeaGrid"]) > tbody > tr > td:not([valign="bottom"]):not(:has(table)) { padding: 0 !important; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] td:has(> .error_msg:empty) { height: 0; padding: 0 !important; line-height: 0; font-size: 0; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] td:has(> .error_msg:empty) > .error_msg { display: none; }
+        .qtn-app .qsx-item-card td:has(> [id*="THIRDLEVEL"]) { padding: 0 !important; vertical-align: top; }
+        .qtn-app .qsx-item-card tr:has(> td[height="5"]:empty):has(+ tr > td > [id*="THIRDLEVEL"]) > td { height: 0 !important; }
+        /* helper boxes of the control (row index, row count, key data, change index, postback flag, Id) */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] .hiddencol { display: none !important; }
+
+        /* Heading row: OTHER EXPENSES style - title left, Add + Clear right, one line */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] td[valign="bottom"] > table { width: 100% !important; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] td[valign="bottom"] > table td { vertical-align: middle !important; padding: 0 0 4px !important; white-space: nowrap; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] td[valign="bottom"] > table td[align="right"] { width: 1%; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] .lbl_gridHeading { font-family: var(--qs-font); font-size: 12px; font-weight: 700; color: var(--qs-text); text-transform: uppercase; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] .btnusrctrl, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] .btnusrctrl_focus { height: 22px; min-width: 48px; padding: 0 10px; margin: 0 0 0 4px !important; }
+
+        /* Grid */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] table, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] td, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] th { border-color: rgba(37, 99, 235, .12) !important; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] { width: auto !important; border-radius: 8px !important; overflow: hidden !important; border-collapse: separate !important; border-spacing: 0; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > th, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > td, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] .grd_head {
+            background: #24598c !important; background-image: none !important; border-color: #3a6d9e !important;
+            color: var(--qs-text-inv) !important; font-family: var(--qs-font); font-size: var(--qs-fs-sm); font-weight: 700;
+            text-align: center; white-space: nowrap; vertical-align: top !important; padding: 0 4px !important; height: auto;
+        }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] table { width: 100% !important; border-collapse: collapse !important; background: transparent !important; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] table td { background: transparent !important; color: var(--qs-text-inv); text-align: center; padding: 3px 4px !important; }
+        /* Entry boxes sit on the bottom edge of the header (no blue strip under them): each header cell's
+           nested caption/entry table fills the full cell height; the entry row takes the spare height and
+           aligns its box to the bottom. (height:1px on the cell lets the child's height:100% resolve.) */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > th,
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > td { height: 1px; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > * > table { height: 100% !important; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] table tr:first-child > td { height: 1%; vertical-align: top; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] table tr + tr > td { vertical-align: bottom !important; }
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] table tr + tr > td { padding: 6px 4px 6px !important; border-top-color: rgba(255, 255, 255, .25) !important; }
+        /* entry boxes: white, rounded */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] input:not([type="hidden"]):not([type="image"]):not([type="checkbox"]):not(.hiddencol), .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] select {
+            width: 200px !important; height: 28px; box-sizing: border-box; margin: 0;
+            font-family: var(--qs-font); font-size: var(--qs-fs-sm); color: var(--qs-text); font-weight: 400;
+            background: #fff !important; border: 1px solid var(--qs-border) !important; border-radius: var(--qs-r-sm);
+            box-shadow: none; outline: none; padding: 0 8px;
+        }
+        /* SNo column: plain number, no box */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] > tbody > tr:first-child > :first-child input {
+            width: 28px !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
+            color: inherit !important; text-align: center; padding: 0;
+        }
+        /* added rows (row colours come from the shared grd_content / grd_altcolrs rules) */
+        .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] tr.grd_content > td, .qtn-app .qsx-item-card [id*="THIRDLEVEL"] [id*="GV_IdeaGrid"] tr.grd_altcolrs > td { padding: 5px 8px; font-size: var(--qs-fs-sm); }
         /* Item Description */
         .qtn-app .qsx-item-card textarea[id$="txtItemDescription"] { border-radius: var(--qs-r-sm); resize: both; }
     </style>

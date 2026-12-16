@@ -17,26 +17,50 @@
     <script language='javascript' src="../js/RP_DateCompare.js" type="text/javascript"></script>
     <script language='javascript' src="../js/ideavalidation.js" type="text/javascript"></script>
 
+    <!-- Redesign: qsx header and a Result card with Export in its heading; grid in the shared qfu-grid skin.
+         Original markup: RP_MachineDeliveryRegister.aspx.bak_predesign. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        .qtn-app .mdr-rescard .qs-section-hd { display: flex; align-items: center; }
+        .qtn-app .mdr-export { margin-left: auto; display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; }
+        .qtn-app .mdr-export input.btn { height: 24px; padding: 0 14px; width: auto !important; border-radius: 6px;
+            background: #fff !important; color: #2563eb !important; border: 1.5px solid #bfd3f6 !important; font-weight: 600; cursor: pointer; }
+        .qtn-app .mdr-body { overflow-x: auto; }
+        /* Grid as wide as its columns (they add up to 1135px), centred in the card. */
+        .qtn-app .mdr-body [id$="gvwMachineDeliveryReg"] { margin-left: auto !important; margin-right: auto !important; }
+    </style>
+
     <asp:ScriptManager ID="ScriptManager1" runat="server">
     </asp:ScriptManager>
-    <br />
-    <table border="0" cellpadding="0" cellspacing="0" width="870" align="center" class="bor_table">
-        <tr>
-            <td class="head">Machine delivery Register</td>
-        </tr>
 
-        <tr>
-            <td height="30"></td>
-        </tr>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128666;</div>
+                <div>
+                    <div class="qs-title">Machine Delivery Register</div>
+                    <div class="qs-subtitle">Services / Reports</div>
+                </div>
+            </div>
+        </div>
 
-        <tr>
-            <td>
-                <table border="0" cellpadding="0" cellspacing="0" width="870">
-                    <tr>
-                        <td width="10"></td>
-                        <td align="center" width="850">
-                            <dxwgv:ASPxGridView ID="gvwMachineDeliveryReg" ClientInstanceName="gvwMachineDeliveryReg" AutoGenerateColumns="false" runat="server">
-                                <Columns>
+        <div class="qrg-err">
+            <asp:Label ID="lblerrmsg" runat="server" Text="" CssClass="error_msg"></asp:Label>
+        </div>
+
+        <!--Result-->
+        <div class="qs-card qs-gap mdr-rescard">
+            <div class="qs-section-hd">
+                <div class="qs-section-hd__dot"></div>Result
+                <div class="mdr-export">
+                    <asp:Button ID="btnExport" runat="server" CssClass="btn" Text="Export" />
+                </div>
+            </div>
+            <div class="qs-card__body mdr-body">
+                <dxwgv:ASPxGridView ID="gvwMachineDeliveryReg" ClientInstanceName="gvwMachineDeliveryReg" AutoGenerateColumns="false" runat="server"
+                    Width="1137px" CssClass="qfu-grid">                                <Columns>
                                     <dxwgv:GridViewDataTextColumn Caption="S.NO" Visible="true" VisibleIndex="0" Width="35">
                                     </dxwgv:GridViewDataTextColumn>
                                     <dxwgv:GridViewDataColumn FieldName="OutPassNo" Caption="V.No" VisibleIndex="1" HeaderStyle-HorizontalAlign="Center" CellStyle-HorizontalAlign="Left" Width="50">
@@ -62,42 +86,16 @@
                                     <dxwgv:GridViewDataColumn FieldName="Name" Caption="Branch" VisibleIndex="10" Visible="false" HeaderStyle-HorizontalAlign="Center" CellStyle-HorizontalAlign="Left" Width="100">
                                     </dxwgv:GridViewDataColumn>
                                 </Columns>
-                                <Settings ShowFilterRow="true" ShowHeaderFilterButton="true" ShowGroupPanel="true" />
-                                <Settings ShowFooter="true" ShowFilterBar="Visible" ShowFilterRowMenu="true" />
-                                <SettingsPager PageSize="10">
-                                </SettingsPager>
-                                <SettingsBehavior ColumnResizeMode="Control" />
-
-                            </dxwgv:ASPxGridView>
-                        </td>
-                        <td width="10"></td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-
-        <tr>
-            <td height="10"></td>
-        </tr>
-        <tr>
-            <td align="center">
-                <asp:Label ID="lblerrmsg" runat="server" Text="" CssClass="error_msg"></asp:Label></td>
-        </tr>
-        <tr>
-            <td height="10"></td>
-            <dxwgv:ASPxGridViewExporter ID="gweMachineDelivery" GridViewID="gvwMachineDeliveryReg" MaxColumnWidth="95" runat="server">
-            </dxwgv:ASPxGridViewExporter>
-        </tr>
-        <tr>
-            <td height="10"></td>
-        </tr>
-
-        <tr>
-            <td align="center">
-                <asp:Button ID="btnExport" runat="server" CssClass="btn" Text="Export" />
-            </td>
-        </tr>
-
-    </table>
+                    <Settings ShowFilterRow="true" ShowHeaderFilterButton="true" ShowGroupPanel="true" />
+                    <Settings ShowFooter="true" ShowFilterBar="Visible" ShowFilterRowMenu="true" />
+                    <SettingsPager PageSize="10">
+                    </SettingsPager>
+                    <SettingsBehavior ColumnResizeMode="Control" />
+                </dxwgv:ASPxGridView>
+                <dxwgv:ASPxGridViewExporter ID="gweMachineDelivery" GridViewID="gvwMachineDeliveryReg" MaxColumnWidth="95" runat="server">
+                </dxwgv:ASPxGridViewExporter>
+            </div>
+        </div>
+    </div>
+    </div>
 </asp:Content>
-

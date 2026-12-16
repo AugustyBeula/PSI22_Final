@@ -3,37 +3,45 @@
 <%@ Register Assembly="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304" Namespace="CrystalDecisions.Web" TagPrefix="CR" %>
 <%@ Register TagPrefix="usrctrl" TagName="Header"	Src="~/usr_ctrl/UsrCtrk_ItemSearchQuery.ascx"%>
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-<br />
-<asp:ScriptManager id="SM_PriceComparisonMIS" runat="server">
-<services>
-<asp:ServiceReference Path="..\WebService\SearchList.asmx"></asp:ServiceReference>
-</services>
-</asp:ScriptManager>
-<table border="0" cellpadding="0" cellspacing="0" width="75%" bgcolor="#ebf3fb" class="bor_table" align="center">
-<tr>
-<td bgcolor="#3c7eae" colspan="4" class="head" style="height: 20px">Price Comparison Report</td>
-</tr>
-<tr>
-<td height="20" colspan="4"></td>
-</tr>
-<tr>
-<td height="25" colspan="4" align=center>
-<asp:Label ID="lblerrmsg" runat="server"></asp:Label></td>
-</tr>
-<!--Report-->
-<tr>
-<td colspan="4">
-<CR:CrystalReportViewer ID="PriceComparisonReportViewer" runat="server" AutoDataBind="true" 
-                      CssFilename="../css/stylz_rept.css"  HasSearchButton="False"
-                    HasToggleGroupTreeButton="False" ToolPanelView="None" />
-                    </td>
-</tr>
-<!--End Report -->
-<tr>
-<td height="10" colspan="4">
-</td>
-</tr>
-</table>
-<br />
-</asp:Content>
+    <!-- Redesign: qsx header + Report card. Original markup: RP_PriceComparisonMIS.aspx.bak_predesign. IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+    </style>
 
+    <asp:ScriptManager id="SM_PriceComparisonMIS" runat="server">
+        <services>
+            <asp:ServiceReference Path="..\WebService\SearchList.asmx"></asp:ServiceReference>
+        </services>
+    </asp:ScriptManager>
+
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128200;</div>
+                <div>
+                    <div class="qs-title">Price Comparison Report</div>
+                    <div class="qs-subtitle">Reports</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="qrg-err">
+            <asp:Label ID="lblerrmsg" runat="server"></asp:Label>
+        </div>
+
+        <!--Report-->
+        <div class="qs-card qs-gap qrg-rptcard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+            <div class="qs-card__body qrg-crystal">
+                <CR:CrystalReportViewer ID="PriceComparisonReportViewer" runat="server" AutoDataBind="true"
+                    CssFilename="../css/stylz_rept.css" HasSearchButton="False"
+                    HasToggleGroupTreeButton="False" ToolPanelView="None" />
+            </div>
+        </div>
+    </div>
+    </div>
+</asp:Content>

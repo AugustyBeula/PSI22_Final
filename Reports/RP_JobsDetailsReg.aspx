@@ -12,160 +12,137 @@
 <script language='javascript' src="../js/ideavalidation.js" type="text/javascript" ></script>
 <script language='javascript' src="../js/RP_JobsDetailsReg.js?v=1.1" type="text/javascript" ></script>
 
-<asp:HiddenField ID="hidCurrDt" runat="server" />
-<asp:HiddenField ID="hidCustomer" runat="server" />
-<asp:HiddenField ID="hidMachine" runat="server" />
-<asp:HiddenField ID="hidAssessor" runat="server" />
-<asp:HiddenField ID="hidDtFrom" runat="server" />    
-<asp:HiddenField ID="hidDtTo" runat="server" />  
+    <!-- Redesign: qsx header, Filter card, Report card shown only while a report is loaded.
+         Original markup: .bak_predesign next to this page. All control IDs unchanged. -->
+    <link rel="stylesheet" href="../css/quotation-page.css?v=1" />
+    <link rel="stylesheet" href="../css/report-redesign.css?v=7" />
+    <style type="text/css">
+        /* report-redesign.css hides a filter card that has no PnlDateFilter panel; keep it visible.
+           Search lists open over the Report card below. */
+        .qtn-app .qsx-filtercard { display: block !important; position: relative; z-index: 20; overflow: visible !important; }
+        .qtn-app .qsx-filtercard .qs-card__body { overflow: visible !important; }
+        .qtn-app .qrg-cust select[id$="lstitems"] { width: 290px !important; box-sizing: border-box; background: #fff; }
 
-<br />
-<asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
- <services> 
-   <asp:ServiceReference Path="~/WebService/SearchList.asmx"></asp:ServiceReference>
-   <asp:ServiceReference Path="~/WebService/JobDetailRegService.asmx"></asp:ServiceReference>
- </services>
-</asp:ScriptManager>
-<table border="0" cellpadding="0" cellspacing="0" width="85%" class="bor_table"  align="center" bgcolor="#ebf3fb">
-<tr>
-<td class="head" bgcolor="#3c7eae">
-    Job Details Register</td>
-</tr>
-<tr>
-<td height="20" ></td>
-</tr>
-<tr>
-<td style="height: 296px">
-<table border="0" cellpadding="0" cellspacing="0" width="100%">
-<tr>
-<td align="center"><asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label></td>
-</tr>
-<tr>
-<td class="lbl" width="20%">Customer</td>
-<td width="30%">
-<%--<asp:TextBox ID="txtCustomer" runat="server" CssClass="txtbox_big"></asp:TextBox>--%>
-<usrctrl:SearchList id="usrctrlCustomer" runat="server" WebServiceName="SearchList" WebFunctionName="fnCustomers" ItemSelectedJsFn="fnCustSelected();" DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="230"></usrctrl:SearchList>
-</td>
-<td class="lbl" width="20%">Machine</td>
-<td width="30%">
-<%--<asp:DropDownList ID="cboMachine" runat="server" CssClass="txtbox"></asp:DropDownList>--%>
-<usrctrl:SearchList id="usrctrlMachine" runat="server" WebServiceName="JobDetailRegService" WebFunctionName="fnMachines" ItemSelectedJsFn="fnMachineSelected();" DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="230"></usrctrl:SearchList>
-</td>
-</tr>
-<tr>
-<td colspan="4" height="5"></td>
-</tr>
-<tr>
-<td class="lbl" width="20%">
-    Job No. From</td>
-<td width="30%"><asp:TextBox ID="txtVNoFrom" runat="server" CssClass="txtbox"></asp:TextBox></td>
-<td class="lbl" width="20%">
-    Job No To</td>
-<td width="30%"><asp:TextBox ID="txtVNoTo" runat="server" CssClass="txtbox"></asp:TextBox></td>
-</tr>
-<tr>
-<td colspan="4" height="5"></td>
-</tr>
-<tr>
-<td class="lbl">
-    Job Date From</td>
+        /* Crystal report: centred in its card, scrolls sideways if wider than the card. */
+        .qtn-app .qrg-crystal { display: flex; flex-direction: column; align-items: safe center; overflow-x: auto; }
+        /* Report card only while a report is shown (viewer child IDs start with "...CRVJobDetailsReg_"). */
+        .qtn-app .qrg-rptcard:not(:has([id*="CRVJobDetailsReg_"])) { display: none; }
+    </style>
+    <div style="display: none;">
+        <asp:HiddenField ID="hidCurrDt" runat="server" />
+        <asp:HiddenField ID="hidCustomer" runat="server" />
+        <asp:HiddenField ID="hidMachine" runat="server" />
+        <asp:HiddenField ID="hidAssessor" runat="server" />
+        <asp:HiddenField ID="hidDtFrom" runat="server" />
+        <asp:HiddenField ID="hidDtTo" runat="server" />
+    </div>
 
-<td style="width: 220px">
-<input id="txtDateFrom" runat="server" Class="txtbox_date" enabled="false" Width="81px" MaxLength="50" BorderWidth="1px" type="text" readonly="readOnly" style="width: 88px" />&nbsp
+    <asp:ScriptManager ID="ScriptManager1" EnablePartialRendering="true" runat="server">
+        <Services>
+            <asp:ServiceReference Path="~/WebService/SearchList.asmx"></asp:ServiceReference>
+            <asp:ServiceReference Path="~/WebService/JobDetailRegService.asmx"></asp:ServiceReference>
+        </Services>
+    </asp:ScriptManager>
+    <div id="qsxFitRoot">
+    <div class="qsx-page qtn-app">
+        <div class="qsx-header">
+            <div class="qsx-header__left">
+                <div class="qsx-header__icon">&#128295;</div>
+                <div>
+                    <div class="qs-title">Job Details Register</div>
+                    <div class="qs-subtitle">Services / Reports</div>
+                </div>
+            </div>
+        </div>
 
-<BUTTON style="WIDTH: 21px; HEIGHT: 17px" id="btndtfrm" type=reset causesvalidation="false" class="btn">...</BUTTON> 
-</td>
-<td class="lbl">
-    Job Date To</td>  
-<td>    
-<input id="txtDateTo" runat="server" BorderWidth="1px" MaxLength="50" Width="81px" enabled="false" Class="txtbox_date" type ="text" readonly="readOnly" style="width: 88px">&nbsp
+        <div class="qrg-err">
+            <asp:Label runat="server" ID="lblErrMsg" CssClass="error_msg"></asp:Label>
+        </div>
 
-<BUTTON style="WIDTH: 21px; HEIGHT: 17px" id="btndtto" type=reset causesvalidation="false" class="btn">...</BUTTON> 
-        
-</td> 
+        <!--Filter-->
+        <div class="qs-card qs-gap qsx-filtercard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Filter</div>
+            <div class="qs-card__body">
+                <div class="qrg-fgrid" style="--qrg-cols:2; --qrg-fw:290px;">                    <span class="qs-label">Customer</span>
+                    <div class="qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlCustomer" runat="server" WebServiceName="SearchList" WebFunctionName="fnCustomers" ItemSelectedJsFn="fnCustSelected();" DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="290"></usrctrl:SearchList>
+                    </div>
+                    <span class="qs-label">Machine</span>
+                    <div class="qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlMachine" runat="server" WebServiceName="JobDetailRegService" WebFunctionName="fnMachines" ItemSelectedJsFn="fnMachineSelected();" DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="290"></usrctrl:SearchList>
+                    </div>
 
-</tr>
-<tr>
-<td colspan="4" height="5"></td>
-</tr>
-<tr>
-<td class="lbl">Due Date From</td>
-<td>
-<input id="txtDueDate" runat="server" Width="81px" MaxLength="50" BorderWidth="1px" cssclass="txtbox_date" type="text" style="width: 88px" class="txtbox_date" readonly="readOnly" />&nbsp
+                    <span class="qs-label">Job No. From</span>
+                    <div>
+                        <asp:TextBox ID="txtVNoFrom" runat="server" CssClass="txtbox"></asp:TextBox>
+                    </div>
+                    <span class="qs-label">Job No To</span>
+                    <div>
+                        <asp:TextBox ID="txtVNoTo" runat="server" CssClass="txtbox"></asp:TextBox>
+                    </div>
 
-<BUTTON id="btnDueDate" class="btn" type=reset causesvalidation="false">...</BUTTON> 
-        </td>
-		<td class="lbl">Due Date To</td>
-<td colspan="3">
-<input id="txtDueDateTo" runat="server" Width="81px" MaxLength="50" BorderWidth="1px" cssclass="txtbox_date" type="text" style="width: 88px" class="txtbox_date" readonly="readOnly" />&nbsp
+                    <span class="qs-label">Job Date From</span>
+                    <div class="qrg-date">
+                        <input id="txtDateFrom" runat="server" class="txtbox_date" enabled="false" maxlength="50" type="text" readonly="readOnly" />
+                        <button id="btndtfrm" type="reset" causesvalidation="false" class="btn" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label">Job Date To</span>
+                    <div class="qrg-date">
+                        <input id="txtDateTo" runat="server" class="txtbox_date" enabled="false" maxlength="50" type="text" readonly="readOnly" />
+                        <button id="btndtto" type="reset" causesvalidation="false" class="btn" title="Pick date">&#128197;</button>
+                    </div>
 
-<BUTTON id="btnDueDateTo" class="btn" type=reset causesvalidation="false">...</BUTTON> 
-        </td>
-</tr>
-<tr>
+                    <span class="qs-label">Due Date From</span>
+                    <div class="qrg-date">
+                        <input id="txtDueDate" runat="server" maxlength="50" type="text" class="txtbox_date" readonly="readOnly" />
+                        <button id="btnDueDate" class="btn" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                    </div>
+                    <span class="qs-label">Due Date To</span>
+                    <div class="qrg-date">
+                        <input id="txtDueDateTo" runat="server" maxlength="50" type="text" class="txtbox_date" readonly="readOnly" />
+                        <button id="btnDueDateTo" class="btn" type="reset" causesvalidation="false" title="Pick date">&#128197;</button>
+                    </div>
 
-<tr>
-<td colspan="4" height="5"></td>
-</tr>
+                    <span class="qs-label">Assessor</span>
+                    <div class="qrg-cust">
+                        <usrctrl:SearchList ID="usrctrlAssessor" runat="server" WebServiceName="JobDetailRegService" WebFunctionName="fnAssessor" ItemSelectedJsFn="fnAsseSelected();" DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="290"></usrctrl:SearchList>
+                    </div>
+                    <span class="qs-label">Job Type</span>
+                    <div>
+                        <asp:DropDownList ID="cboJobType" runat="server" CssClass="txtbox">
+                            <asp:ListItem Value="-1">ALL</asp:ListItem>
+                            <asp:ListItem Value="0">NEW</asp:ListItem>
+                            <asp:ListItem Value="1">REWORK</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
 
-<tr>
-<td class="lbl" width="20%" style="height: 13px">Acssessor</td>
-<td width="30%" style="height: 13px">
-<%--<asp:DropDownList ID="cboAssessor" runat="server" CssClass="txtbox"></asp:DropDownList>--%>
-<usrctrl:SearchList id="usrctrlAssessor" runat="server" WebServiceName="JobDetailRegService" WebFunctionName="fnAssessor" ItemSelectedJsFn="fnAsseSelected();" DelayTime="250" ListHeight="75" MaxLength="50" UsrCtrlWidth="230"></usrctrl:SearchList>
-</td>
-<td class="lbl" width="20%" style="height: 13px">Job Type</td>
-<td width="30%" style="height: 13px"><asp:DropDownList ID="cboJobType" runat="server" CssClass="txtbox">
-    <asp:ListItem Value="-1">ALL</asp:ListItem>
-    <asp:ListItem Value="0">NEW</asp:ListItem>
-    <asp:ListItem Value="1">REWORK</asp:ListItem>
-</asp:DropDownList></td>
-</tr>
-<tr>
-<td colspan="4" style="height: 7px"></td>
-</tr>
-<tr>
-<td class="lbl">Order By</td>
-<td><asp:DropDownList ID="cboOrderBy" runat="server" CssClass="txtbox">
-    <asp:ListItem Value="0">Voucher No</asp:ListItem>
-    <asp:ListItem Value="1">Voucher Date</asp:ListItem>
-    <asp:ListItem Value="2">Customer</asp:ListItem>
-</asp:DropDownList></td>
-<td>&nbsp;</td>
-<td><asp:CheckBox ID="chkReportType" runat="server" CssClass ="lbl_chk" Text="Detailed"/>
-</td>
-</tr>
-<tr>
-<td colspan="4" height="15"></td>
-</tr>
-<tr>
-<td colspan="4" align="center"><asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search" ></asp:Button>&nbsp;<asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear"></asp:Button></td>
-</tr>
-<tr>
-<td colspan="4" style="height: 30px"></td>
-</tr>
-</table>
-</td>
-<tr>
-<td align="center">
-</td>
-</tr>
-<tr>
-<td colspan="3">
-  <table  cellpadding="0" cellspacing="0" width="100%" border="0" align=center>
-        <tr>
-            <td width="120px"> </td>
-            <td align="left">                            
-<CR:CrystalReportViewer id="CRVJobDetailsReg" runat="server" AutoDataBind="true"  HasSearchButton="False" HasToggleGroupTreeButton="False" HasGotoPageButton="True" ToolPanelView="None" ></CR:CrystalReportViewer>
-           </td>
-        </tr>
-    </table>            
-</td>   
-</tr>
-<tr>
-<td  height="15"></td>
-</tr>
-</table>
-<br />
+                    <span class="qs-label">Order By</span>
+                    <div>
+                        <asp:DropDownList ID="cboOrderBy" runat="server" CssClass="txtbox">
+                            <asp:ListItem Value="0">Voucher No</asp:ListItem>
+                            <asp:ListItem Value="1">Voucher Date</asp:ListItem>
+                            <asp:ListItem Value="2">Customer</asp:ListItem>
+                        </asp:DropDownList>
+                    </div>
+                    <span class="qs-label"></span>
+                    <div>
+                        <asp:CheckBox ID="chkReportType" runat="server" CssClass="lbl_chk" Text="Detailed" />
+                    </div>
+                </div>
+                <div class="qrg-actions">
+                    <asp:Button runat="server" ID="btnSearch" CssClass="btn" Text="Search"></asp:Button>
+                    <asp:Button runat="server" ID="btnClear" CssClass="btn" Text="Clear"></asp:Button>
+                </div>
+            </div>
+        </div>
+
+        <!--Report-->
+        <div class="qs-card qs-gap qrg-rptcard">
+            <div class="qs-section-hd"><div class="qs-section-hd__dot"></div>Report</div>
+            <div class="qs-card__body qrg-crystal">
+                <CR:CrystalReportViewer ID="CRVJobDetailsReg" runat="server" AutoDataBind="true" HasSearchButton="False" HasToggleGroupTreeButton="False" HasGotoPageButton="True" ToolPanelView="None"></CR:CrystalReportViewer>
+            </div>
+        </div>
+    </div>
+    </div>
 </asp:Content>
-
