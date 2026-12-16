@@ -119,7 +119,7 @@
                 <div class="qsx-header__left">
                     <div class="qsx-header__icon">&#128228;</div>
                     <div>
-                        <div class="qs-title">Bill Upload</div>
+                        <div class="qs-title"><asp:Literal ID="litPageTitle" runat="server" Text="Bill Upload"></asp:Literal></div>
                         <div class="qs-subtitle">Admin / Digital Bill Vouching</div>
                     </div>
                 </div>

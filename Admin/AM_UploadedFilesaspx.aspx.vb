@@ -34,8 +34,19 @@ Partial Class Admin_AM_UploadedFilesaspx
             '  pnlexp.Style.Add("display", "none")
             ' btnUploadSelected.Style.Add("display", "none")
             ' ?Form=130 opens the list on Sales Order files
-            If Request.QueryString("Form") = "130" Then ddlForm.SelectedValue = "130"
+            If Request.QueryString("Form") = "130" Then
+                ddlForm.SelectedValue = "130"
+                ddlForm.Enabled = False          ' locked: SO Bill Vouching only lists Sales Order files
+            Else
+                ' Finance > Bill Vouching: vouchers only (Sales Order files go through Sales > SO Bill Vouching)
+                Dim so As ListItem = ddlForm.Items.FindByValue("130")
+                If so IsNot Nothing Then ddlForm.Items.Remove(so)
+                ddlForm.SelectedValue = "150"
+                ddlForm.Enabled = False
+            End If
         End If
+        ' Sales > SO Bill Vouching (Form = Sales Order) / Bill Vouching (Form = Voucher)
+        litPageTitle.Text = If(SelectedFormID() = SOUploadAutoFill.SALES_ORDER_MODULE, "SO Bill Vouching", "Bill Vouching")
         LoadFiles()
     End Sub
     Sub sb_Rights()
@@ -72,9 +83,9 @@ Partial Class Admin_AM_UploadedFilesaspx
 
     ''' <summary>Form chosen in the filter: 150 Voucher (default) or 130 Sales Order.</summary>
     Private Function SelectedFormID() As Integer
-        Dim v As Integer
-        If Integer.TryParse(ddlForm.SelectedValue, v) AndAlso (v = 150 OrElse v = SOUploadAutoFill.SALES_ORDER_MODULE) Then Return v
-        Return 150
+        ' the page's mode comes from the menu that opened it, not from the (locked) list
+        If Request.QueryString("Form") = "130" Then Return SOUploadAutoFill.SALES_ORDER_MODULE   ' Sales > SO Bill Vouching
+        Return 150                                                                              ' Finance > Bill Vouching
     End Function
 
     Private Sub LoadFiles()

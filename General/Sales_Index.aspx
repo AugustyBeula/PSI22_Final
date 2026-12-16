@@ -41,6 +41,22 @@
                                                         </tr>
                                                         <tr>
                                                             <td>
+                                                                <a href="../Admin/A_DuplicationCheck.aspx?Form=130" class="lbl_index">SO File Upload</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td height="10"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <a href="../Admin/AM_UploadedFilesaspx.aspx?Form=130" class="lbl_index">SO Bill Vouching</a>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td height="10"></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
                                                                 <a href="../Sales/TN_Sales_Order.aspx?id=0" class="lbl_index">Sales Order</a>
                                                             </td>
                                                         </tr>

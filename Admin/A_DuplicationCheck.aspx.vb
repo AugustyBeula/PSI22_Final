@@ -54,6 +54,19 @@ Partial Class Admin_A_DuplicationCheck
             db_loaddropdown()
             sb_FillMissingGST()
 
+            ' Sales > SO File Upload opens this page with ?Form=130 (Sales Order)
+            If Request.QueryString("Form") = "130" AndAlso DdlFormList.Items.FindByValue("130") IsNot Nothing Then
+                DdlFormList.SelectedValue = "130"
+                DdlFormList.Enabled = False          ' locked: SO File Upload only uploads Sales Order files
+                litPageTitle.Text = "SO File Upload"
+            Else
+                ' Finance > Bill Upload: vouchers only (Sales Order files go through Sales > SO File Upload)
+                Dim so As ListItem = DdlFormList.Items.FindByValue("130")
+                If so IsNot Nothing Then DdlFormList.Items.Remove(so)
+                DdlFormList.SelectedValue = "150"
+                DdlFormList.Enabled = False
+            End If
+
 
 
 
@@ -344,7 +357,8 @@ Partial Class Admin_A_DuplicationCheck
                         info.FileBytes = fileBytes
                         info.Hash = hash
                         info.BranchID = cboBranch.SelectedValue
-                        info.ModuleID = DdlFormList.SelectedValue
+                        ' SO File Upload (?Form=130): always Sales Order, whatever the (locked) list says
+                        info.ModuleID = If(Request.QueryString("Form") = "130", "130", "150")
 
                         ' STEP 2: exact copy among files of the same GST
                         Dim usedMsg As String = GetUsedFileMessage(con, hash, info.GSTNO)

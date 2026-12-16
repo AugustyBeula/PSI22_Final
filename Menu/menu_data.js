@@ -196,6 +196,8 @@ aI("text=Payment Voucher;url=../Purchase/TN_Payment_Voucher.aspx;");
 with(milonic=new menuname("Sales")){
 style=menuStyle;
 aI("text=Quotation;url=../Sales/TN_Quotation.aspx;");
+aI("text=SO File Upload;url=../Admin/A_DuplicationCheck.aspx?Form=130;");
+aI("text=SO Bill Vouching;url=../Admin/AM_UploadedFilesaspx.aspx?Form=130;");
 aI("text=Sales Order;url=../Sales/TN_Sales_Order.aspx?id=0;");
 aI("text=Sales Delivery;url=../Sales/TN_Sales_Delivery.aspx;");
 aI("text=Delivery Return;url=../Sales/TN_Delivery_Return.aspx;");
